@@ -1,0 +1,221 @@
+// 《猴子捞月》关卡数据样例（JSONC）
+// 本文件是 schema 的"可执行说明书"，并给出可被校验器断言的参考解。
+// 正式关卡：data/levels/act1/A1-01.jsonc … act3/A3-40.jsonc，一关一文件，便于 git diff。
+//
+// 语法说明
+// - 坐标单位：格（1 格 = 100 px @1080 竖屏基准），原点在树干根部中央。
+// - 链条一律从某个 anchor 向下生长；dy 为负数表示向下（Godot 坐标 y 轴向下）。
+// - 玩家不能自由改变角度，角度由分支姿态给出（见 03-Godot技术方案 §9.2 的简化决策）。
+// - moon.type: reflection（可捞）/ water（一碰就碎）/ real（必须向上捞）
+// - solution 是校验器要断言的最小解；order 自根到末。
+
+{
+  "schema_version": 1,
+  "act": 1,
+  "levels": [
+    {
+      "id": "A1-01",
+      "title": "第一只手",
+      "teaches": ["拖拽", "吸附", "第一条链"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" }
+      ],
+      "water": { "y": -880 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -900 }, "radius": 60 },
+      "par": 3,
+      "optimal": 3,
+      "solution": { "used": 3, "order": ["normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 3 },
+      "note": "L=3×2=6 格，树枝在 -300，末端到 -900，刚好没入水中判定圆"
+    },
+    {
+      "id": "A1-02",
+      "title": "多一只",
+      "teaches": ["猴池有冗余", "不必全用"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" }
+      ],
+      "water": { "y": -880 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -900 }, "radius": 60 },
+      "par": 3,
+      "optimal": 3,
+      "solution": { "used": 3, "order": ["normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 3 },
+      "note": "故意比 A1-01 多 1 只：第一次让玩家意识到'用完=1★'"
+    },
+    {
+      "id": "FIX-pool-short",
+      "title": "（负例，不出货）池子不够",
+      "fixture": true,
+      "teaches": ["校验器必须能报出'池子不够'"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" }
+      ],
+      "water": { "y": -1120 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -1140 }, "radius": 60 },
+      "par": 4,
+      "optimal": 4,
+      "solution": { "used": 4, "order": ["normal", "normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "expect_fail": "insufficient_pool" },
+      "note": "负例 fixture：池里只有 3 只但需要 4 只。校验器必须报 FAIL(insufficient_pool)，而不是静默通过"
+    },
+    {
+      "id": "A1-04",
+      "title": "先去后加",
+      "teaches": ["删除", "重试保底", "省猴"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" }
+      ],
+      "water": { "y": -880 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -900 }, "radius": 60 },
+      "par": 3,
+      "optimal": 3,
+      "solution": { "used": 3, "order": ["normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 3 },
+      "note": "池 6 只：允许先挂 4 只摸到，再撤回 1 只变 3★；这是'省猴'的核心教学关"
+    },
+    {
+      "id": "A1-05",
+      "title": "找找看",
+      "teaches": ["诱饵件", "看形状不不过数数"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "longtail", "decoy": true }
+      ],
+      "water": { "y": -880 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -900 }, "radius": 60 },
+      "par": 3,
+      "optimal": 3,
+      "solution": { "used": 3, "order": ["normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 3, "decoy_not_in_solution": true },
+      "note": "第一个诱饵：长尾猴更长更有诱惑力，但 C=2.0 放中段会超载"
+    },
+    {
+      "id": "A1-06",
+      "title": "有点不对",
+      "teaches": ["病猴", "临界窗口", "托举救援"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "normal", "sick": true },
+        { "kind": "normal" }, { "kind": "normal" }
+      ],
+      "water": { "y": -880 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -900 }, "radius": 60 },
+      "par": 4,
+      "optimal": 4,
+      "solution": { "used": 4, "order": ["normal", "normal", "normal", "normal"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 4, "sick_first_seen": true },
+      "note": "病猴放在最下段（只承 0 只）则无害；放中段则 C=2.0 超载——第一个'放上去才知道'的关"
+    },
+    {
+      "id": "A1-07",
+      "title": "长短配",
+      "teaches": ["长尾猴", "位置决定承重"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "longtail" }, { "kind": "longtail" },
+        { "kind": "fat" }
+      ],
+      "water": { "y": -1080 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -1100 }, "radius": 60 },
+      "par": 4,
+      "optimal": 4,
+      "solution": {
+        "used": 4,
+        "order": ["normal", "longtail", "longtail", "fat"],
+        "branch": "b0"
+      },
+      "assert": { "optimal_reachable": true, "min_used": 4 },
+      "note": "L=2+3.5+3.5+2.2=11.2 够到；胖猴必须最后（放上面 C 不够）"
+    },
+    {
+      "id": "A1-08",
+      "title": "两条尾巴",
+      "teaches": ["双尾猴", "弹簧猴", "分叉"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" },
+        { "id": "b1", "pos": { "x": -240, "y": -520 }, "angle": 35, "anchor": "枝" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "twintail" }, { "kind": "spring" }, { "kind": "spring" }
+      ],
+      "water": { "y": -1000 },
+      "moon": { "type": "reflection", "pos": { "x": 0, "y": -1020 }, "radius": 60 },
+      "par": 4,
+      "optimal": 4,
+      "solution": {
+        "used": 4,
+        "order": ["twintail", "spring", "spring", "normal"],
+        "branch": "b0"
+      },
+      "assert": { "optimal_reachable": true, "min_used": 4 },
+      "note": "弹簧猴抗剪切，允许斜向；双尾猴可把链条分叉到 b1"
+    },
+    {
+      "id": "A2-01",
+      "title": "水面碎了",
+      "teaches": ["水面陷阱", "反射不可捞"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "normal" },
+        { "kind": "longtail" }, { "kind": "fat" }
+      ],
+      "water": { "y": -900 },
+      "moon": { "type": "water", "pos": { "x": 0, "y": -900 }, "radius": 50 },
+      "par": 4,
+      "optimal": 4,
+      "solution": { "used": 4, "order": ["normal", "longtail", "normal", "fat"], "branch": "b0" },
+      "assert": { "optimal_reachable": true, "min_used": 4, "moon_dissolves_on_touch": true },
+      "note": "第二幕开篇：捞到了水，月亮碎了"
+    },
+    {
+      "id": "A3-01",
+      "title": "向上",
+      "teaches": ["真月亮", "向上捞"],
+      "branches": [
+        { "id": "b0", "pos": { "x": 0, "y": -300 }, "angle": 0, "anchor": "手" },
+        { "id": "b1", "pos": { "x": 200, "y": -760 }, "angle": -60, "anchor": "枝" }
+      ],
+      "pool": [
+        { "kind": "normal" }, { "kind": "normal" }, { "kind": "twintail" },
+        { "kind": "spring" }, { "kind": "longtail" }, { "kind": "fat" }
+      ],
+      "water": { "y": -1400 },
+      "moon": { "type": "real", "pos": { "x": 120, "y": -220 }, "radius": 70 },
+      "par": 5,
+      "optimal": 5,
+      "solution": {
+        "used": 5,
+        "order": ["normal", "normal", "twintail", "spring", "longtail"],
+        "branch": "b1"
+      },
+      "assert": { "optimal_reachable": true, "min_used": 5 },
+      "note": "第三幕：从下枝向上反挂，链条向上生长——重力方向反了，这是本作最后一次'规则反转'"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$comment": "《猴子捞月》猴子图鉴（数值唯一真源）。weight=体重w，capacity=承重C，length=身长L(格)，max_children=可挂子节点数，shear_mult=剪切系数倍率。改动此处后需重跑关卡校验器。",
+  "version": 1,
+  "units": {
+    "weight": "w",
+    "capacity": "C（与 w 同单位，可直接比较）",
+    "length": "格（1 格 = 100 px @1080 竖屏基准）"
+  },
+  "kinds": [
+    {
+      "id": "normal",
+      "name": "普通猴",
+      "weight": 1.0,
+      "capacity": 3.0,
+      "length": 2.0,
+      "max_children": 1,
+      "has_tail_port": false,
+      "shear_mult": 1.0,
+      "color": "#8C5F3C",
+      "role": "基准件，全部数值以它为 1",
+      "note": "标准解里的填充与中段"
+    },
+    {
+      "id": "longtail",
+      "name": "长尾猴",
+      "weight": 0.8,
+      "capacity": 2.0,
+      "length": 3.5,
+      "max_children": 1,
+      "has_tail_port": true,
+      "shear_mult": 1.0,
+      "color": "#B07A4A",
+      "role": "长而脆弱",
+      "note": "补长度用，但自身承重低，不能放在靠近根处"
+    },
+    {
+      "id": "fat",
+      "name": "胖猴",
+      "weight": 2.0,
+      "capacity": 4.0,
+      "length": 2.2,
+      "max_children": 1,
+      "has_tail_port": false,
+      "shear_mult": 1.0,
+      "color": "#6B4730",
+      "role": "压舱石",
+      "note": "只能放在链条最下段，放上面会拖垮整条链——教玩家看位置"
+    },
+    {
+      "id": "baby",
+      "name": "小猴",
+      "weight": 0.4,
+      "capacity": 1.0,
+      "length": 1.2,
+      "max_children": 1,
+      "has_tail_port": false,
+      "shear_mult": 1.0,
+      "color": "#C08A5E",
+      "role": "轻但没用",
+      "note": "恢复重试后的补偿件；几乎不能承重，只适合末端"
+    },
+    {
+      "id": "twintail",
+      "name": "双尾猴",
+      "weight": 1.2,
+      "capacity": 3.5,
+      "length": 2.4,
+      "max_children": 2,
+      "has_tail_port": true,
+      "shear_mult": 1.0,
+      "color": "#A0603A",
+      "role": "唯一能分叉的件",
+      "note": "把链条变成树；分叉后两侧独立计重，靠近根的一侧会变重"
+    },
+    {
+      "id": "spring",
+      "name": "弹簧猴",
+      "weight": 1.0,
+      "capacity": 2.5,
+      "length": 2.0,
+      "max_children": 1,
+      "has_tail_port": true,
+      "shear_mult": 0.6,
+      "color": "#D9A441",
+      "role": "抗剪切",
+      "note": "弹性使水平/斜向拉力被吃掉 40%；只对剪切项 β·dx 生效，对 w 无效"
+    }
+  ],
+  "state_modifiers": {
+    "sick": {
+      "name": "病态",
+      "weight_mult": 0.6,
+      "capacity_mult": 0.67,
+      "length_mult": 1.0,
+      "note": "破绽=真的更轻（线索与因果同源）；看起来与正常同类一致，不设独立外观"
+    }
+  },
+  "modifiers": {
+    "supporter": {
+      "name": "托举分担",
+      "effective_load_mult": 0.5,
+      "note": "托举猴是动作/道具，不是猴子种类；同时只允许一个托举点"
+    },
+    "wind": {
+      "name": "风",
+      "shear_mult": 1.5,
+      "note": "仅对 β·dx 项生效；只在特定关出现，用于教学'弹簧猴有效'"
+    }
+  }
+}
