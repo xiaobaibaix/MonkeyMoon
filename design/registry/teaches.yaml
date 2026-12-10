@@ -1,0 +1,105 @@
+# design/registry/teaches.yaml
+# teaches[] 词表的唯一来源。承接 #6 Q8；关卡号来自 02 §8.2，关卡内容来自 02 §8.4。
+schema_version: 1
+last_updated: 2026-12-10
+owner: 主设计师
+
+# 规则
+# 1) 关卡 JSON 的 teaches[] 只能取本文件的键或 aliases；新增机制先加这里再写关卡。
+# 2) 判定（#6 D8）：本关 index 的 teaches 必须满足 first_index <= index；
+#    first_index == index 表示"本关就是首次教学关"，合法。
+# 3) first_index 不单独存：由 first 的 id 解析（A1-12 → act 1 / index 12），
+#    与 #6 D9 共用同一条 id↔act/index 校验。
+# 4) 未定项写 NEEDS SOURCE，不得猜一个关卡号填进去。
+
+teaches:
+  吸附:
+    first: A1-01
+    aliases: [snap, 拖拽+吸附]
+    note: 拖到挂点附近自动吸附；前 3 关零文字（02 §8.2 关 1、§13）。吸附容差与半径归 #4，本表只记"何时出现过"。
+
+  重量:
+    first: A1-03
+    aliases: [胖猴]
+    note: 胖猴 w2.0/C4.0（#2 F6），是第一处让"重量"可感的关卡（02 §8.2 关 3）。
+
+  长度:
+    first: A1-04
+    aliases: [长尾猴, 长尾]
+    note: 长尾猴 L=3.5、可跨更长距离（02 §8.2 关 4）。
+
+  超载:
+    first: A1-05
+    aliases: [过载, overload]
+    note: 超支负载会让目标关节进入临界窗口；临界窗口就是"快断了"的反馈（02 §8.2 关 5）。
+
+  临界窗口:
+    first: A1-05
+    aliases: [strain_window, 要断了]
+    note: 与"超载"同关出现：负载达到 C 的 85%–100% 才触发告警（#3 G3），超 100% 断链（02 §8.2 关 5）。
+
+  托举:
+    first: A1-06
+    aliases: [补挂, 托举救援]
+    note: 侧向托举把目标关节负载折半（#3 F4），托举者自身加 0.5×；只发生在玩家手里、不建模为链边（#6 R5）。
+
+  幼崽:
+    first: A1-07
+    aliases: [baby, 小猴]
+    note: 幼崽 w0.5/C1.0/L1.2，轻但很脆（#2 F6）。
+
+  分叉:
+    first: A1-08
+    aliases: [双尾, 双尾猴]
+    note: 双尾猴 1 手 + 2 尾 = 最多 3 个下家（#2 F7）；尾是向下的分叉，不是父挂点（#2 Q1 已裁）。
+
+  诱饵:
+    first: A1-09
+    aliases: [诱饵件]
+    note: 不参与标准解/最优解、只占一个池位（02 §8.6 R3b、#6 R5）；用掉即封顶 2★（02 §6.3.1）；破绽只在拖起手感（#7 R7）。
+
+  病猴:
+    first: A1-12
+    aliases: [sick, 咳嗽的]
+    note: w×0.6、C×0.67（#2 F2/F8）；病猴永不入解（02 §8.6 R3）；前 10 关禁止（#6 D5）、12 关为首个教学关（02 §8.2）。
+
+  星级:
+    first: A1-10
+    aliases: [省猴, 三星]
+    note: 3★/2★/1★ 的公式（02 §5.9.1）；诱饵封顶口径见 §6.3.1。10 关是第一次让玩家明确知道"省着用"（02 §8.2 关 10）。
+
+  弹簧:
+    first: A1-11
+    aliases: [缓冲]
+    note: 弹簧猴受剪切力、承重打折不抢戏（#2 F6 的 shear）。
+
+  尾巴:
+    first: A1-16
+    aliases: [tail, 尾接口, 横向连接]
+    note: 只有长尾/双尾有尾接口，用于横向/斜向连接（#2 接口表）；02 §8.2 与 §8.4 的关 16 同指此处。
+
+  风:
+    first: A1-20
+    aliases: [wind]
+    note: 风让整条链产生横向偏移（#2 F8 的 wind_mult）；03 §5.3 的 chain wind 与它同源。
+
+  够月:
+    first: NEEDS SOURCE
+    status: open
+    note: 胜利条件（#9）：末端判定点进入 moon_pos + moon_radius 判定圆。02 §8.2/§8.4 没有"教够月"这一行——候选是 A1-01（玩家第一次够到），但 §8.2 的关 1 写的是"拖拽 + 吸附"。需 #9 或 02 §8.2 补一行才能定，不得直接填 A1-01。
+
+  拆除:
+    first: NEEDS SOURCE
+    status: open
+    aliases: [删除]
+    note: 已挂猴子拆下（#8 的常规拆除）；诱饵锁定后拆除被判 PROTECTED（#5 R11）。02 无权威关卡号。docs/game-design/data/levels.sample.jsonc 的 A1-04 教"删除"，但该文件是 fixture、且与 §8.4 的 A1-04（长尾）冲突，不可作为首次出现的依据。
+
+  双枝:
+    first: NEEDS SOURCE
+    status: open
+    note: 02 §8.2 写"关 16"，§8.4 写"关 13 两只手"，两处冲突；裁决后回填。
+
+# —— 只出现在样例 fixture 里、02 无对应行的 token（补齐前 D8 会 FAIL）——
+# 第一条链 / 猴池有冗余 / 不必全用 / 重试保底 / 位置决定承重 /
+# 水面陷阱 / 反射不可捞 / 真月亮 / 向上捞
+#              → NEEDS SOURCE

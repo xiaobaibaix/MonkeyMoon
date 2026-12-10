@@ -1,0 +1,272 @@
+# 实体注册表 — 猴子捞月 (MonkeyMoon)
+#
+# 单一数值真相的索引层：本文件不拥有数值，只登记「谁定义了什么、谁在用」。
+# 数值权威来源：design/gdd/monkey-data-model.md（及其上游 docs/game-design/02-设计方案.md）
+# 规则：不修改已有 value；数值变更必须先改源 GDD，再回写这里。
+
+registry_version: 1
+updated: 2026-12-10
+owner_gdd: design/gdd/monkey-data-model.md
+
+entities:
+  - name: normal
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 1.0, capacity: 3.0, length: 2.0, hand_anchors: 1, tail_anchors: 0, shear_factor: 1.0 }
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+  - name: longtail
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 0.8, capacity: 2.0, length: 3.5, hand_anchors: 1, tail_anchors: 1, shear_factor: 1.0 }
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+  - name: fat
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 2.0, capacity: 4.0, length: 2.2, hand_anchors: 1, tail_anchors: 0, shear_factor: 1.0 }
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+  - name: baby
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 0.4, capacity: 1.0, length: 1.2, hand_anchors: 1, tail_anchors: 0, shear_factor: 1.0 }
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+  - name: twintail
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 1.2, capacity: 3.5, length: 2.4, hand_anchors: 1, tail_anchors: 2, shear_factor: 1.0 }
+    note: "下家数上限 = 1+2 = 3；02 §6.1 文案写「两个下家」，冲突见 GDD Open Questions Q1"
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+  - name: spring
+    type: monkey_kind
+    source: design/gdd/monkey-data-model.md
+    attributes: { weight: 1.0, capacity: 2.5, length: 2.0, hand_anchors: 1, tail_anchors: 0, shear_factor: 0.6 }
+    referenced_by: [承重求解器, 挂载状态机, 拖拽与吸附, 关卡数据与校验, 猴池与翻找]
+
+  - name: LevelDef
+    type: data_schema
+    source: design/gdd/level-data-and-validation.md
+    attributes:
+      schema_version: 1
+      unit: "格（1 格 = 100 px）"
+      required: [id, act, index, title, branches, pool, moon_type, moon_pos, water_y, par, optimal]
+      branches: [id, pos, angle, length, grip, anchor]
+      pool: [id, kind, sick, decoy]
+      excluded: [camera, pond.depth, hints, stars]
+    note: "branches[].len → length（02 §8.5 旧名作废，Q2 已裁）；grip=0 表示不限；y 轴 json 向上、引擎翻转"
+    referenced_by: [关卡数据与校验, 猴池与翻找, 够月判定, 每日挑战]
+
+formulas:
+  - name: F1_L_eff
+    expression: "L_eff(joint) = Σ_below w_eff + β_eff × |Δx|"
+    output_range: "0.0–12.0"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 断链与坠落, 关卡数据与校验]
+  - name: F2_C_eff
+    expression: "C_eff = C × (sick ? 0.67 : 1.0)"
+    output_range: "0.7–4.0"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 关卡数据与校验]
+  - name: F3_w_eff
+    expression: "w_eff = w × (sick ? 0.6 : 1.0)"
+    output_range: "0.2–2.0"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 猴池与翻找]
+  - name: F4_overload
+    expression: "overloaded = L_eff > C_eff（严格大于）"
+    output_range: "bool"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 断链与坠落]
+  - name: F5_window
+    expression: "T = clamp(3.5 − 2.0 × (L_eff/C_eff − 1), 1.2, 3.5)"
+    output_range: "1.2–3.5 s"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [断链与坠落, 表情与体态]
+  - name: F6_lift
+    expression: "L_eff' = L_eff × 0.5（托举，不递归）"
+    output_range: "0.5×–1.0×"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 挂载状态机]
+  - name: F7_max_children
+    expression: "max_children = hand_anchors + tail_anchors"
+    output_range: "1–3"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [挂载状态机, 拖拽与吸附, 关卡数据与校验]
+  - name: F8_round1
+    expression: "round1(x) = floor(x × 10 + 0.5) / 10"
+    output_range: "n/a"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 关卡数据与校验]
+
+
+  - name: MonkeyPool
+    type: 池子
+    display: 猴池与翻找
+    fields: [pool_size, pile_rect, shelf_rect, shelf_slots, pile_tap_slop, decoy_tell_strength]
+    source: design/gdd/monkey-pool.md
+    gdd: "#7"
+
+constants:
+  - name: beta_shear
+    value: 0.25
+    unit: "per 格"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器]
+  - name: wind_multiplier
+    value: 1.5
+    unit: "×"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器]
+  - name: sick_capacity_factor
+    value: 0.67
+    unit: "×"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 关卡数据与校验]
+  - name: sick_weight_factor
+    value: 0.6
+    unit: "×"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器]
+  - name: window_max
+    value: 3.5
+    unit: "s"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [断链与坠落]
+  - name: window_min
+    value: 1.2
+    unit: "s"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [断链与坠落]
+  - name: lift_share
+    value: 0.5
+    unit: "×"
+    source: design/gdd/monkey-data-model.md
+    referenced_by: [承重求解器, 挂载状态机]
+  - name: search_state_cap
+    value: 1000000
+    unit: "states"
+    source: design/gdd/level-data-and-validation.md
+    referenced_by: [关卡数据与校验]
+  - name: validate_timeout_ms
+    value: 120000
+    unit: "ms"
+    source: design/gdd/level-data-and-validation.md
+    referenced_by: [关卡数据与校验]
+  - name: d5_sick_free_index
+    value: 10
+    unit: "关"
+    source: design/gdd/level-data-and-validation.md
+    referenced_by: [关卡数据与校验]
+  - name: d6_sick_max
+    value: 3
+    unit: "只/关"
+    source: design/gdd/level-data-and-validation.md
+    referenced_by: [关卡数据与校验]
+  - name: pile_max
+    value: 9
+    unit: 只
+    source: design/gdd/monkey-pool.md
+    referenced_by: [关卡数据与校验]
+  - name: shelf_slots
+    value: 6
+    unit: 格
+    source: design/gdd/monkey-pool.md
+    referenced_by: [挂载状态机]
+  - name: pile_tap_slop
+    value: 0.4
+    unit: 格
+    source: design/gdd/monkey-pool.md
+    referenced_by: [拖拽与吸附]
+  - name: decoy_tell_strength
+    value: 1.0
+    unit: "×"
+    source: design/gdd/monkey-pool.md
+    referenced_by: [猴池与翻找]
+  - name: slip_duration
+    value: 0.3
+    unit: s
+    source: design/gdd/chain-break-and-fall.md
+    referenced_by: [断链与坠落, 挂载状态机]
+  - name: fall_g
+    value: 9.8
+    unit: 格/s²
+    source: design/gdd/chain-break-and-fall.md
+    referenced_by: [断链与坠落]
+  - name: fall_max_time
+    value: 1.2
+    unit: s
+    source: design/gdd/chain-break-and-fall.md
+    referenced_by: [断链与坠落]
+  - name: shake_amp_max
+    value: 8
+    unit: px
+    source: design/gdd/chain-break-and-fall.md
+    referenced_by: [断链与坠落]
+  - name: reach_half_body
+    value: 0.5
+    unit: 格
+    source: design/gdd/moon-reach.md
+    referenced_by: [够月判定, 关卡数据与校验]
+  - name: reach_eps
+    value: 0.02
+    unit: 格
+    source: design/gdd/moon-reach.md
+    referenced_by: [够月判定]
+
+  # ---- 交互与表现（#4/#13/#17） ----
+  - name: snap_enter
+    value: 0.6
+    unit: 格
+    source: design/gdd/drag-and-snap.md
+    referenced_by: [拖拽与吸附, 预挂预告]
+  - name: snap_exit
+    value: 0.8
+    unit: 格
+    source: design/gdd/drag-and-snap.md
+    referenced_by: [拖拽与吸附, 预挂预告]
+  - name: drag_hold
+    value: 0.15
+    unit: s
+    source: design/gdd/drag-and-snap.md
+    referenced_by: [拖拽与吸附]
+  - name: result_gap
+    value: 0.3
+    unit: s
+    source: design/gdd/hud-and-results.md
+    referenced_by: [HUD 与结算界面, 星级与结算]
+  - name: max_perch
+    value: 6
+    unit: 只
+    source: design/gdd/hud-and-results.md
+    referenced_by: [HUD 与结算界面]
+  - name: pulse_period
+    value: 1.2
+    unit: s
+    source: design/gdd/onboarding.md
+    referenced_by: [新手引导]
+  # ---- 进度与每日（#18/#19） ----
+  - name: fail_hint_after
+    value: 5
+    unit: 次
+    source: design/gdd/acts-and-progress.md
+    referenced_by: [章节解锁与进度]
+  - name: time_limit
+    value: 120
+    unit: s
+    source: design/gdd/daily-challenge.md
+    referenced_by: [每日挑战]
+  - name: daily_keep
+    value: 7
+    unit: 天
+    source: design/gdd/daily-challenge.md
+    referenced_by: [每日挑战, 存档与数据安全]
+  # ---- 商业化（#20，v1 恒 0）----
+  - name: ads_per_day
+    value: 0
+    unit: 次
+    source: design/gdd/monetization-and-ads.md
+    note: "v1 = 0；v2 默认 1"
+    referenced_by: [商业化与广告]
+  - name: ad_timeout
+    value: 8
+    unit: s
+    source: design/gdd/monetization-and-ads.md
+    referenced_by: [商业化与广告]

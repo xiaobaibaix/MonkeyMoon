@@ -1,6 +1,6 @@
 # 《猴子捞月》Godot 技术方案
 
-> 版本：v1.0 · 2026-12-10
+> 版本：v1.1 · 2026-12-10（补充 §17 导出与发行）
 > 引擎：**Godot 4.4+**（stable）
 > 目标：iOS / Android，竖屏 1080×1920，60 FPS
 > 上游：[02-设计方案](./02-设计方案.md)
@@ -21,7 +21,7 @@
 
 | 项 | 值 |
 |---|---|
-| Godot | 4.4+（4.3 亦可，但避免用 4.5 dev） |
+| Godot | 4.7（本机编辑器版本） |
 | 渲染 | GL Compatibility（移动端最稳） |
 | 语言 | GDScript（不用 C#，减少导出复杂度） |
 | 竖屏 | `display/window/handheld/orientation = portrait` |
@@ -135,16 +135,46 @@ extends Resource
 
 @export var id: String = ""
 @export var act: int = 1
+@export var index: int = 0                     # 幕内序号（1 起）
 @export var title: String = ""
 @export var branches: Array[BranchDef] = []
 @export var pool: Array[PieceDef] = []
 @export var moon_type: String = "reflection"   # reflection / water / real
 @export var moon_pos: Vector2 = Vector2.ZERO
+@export var moon_radius: float = 1.2           # 判定圆半径（格）
 @export var water_y: float = 0.0
 @export var wind: float = 0.0
-@export var par: int = 0
-@export var optimal: int = 0
+@export var env: Dictionary = {}               # {"rain": bool, "moon_phase": float}
+@export_range(1, 60) var par: int = -1        # 必填；-1 = 未填（校验期 D3 FAIL，不要用 0 当默认）
+@export_range(1, 60) var optimal: int = -1    # 必填；由 #6 校验器回填
 @export var teaches: PackedStringArray = []
+```
+
+```gdscript
+# res://scripts/model/branch_def.gd
+class_name BranchDef
+extends Resource
+
+@export var id: StringName = &"b0"
+@export var pos: Vector2 = Vector2.ZERO   # 格；原点 = 树干根部，+y 向上
+@export var angle: float = 0.0            # 度；0 = 水平，正值向上
+@export var length: float = 2.0           # 格；枝条长度（握点 = pos + (cosθ,sinθ)×length）
+@export var grip: float = 0.0             # 该枝根关节允许承重上限；0 = 不限
+@export var anchor: StringName = &"hand"  # hand / tail
+```
+
+> **握点约定**（见 `design/gdd/scene-and-level-structure.md` SL12/F5）：`Anchor` 是 `Branch` 下的
+> `Marker2D`，位于枝条末端；`grip` 是**根关节**的承重上限，与握点位置无关。
+
+```gdscript
+# res://scripts/model/piece_def.gd
+class_name PieceDef
+extends Resource
+
+@export var id: StringName = &""
+@export var kind: MonkeyKind
+@export var sick: bool = false
+@export var decoy: bool = false           # 诱饵：不参与标准解 / 最优解
 ```
 
 > 数据来源可以是 `.tres`（编辑器友好）或 JSON（批量生成友好）。建议：**关卡用 JSON 存源，启动时转 `.tres` 或直接解析**，因为 120 关手写 `.tres` 会产生巨大 diff，不利于版本管理。猴子用 `.tres`（数量少）。
@@ -153,31 +183,43 @@ extends Resource
 
 ## 5. 逻辑层
 
-### 5.1 数据结构
+### 5.1 数据结构（单父树）
 
 ```gdscript
-# res://scripts/model/chain_model.gd
-class_name ChainModel
+# res://scripts/model/chain.gd
+class_name ChainNode
 extends RefCounted
 
-class ChainNode:
-    var id: StringName
-    var kind: MonkeyKind
-    var sick: bool = false
-    var parent_joint: Joint = null      # 上方连接点（树根为 null）
-    var position: Vector2 = Vector2.ZERO # 逻辑坐标（格），不是像素
+var id: StringName
+var kind: MonkeyKind
+var sick: bool = false
+var parent_joint: Joint = null        # 唯一上方连接点（树根为空）
+var child_joints: Array[Joint] = []   # 下家（双尾猴 = 3 个：两只尾 + 一个托举挂点）
+var position: Vector2 = Vector2.ZERO  # 逻辑坐标（格）
 
 class Joint:
-    var parent: ChainNode               # 承重的那只（或树枝）
-    var child: ChainNode                # 挂在上面的那只
-    var allowed_load: float = 0.0
-    var effective_load: float = 0.0
-    var state: int = JointState.PRE
-    var window_left: float = 0.0
-    var supporter: ChainNode = null     # 托举猴
+    var id: StringName
+    var parent_node: ChainNode = null      # 承重的那只；枝根为 null
+    var parent_branch: Branch = null       # 枝根时非空（C 取 branch.grip）
+    var child: ChainNode                   # 挂在上面的那只
+    var parent_anchor: StringName = &"hand"  # hand / tail；lift 只用于托举，永不作为链连接（#1 Port）
+    var state: int = JointState.PRE        # 状态归 #5 维护，solver 不写
+    var window_left: float = 0.0           # 只由 #5 递减
+    var supporter: ChainNode = null        # 托举猴（侧向，不形成父边）
+
+    func anchor_x() -> float:
+        return parent_node.position.x if parent_node != null else parent_branch.anchor_pos.x
+
+    # C 属于承重方（上家）；枝根取 branch.grip。旧版写 child.kind.capacity 是反的。
+    func capacity() -> float:
+        if parent_node == null:
+            return parent_branch.grip
+        return parent_node.kind.capacity * (0.67 if parent_node.sick else 1.0)
 ```
 
-### 5.2 受力求解（唯一算法）
+> **挂载结构是单父树，不是 DAG**（2026-12-10 裁决）：双尾猴 = 往下开三个挂点（两只尾 + 一个托举），**不是**同时挂两个父节点。双枝关在开局把每根枝作为独立根挂点入树，仍是一棵树。
+
+### 5.2 受力求解（唯一算法，纯函数）
 
 ```gdscript
 # res://scripts/model/load_solver.gd
@@ -185,35 +227,68 @@ class_name LoadSolver
 extends RefCounted
 
 const BETA := 0.25          # 每格水平偏移的剪切系数
-const WINDOW_BASE := 3.5
-const WINDOW_MIN := 1.2
+const SICK_W := 0.6
+const SICK_C := 0.67
+const WIND_MULT := 1.5
+const SUPPORT_HALF := 0.5
+const EPS := 1e-9
 
-static func solve(chain: ChainModel, wind: float) -> void:
-    for joint in chain.joints_postorder():    # 叶 → 根
-        var below := chain.subtree(joint.child)
-        var w_sum := 0.0
-        var moment := 0.0
-        for n in below:
-            var w := n.kind.weight * (0.6 if n.sick else 1.0)
-            w_sum += w
-            moment += n.position.x * w
-        var cx := moment / maxf(w_sum, 0.001)
-        var dx := absf(cx - joint.position.x)
+# 纯计算：不写 state、不递减 window_left（窗口与 BROKEN 归 #5）
+static func evaluate_all(chain: ChainModel, wind_active: bool) -> Array[JointEval]:
+    var subs := _subtree_sums(chain)            # 后缀和，O(n)
+    var out: Array[JointEval] = []
+    for joint in chain.joints:
+        var s: Array = subs.get(joint.child, [0.0, 0.0])
+        var w: float = s[0]
+        var cx: float = s[1] / maxf(w, 0.001)
+        var dx := absf(cx - joint.anchor_x())
 
         var beta := BETA * joint.child.kind.shear_mult
-        if wind > 0.0:
-            beta *= 1.5
+        if wind_active:
+            beta *= WIND_MULT
 
-        var raw := w_sum + beta * dx
+        var l_eff := w + beta * dx
         if joint.supporter != null:
-            raw *= 0.5                        # 托举分担
+            l_eff *= SUPPORT_HALF
 
-        joint.allowed_load = joint.child.kind.capacity * (0.67 if joint.child.sick else 1.0)
-        joint.effective_load = raw
-        joint.update_state(WINDOW_BASE, WINDOW_MIN)
+        var c_eff := joint.capacity()
+        out.append(JointEval.new(joint.id, w, beta, dx, l_eff, c_eff,
+                                 l_eff / maxf(c_eff, 0.001), joint.supporter != null))
+    out.sort_custom(func(a, b): return String(a.joint_id) < String(b.joint_id))
+    return out
+
+# 预挂预告：只算目标关节，不建关节、不改链、不计 used（#4 R6 调用）
+static func preview_ratio(chain: ChainModel, parent_node: ChainNode,
+                          ghost_pos: Vector2, kind: MonkeyKind, sick: bool) -> float:
+    var s: Array = _subtree_sums(chain).get(parent_node, [0.0, 0.0])
+    var w_new := kind.weight * (SICK_W if sick else 1.0)
+    var w: float = s[0] + w_new
+    var cx: float = (s[1] + w_new * ghost_pos.x) / maxf(w, 0.001)
+    var dx := absf(cx - parent_node.position.x)
+    var beta := BETA * kind.shear_mult * (WIND_MULT if chain.wind_active else 1.0)
+    # 预告中的新关节尚不存在，不可能被托举 → 不做 0.5 折算（托举是提交后的动作）
+    var l_eff := w + beta * dx
+    var c_eff := parent_node.kind.capacity * (SICK_C if parent_node.sick else 1.0)
+    return l_eff / maxf(c_eff, 0.001)
+
+# 后缀和：父先于子的拓扑序里逆序累加（禁止逐关节 subtree() 分配）
+static func _subtree_sums(chain: ChainModel) -> Dictionary:
+    var order := chain.topological_order()      # 父先于子
+    var subs := {}
+    for i in range(order.size() - 1, -1, -1):
+        var n: ChainNode = order[i]
+        var own := n.kind.weight * (SICK_W if n.sick else 1.0)
+        var w := own
+        var mx := own * n.position.x
+        for child in n.children():
+            var c: Array = subs.get(child, [0.0, 0.0])
+            w += c[0]
+            mx += c[1]
+        subs[n] = [w, mx]
+    return subs
 ```
 
-### 5.3 状态机
+### 5.3 状态机（窗口与 BROKEN 只在这里，不在 solver）
 
 ```gdscript
 # res://scripts/model/joint.gd
@@ -221,25 +296,25 @@ class_name Joint
 extends RefCounted
 
 enum State { PRE, STABLE, STRAINING, BROKEN }
+const WINDOW_BASE := 3.5
+const WINDOW_MIN := 1.2
 var state: State = State.PRE
 
-func update_state(window_base: float, window_min: float) -> void:
-    var overloaded := effective_load > allowed_load
+# 由 solver 的 JointEval 驱动；solver 自己不碰这些字段
+func update_state(e: JointEval) -> void:
+    var overloaded := e.ratio > 1.0 + 1e-9
     match state:
         State.PRE:
-            if has_load():
-                state = State.STRAINING if overloaded else State.STABLE
-                window_left = _window(window_base, window_min) if overloaded else 0.0
+            state = State.STRAINING if overloaded else State.STABLE
+            window_left = _window(e) if overloaded else 0.0
         State.STABLE:
             if overloaded:
                 state = State.STRAINING
-                window_left = _window(window_base, window_min)
+                window_left = _window(e)
         State.STRAINING:
             if not overloaded:
                 state = State.STABLE
                 window_left = 0.0
-            elif window_left <= 0.0:
-                state = State.BROKEN
 
 func tick(delta: float) -> void:
     if state == State.STRAINING:
@@ -247,14 +322,13 @@ func tick(delta: float) -> void:
         if window_left <= 0.0:
             state = State.BROKEN
 
-func _window(base: float, minv: float) -> float:
-    var r := effective_load / maxf(allowed_load, 0.001)
-    return clampf(base - 2.0 * (r - 1.0), minv, base)
+func _window(e: JointEval) -> float:
+    return clampf(WINDOW_BASE - 2.0 * (e.ratio - 1.0), WINDOW_MIN, WINDOW_BASE)
 ```
 
 **确定性保证**：
 
-- `solve()` 是纯函数，输入相同 → 输出相同
+- `evaluate_all()` 是纯函数，输入相同 → 输出相同（不写 state、不改 window_left）
 - `tick()` 用**固定步长**累加（见 §5.4），不用 `delta` 直接算
 - 不调用 `randf()`；猴山布局由数据给定
 - 浮点误差：比较用 `> allowed_load + 1e-4`，避免临界抖动
@@ -361,6 +435,8 @@ func _on_monkey_taken(id: StringName) -> void:
 
 ### 6.5 「归位」演出（Restore）
 
+> **superseded（2026-12-10）**：归位时长（1.8s）、点击加速语义（剩余 0.5s）、错峰与四段压缩以 `design/gdd/fail-and-restore.md` 为准；本节下面用单条 `Tween` 编排与 `custom_step(999)` 直推末帧只作实现参考，不作为验收口径。
+
 对应 GDD §5.8.1。**重试 = 一段 1.8s 的编排动画，不是场景重载。**
 
 #### 关键决定：不 `reload_current_scene()`
@@ -464,24 +540,27 @@ func _unhandled_input(event: InputEvent) -> void:
         _move(event.position, event.relative)
 ```
 
-**注意**：Godot 在桌面端会把触摸事件同时映射成鼠标事件，用 `emulate_touch_from_mouse` 反向统一更省事：
+**输入源只有一个：触控。** 桌面端把鼠标**映射成触控**只作调试便利，不构成设计上的第二套输入；触摸事件的 `position` 已是视口坐标，直接交给 `#4` 的 `_pick_anchor()`，**不得**用 `get_global_mouse_position()`：
 
 ```
-input_devices/pointing/emulate_touch_from_mouse = true
+input_devices/pointing/emulate_touch_from_mouse = true   # 仅调试用；发布版桌面可关
 ```
 
 然后只处理 `InputEventScreenTouch/Drag`。
 
 ### 7.2 拾取
 
-- 用 `Area2D` 的 `input_pickable` 太重；推荐 `PhysicsDirectSpaceState2D.intersect_point()` 一次查询
+- 用 `Area2D` 的 `input_pickable` 太重；推荐**唯一入口 `#4 DragController._pick_anchor(viewport_pos)`**：`PhysicsDirectSpaceState2D.intersect_shape(PhysicsShapeQueryParameters2D{ shape=CircleShape2D(SNAP_ENTER·PPU), collision_mask = 1 << LAYER_MONKEY, collide_with_areas = true })` 一次查询，RID → `ChainNode` 映射由 `#4` 维护。`intersect_point` **不用**（它只返回包含该点的 body，锚点半径吸附它做不到）。
 - 拖拽阈值 0.15s（按住 150ms 才判定为拖拽，避免误触）
 - 拖拽中关闭 UI 的 `mouse_filter`，避免 UI 抢事件
 
 ### 7.3 吸附
 
 ```gdscript
-func _find_snap(pos: Vector2) -> Port:
+# 注意：pos 是视口坐标，port.global_position 是世界坐标——必须先经画布变换，
+# 否则相机有偏移时距离恒 > SNAP_DIST，吸附永远不命中。
+func _find_snap(screen_pos: Vector2) -> Port:
+    var pos: Vector2 = get_canvas_transform().affine_inverse() * screen_pos
     var best: Port = null
     var best_d := SNAP_DIST          # 0.6 格 = 60 px
     for port in level.get_available_ports():
@@ -511,11 +590,12 @@ Level (Node2D)
 ├── Moon (Node2D)
 ├── ChainLayer (Node2D)              ← ChainView 的父节点
 ├── MonkeyLayer (Node2D)             ← 未挂上的猴子
-├── Pile (Node2D)
+├── DragLayer (CanvasLayer, layer=2) ← 正在拖的那一只；内放 DragBody (Node2D)，才能压过 UILayer 的 HUD
+├── Pile (Node2D)                    ← 猴山，z=30，屏幕右边锚定
+├── Shelf (Node2D)                   ← 栖架，z=30，屏幕左边锚定（原 UILayer/StagingShelf 移出）
 ├── FX (Node2D)                      ← 粒子、水花
 └── UILayer (CanvasLayer)
     ├── HUD
-    ├── StagingShelf
     └── ResultPanel
 ```
 
@@ -529,11 +609,13 @@ Level (Node2D)
 
 ### 9.2 搜索模型
 
+> **已 superseded（2026-12-10）**：状态/动作/去重键以 `design/gdd/level-data-and-validation.md` R5 为准（`State = used + MountEdge`、去重键 `(used_bitset, edges 规范化)`、枝条边 `port=none`）。本节只保留「不建模托举、但负载必须算」与终止语义。
+
 **关键简化**：链条的几何只由“挂在哪个枝 + 顺序”决定，玩家**不能自由旋转链条角度**（角度由树枝姿态给定）。这样关卡就是一个离散搜索问题：
 
 ```
-状态 = (已用猴子集合, 当前链条末端节点, 当前挂在哪个枝)
-动作 = 选择池中一只未用的猴，挂到末端
+状态 = (已用猴子集合, 已占用挂点集合)
+动作 = 选择池中一只未用的猴，挂到任一空闲挂点（手 / 尾）
 目标 = 末端位置进入月亮的判定圆
 约束 = 每次挂上后，所有连接点 L_eff ≤ C
 ```
@@ -568,8 +650,8 @@ static func find_min_used(level: LevelDef) -> int:
 
 - 超载状态直接丢弃（`all_joints_ok()`）——这一条能砍掉 90% 的搜索
 - `used_count >= best` 剪枝
-- 状态去重：`(used_bitset, last_piece, branch_id)`
-- 上界：`pool ≤ 9`、`branch ≤ 3`、深度 ≤ 9 → 最坏 ~10^6，实测远小于此
+- 状态去重：`(used_bitset, occupied_anchors)`
+- 上界：以 `#6 F1` 为准（`pool ≤ 9`、`branches ≤ 3` 时理论界 ≈ 1.9e9；本文旧写的“最坏 ~10^6”已 superseded）。`SEARCH_STATE_CAP` 判**实测去重状态数**，不判理论界
 
 ### 9.4 运行方式
 
@@ -585,7 +667,9 @@ godot --headless --path . --script res://scripts/tools/validate_all.gd
 [A2-11] pool=7 par=6 optimal=3   WARN: 3★ 太容易，建议调池
 ```
 
-**接入 CI**：每次改关卡数据跑一遍，任何 FAIL 阻断合并。
+**接入 CI**：每次改关卡数据跑一遍，任何 FAIL 阻断合并。`validate_all.gd` 必须 `extends SceneTree`，
+以**进程退出码**表达结论，否则 CI 无法判定：`0` 全 PASS（可含 WARN）/ `1` 任一 FAIL / `2` 参数或 IO 错（含 Godot 二进制缺失）/ `3` 超预算未完成。CI **只调 `tools/validate-levels.mjs`**（薄 wrapper：探二进制、透传退出码），不直接调 godot；同时输出 JSON 供工具消费。
+段一（几何/契约，`LVL_*`）与段二（R1–R10 可达性搜索）分开跑，段一失败不进入段二。
 
 ---
 
@@ -668,7 +752,7 @@ func on_level_cleared() -> void:
 | 目标 | 中低端 Android（骁龙 660 级）稳定 60 FPS |
 | Draw call | 猴子用同一张图集；表情用 `Sprite2D` 帧切换，不用独立材质 |
 | 物理 | 常驻物理体 = 0；仅断裂瞬间开 ≤ 6 个 `RigidBody2D`，2 秒后休眠 |
-| 查询 | `intersect_point` 每次按下只查一次，不每帧查 |
+| 查询 | `_pick_anchor` 每次按下只查一次（`intersect_shape` + `collide_with_areas`），不每帧查 |
 | 粒子 | `GPUParticles2D`，移动端 GL Compatibility 下改 `CPUParticles2D` 更稳 |
 | 纹理 | 2048×2048 图集，ASTC 压缩 |
 | 内存 | 关卡按需 `load`，返回主界面 `queue_free` |
@@ -719,7 +803,7 @@ func on_level_cleared() -> void:
 | 校验器搜索爆炸 | 关卡管线卡死 | 剪枝 + 状态去重 + 限制分支数 ≤ 3 |
 | 触摸穿透 UI | 手感崩 | `emulate_touch_from_mouse` + `mouse_filter` 统一管理 |
 | 猴山布局不可复现 | 解谜不公平 | 布局数据化，禁止运行时随机 |
-| 竖屏下链条过长出画 | 看不清 | 相机按链条自动缩放（`zoom` 随深度线性收） |
+| 竖屏下链条过长出画 | 看不清 | **不做相机缩放**（固定机位是 Pillar 1/3 的前提）；改为关卡设计约束 `ΣL ≤ 可玩带高` + 校验器 `LVL_CHAIN_BAND` warning（见 `scene-and-level-structure.md` F8） |
 
 ---
 
@@ -736,3 +820,44 @@ func on_level_cleared() -> void:
 9. 再做美术、UI、广告
 
 **顺序的理由**：前 6 步是“能不能成立”的问题，第 7 步之后才是“好不好看”的问题。不要在玩法没验证前做第 9 步。
+
+---
+
+## 17. 导出与发行（H5 优先、TapTap 后置）
+
+### 17.1 渲染器：只有一个选择
+
+| 渲染器 | 桌面 | 安卓/iOS | **浏览器 (H5)** |
+|---|---|---|---|
+| Forward+ | ✅ | ❌ | ❌ |
+| Mobile | ❌ | ✅ | ❌ |
+| **Compatibility (GL)** | ✅ | ✅（低端机更稳） | ✅ **唯一可用** |
+
+浏览器只有 WebGL 2.0（≈ OpenGL ES 3.0），Forward+ / Mobile 用的 Vulkan / D3D12 / Metal 在浏览器里跑不了。**一个工程不可能既用 Mobile 渲染器又发 Web**，所以工程已切到 `renderer/rendering_method="gl_compatibility"`（`config/features` 同步改成 `GL Compatibility`）。
+
+代价：Compatibility 没有 compute shader、SDFGI、体积雾这类 3D 重特性。本项目是纯 2D + 少量 shader，**零影响**；移动端反而比 Mobile 更稳（GLES3 覆盖老机型）。
+
+### 17.2 导出 Web 的前置条件
+
+1. 编辑器 → 编辑器菜单 → **管理导出模板** → 下载 4.7 模板（版本必须与编辑器完全一致，否则导出报错）。
+2. 项目 → 导出 → 添加 **Web** 预设 → 导出 `index.html` + `index.wasm` + `index.pck`。
+3. **关闭线程**（Thread Support 不勾）：开线程要求服务器返回 `COOP/COEP` 两个响应头，微信内嵌浏览器和多数小游戏平台不给 → 单线程兼容性最好。
+4. 必须用 HTTP 访问，不能 `file://`。本地自测：导出目录里 `python3 -m http.server 8000`，浏览器开 `http://localhost:8000`。
+5. 包体：wasm 首次约 5–15 MB，必须配 CDN + 加载进度条；iOS Safari 内存限制严，大图要压（本项目贴图总量控制在 8 MB 内）。
+
+### 17.3 H5 不等于微信小游戏
+
+Web 导出产物是普通网页；**微信/抖音小游戏需要额外的 wx 适配层**（自定义 canvas、`wx.*` API 桥接、包体分包），是独立工作量，不在首版范围。首发 H5 建议：自己的域名 / itch.io / 支持网页嵌入的小游戏平台。
+
+### 17.4 TapTap 变现的现实
+
+- TapTap 是**安卓渠道**，H5 上不存在"TapTap 广告"。
+- TapTap 广告（TapADN）是**原生 Android SDK**，Godot 没有官方插件，需要自写 Android 插件（Godot Android Library / plugin v2 包装 AAR，处理生命周期、回传奖励回调），工作量约 1–2 周，且要跟渠道过审。
+- 替代方案：AdMob / AppLovin 有成熟社区插件（如 Poing Studios 的 `godot-admob-plugin`），接起来 1–2 天。
+
+### 17.5 建议顺序
+
+1. **Web 版先跑通**（验证玩法 + 拿早期反馈，成本最低）。
+2. 玩法确认 → 出 Android 包，走 TapTap/国内渠道。
+3. 上架前再接广告（TapADN 自研插件或 AdMob 现成插件）。
+4. 全流程共用同一份 Compatibility 工程，不需要为 Web 和 Android 维护两套渲染配置。
