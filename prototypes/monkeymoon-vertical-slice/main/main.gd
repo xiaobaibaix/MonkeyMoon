@@ -24,6 +24,7 @@ var pool: Array = []
 var branch_y := 780.0
 var dragging_node: Node2D = null
 var pending_node: Node2D = null
+var _sag_cur := {}
 var message_timer := 0.0
 var lost_delay := -1.0
 
@@ -77,6 +78,7 @@ func _restart() -> void:
 		n.modulate = Color(1, 1, 1, 1)
 		n.call("clear_ratio")
 	dragging_node = null
+	_sag_cur.clear()
 	state.setup(_slot_positions(), pool.size())
 	overlay.visible = false
 	lost_delay = -1.0
@@ -207,6 +209,7 @@ func _on_break(index: int, restored: Array) -> void:
 	var group: Array = []
 	for i in range(children.size() - 1, index - 1, -1):
 		group.append(children[i])
+		_sag_cur.erase(i)
 	_fall_group(group)
 
 
@@ -352,29 +355,30 @@ func _apply_sway(preview: Dictionary) -> void:
 	var prog := 0.0
 	if counting:
 		prog = 1.0 - state.window_left / ChainState.WINDOW_SECONDS
-	# 手滑是整个“关节以下”的整段一起滑：节点 i 的滑移会带着它上方所有节点同步下坠
-	var sag_of: Array = []
+	var own: Array = []
 	for i in range(children.size()):
 		var ratio0 := float(preview[i]["ratio"]) if preview.has(i) else (float(rs[i]["ratio"]) if i < rs.size() else 0.0)
 		var sag0 := 0.0
 		if counting and ratio0 > LoadSolver.RATIO_WARN:
 			var hard0 := clampf((ratio0 - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
 			sag0 = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard0
-		sag_of.append(sag0)
-	var cum_sag := 0.0
+		own.append(sag0)
+	var k := clampf(get_process_delta_time() * 14.0, 0.0, 1.0)
+	var cum := 0.0
 	for i in range(children.size()):
 		var m: Node2D = children[i]
+		cum += float(own[i])
 		if m.has_meta("falling"):
 			continue
+		var cur := float(_sag_cur.get(i, 0.0))
+		cur = lerpf(cur, cum, k)
+		_sag_cur[i] = cur
 		var ratio := float(preview[i]["ratio"]) if preview.has(i) else (float(rs[i]["ratio"]) if i < rs.size() else 0.0)
 		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + i * 0.7) * amp
-		var base_x := float(state.chain[i]["x"])
-		m.position.x = base_x + sin(t * 1.05 + i * 0.9) * (2.0 + 4.0 * stress)
-		cum_sag += float(sag_of[i])
 		if m.has_meta("base_y"):
-			m.position.y = float(m.get_meta("base_y")) + cum_sag
+			m.position.y = float(m.get_meta("base_y")) + cur
 
 
 func _apply_window_bar() -> void:

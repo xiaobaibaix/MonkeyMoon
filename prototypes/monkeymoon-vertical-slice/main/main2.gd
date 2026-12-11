@@ -65,6 +65,7 @@ func _restart() -> void:
 		p["used"] = false
 	dragging_node = null
 	node_monkeys.clear()
+	_sag_cur.clear()
 	state.setup(level)
 	overlay.visible = false
 	lost_delay = -1.0
@@ -176,6 +177,7 @@ func _on_placed(node_index: int, kind_id: String) -> void:
 
 
 var _pending_node: Node2D = null
+var _sag_cur := {}
 
 
 func _on_break(break_index: int, restored: Array) -> void:
@@ -188,6 +190,7 @@ func _on_break(break_index: int, restored: Array) -> void:
 	for idx in dead:
 		var m: Node2D = node_monkeys[idx]
 		node_monkeys.erase(idx)
+		_sag_cur.erase(idx)
 		group.append(m)
 	_fall_group(group)
 
@@ -335,8 +338,8 @@ func _apply_sway(preview: Dictionary) -> void:
 	var prog := 0.0
 	if counting:
 		prog = 1.0 - state.window_left / TreeState.WINDOW_SECONDS
-	# 先算每个关节自己的滑移，再沿父链累加：关节 i 手滑时，i 的整棵子树一起同步下坠
-	var sag_of := {}
+	# 每个节点自己的滑移量
+	var own := {}
 	for r in rs:
 		var idx0 := int(r["index"])
 		var ratio0 := float(preview[idx0]["ratio"]) if preview.has(idx0) else float(r["ratio"])
@@ -344,7 +347,19 @@ func _apply_sway(preview: Dictionary) -> void:
 		if counting and ratio0 > LoadSolver.RATIO_WARN:
 			var hard0 := clampf((ratio0 - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
 			sag0 = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard0
-		sag_of[idx0] = sag0
+		own[idx0] = sag0
+	# 关节 i 的滑移会带着它下方整棵子树一起下坠：对每个节点沿父链累加
+	var target := {}
+	for r in rs:
+		var idx := int(r["index"])
+		var cum := 0.0
+		var walk := idx
+		while walk >= 0:
+			cum += float(own.get(walk, 0.0))
+			walk = int(state.nodes[walk]["parent"])
+		target[idx] = cum
+	# 平滑收敛：窗口结束时不要“啪”地瞬移回原位，而是用几帧弹回去
+	var k := clampf(get_process_delta_time() * 14.0, 0.0, 1.0)
 	for r in rs:
 		var idx := int(r["index"])
 		if not node_monkeys.has(idx):
@@ -352,19 +367,15 @@ func _apply_sway(preview: Dictionary) -> void:
 		var m: Node2D = node_monkeys[idx]
 		if m.has_meta("falling"):
 			continue
-		if preview.has(idx):
-			r = preview[idx]
-		var ratio := float(r["ratio"])
+		var cur := float(_sag_cur.get(idx, 0.0))
+		cur = lerpf(cur, float(target[idx]), k)
+		_sag_cur[idx] = cur
+		var ratio := float(preview[idx]["ratio"]) if preview.has(idx) else float(r["ratio"])
 		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + idx * 0.7) * amp
 		if m.has_meta("base_y"):
-			var cum := 0.0
-			var walk := idx
-			while walk >= 0:
-				cum += float(sag_of.get(walk, 0.0))
-				walk = int(state.nodes[walk]["parent"])
-			m.position.y = float(m.get_meta("base_y")) + cum
+			m.position.y = float(m.get_meta("base_y")) + cur
 
 
 func _apply_window_bar() -> void:
