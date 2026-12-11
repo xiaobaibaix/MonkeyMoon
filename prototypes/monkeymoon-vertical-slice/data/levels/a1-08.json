@@ -1,0 +1,44 @@
+{
+  "id": "A1-08",
+  "title": "第一幕·第四课：双尾",
+  "act": 1,
+  "roots": [
+    {
+      "x": 250,
+      "y": 660
+    },
+    {
+      "x": 470,
+      "y": 660
+    }
+  ],
+  "branch_y": 620,
+  "water_y": 1300,
+  "moon": {
+    "x": 540,
+    "y": 420
+  },
+  "target_length": 5,
+  "pool": [
+    {
+      "kind": "normal",
+      "sick": false
+    },
+    {
+      "kind": "twintail",
+      "sick": false
+    },
+    {
+      "kind": "normal",
+      "sick": false
+    },
+    {
+      "kind": "longtail",
+      "sick": false
+    },
+    {
+      "kind": "fat",
+      "sick": false
+    }
+  ]
+}

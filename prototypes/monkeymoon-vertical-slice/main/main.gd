@@ -116,6 +116,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_try_drop(event.position)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		_restart()
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_2:
+		get_tree().change_scene_to_file("res://prototypes/monkeymoon-vertical-slice/main/main2.tscn")
 
 
 func _try_pick(pos: Vector2) -> void:

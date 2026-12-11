@@ -45,6 +45,8 @@ in-progress（2026-12-11 开始，目标 3–5 天内闭环）
 - `tests/test_flow.gd`：headless 自动走完“挂 4 只 → 判胜 → 重开”（PASS）
 - `tests/test_input.gd`：真实输入事件验证拾取/落位（PASS）
 - `tests/test_break.gd`：构造超载链 → 下坠打散 → 回托盘 → 延迟结算层（PASS）
+- `tests/test_tree.gd`：双尾分叉的两个尾巴槽、子树负载、断链裁剪（PASS）
+- `tests/test_fork_flow.gd`：场景层验证双尾落位后长出左右尾巴（PASS）
 
 ## 已知简化（相对于 GDD）
 

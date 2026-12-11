@@ -1,0 +1,262 @@
+# VERTICAL SLICE - NOT FOR PRODUCTION
+# Validation Question: 带“树的两口机位 + 双尾分叉”的承重树，能否在 3 分钟内验证分叉规则？
+# Date: 2026-12-11
+extends Node2D
+
+const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-08.json"
+
+@onready var slots_root: Node2D = $Slots
+@onready var chain_root: Node2D = $Chain
+@onready var tray: Node2D = $Tray
+@onready var window_bg: ColorRect = $HUD/WindowBg
+@onready var window_fill: ColorRect = $HUD/WindowFill
+@onready var message_label: Label = $HUD/Message
+@onready var overlay: Control = $HUD/Overlay
+@onready var result_label: Label = $HUD/Overlay/Center/Result
+@onready var restart_button: Button = $HUD/Overlay/Center/RestartButton
+@onready var branch_rect: ColorRect = $Branch
+
+var level: Dictionary = {}
+var state: TreeState
+var pool: Array = []
+var dragging_node: Node2D = null
+var node_monkeys: Dictionary = {}
+var message_timer := 0.0
+var lost_delay := -1.0
+
+
+func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_size(Vector2i(540, 960))
+		DisplayServer.window_set_position(
+			(DisplayServer.screen_get_size() - Vector2i(540, 960)) / 2
+		)
+	var f := FileAccess.open(LEVEL_PATH, FileAccess.READ)
+	if f:
+		level = JSON.parse_string(f.get_as_text())
+	state = TreeState.new()
+	state.placed.connect(_on_placed)
+	state.break_happened.connect(_on_break)
+	state.slots_changed.connect(_rebuild_slots)
+	state.won.connect(_on_won)
+	state.lost.connect(_on_lost)
+	restart_button.pressed.connect(_restart)
+	_build_pool()
+	_restart()
+
+
+func _build_pool() -> void:
+	pool.clear()
+	for child in tray.get_children():
+		if child is Area2D and child.get("kind_id") != null:
+			pool.append({"node": child, "home": child.position, "used": false})
+
+
+func _restart() -> void:
+	for p in pool:
+		var n: Area2D = p["node"]
+		n.reparent(tray)
+		n.position = p["home"]
+		n.modulate = Color(1, 1, 1, 1)
+		n.rotation = 0.0
+		n.call("clear_ratio")
+		p["used"] = false
+	dragging_node = null
+	node_monkeys.clear()
+	state.setup(level)
+	overlay.visible = false
+	lost_delay = -1.0
+	message_timer = 0.0
+	message_label.text = ""
+	window_bg.visible = false
+	window_fill.visible = false
+	branch_rect.offset_top = float(level.get("branch_y", 620.0))
+	branch_rect.offset_bottom = branch_rect.offset_top + 26.0
+
+
+func _rebuild_slots() -> void:
+	for c in slots_root.get_children():
+		c.queue_free()
+	for s in state.free_slots():
+		var marker := preload("res://prototypes/monkeymoon-vertical-slice/scenes/slot.tscn").instantiate()
+		slots_root.add_child(marker)
+		marker.position = Vector2(float(s["x"]), float(s["y"]))
+
+
+func _process(delta: float) -> void:
+	state.tick(delta)
+	if message_timer > 0.0:
+		message_timer -= delta
+		message_label.modulate.a = clampf(message_timer, 0.0, 1.0)
+	if lost_delay > 0.0:
+		lost_delay -= delta
+		if lost_delay <= 0.0:
+			result_label.text = "链断了，重新来"
+			overlay.visible = true
+	if dragging_node != null:
+		dragging_node.global_position = get_global_mouse_position()
+	_apply_ratios()
+	_apply_sway()
+	_apply_window_bar()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_try_pick(event.position)
+		else:
+			_try_drop(event.position)
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_R:
+		_restart()
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_1:
+		get_tree().change_scene_to_file("res://prototypes/monkeymoon-vertical-slice/main/main.tscn")
+
+
+func _try_pick(pos: Vector2) -> void:
+	if not state.can_place():
+		return
+	for p in pool:
+		if p["used"]:
+			continue
+		var n: Area2D = p["node"]
+		if pos.distance_to(n.global_position) <= 56.0:
+			dragging_node = n
+			return
+
+
+func _try_drop(pos: Vector2) -> void:
+	if dragging_node == null:
+		return
+	var n := dragging_node
+	dragging_node = null
+	var idx := state.nearest_slot(pos)
+	if idx < 0:
+		n.global_position = _home_of(n)
+		_flash("没挂上，松手太远")
+		return
+	var slots := state.free_slots()
+	var slot: Dictionary = slots[idx]
+	_pending_node = n
+	_last_slot = slot
+	var res: String = state.try_place(n.get("kind_id"), n.get("sick"), idx)
+	if res != "ok":
+		_pending_node = null
+		n.global_position = _home_of(n)
+		_flash("超重，这只猴扛不住" if res == "rejected" else "窗口还没结算完")
+		return
+
+
+var _last_slot: Dictionary = {}
+
+
+func _home_of(n: Node2D) -> Vector2:
+	for p in pool:
+		if p["node"] == n:
+			return p["home"]
+	return Vector2.ZERO
+
+
+func _on_placed(node_index: int, kind_id: String) -> void:
+	var n := _pending_node
+	if n == null:
+		return
+	_pending_node = null
+	n.reparent(chain_root)
+	n.position = Vector2(float(_last_slot["x"]), float(_last_slot["y"]))
+	n.rotation = 0.0
+	node_monkeys[node_index] = n
+	for p in pool:
+		if p["node"] == n:
+			p["used"] = true
+
+
+var _pending_node: Node2D = null
+
+
+func _on_break(break_index: int, restored: Array) -> void:
+	_flash("断了！%d 只掉进水里" % restored.size())
+	var dead: Array = []
+	for idx in node_monkeys.keys():
+		if not state.alive(int(idx)):
+			dead.append(idx)
+	for idx in dead:
+		var m: Node2D = node_monkeys[idx]
+		node_monkeys.erase(idx)
+		_fall_into_water(m)
+
+
+func _fall_into_water(m: Node2D) -> void:
+	m.set_meta("falling", true)
+	var water_y := float(level.get("water_y", 1300.0)) + 160.0
+	var target_x: float = m.position.x + randf_range(-90.0, 90.0)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(m, "position", Vector2(target_x, water_y), 0.6).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(Tween.EASE_IN)
+	tw.tween_property(m, "rotation", randf_range(-1.6, 1.6), 0.6)
+	tw.tween_property(m, "modulate:a", 0.0, 0.45).set_delay(0.3)
+	tw.chain().tween_callback(_return_to_tray.bind(m))
+
+
+func _return_to_tray(m: Node2D) -> void:
+	m.remove_meta("falling")
+	for p in pool:
+		if p["node"] == m:
+			p["used"] = false
+	m.reparent(tray)
+	m.position = _home_of(m)
+	m.rotation = 0.0
+	m.modulate = Color(1, 1, 1, 1)
+	m.call("clear_ratio")
+
+
+func _on_won() -> void:
+	result_label.text = "通关！"
+	overlay.visible = true
+
+
+func _on_lost() -> void:
+	lost_delay = 0.95
+
+
+func _flash(text: String) -> void:
+	message_label.text = text
+	message_timer = 1.6
+	message_label.modulate.a = 1.0
+
+
+func _apply_ratios() -> void:
+	var rs := state.ratios()
+	for r in rs:
+		var idx := int(r["index"])
+		if not node_monkeys.has(idx):
+			continue
+		var m: Node2D = node_monkeys[idx]
+		if m.has_meta("falling"):
+			continue
+		m.call("set_ratio", float(r["ratio"]), LoadSolver.band_of(float(r["ratio"])))
+
+
+func _apply_sway() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	var rs := state.ratios()
+	for r in rs:
+		var idx := int(r["index"])
+		if not node_monkeys.has(idx):
+			continue
+		var m: Node2D = node_monkeys[idx]
+		if m.has_meta("falling"):
+			continue
+		var stress := clampf(float(r["ratio"]) - 0.6, 0.0, 1.0)
+		var amp := 0.02 + 0.06 * stress
+		m.rotation = sin(t * 1.6 + idx * 0.7) * amp
+
+
+func _apply_window_bar() -> void:
+	var counting := state.window_state == "counting"
+	window_bg.visible = counting
+	window_fill.visible = counting
+	if counting:
+		var ratio := 1.0 - state.window_left / TreeState.WINDOW_SECONDS
+		window_fill.size.x = 400.0 * clampf(ratio, 0.0, 1.0)
