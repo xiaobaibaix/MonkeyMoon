@@ -1,0 +1,37 @@
+{
+  "id": "A1-05",
+  "title": "第一幕·第二课：桥",
+  "act": 1,
+  "slots_x": [
+    250,
+    370,
+    490,
+    610,
+    730,
+    850
+  ],
+  "branch_y": 780,
+  "water_y": 1300,
+  "moon": {
+    "x": 540,
+    "y": 420
+  },
+  "pool": [
+    {
+      "kind": "fat",
+      "sick": false
+    },
+    {
+      "kind": "normal",
+      "sick": false
+    },
+    {
+      "kind": "normal",
+      "sick": false
+    },
+    {
+      "kind": "normal",
+      "sick": false
+    }
+  ]
+}

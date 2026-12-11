@@ -1230,3 +1230,64 @@ production/session-logs/session-cost.md
 production/session-logs/session-log.md
 ---
 
+## Session End: 20261211_100943
+### Commits
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+---
+
+## Session End: 20261211_101038
+### Commits
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_105517
+### Commits
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_112149
+### Commits
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+project.godot
+---
+
+## Session End: 20261211_112751
+### Commits
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+

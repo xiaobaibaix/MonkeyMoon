@@ -1,0 +1,275 @@
+# VERTICAL SLICE - NOT FOR PRODUCTION
+# Validation Question: 一次“拖拽→吸附→承重→0.4s 窗口→断链归位→判胜”闭环能否在 3 分钟内跑通？
+# Date: 2026-12-11
+extends Node2D
+
+const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-05.json"
+const MONKEY_GAP := 90.0
+
+@onready var slots_root: Node2D = $Slots
+@onready var chain_root: Node2D = $Chain
+@onready var tray: Node2D = $Tray
+@onready var window_bg: ColorRect = $HUD/WindowBg
+@onready var window_fill: ColorRect = $HUD/WindowFill
+@onready var message_label: Label = $HUD/Message
+@onready var overlay: Control = $HUD/Overlay
+@onready var result_label: Label = $HUD/Overlay/Center/Result
+@onready var restart_button: Button = $HUD/Overlay/Center/RestartButton
+
+var level: Dictionary = {}
+var state: ChainState
+var pool: Array = []
+var branch_y := 780.0
+var dragging_node: Node2D = null
+var pending_node: Node2D = null
+var message_timer := 0.0
+var lost_delay := -1.0
+
+
+func _ready() -> void:
+	# 画面按 1080×1920 设计，桌面窗口缩到一半，靠 project.godot 的 canvas_items 拉伸
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_size(Vector2i(540, 960))
+		DisplayServer.window_set_position(
+			(DisplayServer.screen_get_size() - Vector2i(540, 960)) / 2
+		)
+	var f := FileAccess.open(LEVEL_PATH, FileAccess.READ)
+	if f:
+		level = JSON.parse_string(f.get_as_text())
+		branch_y = float(level.get("branch_y", 780.0))
+	state = ChainState.new()
+	state.placed.connect(_on_placed)
+	state.break_happened.connect(_on_break)
+	state.won.connect(_on_won)
+	state.lost.connect(_on_lost)
+	restart_button.pressed.connect(_restart)
+	_build_pool()
+	_restart()
+
+
+func _build_pool() -> void:
+	pool.clear()
+	for child in tray.get_children():
+		if child is Area2D and child.get("kind_id") != null:
+			pool.append({"node": child, "home": child.position, "used": false})
+
+
+func _slot_positions() -> Array:
+	var out: Array = []
+	for s in slots_root.get_children():
+		if s is Node2D:
+			out.append(float(s.position.x))
+	return out
+
+
+func _restart() -> void:
+	for child in chain_root.get_children():
+		if child is Area2D:
+			var m := child as Area2D
+			m.reparent(tray)
+			pool[_pool_index(m)]["used"] = false
+	for p in pool:
+		var n: Area2D = p["node"]
+		n.reparent(tray)
+		n.position = p["home"]
+		n.modulate = Color(1, 1, 1, 1)
+		n.call("clear_ratio")
+	dragging_node = null
+	state.setup(_slot_positions(), pool.size())
+	overlay.visible = false
+	lost_delay = -1.0
+	message_timer = 0.0
+	message_label.text = ""
+	window_bg.visible = false
+	window_fill.visible = false
+
+
+func _pool_index(n: Node2D) -> int:
+	for i in range(pool.size()):
+		if pool[i]["node"] == n:
+			return i
+	return -1
+
+
+func _process(delta: float) -> void:
+	state.tick(delta)
+	if message_timer > 0.0:
+		message_timer -= delta
+		message_label.modulate.a = clampf(message_timer, 0.0, 1.0)
+	if lost_delay > 0.0:
+		lost_delay -= delta
+		if lost_delay <= 0.0:
+			result_label.text = "链断了，重新来"
+			overlay.visible = true
+	if dragging_node != null:
+		dragging_node.global_position = get_global_mouse_position()
+	_apply_ratios()
+	_apply_sway()
+	_apply_window_bar()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_try_pick(event.position)
+		else:
+			_try_drop(event.position)
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_R:
+		_restart()
+
+
+func _try_pick(pos: Vector2) -> void:
+	if not state.can_place():
+		return
+	for p in pool:
+		if p["used"]:
+			continue
+		var n: Area2D = p["node"]
+		if pos.distance_to(n.global_position) <= 56.0:
+			dragging_node = n
+			return
+
+
+func _try_drop(pos: Vector2) -> void:
+	if dragging_node == null:
+		return
+	var n := dragging_node
+	dragging_node = null
+	var target := _nearest_target(pos)
+	if target["type"] == "none":
+		n.global_position = _home_of(n)
+		_flash("没挂上，松手太远")
+		return
+	pending_node = n
+	var res: String = state.try_place(n.get("kind_id"), n.get("sick"), target["slot"], target["x"])
+	if res != "ok":
+		pending_node = null
+	if res != "ok":
+		n.global_position = _home_of(n)
+		if res == "rejected":
+			_flash("超重，这只猴扛不住")
+		else:
+			_flash("窗口还没结算完")
+
+
+func _home_of(n: Node2D) -> Vector2:
+	for p in pool:
+		if p["node"] == n:
+			return p["home"]
+	return Vector2.ZERO
+
+
+func _nearest_target(pos: Vector2) -> Dictionary:
+	if state.chain_length() == 0:
+		var best := -1
+		var best_d := 1e9
+		var slot_nodes := slots_root.get_children()
+		for i in range(slot_nodes.size()):
+			var sn: Node2D = slot_nodes[i]
+			var d := pos.distance_to(sn.global_position)
+			if d < best_d:
+				best_d = d
+				best = i
+		if best >= 0 and best_d <= 90.0:
+			return {"type": "slot", "slot": best, "x": float(slot_nodes[best].global_position.x)}
+		return {"type": "none"}
+	var tip: Node2D = chain_root.get_child(chain_root.get_child_count() - 1)
+	var tip_pos := Vector2(tip.global_position.x, tip.global_position.y)
+	if pos.distance_to(tip_pos) <= 110.0:
+		return {"type": "tip", "slot": -1, "x": tip_pos.x}
+	return {"type": "none"}
+
+
+func _on_placed(index: int, kind_id: String) -> void:
+	var n := pending_node
+	pending_node = null
+	if n == null:
+		return
+	n.reparent(chain_root)
+	n.global_position = Vector2(float(state.chain[index]["x"]), branch_y + 40.0 + index * MONKEY_GAP)
+	state.chain[index]["node"] = n
+	n.set_meta("used", true)
+	for p in pool:
+		if p["node"] == n:
+			p["used"] = true
+
+
+func _on_break(index: int, restored: Array) -> void:
+	_flash("断了！%d 只掉进水里" % restored.size())
+	var children := chain_root.get_children()
+	for i in range(children.size() - 1, index - 1, -1):
+		_fall_into_water(children[i])
+
+
+func _fall_into_water(m: Node2D) -> void:
+	m.set_meta("falling", true)
+	var water_y := float(level.get("water_y", 1300.0)) + 160.0
+	var target_x: float = m.position.x + randf_range(-90.0, 90.0)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(m, "position", Vector2(target_x, water_y), 0.6).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(Tween.EASE_IN)
+	tw.tween_property(m, "rotation", randf_range(-1.6, 1.6), 0.6)
+	tw.tween_property(m, "modulate:a", 0.0, 0.45).set_delay(0.3)
+	tw.chain().tween_callback(_return_to_tray.bind(m))
+
+
+func _on_won() -> void:
+	result_label.text = "通关！"
+	overlay.visible = true
+
+
+func _on_lost() -> void:
+	lost_delay = 0.95
+
+
+func _return_to_tray(m: Node2D) -> void:
+	m.remove_meta("falling")
+	var pi := _pool_index(m)
+	if pi >= 0:
+		pool[pi]["used"] = false
+	m.reparent(tray)
+	m.position = _home_of(m)
+	m.rotation = 0.0
+	m.modulate = Color(1, 1, 1, 1)
+	m.call("clear_ratio")
+
+
+func _flash(text: String) -> void:
+	message_label.text = text
+	message_timer = 1.6
+	message_label.modulate.a = 1.0
+
+
+func _apply_ratios() -> void:
+	var rs := LoadSolver.ratios(state.chain)
+	var children := chain_root.get_children()
+	for i in range(min(children.size(), rs.size())):
+		if children[i].has_meta("falling"):
+			continue
+		children[i].call("set_ratio", float(rs[i]["ratio"]), rs[i]["band"])
+
+
+func _apply_sway() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	var rs := LoadSolver.ratios(state.chain)
+	var children := chain_root.get_children()
+	for i in range(min(children.size(), rs.size())):
+		var m: Node2D = children[i]
+		if m.has_meta("falling"):
+			continue
+		var stress := clampf(float(rs[i]["ratio"]) - 0.6, 0.0, 1.0)
+		var amp := 0.02 + 0.06 * stress
+		m.rotation = sin(t * 1.6 + i * 0.7) * amp
+		var base_x := float(state.chain[i]["x"])
+		m.position.x = base_x + sin(t * 1.05 + i * 0.9) * (2.0 + 4.0 * stress)
+
+
+func _apply_window_bar() -> void:
+	var counting := state.window_state == "counting"
+	window_bg.visible = counting
+	window_fill.visible = counting
+	if counting:
+		var ratio := 1.0 - state.window_left / ChainState.WINDOW_SECONDS
+		window_fill.size.x = 400.0 * clampf(ratio, 0.0, 1.0)
