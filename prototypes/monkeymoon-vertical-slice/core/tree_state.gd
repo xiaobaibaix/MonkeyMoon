@@ -125,9 +125,6 @@ func try_place(kind_id: String, sick: bool, slot_index: int) -> String:
 		"side": int(s["side"]), "dead": false,
 	}
 	nodes.append(node)
-	if _subtree_has_break():
-		nodes.pop_back()
-		return "rejected"
 	committed += 1
 	_last_placed = nodes.size() - 1
 	window_left = WINDOW_SECONDS

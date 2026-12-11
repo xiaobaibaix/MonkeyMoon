@@ -59,11 +59,8 @@ func try_place(kind_id: String, sick: bool, slot_index: int, tip_x: float) -> St
 		if slot_index < 0 or slot_index >= slots.size():
 			return "rejected"
 		x = float(slots[slot_index])
-	var probe := chain.duplicate()
-	probe.append({"kind": kind_id, "x": x, "sick": sick})
-	if LoadSolver.would_violate(probe):
-		return "rejected"
-	chain = probe
+	# 原型新规则：不再在提交期拒绝；超重交给 0.4s 窗口结算后“手滑”断链
+	chain.append({"kind": kind_id, "x": x, "sick": sick})
 	committed += 1
 	window_left = WINDOW_SECONDS
 	window_state = "counting"

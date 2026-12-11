@@ -191,13 +191,14 @@ func _on_placed(index: int, kind_id: String) -> void:
 	n.global_position = Vector2(float(state.chain[index]["x"]), branch_y + 40.0 + index * MONKEY_GAP)
 	state.chain[index]["node"] = n
 	n.set_meta("used", true)
+	n.set_meta("base_y", n.position.y)
 	for p in pool:
 		if p["node"] == n:
 			p["used"] = true
 
 
 func _on_break(index: int, restored: Array) -> void:
-	_flash("断了！%d 只掉进水里" % restored.size())
+	_flash("手滑了！%d 只掉进水里" % restored.size())
 	var children := chain_root.get_children()
 	for i in range(children.size() - 1, index - 1, -1):
 		_fall_into_water(children[i])
@@ -257,15 +258,27 @@ func _apply_sway() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var rs := LoadSolver.ratios(state.chain)
 	var children := chain_root.get_children()
+	var counting := state.window_state == "counting"
+	var prog := 0.0
+	if counting:
+		prog = 1.0 - state.window_left / ChainState.WINDOW_SECONDS
 	for i in range(min(children.size(), rs.size())):
 		var m: Node2D = children[i]
 		if m.has_meta("falling"):
 			continue
-		var stress := clampf(float(rs[i]["ratio"]) - 0.6, 0.0, 1.0)
+		var ratio := float(rs[i]["ratio"])
+		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + i * 0.7) * amp
 		var base_x := float(state.chain[i]["x"])
 		m.position.x = base_x + sin(t * 1.05 + i * 0.9) * (2.0 + 4.0 * stress)
+		# 超重时连接点加速下坠的“手滑”前奏
+		if m.has_meta("base_y"):
+			var sag := 0.0
+			if ratio > LoadSolver.RATIO_WARN and counting:
+				var hard := clampf((ratio - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
+				sag = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard
+			m.position.y = float(m.get_meta("base_y")) + sag
 
 
 func _apply_window_bar() -> void:

@@ -163,6 +163,7 @@ func _on_placed(node_index: int, kind_id: String) -> void:
 	_pending_node = null
 	n.reparent(chain_root)
 	n.position = Vector2(float(_last_slot["x"]), float(_last_slot["y"]))
+	n.set_meta("base_y", n.position.y)
 	n.rotation = 0.0
 	node_monkeys[node_index] = n
 	for p in pool:
@@ -174,7 +175,7 @@ var _pending_node: Node2D = null
 
 
 func _on_break(break_index: int, restored: Array) -> void:
-	_flash("断了！%d 只掉进水里" % restored.size())
+	_flash("手滑了！%d 只掉进水里" % restored.size())
 	var dead: Array = []
 	for idx in node_monkeys.keys():
 		if not state.alive(int(idx)):
@@ -241,6 +242,10 @@ func _apply_ratios() -> void:
 func _apply_sway() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var rs := state.ratios()
+	var counting := state.window_state == "counting"
+	var prog := 0.0
+	if counting:
+		prog = 1.0 - state.window_left / TreeState.WINDOW_SECONDS
 	for r in rs:
 		var idx := int(r["index"])
 		if not node_monkeys.has(idx):
@@ -248,9 +253,16 @@ func _apply_sway() -> void:
 		var m: Node2D = node_monkeys[idx]
 		if m.has_meta("falling"):
 			continue
-		var stress := clampf(float(r["ratio"]) - 0.6, 0.0, 1.0)
+		var ratio := float(r["ratio"])
+		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + idx * 0.7) * amp
+		if m.has_meta("base_y"):
+			var sag := 0.0
+			if ratio > LoadSolver.RATIO_WARN and counting:
+				var hard := clampf((ratio - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
+				sag = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard
+			m.position.y = float(m.get_meta("base_y")) + sag
 
 
 func _apply_window_bar() -> void:
