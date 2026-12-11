@@ -3,7 +3,7 @@
 # Date: 2026-12-11
 extends Node2D
 
-const FALL_SPEED := 1000.0  # px/s，整段同速下落
+const FALL_SPEED := 720.0  # px/s，整段同速下落
 
 const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-05.json"
 const MONKEY_GAP := 90.0
@@ -225,17 +225,43 @@ func _fall_group(group: Array) -> void:
 			Tween.TRANS_QUAD
 		).set_ease(Tween.EASE_IN)
 		# 打散段：各自漂移/旋转/淡出，按 rank 错开
-		var target := Vector2(start.x + randf_range(-90.0, 90.0), water_y)
+		var target := Vector2(start.x + randf_range(-90.0, 90.0), _water_surface_y())
 		# 同一速度下落：时长按剩余距离换算（同一初速），只靠横向漂移和旋转“打散”
-		var dist := maxf(water_y - (start.y + 70.0), 40.0)
+		var dist := maxf(target.y - (start.y + 70.0), 40.0)
 		var dur := maxf(dist / FALL_SPEED, 0.2)
 		tw.tween_property(m, "position", target, dur).set_trans(
 			Tween.TRANS_QUAD
 		).set_ease(Tween.EASE_IN)
 		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
-		tw.parallel().tween_property(m, "modulate:a", 0.0, 0.4).set_delay(0.1)
-		tw.chain().tween_callback(_return_to_tray.bind(m))
+		tw.chain().tween_callback(_land.bind(m, target))
 
+
+func _water_surface_y() -> float:
+	return float(level.get("water_y", 1300.0))
+
+
+func _splash_at(p: Vector2) -> void:
+	var poly := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for k in range(12):
+		var a := TAU * float(k) / 12.0
+		pts.append(Vector2(cos(a), sin(a) * 0.35) * 26.0)
+	poly.polygon = pts
+	poly.color = Color(0.85, 0.95, 1.0, 0.9)
+	poly.position = p
+	add_child(poly)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(poly, "scale", Vector2(1.9, 1.9), 0.5)
+	tw.tween_property(poly, "modulate:a", 0.0, 0.5)
+	tw.chain().tween_callback(poly.queue_free)
+
+
+func _land(m: Node2D, target: Vector2) -> void:
+	_splash_at(Vector2(target.x, _water_surface_y()))
+	var f := create_tween().set_parallel(true)
+	f.tween_property(m, "modulate:a", 0.0, 0.3)
+	f.tween_property(m, "scale", Vector2(0.8, 0.8), 0.3)
+	f.chain().tween_callback(_return_to_tray.bind(m))
 
 func _fall_into_water(m: Node2D) -> void:
 	m.set_meta("falling", true)
@@ -257,7 +283,7 @@ func _on_won() -> void:
 
 
 func _on_lost() -> void:
-	lost_delay = 0.95
+	lost_delay = 2.2
 
 
 func _return_to_tray(m: Node2D) -> void:
