@@ -225,16 +225,15 @@ func _fall_group(group: Array) -> void:
 		var tw := create_tween()
 		# 共同下落段：所有猴子同一动作
 		tw.tween_property(m, "position", Vector2(start.x, start.y + 70.0), 0.12).set_trans(
-			Tween.TRANS_QUAD
-		).set_ease(Tween.EASE_IN)
+			Tween.TRANS_LINEAR
+		)
 		# 打散段：各自漂移/旋转/淡出，按 rank 错开
 		var target := Vector2(start.x + randf_range(-90.0, 90.0), _water_surface_y())
 		# 同一速度下落：时长按剩余距离换算（同一初速），只靠横向漂移和旋转“打散”
 		var dist := maxf(target.y - (start.y + 70.0), 40.0)
 		var dur := maxf(dist / FALL_SPEED, 0.2)
-		tw.tween_property(m, "position", target, dur).set_trans(
-			Tween.TRANS_QUAD
-		).set_ease(Tween.EASE_IN)
+		# 匀速：同一初速下整串保持队形，不会上面越甩越快、把间距拉开
+		tw.tween_property(m, "position", target, dur).set_trans(Tween.TRANS_LINEAR)
 		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
 		tw.chain().tween_callback(_land.bind(m, target, rank))
 
