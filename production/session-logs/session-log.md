@@ -1497,3 +1497,615 @@ production/session-logs/session-cost.md
 production/session-logs/session-log.md
 ---
 
+## Session End: 20261211_141620
+### Commits
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+---
+
+## Session End: 20261211_141702
+### Commits
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_144442
+### Commits
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_145356
+### Commits
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_145649
+### Commits
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_150517
+### Commits
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_150734
+### Commits
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_151039
+### Commits
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_151644
+### Commits
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_152028
+### Commits
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_152907
+### Commits
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_154453
+### Commits
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_160229
+### Commits
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_161303
+### Commits
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_161638
+### Commits
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_161934
+### Commits
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_162629
+### Commits
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_163531
+### Commits
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_165306
+### Commits
+d3dbc66 feat(prototype): 豆包 Seedream 生成场景图，并接入预览验证
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_165709
+### Commits
+a1df944 feat(preview): 追加三张卡通风格测试图
+d3dbc66 feat(prototype): 豆包 Seedream 生成场景图，并接入预览验证
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+f0e7507 docs: 记录 Q1 裁决与提交推送状态
+47f24cb chore: 入库 DSGS 工作室框架与本项目初始化产物
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_170632
+### Commits
+78b599a feat(preview): L 型岸线构图三版测试图
+a1df944 feat(preview): 追加三张卡通风格测试图
+d3dbc66 feat(prototype): 豆包 Seedream 生成场景图，并接入预览验证
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_171257
+### Commits
+1cd32c0 feat(preview): 按标注调整——树枝抬高、岸线圆滑、保留沙滩
+78b599a feat(preview): L 型岸线构图三版测试图
+a1df944 feat(preview): 追加三张卡通风格测试图
+d3dbc66 feat(prototype): 豆包 Seedream 生成场景图，并接入预览验证
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261211_172804
+### Commits
+1cd32c0 feat(preview): 按标注调整——树枝抬高、岸线圆滑、保留沙滩
+78b599a feat(preview): L 型岸线构图三版测试图
+a1df944 feat(preview): 追加三张卡通风格测试图
+d3dbc66 feat(prototype): 豆包 Seedream 生成场景图，并接入预览验证
+b0f2d88 feat(prototype): 新增低头看湖的伪俯视构图预览
+c6d806b fix(prototype): 回收同样按距离匀速，错峰收窄
+cce70dd fix(prototype): 整串下落改为真正的自由落体
+d4501ca fix(prototype): 整串坠落改为匀速直线，队形不再被拉开
+0360468 fix(prototype): 断链改为从根向下取首个超限关节，下方整树一次带走
+c9e0db7 fix(prototype): 手滑下坠改为平滑收敛，窗口结束不再瞬移回原位
+ab07841 chore: 接入 godot-mcp（运行时桥+画布拉伸设置）
+6205b54 prototype: 月亮恢复双圆月牙，挖洞色与背景一致
+943385c prototype: 月亮改单路径月牙；落水归位错峰逐只浮回
+1f20e09 prototype: 水改为半透明覆盖层，进水变色来自遮挡而非直接染色
+23b92e2 prototype: 落水不淡出——染色下沉后游回托盘
+1260ee3 prototype: 落水溅水、下沉变慢、水面更明显、失败面板延后到全部入水
+9cfff86 prototype: 手滑按关节整段子树同步下坠
+b36512d prototype: 断链整段同速下落，打散只靠横向漂移与旋转
+e4a02bd prototype: 断链改为先整段下坠再错开打散
+c89c1db fix(prototype): 多临界时断链级联，避免兄弟支越界却无人再判
+d9da896 prototype: 拖动悬停压力预览；docs: 超重改为 OVERLOAD_WARN 非拒绝口径
+7224bfe prototype: 超重改为照常挂上，窗口内加速下坠后手滑断链
+0278fd9 prototype: 第 2 关树枝机位与双尾分叉（TreeState + 测试）
+045cd01 prototype: MonkeyMoon 垂直切片 v0.1（拖拽/承重/断链/归位 + 报告）
+7eba3f4 docs(reviews): 记录第 6 轮复核与残余项
+e5312ce docs(gdd): 第六轮复核修复：托举叠加、病猴阈值、豁免路径、每日口径与价格区间
+6758026 docs(gdd): 修 #10-#20 多轮复核发现的阻塞项并统一 used/病猴/结算口径
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+prototypes/monkeymoon-vertical-slice/core/tree_state.gd
+prototypes/monkeymoon-vertical-slice/main/main2.gd
+---
+

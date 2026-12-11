@@ -39,7 +39,14 @@ var pending_cascade := false
 func setup(level: Dictionary) -> void:
 	target_length = int(level.get("target_length", 5))
 	water_y = float(level.get("water_y", 1300.0))
-	roots = level.get("roots", []).duplicate(true)
+	roots = []
+	for r in level.get("roots", []):
+		if r is Array:
+			roots.append({"x": float(r[0]), "y": float(r[1])})
+		elif r is Vector2:
+			roots.append({"x": r.x, "y": r.y})
+		else:
+			roots.append({"x": float(r["x"]), "y": float(r["y"])})
 	nodes.clear()
 	committed = 0
 	window_left = 0.0
@@ -96,6 +103,17 @@ func free_slots() -> Array:
 				out.append({"x": x + 56.0, "y": y + 58.0, "parent": i, "side": 1})
 		elif kids.is_empty():
 			out.append({"x": x, "y": y + 58.0, "parent": i, "side": 0})
+	# 还没挂过猴的树根仍然是可选槽位（多根枝时每根都能起链）
+	for r in roots:
+		var occupied := false
+		for i in range(nodes.size()):
+			if not alive(i) or int(nodes[i]["parent"]) != -1:
+				continue
+			if absf(float(nodes[i]["x"]) - float(r["x"])) < 0.5 and absf(float(nodes[i]["y"]) - float(r["y"])) < 0.5:
+				occupied = true
+				break
+		if not occupied:
+			out.append({"x": float(r["x"]), "y": float(r["y"]), "parent": -1, "side": 0})
 	return out
 
 

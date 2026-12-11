@@ -179,6 +179,7 @@ pwsh -NoProfile -File "$env:USERPROFILE\.dsh\dsgs\tools\dsgs-init.ps1" -Target .
 
 撤销某次初始化：给同一个脚本加 `-Undo`（它只删除自己写过的、且记录在 `.dsgs-installed.json` 里的项）。
 
+## 15. 换机器/换 AI 接手
 
-
-
+环境、MCP 安装、测试命令、已知缺口都写在 **`docs/ENVIRONMENT.md`**。新会话先读它，
+再读 `production/session-state/active.md`，然后才动文件。

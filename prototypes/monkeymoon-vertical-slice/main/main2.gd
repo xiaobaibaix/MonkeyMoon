@@ -5,7 +5,8 @@ extends Node2D
 
 const FALL_G := 2600.0  # px/s²，自由落体加速度（整组共用）
 
-const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-08.json"
+@export var level_path := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-08.json"
+@export var bg_path := ""
 
 @onready var slots_root: Node2D = $Slots
 @onready var chain_root: Node2D = $Chain
@@ -29,12 +30,13 @@ var _falling: Array = []
 
 
 func _ready() -> void:
+	_build_bg()
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_size(Vector2i(540, 960))
 		DisplayServer.window_set_position(
 			(DisplayServer.screen_get_size() - Vector2i(540, 960)) / 2
 		)
-	var f := FileAccess.open(LEVEL_PATH, FileAccess.READ)
+	var f := FileAccess.open(level_path, FileAccess.READ)
 	if f:
 		level = JSON.parse_string(f.get_as_text())
 	state = TreeState.new()
@@ -44,9 +46,24 @@ func _ready() -> void:
 	state.won.connect(_on_won)
 	state.lost.connect(_on_lost)
 	restart_button.pressed.connect(_restart)
+	if has_node("WorldArt"):
+		$WorldArt.setup(level)
 	_build_pool()
 	_restart()
 
+
+func _build_bg() -> void:
+	if bg_path == "":
+		return
+	var tr := TextureRect.new()
+	tr.texture = load(bg_path)
+	tr.position = Vector2.ZERO
+	tr.size = Vector2(1080.0, 1920.0)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
+	tr.z_index = -10
+	add_child(tr)
+	move_child(tr, 0)
 
 func _build_pool() -> void:
 	pool.clear()
