@@ -257,11 +257,19 @@ func _splash_at(p: Vector2) -> void:
 
 
 func _land(m: Node2D, target: Vector2) -> void:
+	# 不淡出：落水后先被水色盖住、往下沉，再“游回”托盘（归位）
 	_splash_at(Vector2(target.x, _water_surface_y()))
-	var f := create_tween().set_parallel(true)
-	f.tween_property(m, "modulate:a", 0.0, 0.3)
-	f.tween_property(m, "scale", Vector2(0.8, 0.8), 0.3)
-	f.chain().tween_callback(_return_to_tray.bind(m))
+	var home_local: Vector2 = _home_of(m)
+	var home_global: Vector2 = tray.to_global(home_local)
+	var f := create_tween()
+	f.tween_property(m, "position", target + Vector2(randf_range(-20.0, 20.0), 110.0), 0.35).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(Tween.EASE_IN)
+	f.parallel().tween_property(m, "modulate", Color(0.42, 0.6, 0.72, 1.0), 0.25)
+	f.tween_property(m, "global_position", home_global, 0.55).set_trans(
+		Tween.TRANS_SINE
+	).set_ease(Tween.EASE_OUT)
+	f.tween_callback(_return_to_tray.bind(m))
 
 func _fall_into_water(m: Node2D) -> void:
 	m.set_meta("falling", true)

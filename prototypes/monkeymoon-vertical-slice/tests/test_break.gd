@@ -4,7 +4,7 @@
 extends SceneTree
 
 # 运行：godot --headless --path . --script res://prototypes/monkeymoon-vertical-slice/tests/test_break.gd
-# 构造超载链 [普通, 胖, 普通, 普通]（底层 1.33），验证：断链→下坠→回托盘→延迟显示结算层。
+# 构造超载链 [普通, 胖, 普通, 普通]（底层 1.33），验证：断链→同速下坠→落水染色下沉→游回托盘→入水后 2.2s 才显示结算层。
 
 var failures: Array[String] = []
 
@@ -41,7 +41,7 @@ func _run() -> void:
 	await create_timer(0.5).timeout
 	_check("窗口到点断链清空", scene.state.chain.size() == 0)
 	_check("断链瞬间还没显示结算层", not scene.overlay.visible)
-	await create_timer(1.2).timeout
+	await create_timer(3.2).timeout
 	_check("下坠后显示结算层", scene.overlay.visible)
 	var all_back := true
 	for p in scene.pool:
