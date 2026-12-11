@@ -101,10 +101,12 @@ func _process(delta: float) -> void:
 		if lost_delay <= 0.0:
 			result_label.text = "链断了，重新来"
 			overlay.visible = true
+	var preview := {}
 	if dragging_node != null:
 		dragging_node.global_position = get_global_mouse_position()
-	_apply_ratios()
-	_apply_sway()
+		preview = _drag_preview()
+	_apply_ratios(preview)
+	_apply_sway(preview)
 	_apply_window_bar()
 
 
@@ -245,16 +247,37 @@ func _flash(text: String) -> void:
 	message_label.modulate.a = 1.0
 
 
-func _apply_ratios() -> void:
-	var rs := LoadSolver.ratios(state.chain)
+func _drag_preview() -> Dictionary:
+	var out := {}
+	if dragging_node == null or not state.can_place():
+		return out
+	var target := _nearest_target(get_global_mouse_position())
+	if target.get("type", "none") == "none":
+		return out
+	var x := float(target["x"])
+	var rs: Array = state.preview_ratios(dragging_node.get("kind_id"), dragging_node.get("sick"), x)
 	var children := chain_root.get_children()
 	for i in range(min(children.size(), rs.size())):
+		out[i] = rs[i]
+	if rs.size() > children.size():
+		out[children.size()] = rs[rs.size() - 1]
+		dragging_node.call("set_ratio", float(rs[rs.size() - 1]["ratio"]), rs[rs.size() - 1]["band"])
+	return out
+
+
+func _apply_ratios(preview: Dictionary) -> void:
+	var rs := LoadSolver.ratios(state.chain)
+	var children := chain_root.get_children()
+	for i in range(children.size()):
 		if children[i].has_meta("falling"):
 			continue
-		children[i].call("set_ratio", float(rs[i]["ratio"]), rs[i]["band"])
+		if preview.has(i):
+			children[i].call("set_ratio", float(preview[i]["ratio"]), preview[i]["band"])
+		elif i < rs.size():
+			children[i].call("set_ratio", float(rs[i]["ratio"]), rs[i]["band"])
 
 
-func _apply_sway() -> void:
+func _apply_sway(preview: Dictionary) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var rs := LoadSolver.ratios(state.chain)
 	var children := chain_root.get_children()
@@ -262,11 +285,11 @@ func _apply_sway() -> void:
 	var prog := 0.0
 	if counting:
 		prog = 1.0 - state.window_left / ChainState.WINDOW_SECONDS
-	for i in range(min(children.size(), rs.size())):
+	for i in range(children.size()):
 		var m: Node2D = children[i]
 		if m.has_meta("falling"):
 			continue
-		var ratio := float(rs[i]["ratio"])
+		var ratio := float(preview[i]["ratio"]) if preview.has(i) else (float(rs[i]["ratio"]) if i < rs.size() else 0.0)
 		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + i * 0.7) * amp

@@ -93,10 +93,12 @@ func _process(delta: float) -> void:
 		if lost_delay <= 0.0:
 			result_label.text = "链断了，重新来"
 			overlay.visible = true
+	var preview := {}
 	if dragging_node != null:
 		dragging_node.global_position = get_global_mouse_position()
-	_apply_ratios()
-	_apply_sway()
+		preview = _drag_preview()
+	_apply_ratios(preview)
+	_apply_sway(preview)
 	_apply_window_bar()
 
 
@@ -227,7 +229,25 @@ func _flash(text: String) -> void:
 	message_label.modulate.a = 1.0
 
 
-func _apply_ratios() -> void:
+func _drag_preview() -> Dictionary:
+	var out := {}
+	if dragging_node == null or not state.can_place():
+		return out
+	var idx := state.nearest_slot(get_global_mouse_position())
+	if idx < 0:
+		return out
+	var rs: Array = state.preview_ratios(dragging_node.get("kind_id"), dragging_node.get("sick"), idx)
+	for r in rs:
+		var i := int(r["index"])
+		if i < state.nodes.size():
+			out[i] = r
+		else:
+			out[i] = r
+			dragging_node.call("set_ratio", float(r["ratio"]), LoadSolver.band_of(float(r["ratio"])))
+	return out
+
+
+func _apply_ratios(preview: Dictionary) -> void:
 	var rs := state.ratios()
 	for r in rs:
 		var idx := int(r["index"])
@@ -236,10 +256,12 @@ func _apply_ratios() -> void:
 		var m: Node2D = node_monkeys[idx]
 		if m.has_meta("falling"):
 			continue
+		if preview.has(idx):
+			r = preview[idx]
 		m.call("set_ratio", float(r["ratio"]), LoadSolver.band_of(float(r["ratio"])))
 
 
-func _apply_sway() -> void:
+func _apply_sway(preview: Dictionary) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var rs := state.ratios()
 	var counting := state.window_state == "counting"
@@ -253,6 +275,8 @@ func _apply_sway() -> void:
 		var m: Node2D = node_monkeys[idx]
 		if m.has_meta("falling"):
 			continue
+		if preview.has(idx):
+			r = preview[idx]
 		var ratio := float(r["ratio"])
 		var stress := clampf(ratio - 0.6, 0.0, 1.0)
 		var amp := 0.02 + 0.06 * stress

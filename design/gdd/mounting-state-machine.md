@@ -192,13 +192,14 @@ commit_check(parent, piece, port) -> CommitResult {
 | `NONE` | 可提交 |
 | `NO_PORT` | 端口不存在（`Port.LIFT` 不接链） |
 | `PORT_TAKEN` | 端口已被占用 |
-| `OVERLOAD` | `load_after > allowed_load`（`#3` 的 `<` 契约） |
+| `OVERLOAD_WARN` | **可提交**：`load_after > allowed_load`（`#3` 的 `<` 契约）。不再作为拒绝原因——挂上后由 `#8` 窗口结算断链，表现层按 `#6 F6` 播“手滑”下坠；`ok = true` |
 | `CYCLE` | 会成环（单父树约束，`#3 R1`） |
 | `NOT_MOUNTED` | 父节点尚未挂载（开局空手放猴，`02 §5.5`） |
 | `PROTECTED` | 诱饵锁定后的拆除尝试（`R5` 的链尖取下禁止，`02 §5.7`） |
 
 - `allowed_load` 与 `load_after` 必须与 `#3.preview_ratio()` 收到的**同一组整数**（`#3 R4`：吸附位姿 + 临时子节点），不允许各自再算一遍。
 - 机器可读部分：`ok`、`reason`、两个数值；表现层只翻译 `reason`，不重算。
+- **超重不是拒绝**：`OVERLOAD` 已更名为 `OVERLOAD_WARN`，`ok` 仍为真；提交后窗口内整链立即显示新负载（`#4` 预览口径一致），窗口耗尽由 `#8` 断链。
 
 ### 常量表（本系统拥有）
 

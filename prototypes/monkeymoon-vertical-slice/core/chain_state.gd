@@ -68,6 +68,13 @@ func try_place(kind_id: String, sick: bool, slot_index: int, tip_x: float) -> St
 	return "ok"
 
 
+## 拖动悬停时的“如果挂上去”预览（#4 预挂预告的简化版）
+func preview_ratios(kind_id: String, sick: bool, tip_x: float) -> Array:
+	var probe := chain.duplicate()
+	probe.append({"kind": kind_id, "x": tip_x, "sick": sick})
+	return LoadSolver.ratios(probe)
+
+
 func tick(delta: float) -> void:
 	if finished:
 		return

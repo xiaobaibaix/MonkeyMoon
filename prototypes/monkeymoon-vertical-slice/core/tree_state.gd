@@ -65,7 +65,12 @@ func children_of(idx: int) -> Array:
 func free_slots() -> Array:
 	# 候选槽位：树根两机位 + 每个“没有子节点”的活节点下方 1 个（双尾 2 个）
 	var out: Array = []
-	if nodes.is_empty():
+	var any_alive := false
+	for i in range(nodes.size()):
+		if alive(i):
+			any_alive = true
+			break
+	if not any_alive:
 		for r in roots:
 			out.append({"x": float(r["x"]), "y": float(r["y"]), "parent": -1, "side": 0})
 		return out
@@ -132,6 +137,22 @@ func try_place(kind_id: String, sick: bool, slot_index: int) -> String:
 	slots_changed.emit()
 	placed.emit(_last_placed, kind_id)
 	return "ok"
+
+
+## 拖动悬停预览：临时挂上再求值，返回 [{index, ratio}]
+func preview_ratios(kind_id: String, sick: bool, slot_index: int) -> Array:
+	var slots := free_slots()
+	if slot_index < 0 or slot_index >= slots.size():
+		return []
+	var slot: Dictionary = slots[slot_index]
+	nodes.append({
+		"kind": kind_id, "sick": sick,
+		"parent": int(slot["parent"]), "x": float(slot["x"]),
+		"y": float(slot["y"]), "side": int(slot["side"]), "dead": false,
+	})
+	var out := ratios()
+	nodes.pop_back()
+	return out
 
 
 func _subtree_has_break() -> bool:
