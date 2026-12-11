@@ -231,6 +231,7 @@ func _splash_at(p: Vector2) -> void:
 	poly.polygon = pts
 	poly.color = Color(0.85, 0.95, 1.0, 0.9)
 	poly.position = p
+	poly.z_index = 6
 	add_child(poly)
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(poly, "scale", Vector2(1.9, 1.9), 0.5)
@@ -239,7 +240,7 @@ func _splash_at(p: Vector2) -> void:
 
 
 func _land(m: Node2D, target: Vector2) -> void:
-	# 不淡出：落水后先被水色盖住、往下沉，再“游回”托盘（归位）
+	# 不淡出、不直接染色：水是半透明遮罩层，猴子沉进水面以下时“透过水看”自然变色
 	_splash_at(Vector2(target.x, _water_surface_y()))
 	var home_local: Vector2 = _home_of(m)
 	var home_global: Vector2 = tray.to_global(home_local)
@@ -247,7 +248,6 @@ func _land(m: Node2D, target: Vector2) -> void:
 	f.tween_property(m, "position", target + Vector2(randf_range(-20.0, 20.0), 110.0), 0.35).set_trans(
 		Tween.TRANS_QUAD
 	).set_ease(Tween.EASE_IN)
-	f.parallel().tween_property(m, "modulate", Color(0.42, 0.6, 0.72, 1.0), 0.25)
 	f.tween_property(m, "global_position", home_global, 0.55).set_trans(
 		Tween.TRANS_SINE
 	).set_ease(Tween.EASE_OUT)
