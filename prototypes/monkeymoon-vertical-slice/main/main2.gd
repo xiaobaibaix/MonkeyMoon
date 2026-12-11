@@ -359,7 +359,7 @@ func _apply_sway(preview: Dictionary) -> void:
 			walk = int(state.nodes[walk]["parent"])
 		target[idx] = cum
 	# 平滑收敛：窗口结束时不要“啪”地瞬移回原位，而是用几帧弹回去
-	var k := clampf(get_process_delta_time() * 14.0, 0.0, 1.0)
+	var k := clampf(get_process_delta_time() * 14.0, 0.0, 0.35)  # 掉帧时也禁止一步到底
 	for r in rs:
 		var idx := int(r["index"])
 		if not node_monkeys.has(idx):

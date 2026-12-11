@@ -215,17 +215,18 @@ func _subtree(idx: int) -> Array:
 
 
 func first_break_index() -> int:
-	# 断在最深的违规节点（等价“从链尖往里找”的树枝版）
-	var best := -1
-	var best_d := -1
-	for r in ratios():
-		if float(r["ratio"]) > RATIO_WARN:
-			var i := int(r["index"])
-			var d := _depth(i)
-			if d > best_d:
-				best_d = d
-				best = i
-	return best
+	# 从根往下扫：第一个超限的关节就是断点。它下方整棵子树一起坠落，
+	# 更深处的超限关节因此被一并带走，不再单独判一次断。
+	for i in range(nodes.size()):
+		if not alive(i):
+			continue
+		var c := MonkeyKindData.capacity_of(nodes[i]["kind"], nodes[i].get("sick", false))
+		if c <= 0.0:
+			continue
+		var l := load_of(i)
+		if l / c > RATIO_WARN:
+			return i
+	return -1
 
 
 func tick(delta: float) -> void:

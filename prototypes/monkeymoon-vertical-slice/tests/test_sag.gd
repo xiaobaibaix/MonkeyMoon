@@ -1,5 +1,5 @@
 extends SceneTree
-## 回归：手滑下坠是平滑的，窗口结束时不能“瞬移”回原位（m05419 类问题）
+## 回归：手滑下坠的回收必须平滑，不能一帧瞬移回原位
 
 func _initialize() -> void:
 	_run()
@@ -18,50 +18,51 @@ func _run() -> void:
 	await process_frame
 	var st = main.state
 	main._restart()
-	for want in ["normal", "normal", "twintail", "longtail", "fat"]:
-		var n = null
-		for p in main.pool:
-			if not p["used"] and str(p["node"].get("kind_id")) == want:
-				n = p["node"]
-				break
-		if n == null:
-			continue
-		var slots = st.free_slots()
-		if slots.is_empty():
+	# 放一只普通猴，拿到 base_y
+	for p in main.pool:
+		if not p["used"]:
+			main._pending_node = p["node"]
+			var slots = st.free_slots()
+			main._last_slot = slots[0]
+			st.try_place(p["node"].get("kind_id"), false, 0)
 			break
-		main._pending_node = n
-		main._last_slot = slots[0]
-		if st.try_place(n.get("kind_id"), false, 0) != "ok":
-			st.tick(0.5)
-			st.try_place(n.get("kind_id"), false, 0)
 	if not main.node_monkeys.has(0):
 		_fail("没放上树")
 		return
-	var base_y: float = float(main.node_monkeys[0].get_meta("base_y"))
-	if st.ratios()[0]["ratio"] <= LoadSolver.RATIO_WARN:
-		_fail("负载不够，测不到滑移")
-		return
-	st.window_left = 0.30
+	var m: Node2D = main.node_monkeys[0]
+	var base_y: float = float(m.get_meta("base_y"))
+	# 人为给一个下坠量，然后让它在 idle 状态下收敛回 0
+	main._sag_cur[0] = 60.0
+	st.window_state = "idle"
+	st.window_left = 0.0
 	var ys: Array = []
-	var prev: float = main.node_monkeys[0].position.y
+	var prev: float = m.position.y
 	var max_step := 0.0
-	for f in range(90):
-		await process_frame
+	var settle_frames := -1
+	for f in range(60):
+		# 手动步进 _process，避免依赖主循环是否在 --script 下跑帧
+		main._process(1.0 / 60.0)
 		if not main.node_monkeys.has(0):
 			break
-		var y: float = main.node_monkeys[0].position.y
+		var y: float = m.position.y
 		ys.append(y)
 		max_step = maxf(max_step, absf(y - prev))
 		prev = y
+		if settle_frames < 0 and absf(y - base_y) < 1.0:
+			settle_frames = f + 1
 	if ys.is_empty():
 		_fail("没采到帧")
 		return
 	var final_y: float = float(ys[ys.size() - 1])
-	if max_step > 40.0:
-		_fail("单帧跳变 %.1fpx，仍有瞬移" % max_step)
+	if max_step <= 0.0:
+		_fail("下坠量根本没有回收，测试无效")
+		return
+	# 关键：回收必须是多帧渐进的，老代码一帧归零（settle_frames=1）
+	if settle_frames < 3:
+		_fail("只用 %d 帧就归位，仍然是一步瞬移" % settle_frames)
 		return
 	if absf(final_y - base_y) > 2.0:
 		_fail("没有回到原位 base=%.1f final=%.1f" % [base_y, final_y])
 		return
-	print("SAG TEST: PASS max_step=%.1f final=%.1f base=%.1f" % [max_step, final_y, base_y])
+	print("SAG TEST: PASS settle=%d max_step=%.1f final=%.1f base=%.1f" % [settle_frames, max_step, final_y, base_y])
 	quit(0)

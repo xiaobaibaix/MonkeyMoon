@@ -363,7 +363,7 @@ func _apply_sway(preview: Dictionary) -> void:
 			var hard0 := clampf((ratio0 - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
 			sag0 = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard0
 		own.append(sag0)
-	var k := clampf(get_process_delta_time() * 14.0, 0.0, 1.0)
+	var k := clampf(get_process_delta_time() * 14.0, 0.0, 0.35)  # 掉帧时也禁止一步到底
 	var cum := 0.0
 	for i in range(children.size()):
 		var m: Node2D = children[i]

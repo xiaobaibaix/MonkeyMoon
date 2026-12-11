@@ -79,8 +79,10 @@ static func would_violate(chain: Array) -> bool:
 ## 窗口到点时判定断链：返回第一个（最靠近链尖的）越线节点索引，无断链返回 -1
 ## 判定顺序：链尖 → 肩线（远侧的猴先崩，符合 #6 D5 物理直觉）
 static func first_break_index(chain: Array) -> int:
+	# 从根往下扫：先遇到谁超限就断谁。断掉的那一刀会把下方整棵子树带走，
+	# 所以同帧更深的超限关节不用再单独断（也就不会出现“两只猴子各断一次”）。
 	var rs := ratios(chain)
-	for i in range(chain.size() - 1, -1, -1):
+	for i in range(chain.size()):
 		if float(rs[i]["ratio"]) > RATIO_WARN:
 			return i
 	return -1
