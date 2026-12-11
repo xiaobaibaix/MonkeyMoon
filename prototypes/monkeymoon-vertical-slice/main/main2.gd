@@ -299,6 +299,16 @@ func _apply_sway(preview: Dictionary) -> void:
 	var prog := 0.0
 	if counting:
 		prog = 1.0 - state.window_left / TreeState.WINDOW_SECONDS
+	# 先算每个关节自己的滑移，再沿父链累加：关节 i 手滑时，i 的整棵子树一起同步下坠
+	var sag_of := {}
+	for r in rs:
+		var idx0 := int(r["index"])
+		var ratio0 := float(preview[idx0]["ratio"]) if preview.has(idx0) else float(r["ratio"])
+		var sag0 := 0.0
+		if counting and ratio0 > LoadSolver.RATIO_WARN:
+			var hard0 := clampf((ratio0 - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
+			sag0 = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard0
+		sag_of[idx0] = sag0
 	for r in rs:
 		var idx := int(r["index"])
 		if not node_monkeys.has(idx):
@@ -313,11 +323,12 @@ func _apply_sway(preview: Dictionary) -> void:
 		var amp := 0.02 + 0.06 * stress
 		m.rotation = sin(t * 1.6 + idx * 0.7) * amp
 		if m.has_meta("base_y"):
-			var sag := 0.0
-			if ratio > LoadSolver.RATIO_WARN and counting:
-				var hard := clampf((ratio - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
-				sag = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard
-			m.position.y = float(m.get_meta("base_y")) + sag
+			var cum := 0.0
+			var walk := idx
+			while walk >= 0:
+				cum += float(sag_of.get(walk, 0.0))
+				walk = int(state.nodes[walk]["parent"])
+			m.position.y = float(m.get_meta("base_y")) + cum
 
 
 func _apply_window_bar() -> void:

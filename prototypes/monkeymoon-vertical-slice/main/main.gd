@@ -316,6 +316,16 @@ func _apply_sway(preview: Dictionary) -> void:
 	var prog := 0.0
 	if counting:
 		prog = 1.0 - state.window_left / ChainState.WINDOW_SECONDS
+	# 手滑是整个“关节以下”的整段一起滑：节点 i 的滑移会带着它上方所有节点同步下坠
+	var sag_of: Array = []
+	for i in range(children.size()):
+		var ratio0 := float(preview[i]["ratio"]) if preview.has(i) else (float(rs[i]["ratio"]) if i < rs.size() else 0.0)
+		var sag0 := 0.0
+		if counting and ratio0 > LoadSolver.RATIO_WARN:
+			var hard0 := clampf((ratio0 - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
+			sag0 = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard0
+		sag_of.append(sag0)
+	var cum_sag := 0.0
 	for i in range(children.size()):
 		var m: Node2D = children[i]
 		if m.has_meta("falling"):
@@ -326,13 +336,9 @@ func _apply_sway(preview: Dictionary) -> void:
 		m.rotation = sin(t * 1.6 + i * 0.7) * amp
 		var base_x := float(state.chain[i]["x"])
 		m.position.x = base_x + sin(t * 1.05 + i * 0.9) * (2.0 + 4.0 * stress)
-		# 超重时连接点加速下坠的“手滑”前奏
+		cum_sag += float(sag_of[i])
 		if m.has_meta("base_y"):
-			var sag := 0.0
-			if ratio > LoadSolver.RATIO_WARN and counting:
-				var hard := clampf((ratio - LoadSolver.RATIO_WARN) / 0.3, 0.0, 1.0)
-				sag = 90.0 * pow(clampf((prog - 0.15) / 0.85, 0.0, 1.0), 2.0) * hard
-			m.position.y = float(m.get_meta("base_y")) + sag
+			m.position.y = float(m.get_meta("base_y")) + cum_sag
 
 
 func _apply_window_bar() -> void:
