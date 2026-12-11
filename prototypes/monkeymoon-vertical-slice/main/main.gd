@@ -202,8 +202,35 @@ func _on_placed(index: int, kind_id: String) -> void:
 func _on_break(index: int, restored: Array) -> void:
 	_flash("手滑了！%d 只掉进水里" % restored.size())
 	var children := chain_root.get_children()
+	var group: Array = []
 	for i in range(children.size() - 1, index - 1, -1):
-		_fall_into_water(children[i])
+		group.append(children[i])
+	_fall_group(group)
+
+
+func _fall_group(group: Array) -> void:
+	# 先整段一起坠 0.12s（保持“一起掉一部分”），再按顺序错开打散
+	var water_y := float(level.get("water_y", 1300.0)) + 160.0
+	for rank in range(group.size()):
+		var m: Node2D = group[rank]
+		if m == null or not is_instance_valid(m):
+			continue
+		m.set_meta("falling", true)
+		var start: Vector2 = m.position
+		var tw := create_tween()
+		# 共同下落段：所有猴子同一动作
+		tw.tween_property(m, "position", Vector2(start.x, start.y + 70.0), 0.12).set_trans(
+			Tween.TRANS_QUAD
+		).set_ease(Tween.EASE_IN)
+		# 打散段：各自漂移/旋转/淡出，按 rank 错开
+		var target := Vector2(start.x + randf_range(-90.0, 90.0), water_y)
+		var dur := 0.5 + 0.04 * float(rank)
+		tw.tween_property(m, "position", target, dur).set_delay(0.02 * float(rank)).set_trans(
+			Tween.TRANS_QUAD
+		).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
+		tw.parallel().tween_property(m, "modulate:a", 0.0, 0.4).set_delay(0.12 + 0.03 * float(rank))
+		tw.chain().tween_callback(_return_to_tray.bind(m))
 
 
 func _fall_into_water(m: Node2D) -> void:
