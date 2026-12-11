@@ -215,7 +215,7 @@ func _fall_group(group: Array) -> void:
 			Tween.TRANS_QUAD
 		).set_ease(Tween.EASE_IN)
 		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
-		tw.chain().tween_callback(_land.bind(m, target))
+		tw.chain().tween_callback(_land.bind(m, target, rank))
 
 
 func _water_surface_y() -> float:
@@ -239,7 +239,7 @@ func _splash_at(p: Vector2) -> void:
 	tw.chain().tween_callback(poly.queue_free)
 
 
-func _land(m: Node2D, target: Vector2) -> void:
+func _land(m: Node2D, target: Vector2, rank: int) -> void:
 	# 不淡出、不直接染色：水是半透明遮罩层，猴子沉进水面以下时“透过水看”自然变色
 	_splash_at(Vector2(target.x, _water_surface_y()))
 	var home_local: Vector2 = _home_of(m)
@@ -248,6 +248,8 @@ func _land(m: Node2D, target: Vector2) -> void:
 	f.tween_property(m, "position", target + Vector2(randf_range(-20.0, 20.0), 110.0), 0.35).set_trans(
 		Tween.TRANS_QUAD
 	).set_ease(Tween.EASE_IN)
+	# 归位一只一只来：按顺序错开，不要一起浮回去
+	f.tween_interval(0.32 * float(rank))
 	f.tween_property(m, "global_position", home_global, 0.55).set_trans(
 		Tween.TRANS_SINE
 	).set_ease(Tween.EASE_OUT)
