@@ -3,7 +3,7 @@
 # Date: 2026-12-11
 extends Node2D
 
-const FALL_SPEED := 720.0  # px/s，整段同速下落
+const FALL_G := 2600.0  # px/s²，自由落体加速度（整组共用）
 
 const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-05.json"
 const MONKEY_GAP := 90.0
@@ -27,6 +27,7 @@ var pending_node: Node2D = null
 var _sag_cur := {}
 var message_timer := 0.0
 var lost_delay := -1.0
+var _falling: Array = []
 
 
 func _ready() -> void:
@@ -97,6 +98,7 @@ func _pool_index(n: Node2D) -> int:
 
 func _process(delta: float) -> void:
 	state.tick(delta)
+	_tick_falling(delta)
 	if message_timer > 0.0:
 		message_timer -= delta
 		message_label.modulate.a = clampf(message_timer, 0.0, 1.0)
@@ -214,28 +216,39 @@ func _on_break(index: int, restored: Array) -> void:
 
 
 func _fall_group(group: Array) -> void:
-	# 先整段一起坠 0.12s（保持“一起掉一部分”），再按顺序错开打散
-	var water_y := float(level.get("water_y", 1300.0)) + 160.0
+	# 自由落体：全组共用同一重力加速度，同一时刻速度相同，队形天然不散；
+	# 谁先触水只看高度，靠下的先落，与“谁挂得更高”无关。
 	for rank in range(group.size()):
 		var m: Node2D = group[rank]
 		if m == null or not is_instance_valid(m):
 			continue
 		m.set_meta("falling", true)
-		var start: Vector2 = m.position
-		var tw := create_tween()
-		# 共同下落段：所有猴子同一动作
-		tw.tween_property(m, "position", Vector2(start.x, start.y + 70.0), 0.12).set_trans(
-			Tween.TRANS_LINEAR
-		)
-		# 打散段：各自漂移/旋转/淡出，按 rank 错开
-		var target := Vector2(start.x + randf_range(-90.0, 90.0), _water_surface_y())
-		# 同一速度下落：时长按剩余距离换算（同一初速），只靠横向漂移和旋转“打散”
-		var dist := maxf(target.y - (start.y + 70.0), 40.0)
-		var dur := maxf(dist / FALL_SPEED, 0.2)
-		# 匀速：同一初速下整串保持队形，不会上面越甩越快、把间距拉开
-		tw.tween_property(m, "position", target, dur).set_trans(Tween.TRANS_LINEAR)
-		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
-		tw.chain().tween_callback(_land.bind(m, target, rank))
+		m.set_meta("fall_vy", 0.0)
+		m.set_meta("fall_rank", rank)
+		m.set_meta("fall_rot", randf_range(-2.4, 2.4))
+		m.set_meta("fall_drift", randf_range(-50.0, 50.0))
+		_falling.append(m)
+
+
+func _tick_falling(delta: float) -> void:
+	var water_y := _water_surface_y()
+	var i := _falling.size() - 1
+	while i >= 0:
+		var m: Node2D = _falling[i]
+		if not is_instance_valid(m):
+			_falling.remove_at(i)
+			i -= 1
+			continue
+		var vy := float(m.get_meta("fall_vy", 0.0)) + FALL_G * delta
+		m.set_meta("fall_vy", vy)
+		m.position.y += vy * delta
+		m.position.x += float(m.get_meta("fall_drift", 0.0)) * delta
+		m.rotation += float(m.get_meta("fall_rot", 0.0)) * delta
+		if m.position.y >= water_y:
+			var rank := int(m.get_meta("fall_rank", 0))
+			_falling.remove_at(i)
+			_land(m, Vector2(m.position.x, water_y), rank)
+		i -= 1
 
 
 func _water_surface_y() -> float:

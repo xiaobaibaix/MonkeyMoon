@@ -43,6 +43,9 @@ func _run() -> void:
 	var gap0: float = b.position.y - a.position.y
 	main.state._break_at(0)
 	var worst := 0.0
+	var prev_a: float = a.position.y
+	var _last_step := 0.0
+	var accel_ok := false
 	for f in range(30):
 		await process_frame
 		if not is_instance_valid(a) or not is_instance_valid(b):
@@ -54,6 +57,16 @@ func _run() -> void:
 			break
 		var gap: float = b.position.y - a.position.y
 		worst = maxf(worst, absf(gap - gap0))
+		# 自由落体：每帧位移应递增（前面的帧 < 后面的帧）
+		var step := a.position.y - prev_a
+		prev_a = a.position.y
+		if f >= 2 and step > 0.0:
+			if step > _last_step + 0.01:
+				accel_ok = true
+			_last_step = step
+	if not accel_ok:
+		_fail("下落没有加速，不是自由落体")
+		return
 	if worst > 10.0:
 		_fail("两根之间的间距变化了 %.1fpx，仍在各自加速" % worst)
 		return
