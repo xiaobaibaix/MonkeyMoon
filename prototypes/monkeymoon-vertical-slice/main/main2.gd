@@ -3,6 +3,8 @@
 # Date: 2026-12-11
 extends Node2D
 
+const FALL_SPEED := 1000.0  # px/s，整段同速下落
+
 const LEVEL_PATH := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-08.json"
 
 @onready var slots_root: Node2D = $Slots
@@ -206,12 +208,14 @@ func _fall_group(group: Array) -> void:
 		).set_ease(Tween.EASE_IN)
 		# 打散段：各自漂移/旋转/淡出，按 rank 错开
 		var target := Vector2(start.x + randf_range(-90.0, 90.0), water_y)
-		var dur := 0.5 + 0.04 * float(rank)
-		tw.tween_property(m, "position", target, dur).set_delay(0.02 * float(rank)).set_trans(
+		# 同一速度下落：时长按剩余距离换算（同一初速），只靠横向漂移和旋转“打散”
+		var dist := maxf(water_y - (start.y + 70.0), 40.0)
+		var dur := maxf(dist / FALL_SPEED, 0.2)
+		tw.tween_property(m, "position", target, dur).set_trans(
 			Tween.TRANS_QUAD
 		).set_ease(Tween.EASE_IN)
 		tw.parallel().tween_property(m, "rotation", randf_range(-1.6, 1.6), dur)
-		tw.parallel().tween_property(m, "modulate:a", 0.0, 0.4).set_delay(0.12 + 0.03 * float(rank))
+		tw.parallel().tween_property(m, "modulate:a", 0.0, 0.4).set_delay(0.1)
 		tw.chain().tween_callback(_return_to_tray.bind(m))
 
 
