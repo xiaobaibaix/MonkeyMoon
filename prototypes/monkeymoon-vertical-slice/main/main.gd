@@ -282,10 +282,11 @@ func _land(m: Node2D, target: Vector2, rank: int) -> void:
 		Tween.TRANS_QUAD
 	).set_ease(Tween.EASE_IN)
 	# 归位一只一只来：按顺序错开，不要一起浮回去
-	f.tween_interval(0.32 * float(rank))
-	f.tween_property(m, "global_position", home_global, 0.55).set_trans(
-		Tween.TRANS_SINE
-	).set_ease(Tween.EASE_OUT)
+	# 回收也按距离换算成匀速：否则同样 0.55s、距离不同，看起来就是“有的快有的慢”
+	var back_dist: float = m.global_position.distance_to(home_global)
+	var back_dur: float = maxf(back_dist / 950.0, 0.35)
+	f.tween_interval(0.18 * float(rank))
+	f.tween_property(m, "global_position", home_global, back_dur).set_trans(Tween.TRANS_LINEAR)
 	f.tween_callback(_return_to_tray.bind(m))
 
 func _fall_into_water(m: Node2D) -> void:
