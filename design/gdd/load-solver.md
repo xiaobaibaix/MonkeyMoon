@@ -142,7 +142,7 @@ class JointEval:
     l_eff: float          # 已 round1
     c_eff: float          # 已 round1（枝根 grip≤0 时为 INF）
     ratio: float
-    band: int             # Band 枚举，band_of() 一次算好，#14 只查表不重算
+    band: int             # 标称档（数值/音频用）；#14 用 ratio + 迟滞判定表情，不查 band
     l_tenths: int         # tenths(L_eff)，#5 R11 的 load_after 用它
     c_tenths: int         # tenths(C_eff)，#5 R11 的 allowed_load 用它（INF 时为 0x7fffffff）
     overloaded: bool      # l_tenths > c_tenths，#5 只读它
@@ -254,7 +254,7 @@ ratio_preview = (Σw_eff(现有) + w_eff(ghost) + β_eff(ghost)·Δx') / C_eff
 
 ## Visual/Audio Requirements
 
-- 无（纯计算）。#14 从 `band` 取表情档位。
+- 无（纯计算）。`band` 只服务数值/音频；`#14` 用 `ratio` + 迟滞判定表情（避免 band 的阶跃在动画上抖动）。
 
 ---
 
@@ -313,4 +313,4 @@ ratio_preview = (Σw_eff(现有) + w_eff(ghost) + β_eff(ghost)·Δx') / C_eff
 |---|---|---|---|
 | v1 | 主代理自查 | Draft | 纯计算无状态、单父树、C 归承重方；待 Q1–Q4 与 G8 回改 |
 | v2 | 代理评审 | `CONCERNS` | 多父 DAG 与单父树冲突、`C` 归属写反、逐关节 `subtree()` 分配、预览与提交各算一份；已回改并落 G8/G8b/G8c |
-| v2.1 | 本轮对齐（#6 搜索契约 + #5 R11） | `CONCERNS` | 已补：`evaluate(joint)` 签名、缓存键含 `wind_active`、`preview_ratio` 返回十分位整数、`JointEval.l_tenths/c_tenths`、挡位走整数、AC3/AC6/AC11 修正；待外部复评 |
+| v2.1 | 本轮对齐（#6 搜索契约 + #5 R11b） | `CONCERNS` | 已补：`evaluate(joint)` 签名、缓存键含 `wind_active`、`preview_ratio` 返回十分位整数、`JointEval.l_tenths/c_tenths`、挡位走整数、AC3/AC6/AC11 修正；待外部复评 |

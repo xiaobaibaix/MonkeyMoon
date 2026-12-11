@@ -9,7 +9,7 @@
 
 先把一件事说死：**星级只衡量一件事——你用几只猴子完成了可能的最优解**。
 
-它不衡量快、不衡量稳、不衡量看了广告、不衡量失败几次。它读一个数：判胜帧的 `used`（锁定的诱饵计入其中），再读本关的理论最优 `optimal`（`#6 D7`），两数一比，星就定了。剩下的全是表现层：星星怎么亮、面板怎么出现、下一关是谁。
+它不衡量快、不衡量稳、不衡量看了广告、不衡量失败几次。它读一个数：判胜帧的 `used`（锁定的诱饵计入其中），再读本关的理论最优 `optimal`（`#6 D3`），两数一比，星就定了。剩下的全是表现层：星星怎么亮、面板怎么出现、下一关是谁。
 
 ## Player Fantasy
 
@@ -24,15 +24,15 @@
 | R1 | **星级公式唯一出处** | 唯一实现是本文件 `F1`。其它文档（含 `#6 F2`、`02 §5.9.1`）**只引用，不另立**。`#6` 的校验器只算 `min_used`/`optimal`，不判星。 |
 | R2 | **唯一输入 = 判胜帧快照** | 星级只读 `WinEvent` 携带的 `used`（`#9 R6` 判胜帧冻结值）与 `decoy_used`（同帧快照）。它不读 `#5` 的实时计数器、不读存档历史。 |
 | R3 | **诱饵封顶** | `decoy_used ≥ 1` ⇒ 本局星级**最多 2★**（`02 §6.3.1`：看穿诱饵才算真理解）。`decoy_used` 从判胜帧已挂载集合推导（`F2`），集合与计数器不一致 → **不结算 + 告警**，绝不 fail-open 给 3★。 |
-| R4 | **`used` 语义与不变量** | `used` = 已锁定猴数（含锁定的诱饵），不变量 `0 < used ≤ pool` 恒成立（`#5` 保证，超出即断言）。`remaining = pool − used` 仅用于显示（`F3`），不参与星级、不落盘。 |
-| R5 | **脏数据不结算** | `optimal` 缺失或 0（`#6 D2` 应已 FAIL 不加载）、`used == 0`、`used > pool` → 不生成 `ResultRecord`、不写存档、只告警。**任何脏数据都不得给 3★**。 |
-| R6 | **判胜帧先算，演出后 finalize** | 判胜帧即计算 `stars`/`used`/`decoy_used` 并存 pending（进程被杀可恢复）；演出只做表现，结束后 finalize 一次并提交 `#12`（`R12`）。 |
-| R7 | **幂等** | 同一 `WinEvent`（`level_id` + `t_win`）重复到达 → 直接丢弃；不做“重放/回看”式二次计算。 |
-| R8 | **结算内容归 `#13`** | 本系统只提供 pending `ResultRecord` 与 `remaining`（仅显示口径）；面板形态（三行/星空/上枝）由 `#13 R3` 定义并待 Q1 裁决。**不显示**失败次数、诱饵标记、用时（`02 R5`）。 |
+| R4 | **`used` 语义与不变量** | `used` = **已提交猴数**（`#5 R5` 首次提交即 +1，含链尖与诱饵）；判胜帧要求 `1 ≤ used ≤ pool`，不满足按 `R5` 兜底（不结算、不触发断言）。`remaining = pool − used` 仅用于显示（`F3`），不参与星级、不落盘。 |
+| R5 | **脏数据不结算** | `optimal` 缺失或 0（`#6 D3` 应已 FAIL 不加载）、`used == 0`、`used > pool` → 不生成 `ResultRecord`、不写存档、只告警。**任何脏数据都不得给 3★**。 |
+| R6 | **判胜帧先算，演出后 finalize** | 判胜帧即计算 `stars`/`used`/`decoy_used` 并**发一次 `ResultRecord` 给 `#12`**（`#12 R13` 据此写 pending，进程被杀可恢复）；演出只做表现，结束后只发 finalize 信号，不重发记录（`R12`）。 |
+| R7 | **幂等** | 同一 `WinEvent`（`level_id` + `t`，`t` = `WinEvent.t` 判胜帧号、本会话内唯一；本系统记录为 `t_win`）重复到达 → 直接丢弃；跨会话幂等由 `#12 R13` 的 `run_id` + `frame` 兜底（两种键服务不同层，不冲突）。不做“重放/回看”式二次计算。 |
+| R8 | **结算内容归 `#13`** | 本系统只提供 pending `ResultRecord` 与 `remaining`（仅显示口径）；面板形态（三行 + 三星 `#13 F2` + 上枝）由 `#13 R3` 定义（Q1 已裁决）。**不显示**失败次数、诱饵标记、用时（`02 R5`）。 |
 | R9 | **星与历史分离** | 存档同时保留：`best_stars`（历史最高星）与“达成该星那一局”的 `used`/`decoy_used`/`t_win`（`#12` 落盘）。二者同源，不出现“3★ / 用 6 只”的自相矛盾。 |
 | R10 | **不判解锁** | 解锁由 `#18` 读 `#12` 存档计算（`02 §12.2`）；本系统不参与。 |
 | R11 | **不显示、不惩罚失败** | 本系统不读 `#10 FailRecord`、不出失败次数、不做隐藏扣分：连续失败 3 次后以 `optimal` 通关仍是 3★。 |
-| R12 | **提交一次，补偿归 #12** | 本系统只向 `#12` 发一次 `ResultRecord` 并读 ack；重试、去抖、崩溃补偿全归 `#12`（单一写盘者）。 |
+| R12 | **提交一次，补偿归 #12** | 本系统在**判胜帧**只向 `#12` 发一次 `ResultRecord`（`R6`），finalize 只发信号并读 ack；重试、去抖、崩溃补偿全归 `#12`（单一写盘者）。 |
 
 ### 结算演出（表现层，与 `#1 SL4` 对齐）
 
@@ -45,7 +45,7 @@
 ```gdscript
 class ResultRecord:
     var level_id: StringName     # #6 D1
-    var act: int                 # 1..4，由 #6 关卡表反查，供 #18 统计
+    var act: int                 # 1..3（02 §8.3 三幕；首版仅 1），由 #6 关卡表反查，供 #18 统计
     var stars: int               # 1..3（F1）
     var used: int                # >0 且 ≤ pool（R4）
     var decoy_used: int          # ≥0（F2 快照）
@@ -64,18 +64,19 @@ else:                        stars = 1
 stars = min(stars, 2) if decoy_used >= 1 else stars          # R3 封顶
 ```
 
-- **定义**：`used` = 判胜帧已锁定猴数（含诱饵，`R4`）；`optimal` = 本关理论最少猴数（`#6 D7`，**不含 decoy/sick 的排除关系由 `#6 R5` 保证**；故意要求玩家用诱饵的关，其 `optimal` 含诱饵）；`decoy_used` = 已挂载且 `piece.decoy == true` 的节点数。
+- **定义**：`used` = 判胜帧已提交猴数（含诱饵，`R4`）；`optimal` = 本关理论最少猴数（`#6 D3`；**`#6 R5` 的搜索不允许诱饵入解，因此 `optimal` 永不含诱饵**）；`decoy_used` = 已挂载且 `piece.decoy == true` 的节点数。
 - **范围**：`optimal ∈ [1, 9]`，`used ∈ [1, pool]`，`pool ≤ 9`；`stars` 恒 `∈ [1,3]`。
-- 示例 1：`optimal = 3`，`used = 2` → 3★（省猴也能拿满，`02 §5.9.1` 原意）。示例 2：`optimal = 3`，`used = 4`，`decoy_used = 0` → 2★。示例 3：`optimal = 3`，`used = 3`，`decoy_used = 1` → `min(3,2) = 2★`。示例 4：`optimal = 3`，`used = 6` → 1★。
+- 示例 1：`optimal = 3`，`used = 3` → 3★（`used == optimal`；因 `optimal = min_used`，`used < optimal` 不会出现）。示例 2：`optimal = 3`，`used = 4`，`decoy_used = 0` → 2★。示例 3：`optimal = 3`，`used = 3`，`decoy_used = 1` → `min(3,2) = 2★`。示例 4：`optimal = 3`，`used = 6` → 1★。
 
 ### F2 `decoy_used` 推导
 
 ```
-decoy_used = |{ n ∈ MountedNodes : n.piece.decoy }|     # 判胜帧快照，与 used 同帧
-assert decoy_used == #5.decoy_counter_at_win or 不结算
+decoy_used = |{ n ∈ submitted : n.piece.decoy }|       # 判胜帧快照，含链尖诱饵，与 used 同帧
+# 一致性断言只用判胜帧快照本身：
+assert decoy_used <= used and used <= pool or 不结算
 ```
 
-- 由 `#9` 与 `used` **同帧**快照进 `WinEvent`（`#9 R6` 已增字段）；`#5` 的计数器只作一致性校验。
+- 由 `#9` 与 `used` **同帧**快照进 `WinEvent`（`#9 R6` 已增字段）。本系统**不读** `#5` 的实时计数器（它跨帧，且归位时会清零）。
 
 ### F3 `remaining`（仅显示）
 
@@ -89,7 +90,8 @@ remaining = max(0, pool - used)
 
 ```
 stars_sum(act) = Σ_{level ∈ act} best_stars[level]        # 原始和
-stars_ratio(act) = stars_sum(act) / max(1, 3 × level_count(act))   # 分母 guard：0 关 → 1.0
+if level_count(act) == 0: return 1.0
+stars_ratio(act) = stars_sum(act) / (3 × level_count(act))
 ```
 
 - 本系统只提供**原始和**与带 guard 的比率；解锁门槛的最终判定在 `#18`（`R10`）。
@@ -148,7 +150,7 @@ stars_ratio(act) = stars_sum(act) / max(1, 3 × level_count(act))   # 分母 gua
 - **GIVEN** 空幕（`level_count = 0`），**WHEN** 调 `F4`，**THEN** 比率返回 `1.0` 而非除零（`F4`）。
 - **GIVEN** 连续失败 3 次后以 `optimal` 通关，**WHEN** 结算，**THEN** `stars = 3`（`R11`）。
 - **GIVEN** 判胜演出中玩家点屏，**WHEN** 跳过，**THEN** 玩法输入仍冻结、无额外 UI 锁、`ResultRecord` 内容不变。
-- **GIVEN** 结算面板，**WHEN** 检查内容，**THEN** 由 `#13 R3` 决定形态，无失败次数、无诱饵标记、无 `used` 数字（`R8`）。
+- **GIVEN** 结算面板，**WHEN** 检查内容，**THEN** 由 `#13 R3/F2` 决定形态（三行 + 三星 + 上枝），无失败次数、无诱饵标记（`R8`）。
 
 ## Open Questions
 
@@ -156,7 +158,7 @@ stars_ratio(act) = stars_sum(act) / max(1, 3 × level_count(act))   # 分母 gua
 |---|---|---|---|---|
 | Q1 | 三星是否要给一次“额外提示音/光环”以强化确认感 | 待定 | 音频设计 | 音频系统立项时 |
 | Q2 | `best 局` 是否需要在游戏内可见（如关卡选择的“个人最佳”） | 待定 | 主设计师 | 关卡选择实现前 |
-| Q3 | 每日挑战（`#19`）的星级是否复用本公式 | 待定 | 主设计师 | `#19` 设计时 |
+| Q3 | 每日挑战（`#19`）的星级是否复用本公式 | 已决：复用（`#19 R5` 直接引用 `F1`；每日的“挑战口径”是档位差，不是另一套星级） | 主设计师 | 已关闭 |
 
 ## 相关文档
 

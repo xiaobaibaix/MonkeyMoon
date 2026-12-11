@@ -51,9 +51,9 @@
 
 关节（`Joint`）：`PRE → STABLE ⇄ STRAINING → BROKEN`（#3 求值，#5 只读）。
 
-**R3 — 合法性**（吸附不可提交，当且仅当任一成立）
+**R3 — 合法性**（吸附不可提交的首要条件；端口占用/超载/成环另见 R11b `commit_check`）
 - 端口 `accepts(kind)` 为假：`hand` 接任意；`tail` 接**任意 kind**（`tail` 是“能不能挂在尾上”，不是“谁有尾”）
-- 该节点已有父关节（R1）
+- 该节点已有父关节（R1）——**换端口例外**：拖动中从端口 A 换到 B 时 `#4 R5` 的 `replacing_joint` 允许替换旧关节，不触发本条
 - 该节点状态不是 `UNPLACED` / `PRE_PLACED`
 - **父节点**子数 ≥ `hand_anchors + tail_anchors`（#2 F7）；枝条根的槽位由 `#1` 的 `grip` 判定（见 Open Q6）
 - （v1 的“父关节 BROKEN”条款删除——BROKEN 关节立即销毁，不存在可查）
@@ -64,7 +64,7 @@
 ```
 locked(node) = child_count(node) ≥ 1
 ```
-锁定节点不可拖动、不可 detach；其**父关节**也不可回退（结构上已成立）。链尖（`child_count == 0`）可随时取下、换端口、放回栖架——`used` 是否回退见 Q3。
+**锁定 = `child_count ≥ 1` 的节点（不是独立状态，`#2` 五态之外的谓词）**；锁定节点不可拖动、不可 detach；其**父关节**也不可回退（结构上已成立）。链尖（`child_count == 0`）可随时取下、换端口、放回栖架。**取下并放回栖架/猴山时 `used −= 1`（退款，`02 §6.3.1`）**；换端口重挂不增不减；**退款后再提交同一只 → 重新 +1**（`used` 记“当前提交”，不按猴 id 永久去重）；诱饵一旦挂上即 `PROTECTED`、不可拆，不退款（`#7 R7`）。归位清零点见 Q3。
 
 **R6 — 重挂**
 PRE_PLACED（链尖）可从端口 A 拖到 B：不消耗、不重复计数。
@@ -72,14 +72,14 @@ PRE_PLACED（链尖）可从端口 A 拖到 B：不消耗、不重复计数。
 **R7 — 托举**
 允许条件：
 - 目标关节 `state == STRAINING` 且 `window_left > 0`、`supporter == null`
-- 托举者来源二选一：**已挂在更高锚点/节点的猴子**，或**窗口内从栖架/猴山拖来的空余猴**（自动锚到最近更高挂点，`02 §5.6.5`）
+- 托举者来源：**窗口内从栖架/猴山拖来的空余猴**（自动锚到最近更高挂点，`02 §5.6.5` 的“需要一只空余的猴子”）。已挂在链上的猴子**不能**当托举者（它腾不出手，`02 §5.6.5`）。
 - “更高”判据：`supporter.y_data ≥ 目标节点.y_data + 0.5` 格
 - 被托者 = `joint.child`（承重侧的那只，#2 Rule 9）
 
-托举**不改变树**（`supporter` 是运行期侧向边），并把**减半后的负载记入托举者自己的关节**：
+托举**不新增树节点**：托举者仍是池/栖架里的一只，是运行期侧向边；它有自己的关节（`#2 F6`），但**不接收 hand/tail 端口**（`#4 R13` 的 `lift_anchor` 例外）。并把**减半后的负载记入托举者自己的关节**：
 ```
-target.L_eff    ← round1(target.L_eff × 0.5)          // 目标回稳
-supporter.joint.L_eff ← round1(target.L_eff × 0.5)    // 托举者承接，用自己的 C_eff 判定
+x = round1(target.L_eff × 0.5)      // 目标回稳
+supporter.joint.L_eff ← x           // 托举者承接同一个 x，用自己的 C_eff 判定
 ```
 托举者若超载 → 它自己的关节进 STRAINING（可被第三方再托举，但同一关节至多 1 个 supporter，不递归）。
 
@@ -174,7 +174,7 @@ t_restore = min(1.8, elapsed + 0.5)   // 点击发生在 elapsed 时
 ```
 - 示例：0.6s 点击 → 实际 1.1s（不是 0.6+0.5=1.1 之外再加 1.8；v1 表述与 `02 §5.8.1` 冲突）。
 
-### R11 — 提交判据接口（唯一判定源）
+### R11b — 提交判据接口（唯一判定源）
 
 `#4` 的吸附候选、`#6` 的搜索、HUD 的灰点提示都必须调这一个函数，**不得各自复写**：
 
@@ -192,11 +192,10 @@ commit_check(parent, piece, port) -> CommitResult {
 | `NONE` | 可提交 |
 | `NO_PORT` | 端口不存在（`Port.LIFT` 不接链） |
 | `PORT_TAKEN` | 端口已被占用 |
-| `PARENT_BROKEN` | 父关节已 BROKEN |
 | `OVERLOAD` | `load_after > allowed_load`（`#3` 的 `<` 契约） |
 | `CYCLE` | 会成环（单父树约束，`#3 R1`） |
 | `NOT_MOUNTED` | 父节点尚未挂载（开局空手放猴，`02 §5.5`） |
-| `PROTECTED` | 诱饵锁定后的拆除尝试（`#8` 的常规拆除禁止，`02 §5.7`） |
+| `PROTECTED` | 诱饵锁定后的拆除尝试（`R5` 的链尖取下禁止，`02 §5.7`） |
 
 - `allowed_load` 与 `load_after` 必须与 `#3.preview_ratio()` 收到的**同一组整数**（`#3 R4`：吸附位姿 + 临时子节点），不允许各自再算一遍。
 - 机器可读部分：`ok`、`reason`、两个数值；表现层只翻译 `reason`，不重算。
@@ -241,6 +240,7 @@ commit_check(parent, piece, port) -> CommitResult {
 | #4 拖拽与吸附 | 我读它 | 输入与吸附表现 | 软 |
 | #6 关卡数据与校验 | 它读我 | R1/R3/F2（离线可判部分） | 硬 |
 | #8 断链与坠落 | 它读我 | `BreakEvent` | 硬 |
+| #10 失败与归位 | 它读我 | `set_input_locked(bool)`（R8 唯一置位点）、`used` 冻结/清零、锁定期拒绝转移 | 硬 |
 | #16 音频系统 | 我提供 | `window_left` 与状态（预警音/绷紧层） | 硬 |
 
 ---
@@ -251,7 +251,6 @@ commit_check(parent, piece, port) -> CommitResult {
 |---|---|---|
 | `FOLLOW_LAG` | 0.04–0.10 s | 拎起的重量感 |
 | `SHAKE` | 0.2–0.4 s | 拒绝可读性 |
-| `RESTORE` | 1.5–2.2 s | 失败节奏（≤2.5s） |
 | `SUPPORT_MIN_DY` | 0.3–0.8 格 | 托举可达性 |
 
 ---
@@ -274,7 +273,7 @@ commit_check(parent, piece, port) -> CommitResult {
 
 ## UI Requirements
 
-- HUD 只显示猴山剩余、栖架占用、`used`
+- HUD 归 `#13`（局内零数字，`#13 R1/R2`）；本系统只提供 `used`/`remaining` 数据，不在 HUD 画数字
 - 不显示负载数值
 
 ---
@@ -294,7 +293,7 @@ commit_check(parent, piece, port) -> CommitResult {
 4. **GIVEN** PRE_PLACED（链尖），**WHEN** 从 A 拖到 B，**THEN** 旧关节销毁、新关节建立、状态不变。
 5. **GIVEN** 节点 J 已挂 1 个下家（`child_count == 1`），**WHEN** 尝试拖动 J，**THEN** 拒绝；**GIVEN** J 的下家是链尖，**THEN** 链尖可被取下（J 仍锁死）。
 6. **GIVEN** 双尾猴已挂 3 子，**WHEN** 第 4 次吸附，**THEN** 拒绝。
-7. **GIVEN** 关节 J 处于 STRAINING 且窗口未耗尽，**WHEN** 托举者接入（来自栖架或已挂高位），**THEN** `supporter` 写入、目标 `L_eff` 减半、**托举者关节 `L_eff` 同样减半值**，两者各自按 `C_eff` 判；**GIVEN** 托举者 `C_eff` 不足，**THEN** 托举者进窗口。
+7. **GIVEN** 关节 J 处于 STRAINING 且窗口未耗尽，**WHEN** 从栖架/猴山拖来空余猴接入托举，**THEN** `supporter` 写入、目标 `L_eff` 减半、**托举者关节 `L_eff` 同样减半值**，两者各自按 `C_eff` 判；**GIVEN** 托举者 `C_eff` 不足，**THEN** 托举者进窗口。
 8. **GIVEN** 关节 J 已有 supporter，**WHEN** 第二个接入，**THEN** 拒绝。
 9. **GIVEN** `window_left` 从 0.05 归零，**WHEN** 下一 tick，**THEN** J → BROKEN，子树脱钩，`BreakEvent` 在 1 帧内发出。
 10. **GIVEN** 同 tick 3 个关节同时到 0，**WHEN** 求解，**THEN** 只断 `(window_left, 更高层)` 最优的一个，其余保持 STRAINING。
@@ -330,3 +329,4 @@ commit_check(parent, piece, port) -> CommitResult {
 | v2 | `level-designer`（workflow 代理） | **FAIL** | 锁定判据让 L1–L4 无法试摆；托举者来源与 02 冲突（L6 教不了）；`used` 记账缺失；诱饵拆不掉 |
 | v2 | 主代理修订 | Draft v2 | 上述 HIGH 全数落地：F1/F5/F6/F7 重写、R2 两套状态、R10 单写者、编号改回 #5、删除 10.6 与 0.1s 无出处常量；剩余 Q1–Q6 待裁决 |
 | v2 | 用户裁决 Q1–Q4 | Draft v2.1 | 锁定=有下家才锁（链尖可取下）；托举保留 MVP；`used` 首次提交计数、换挂不计、归位清零；`02 §5.6.4` 改为“只有托举能回稳” |
+| R12 | **对外接口：输入锁与只读计数** | `set_input_locked(bool)` 供 `#10 R8` 置位/复位；`used`/`remaining` 只读，供 `#11`/`#13` 消费。本系统不画 HUD 数字（`#13 R1`），也不自持结算口径。 |

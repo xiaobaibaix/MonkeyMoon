@@ -59,6 +59,7 @@
   "moon_pos": [0.0, -9.0], "moon_radius": 0.6,
   "water_y": -8.8, "wind": 0.0,
   "env": { "rain": false, "moon_phase": 1.0 },
+  "tutorial": null,
   "par": 3, "optimal": 3
 }
 ```
@@ -98,10 +99,10 @@ parse(bytes, kind_db: Dictionary[StringName, MonkeyKind]) -> ParseResult { level
 | 规则 | 检查 | 违反后果 |
 |---|---|---|
 | D1 | `schema_version == 1`；未知版本拒绝 | 静默错读 |
-| D2 | 必填键齐全：`id/act/index/title/branches/pool/moon_type/moon_pos/water_y/par/optimal/teaches/tutorial`（**读原始字典**，`teaches` 可为空数组） | 运行时空引用；缺键与“显式给 `-1`”必须可区分，所以不能用 `@export` 默认值判定 |
+| D2 | 必填键齐全：`id/act/index/title/branches/pool/moon_type/moon_pos/water_y/par/optimal/teaches`（**读原始字典**；`teaches` 可为空数组）；`tutorial` **可省略**，由 D13 校验 `null`/省略与显式 step 的区别 | 运行时空引用；缺键与“显式给 `-1`”必须可区分，所以不能用 `@export` 默认值判定 |
 | D3 | `par ≥ optimal ≥ 1` 且 `optimal ≤ pool.size()` | 门槛自相矛盾（`02 §8.6 R10`） |
 | D4 | `pool.size() ≤ 9` | 翻找过久（`02 §8.6 R4`） |
-| D5 | `sick_count == 0` 当**全局** `n = act_offset(act) + index ≤ 10`（`act_offset(1)=0, (2)=24, (3)=48`；`fixture: true` 豁免） | 违反教学节奏（`02 §8.6 R6`） |
+| D5 | `sick_count == 0` 当**全局** `n = act_offset(act) + index < D5_SICK_FREE_INDEX`（`act_offset(1)=0, (2)=24, (3)=72`，按 `02 §8.3` 三幕 1–24 / 25–72 / 73–120；`fixture: true` 豁免） | 违反教学节奏（`02 §8.6 R6`） |
 | D6 | `sick_count ≤ 3` 任意关 | 玩家信任崩塌（`02 §8.6 R7`） |
 | D7 | 每只猴要么出现在某条解中、要么 `decoy: true`；**`sick` 计入证据集**（病猴不入解但不算无效内容，`min_used` 仍不计它） | 无效内容（`02 §8.6 R5`） |
 | D8 | `teaches` 里的机制必须已被**本关或前序**教过（`first_index ≤ index`；`first_index == index` 即“本关是首次教学关”，合法）。词表 = `design/registry/teaches.yaml`（`#6 Q8` 的落地物）；`fixture` 豁免；词表缺失时本规则降为 WARN | 教学跳跃 |
@@ -110,7 +111,7 @@ parse(bytes, kind_db: Dictionary[StringName, MonkeyKind]) -> ParseResult { level
 | D11 | `sick` 只允许 `normal`（`#2` 的 AC） | 数值被病态倍率污染 |
 | D12 | `moon_type ∈ {reflection, water, real}`；`water` 的判定圆必须整体在 `water_y` 之上，否则无意义 | 拼写错误、水面陷阱退化成真月亮（`#1 A8`） |
 | D12b | 同一关不得同时出现 `decoy: true` 与**非诱饵** `sick: true` 的猴子（`#2` R7 划给校验器的禁令） | 两套“别用它”的暗示互相打架 |
-| D13 | 前 4 关（A1-01..A1-04）的 `tutorial.step` 必须依次为 `1/2/3/4`；其余关不得出现 `tutorial` | 教学断档（`#17 R7/F4`） |
+| D13 | 前 4 关（A1-01..A1-04）的 `tutorial.step` 必须依次为 `1/2/3/4`；其余关的 `tutorial` 必须为 `null` 或省略 | 教学断档（`#17 R7/F4`） |
 
 - `D7` 的“出现在某条解中”由 `R5` 的搜索结果提供（不增一次搜索）。
 - `D3` 的 `par ≥ optimal` 是**硬约束**；`par < optimal` 在语义上不可能（标准解比理论最少还少）。
@@ -125,7 +126,7 @@ MountEdge = { child: "mn:"+pool_id, parent: "mn:"+pool_id | "br:"+branch_id, por
 # HAND/TAIL_A/TAIL_B 取代 hand|tail：双尾猴有两个可挂下家的尾端口（#3 §5.1：twintail = 3 个下家）
 # port_index = 同一个 port 上的第几个下家（0-based，<= max_children-1），用于去重键排序
 ```
-- 动作：从池中取一只**可入解**的未用猴（`decoy` 与 `sick` **不入解**，`02 R3`），挂到任一空闲挂点（`#2` 的 `hand_anchors`/`tail_anchors`，或枝条 `Anchor`）。能否接受由 `can_attach(parent, piece, port)` 决定（`#5 R3` 的端口接受表，`#6` 只调用、不复写）。
+- 动作：从池中取一只**可入解**的未用猴（`decoy` 与 `sick` **不入解**，`02 §8.6 R3/R3b`），挂到任一空闲挂点（`#2` 的 `hand_anchors`/`tail_anchors`，或枝条 `Anchor`）。能否接受由 `can_attach(parent, piece, port)` 决定（`#5 R3` 的端口接受表，`#6` 只调用、不复写）。
 - 挂上即用 `#3.evaluate_all()` 判超载；**超载状态整枝剪掉**（沿用 `03 §9.2` 的动作与终止语义，去重键以本文为准）。
 - **搜索态不建模托举**（`supporter` 不入 `State`）：托举只发生在玩家手里，因此 `optimal` **不得依赖托举**；某关若只有靠托举才成立，`R1` FAIL 并提示改几何，不得「搜不到就放宽」。
 - 无解时 `min_used = -1`（哨兵，`R1` FAIL 的消息读它）。
@@ -219,7 +220,7 @@ optimal  = min_used                      # 校验器回填
 
 ### F3 教学节奏检查（D5/D8）
 ```
-sick_forbidden = index ≤ 10                    # 00 允许 fixture 豁免
+sick_forbidden = act_offset(act) + index < D5_SICK_FREE_INDEX   # D5，<< 全局关号；fixture 豁免
 teaches_ok     = teaches ⊆ taught_by(1..index-1)
 ```
 - 示例：`A1-12` 首次出现病猴 → `sick_count ≤ 3` 且 `index > 10` 时合法；`A1-06` 若含病猴 → `D5` FAIL（`02 §8.2` 的教学序）。
@@ -265,7 +266,7 @@ teaches_ok     = teaches ⊆ taught_by(1..index-1)
 | `SEARCH_STATE_CAP` | `250_000`（每关，实测去重状态数；**不判 F1 的界**，F1 界超 cap 只 WARN） | `1e4–1e6` | 超了 `V8` FAIL；GDScript 下状态必须打包成 int 去重，别用 `Array[MountEdge]` 深拷贝（会先 OOM） |
 | `VALIDATE_TIMEOUT_MS` | `120_000`（整次运行） | `30e3–600e3` | 到点退出码 `3`；`V8` 先于超时判定，保证可复现 |
 | `PAR_SLACK_WARN` | `1` | `0–2` | `par − optimal` 大于它时 WARN（仅提示，不 FAIL） |
-| `D5_SICK_FREE_INDEX` | `10` | `8–11` | 病猴从全局第 11 关起才允许（`n = act_offset(act) + index`）；上限 11 是因为第 12 关是首个病猴教学关，调大就把它判死 |
+| `D5_SICK_FREE_INDEX` | `12` | `8–12` | 病猴从全局第 12 关起才允许（`n = act_offset(act) + index`）；上限取 `12` 是因为 `02 §8.2` 把第 12 关定为首个病猴教学关，调大就把该关判死；下限 `8` 保证不早于晚段 |
 | `D6_SICK_MAX` | `3` | `1–4` | 单关病猴上限 |
 
 ---

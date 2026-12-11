@@ -113,7 +113,7 @@ t_visible = 0.3 + t_fall + 0.15            # 本系统负责到此；0.4s 下沉
 | 坠落中玩家拖起另一只 | 允许（`#4` 独立），但该拖拽不参与本次坠落；`FallFinishedEvent` 不包含它。 |
 | 坠落中暂停 / 切后台 | 刚体 `freeze = true`，计时暂停；恢复后从原时刻继续，不跳帧（与 `#5` 的窗口冻结一致）。 |
 | 坠落时恰有托举者 | 托举关系随子树一起销毁（`#5 R8` 的 `SUPPORTER_LOST`）；不产生第二次 `BreakEvent`。 |
-| subtree 为空（断点下没有节点） | 不发 `FallFinishedEvent`；0.2s 后由 `#10` 的 `RestoreTrigger(EMPTY_SUBTREE)` 归位（防御性分支，正常数据不会出现）。 |
+| subtree 为空（断点下没有节点） | 不发 `FallFinishedEvent`；由本系统在 0.2s 后发 `RestoreTrigger(EMPTY_SUBTREE)`（`#10 R1` 接演归位；防御性分支，正常数据不会出现）。 |
 | 无障碍关闭震动 | `amp_px = 0`，其余表现（slip、splash、音效）不变；`R7` 的构图不变。 |
 | 落水后水位上涨（加载期数据） | 只看**断链时刻**的 `water_y`（`SL11` 一关内不变）。 |
 

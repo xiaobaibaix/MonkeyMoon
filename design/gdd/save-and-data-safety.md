@@ -22,19 +22,19 @@
 | # | 规则 | 说明 |
 |---|---|---|
 | R1 | **内存真值 → 落盘快照** | 运行期 `SaveStore` 是唯一可读写的进度对象；任何写盘都是它的整份序列化，没有“部分字段单独写盘”。 |
-| R2 | **写入点（枚举，唯一）** | ① 通关结算 `ResultRecord`（含 pending，见 R13）② 拿到**新最高星** ③ 图鉴首见 ④ 体检揭示永久标记 ⑤ 每日挑战完成 ⑥ 设置变更（写 `settings.cfg`，R10）⑦ 退出到主菜单/切后台 ⑧ **首启建档** ⑨ **损坏恢复后重建**。除此之外不写盘。 |
-| R3 | **原子写四步（顺序固定）** | `写 sim.tmp → flush+close → rename(sim.save→sim.bak) → rename(sim.tmp→sim.save)`；任一步失败即中止并保留 tmp，不删最后一个好备份。**保证范围**：进程被杀/崩溃时不出现半份文件；**断电不保证**（GDScript 无 fsync，需 OS 级支持，列为已知限制）。 |
-| R4 | **启动判定顺序（固定）** | 读主文件 → `checksum` 校验 → JSON 解析 → `version` 分派：**版本 > 代码** → 只读模式（可玩不写，提示更新）；**版本 < 代码** → 迁移链（R5）；**校验/解析失败** → 读 `.bak`（同样四步校验）→ 均失败则默认档并把坏文件存为 `sim.corrupt-<ts>` 并保留。**新版本绝不走“损坏→回退旧档”路径**。 |
+| R2 | **写入点（枚举，唯一）** | ① 通关结算 `ResultRecord`（含 pending，见 R13）② 拿到**新最高星** ③ 图鉴首见 ④ **退出本关时**写永久虚弱标记（揭示发生在局内，`R8`） ⑤ 每日挑战完成 ⑥ 设置变更（写 `settings.cfg`，R10）⑦ 退出到主菜单/切后台 ⑧ **首启建档** ⑨ **损坏恢复后重建**。除此之外不写盘。 |
+| R3 | **原子写四步（顺序固定）** | `写 sim.tmp → flush+close → rename(sim.save→sim.bak) → rename(sim.tmp→sim.save)`；任一步失败即中止并保留 tmp，不删最后一个好备份；第 3 步前若主文件自身校验失败，**跳过第 3 步**，把坏主文件改名为 `sim.corrupt-<ts>`（不覆盖 `.bak`）。**保证范围**：进程被杀/崩溃时不出现半份文件；**断电不保证**（GDScript 无 fsync，需 OS 级支持，列为已知限制）。 |
+| R4 | **启动判定顺序（固定）** | 读主文件 → JSON 解析 → 剥离 `checksum`、对 body 规范序列化算 CRC32 比对 → `version` 分派：**版本 > 代码** → 只读模式（可玩不写，提示更新）；**版本 < 代码** → 迁移链（R5）；**校验/解析失败** → 读 `.bak`（同样四步校验）→ 均失败则默认档并把坏文件存为 `sim.corrupt-<ts>` 并保留。**新版本绝不走“损坏→回退旧档”路径**。 |
 | R5 | **版本迁移** | `version` 单调递增；迁移函数表 `migrate[n] : (old) → (old+1)`；升级后**只增字段、不删不重命名**。未知更高版本只读（R4）。 |
-| R6 | **最佳星与最佳局同源** | `levels[id] = { best_stars, best_used, best_decoy_used, best_t_win }`，整条一起取“星更高”那局（`#11 R9`）；星相同时取 `best_t_win` 更早者。**不**单独对 `used` 取 min，避免“3★ 却显示用了 6 只”。迁移/导入不得降级。 |
+| R6 | **最佳星与最佳局同源** | `levels[id] = { best_stars, best_used, best_decoy_used, best_t_win, best_won_at }`，整条一起取“星更高”那局（`#11 R9`）；星相同时取 `best_won_at`（ISO 时间戳）更早者；`run_id` 只作幂等键，不用于排序。**不**单独对 `used` 取 min，避免“3★ 却显示用了 6 只”。迁移/导入不得降级。 |
 | R7 | **图鉴首见** | `dex_seen[kind] = true` 一旦置位不清除；首见时间戳可缺省（图鉴排序用，缺失按 id 排）。 |
 | R8 | **永久虚弱标记（猴粒度）** | `sick_permanent[level_id] = [monkey_id, ...]`（03 §10 同粒度）。触发：该猴**受力暴露**（`#14 F4`）→ 本关内标记；**通关或退出本关**后转永久并落盘（`#10 R7`）。它不改 `#2` 数据模型，只让 `#14` 知道画在哪只猴上。 |
-| R9 | **每日挑战本地记录** | `daily = { days: [{date, seed, results[]}], streak }`；`days` 按 `DAILY_RETENTION` 裁剪（保最新 7 天）；`streak` 规则：连续有 `results` 的日 +1，断一天清零。 |
-| R10 | **设置归 #12 的 `SettingsStore`** | `settings.cfg` 的键：`audio.master/music/sfx/ui/ambience`（音量 0–1 与 mute）、`haptics.enabled`、`graphics.quality`、`lang`；与进度文件分离；`#13` 只调 `SettingsStore.get/set`，不直接碰文件。清进度不影响设置。 |
+| R9 | **每日挑战本地记录** | `daily = { days: [{date, seed, level_id, results[]}], streak }`；`level_id` 为当日首次进入时冻结的关卡（`#19 R2`）；`days` 按 `DAILY_RETENTION` 裁剪（保最新 7 天，**保留期只有这一个旋钮**）；`streak`：连续有 `results` 的日 +1，断一天清零。 |
+| R10 | **设置归 #12 的 `SettingsStore`** | `settings.cfg` 的键：`audio.master/music/sfx/ui/ambience`（音量 0–1 与 mute）、`haptics.enabled`、`graphics.quality`、`lang`；**v2 扩展键**：`ads_day`、`ads_attempted_today`、`ads_watched_today`、`pending_ad_reward`、`skin_trial_end`（均为字符串/整数，缺省安全）。与进度文件分离；`#13` 只调 `SettingsStore.get/set`，不直接碰文件。清进度不影响设置。 |
 | R10b | **权益文件独立（v2 用）** | 内购权益写 `purchases.cfg`（与 `settings.cfg` 同目录、同 `ConfigFile` 实现），不放进 `sim.save`：清进度（R11）不删权益；v1 该文件不存在（零商业化，`#20 R1`）。写入点仅 ①购买成功 ②恢复购买；`#20` 只读 `has_purchase(id)`。 |
-| R11 | **清档 = 二次确认 + 全量重建** | 主菜单“清除进度”需长按确认（`#13 R9`）；清档后写默认存档（R2 ⑧ 的默认表），不删设置文件。 |
+| R11 | **清档 = 二次确认 + 全量重建** | 暂停菜单的“清除进度”需长按确认（`#13 R9` 的暂停菜单）；清档后写默认存档（R2 ⑧ 的默认表），不删设置文件。 |
 | R12 | **防篡改不在范围** | 单人游戏；仅做 `checksum` 完整性校验（防损坏，不防修改）。匿名统计（v2，归 `#20`）仅发送玩家明示同意的计数。 |
-| R13 | **pending 结果（判胜帧先落盘）** | `pending = {record, phase: "won", run_id, frame}`；判胜帧**同步写**（不入去抖，R2 ①）；`#11` 演出结束后 finalize（清 pending、写最佳局）。启动时若有 pending 且与 `levels` 不一致 → 按 `#11 F1` 重算并补写（幂等，`run_id + frame` 为键）。 |
+| R13 | **pending 结果（判胜帧先落盘）** | `pending = {record, phase: "won", run_id, frame}`；判胜帧**同步写**（不入去抖，R2 ①）；`#11` 演出结束后 finalize（清 pending、写最佳局）。启动时若有 pending 且与 `levels` 不一致 → 按 `#11 F1` 重算并补写（幂等，`run_id + frame` 为键）。finalize **只升不降**：新记录星 < `best_stars` 时丢弃本次 best。 |
 
 ### 存档结构（v1）
 
@@ -44,12 +44,12 @@
   "checksum": "crc32:7f3a9b21",
   "run_id": "2026-12-10T13:20:05.123-8f2a",
   "levels": {
-    "A1-05": { "best_stars": 3, "best_used": 2, "best_decoy_used": 0, "best_t_win": { "run_id": "e3b0", "frame": 8412 } }
+    "A1-05": { "best_stars": 3, "best_used": 3, "best_decoy_used": 0, "best_won_at": "2026-12-10T13:20:05+08:00", "best_t_win": { "run_id": "e3b0", "frame": 8412 } }
   },
   "pending": null,
   "dex_seen": { "normal": true, "longtail": true },
   "sick_permanent": { "A1-06": ["m_0031"] },
-  "daily": { "days": [ { "date": "2026-12-10", "seed": 20261210, "results": [ { "used": 4, "time_ms": 38200, "decoy_used": 0 } ] } ], "streak": 4 },
+  "daily": { "days": [ { "date": "2025-12-10", "seed": 20432, "level_id": "A1-07", "results": [ { "used": 4, "time_ms": 38200, "decoy_used": 0 } ] } ], "streak": 4 },
   "stats": { "wins": 24, "playtime_s": 4820 },
   "consent": { "anonymous_stats": false }
 }
@@ -162,7 +162,8 @@ checksum = "crc32:" + crc32(规范序列化(body_without_checksum))
 ## Acceptance Criteria
 
 - **GIVEN** 首启无存档，**WHEN** 启动，**THEN** 生成 v1 档，`levels == {}`、`daily == {days:[],streak:0}`、`stats == {wins:0,playtime_s:0}`、`consent.anonymous_stats == false`（默认表逐字段断言）。
-- **GIVEN** 写盘 4 步中第 3 步后进程被杀，**WHEN** 重启，**THEN** 主文件为旧完整档、`.bak` 存在且校验通过（R3）。
+- **GIVEN** 写盘 4 步中第 2 步后（`rename` 前）进程被杀，**WHEN** 重启，**THEN** 主文件仍是旧完整档、`sim.tmp` 残留被启动清理、不进入回退路径（R3）。
+- **GIVEN** 写盘 4 步全部完成，**WHEN** 重启，**THEN** 主文件为新完整档、`.bak` 为上一版（R3）。
 - **GIVEN** 主文件 checksum 不符，**WHEN** 启动，**THEN** 从 `.bak` 恢复；`.bak` 也坏 → 默认档 + `.corrupt-*`（R4/F3）。
 - **GIVEN** 主文件损坏，**WHEN** 下次写盘，**THEN** 不覆盖 `.bak`，坏文件改名 `.corrupt-*`（Edge）。
 - **GIVEN** 存档 `version = 2`、代码 `version = 1`，**WHEN** 启动，**THEN** 进入只读模式、不写盘、有提示（R4）。
