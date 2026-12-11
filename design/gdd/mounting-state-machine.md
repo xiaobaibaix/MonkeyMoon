@@ -158,7 +158,7 @@ hold = 0.15 s；follow_lag = 0.06 s
 can_support(j) = (j.state == STRAINING) ∧ (j.window_left > 0) ∧ (j.supporter == null)
 support(j, s):  x ← round1(j.L_eff × 0.5)
                 j.L_eff ← x
-                joint_of(s).L_eff ← x        // 托举者承接减半值（#2 Rule 9）
+                joint_of(s).L_eff += 0.5 × L_eff_target   // 托举者承接目标的一半负载，叠加在自己原有 L_eff 之上（含自重，`#3 F5`）
 ```
 - 示例：`L_eff = 3.6, C_eff = 2.0` → 目标 1.8 ≤ 2.0 回 STABLE；托举者关节按 1.8 对它自己的 `C_eff` 判，不足则它进窗口。
 
@@ -293,7 +293,7 @@ commit_check(parent, piece, port) -> CommitResult {
 4. **GIVEN** PRE_PLACED（链尖），**WHEN** 从 A 拖到 B，**THEN** 旧关节销毁、新关节建立、状态不变。
 5. **GIVEN** 节点 J 已挂 1 个下家（`child_count == 1`），**WHEN** 尝试拖动 J，**THEN** 拒绝；**GIVEN** J 的下家是链尖，**THEN** 链尖可被取下（J 仍锁死）。
 6. **GIVEN** 双尾猴已挂 3 子，**WHEN** 第 4 次吸附，**THEN** 拒绝。
-7. **GIVEN** 关节 J 处于 STRAINING 且窗口未耗尽，**WHEN** 从栖架/猴山拖来空余猴接入托举，**THEN** `supporter` 写入、目标 `L_eff` 减半、**托举者关节 `L_eff` 同样减半值**，两者各自按 `C_eff` 判；**GIVEN** 托举者 `C_eff` 不足，**THEN** 托举者进窗口。
+7. **GIVEN** 关节 J 处于 STRAINING 且窗口未耗尽，**WHEN** 从栖架/猴山拖来空余猴接入托举，**THEN** `supporter` 写入、目标 `L_eff` 减半、**托举者关节 `L_eff` 增加目标的一半（叠加原有值与自重）**，两者各自按 `C_eff` 判；**GIVEN** 托举者 `C_eff` 不足，**THEN** 托举者进窗口。
 8. **GIVEN** 关节 J 已有 supporter，**WHEN** 第二个接入，**THEN** 拒绝。
 9. **GIVEN** `window_left` 从 0.05 归零，**WHEN** 下一 tick，**THEN** J → BROKEN，子树脱钩，`BreakEvent` 在 1 帧内发出。
 10. **GIVEN** 同 tick 3 个关节同时到 0，**WHEN** 求解，**THEN** 只断 `(window_left, 更高层)` 最优的一个，其余保持 STRAINING。

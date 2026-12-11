@@ -127,7 +127,7 @@ seq = [A1-01, A1-02, A1-03, A1-04]
 
 ## Acceptance Criteria
 
-- **GIVEN** 前 3 关（A1-01..A1-03），**WHEN** 运行 `F3` 扫描，**THEN** 可见文字字符数为 0（仅 `UI/SystemButtons`、`UI/PauseMenu` 与 `UI/DeviceMask` 豁免）。
+- **GIVEN** 前 3 关（A1-01..A1-03），**WHEN** 运行 `F3` 扫描，**THEN** 可见文字字符数为 0（仅 `UI/SystemButtons`、`UI/PauseMenu`、`UI/DeviceMask` 与 `UI/ResultPanel` 豁免）。
 - **GIVEN** A1-01 打开 0.8s 未操作，**WHEN** 观察，**THEN** 池中猴子开始 3 次呼吸脉冲（`F1`）。
 - **GIVEN** A1-01 首次拖起猴子，**WHEN** `#5` 的 `PRE_PLACED` 成功（单猴落点），**THEN** 脉冲立即停止且本关不再出现（`R4`）。
 - **GIVEN** A1-01 空闲 8s，**WHEN** 第 8s，**THEN** 播一轮 1.5 倍强度脉冲，无弹窗（`F2`/`R5`）。

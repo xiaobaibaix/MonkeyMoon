@@ -3,7 +3,7 @@
 > **Status**: Draft
 > **Author**: 主设计师
 > **Last Updated**: 2026-12-10
-> **Source**: `docs/game-design/02-设计方案.md` §7.2（每日挑战）、§5.9（结算与省猴）、§8.6 R4（池大小）、`docs/game-design/03-Godot技术方案.md` §10（`daily.days[]`）、`design/gdd/systems-index.md`（系统 #19）
+> **Source**: `docs/game-design/02-设计方案.md` §12.2（每日挑战）、§5.9（结算与省猴）、`design/gdd/level-data-and-validation.md` D4（池大小）、`docs/game-design/03-Godot技术方案.md` §10（`daily.days[]`）、`design/gdd/systems-index.md`（系统 #19）
 
 ## Overview
 
@@ -65,7 +65,7 @@ remaining = pool − used         # 仅显示；pool/used 均来自判胜帧快�
 
 完成判定直接调 `#11 F1`（3★ = `used == optimal`、2★ = `used == optimal+1`、1★ = `used ≥ optimal+2`；**`decoy_used ≥ 1` 时封顶 2★**，`#11 R3`；）；`#11 R5` 的脏数据不结算同款适用；`used` 与 `decoy_used` 取判胜帧快照（`#9 R6`）。
 
-- 示例：第 5 天完成且省 1 只 → 3★；完成未省 → 2★；中途退出/超时 → 无记录。
+- 示例：第 5 天完成且 `used == optimal` → 3★；`used == optimal+1` → 2★；`used ≥ optimal+2` → 1★；中途退出/超时 → 无记录。“省”= `remaining` 只用于显示，不等于星级口径。
 
 ## Edge Cases
 
@@ -78,7 +78,7 @@ remaining = pool − used         # 仅显示；pool/used 均来自判胜帧快�
 | 超时帧同时判胜 | 判胜优先（`#9 R6` 同帧），计为完成；`R11` 不触发。 |
 | `daily.days[]` 超出 7 天 | 按 `#12 R9` 裁剪最旧，保留当日。 |
 | 每日与主关是同一关 | 独立记录；主关 `best_stars` 与 `best_used` 不受每日影响（`R5`/`#18 R8`）。 |
-| 每日关里断链 | 照常走断链（`#8`/`#10`），但**不产生 `FailRecord`**（`R9`）；倒计时继续。 |
+| 每日关里断链 | 照常走断链（`#8`/`#10`），但**不产生 `FailRecord`**（`R9`）；倒计时继续。**断链不弹失败结算面板**（每日没有归位收场，`#13 R4` 的失败面板只对“本局结束”生效；每日本局唯一结束方式是超时）。 |
 | 未完成 A1-01（入口不可用） | 主菜单不显示每日入口；若存档被外部篡改出记录，按无记录处理。 |
 
 ## Dependencies
