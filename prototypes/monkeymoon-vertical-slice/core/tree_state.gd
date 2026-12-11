@@ -33,6 +33,7 @@ var restore_timer := 0.0
 var finished := false
 var _input_locked := false
 var _last_placed := -1
+var pending_cascade := false
 
 
 func setup(level: Dictionary) -> void:
@@ -234,6 +235,10 @@ func tick(delta: float) -> void:
 		restore_timer -= delta
 		if restore_timer <= 0.0:
 			_input_locked = false
+			if pending_cascade and count_placed() > 0:
+				pending_cascade = false
+				window_state = "counting"
+				window_left = WINDOW_SECONDS
 		return
 	if window_state == "counting":
 		window_left -= delta
@@ -272,6 +277,7 @@ func _break_at(idx: int) -> void:
 	_input_locked = true
 	slots_changed.emit()
 	break_happened.emit(idx, restored)
+	pending_cascade = count_placed() > 0 and first_break_index() >= 0
 	if count_placed() == 0:
 		lost.emit()
 

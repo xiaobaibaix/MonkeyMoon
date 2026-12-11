@@ -23,6 +23,7 @@ var committed := 0             # 已提交猴数（#5 的 used 口径）
 var window_left := 0.0
 var window_state := "idle"     # idle / counting / locked
 var restore_timer := 0.0
+var pending_cascade := false
 var _input_locked := false
 var finished := false
 
@@ -82,6 +83,10 @@ func tick(delta: float) -> void:
 		restore_timer -= delta
 		if restore_timer <= 0.0:
 			_input_locked = false
+			if pending_cascade and not chain.is_empty():
+				pending_cascade = false
+				window_state = "counting"
+				window_left = WINDOW_SECONDS
 		return
 	if window_state == "counting":
 		window_left -= delta
@@ -117,6 +122,7 @@ func _break_at(idx: int) -> void:
 	restore_timer = LOCK_AFTER_BREAK_RESTORE
 	_input_locked = true
 	emit_signal("break_happened", idx, restored)
+	pending_cascade = not chain.is_empty() and LoadSolver.first_break_index(chain) >= 0
 	if chain.is_empty():
 		emit_signal("lost")
 
