@@ -1,1 +1,8 @@
 .DS_Store
+
+# Godot 4 cache
+.godot/
+
+# 本机工具/日志
+.verify-logs/
+*.log

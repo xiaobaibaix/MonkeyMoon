@@ -1,0 +1,66 @@
+# DSGS project configuration — single source of truth for project settings.
+# See .claude/docs/effects-map.md for full schema.
+
+schema_version: 1
+
+framework:
+  version: 1.1.2
+  last_upgraded: 2026-09-25
+
+project:
+  stage: Systems Design
+
+modes:
+  rigor: standard
+  automation: guided
+
+# NOTE: this template ships with no `modes:` block, and the six knobs below must
+# never be added to one.
+#
+# `/start` DOES add `modes.rigor` and `modes.automation` here — that is its job,
+# and a `modes:` block containing those two is the expected state of a configured
+# project, not a mistake.
+#
+# What must stay absent is the six knobs `modes.rigor` FRONTS:
+# `modes.review_mode`, `modes.workflow`, `docs.density`, `qa.level`,
+# `modes.story_granularity` and `team.size`. Seeding any of them in this file
+# pins that value and shadows the rigor expansion, so `/start` asking "what are
+# you building?" would stop changing anything. `/start` Phase 3c documents the
+# same rule for the file it writes.
+#
+# Per-developer preferences belong in `project.local.yaml` (gitignored), not
+# here. `/settings --local <key>=<value>` writes there; `/settings <key>=<value>`
+# edits this file. See `.claude/docs/config-resolution.md` for the full
+# precedence order.
+
+engine:
+  name: "Godot"
+  version: "4.7"
+  language: "GDScript"
+  rendering: "Compatibility"
+  physics: "Godot Physics 2D"
+  path: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot"
+
+specialists:
+  code: "godot-gdscript-specialist"
+  shader: "godot-shader-specialist"
+  ui: "godot-specialist"
+  additional: ["godot-gdextension-specialist"]
+
+naming:
+  classes: PascalCase
+  variables: snake_case
+  constants: SCREAMING_SNAKE
+  signals: past_tense
+  files: snake_case
+  scenes: snake_case
+
+# TODO: commands.build 需要导出预设名，仓库里还没有 export_presets.cfg。
+# 在 Godot 里建好预设后，用 /settings 把 build 里的 [TO BE CONFIGURED] 换成真实预设名。
+# gdUnit4 尚未装进 addons/，commands.test 在装好之前跑不通（addons/gdUnit4/bin/GdUnitCmdTool.gd 不存在）。
+commands:
+  build: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --export-debug '[TO BE CONFIGURED]'"
+  test: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode"
+  run: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --path . --windowed --resolution 1280x720"
+  smoke: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --quit-after 5"
+
