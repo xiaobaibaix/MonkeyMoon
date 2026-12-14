@@ -36,7 +36,7 @@ func free_anchors() -> Array:
 
 
 func anchor_world(a: Dictionary) -> Vector2:
-	return position + a["off"]
+	return position + a["off"].rotated(rotation)
 
 
 func _draw() -> void:

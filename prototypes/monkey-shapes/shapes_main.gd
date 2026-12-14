@@ -8,12 +8,12 @@ const TYPE_HAND := 0
 const TYPE_FOOT := 1
 const TYPE_TAIL := 2
 
-const SNAP_RADIUS := 48.0
+const SNAP_RADIUS := 64.0
 const MOON_RADIUS := 96.0
 
 var pieces: Array = []
 var slots: Array = []  # [{pos: Vector2, used: bool}]
-var links: Array = []  # [{a: Node2D, ao: Vector2, b: Vector2}]
+var links: Array = []  # [{a, ao, b, target_piece}]
 var dragging: Node2D = null
 var drag_offset := Vector2.ZERO
 var connections := 0
@@ -175,7 +175,8 @@ func _try_drop(pos: Vector2) -> void:
 	else:
 		best["target"]["used"] = true
 	connections += 1
-	links.append({"a": p, "ao": best["anchor"]["off"], "b": best["target_pos"]})
+	links.append({"a": p, "ao": best["anchor"]["off"], "b": best["target_pos"], "target_piece": best.get("target_piece", null)})
+	_recompute_loads()
 	_check_win()
 	queue_redraw()
 	_update_label()
@@ -186,14 +187,14 @@ func _best_snap(p: Node2D, pos: Vector2) -> Dictionary:
 	var best_d := SNAP_RADIUS
 	var piece_pos := pos + drag_offset
 	for a in p.free_anchors():
-		var anchor_world: Vector2 = piece_pos + a["off"]
+		var anchor_world: Vector2 = piece_pos + a["off"].rotated(p.rotation)
 		for s in slots:
 			if s["used"]:
 				continue
 			if not _slot_accepts(a["type"]):
 				continue
 			var d: float = anchor_world.distance_to(s["pos"])
-			if d < best_d:
+			if d < best_d and not _overlaps(p, s["pos"] - a["off"]):
 				best_d = d
 				best = {"anchor": a, "target": s, "target_kind": "slot", "target_pos": s["pos"], "piece_pos": s["pos"] - a["off"]}
 		for q in pieces:
@@ -202,12 +203,106 @@ func _best_snap(p: Node2D, pos: Vector2) -> Dictionary:
 			for b in q.free_anchors():
 				if not _anchors_match(a["type"], b["type"]):
 					continue
-				var wb: Vector2 = q.position + b["off"]
+				var wb: Vector2 = q.anchor_world(b)
 				var d2: float = anchor_world.distance_to(wb)
-				if d2 < best_d:
+				if d2 < best_d and not _overlaps(p, wb - a["off"], q):
 					best_d = d2
-					best = {"anchor": a, "target": b, "target_kind": "anchor", "target_pos": wb, "piece_pos": wb - a["off"]}
+					best = {"anchor": a, "target": b, "target_kind": "anchor", "target_pos": wb, "piece_pos": wb - a["off"], "target_piece": q}
 	return best
+
+
+func _overlaps(p: Node2D, new_pos: Vector2, ignore: Node2D = null) -> bool:
+	var moved := PackedVector2Array()
+	for v in p.polygon:
+		moved.append(v + new_pos)
+	for q in pieces:
+		if q == p or q == ignore:
+			continue
+		var other := PackedVector2Array()
+		for v in q.polygon:
+			other.append(v + q.position)
+		var inter := Geometry2D.intersect_polygons(moved, other)
+		var area := 0.0
+		for poly in inter:
+			area += _poly_area(poly)
+		if area > 600.0:
+			return true
+	return false
+
+
+func _poly_area(poly: PackedVector2Array) -> float:
+	var a := 0.0
+	for i in range(poly.size()):
+		var j := (i + 1) % poly.size()
+		a += poly[i].x * poly[j].y - poly[j].x * poly[i].y
+	return absf(a) * 0.5
+
+
+func _recompute_loads() -> void:
+	# 简化承重：从挂在枝上的块开始，统计每个连接下方挂了几块；超过 2 块就把承接那块掰弯
+	var adj := {}
+	for l in links:
+		if l["target_piece"] == null:
+			continue
+		var a: Node2D = l["a"]
+		var b: Node2D = l["target_piece"]
+		adj.get_or_add(a, []).append(b)
+		adj.get_or_add(b, []).append(a)
+	for p in pieces:
+		p.rotation = 0.0
+	var seen := {}
+	var queue: Array = []
+	for l in links:
+		if l["target_piece"] != null and l["a"] not in seen:
+			# 与枝相连的块作为支撑方
+			var vs = l["a"]
+			var has_slot := false
+			for l2 in links:
+				if l2["a"] == vs and l2["target_piece"] == null:
+					has_slot = true
+			if has_slot:
+				seen[vs] = true
+				queue.append(vs)
+	while not queue.is_empty():
+		var v = queue.pop_front()
+		for w in adj.get(v, []):
+			if seen.has(w):
+				continue
+			seen[w] = v
+			queue.append(w)
+	# 子树大小
+	var size := {}
+	for v in seen:
+		size[v] = 1
+	var order: Array = []
+	for v in seen:
+		order.append(v)
+	order.sort_custom(func(a, b): return _depth(a, seen) > _depth(b, seen))
+	for v in order:
+		var par = seen[v]
+		if par is Node2D and size.has(par):
+			size[par] += size[v]
+	for l in links:
+		if l["target_piece"] == null:
+			continue
+		var hanging: Node2D = l["target_piece"]
+		var support: Node2D = l["a"]
+		var load: int = size.get(hanging, 1)
+		if load > 2 and is_instance_valid(support):
+			var tp: Vector2 = l.get("target_pos", l["b"])
+			var dir := signf(tp.x - support.anchor_world({"off": l["ao"]}).x)
+			support.rotation += dir * minf(0.35, 0.12 * float(load - 2))
+
+
+func _depth(v, parents: Dictionary) -> int:
+	var d := 0
+	var cur = v
+	while parents.get(cur) is Node2D:
+		cur = parents[cur]
+		d += 1
+		if d > 50:
+			break
+	return d
 
 
 func _slot_accepts(t: int) -> bool:
@@ -258,3 +353,11 @@ func _draw() -> void:
 	if dragging != null:
 		for a in dragging.free_anchors():
 			draw_arc(dragging.anchor_world(a), SNAP_RADIUS, 0.0, TAU, 24, Color(1, 1, 1, 0.35), 2.0)
+		for s in slots:
+			if not s["used"]:
+				draw_arc(s["pos"], 30.0, 0.0, TAU, 18, Color(0.9, 0.8, 0.5, 0.5), 2.0)
+		for q in pieces:
+			if q == dragging:
+				continue
+			for b in q.free_anchors():
+				draw_arc(q.anchor_world(b), 26.0, 0.0, TAU, 16, Color(0.92, 0.7, 0.85, 0.45), 2.0)
