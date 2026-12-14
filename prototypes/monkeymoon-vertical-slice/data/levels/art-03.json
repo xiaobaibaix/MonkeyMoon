@@ -24,7 +24,7 @@
   "water_y": 1420,
   "moon": {
     "x": 620,
-    "y": 1050,
+    "y": 1060,
     "radius": 0.78
   },
   "target_length": 99,

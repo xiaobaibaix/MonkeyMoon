@@ -389,21 +389,32 @@ func _return_to_tray(m: Node2D) -> void:
 
 var _next_button: Button = null
 
-func _chain_tip() -> Vector2:
+const PX_PER_CELL := 124.0
+const REACH_EPS_CELLS := 0.02
+const REACH_HALF_BODY := 0.5
+
+
+func _chain_tip_node() -> Node2D:
 	var last: Node2D = null
 	for c in get_node("Chain").get_children():
 		if c is Node2D:
 			last = c
-	return last.global_position + Vector2(0, 40) if last else Vector2.ZERO
+	return last
 
 
 func _check_reach() -> bool:
+	# 够月判胜（GDD #moon-reach F1/F2 的像素近似）：
+	# 判定点 = 末端锚点(尾巴) + 0.5 格 × 外法线；再与月亮圆比较
 	var moon: Sprite2D = get_node_or_null("Moon") as Sprite2D
-	if moon == null:
+	var tip := _chain_tip_node()
+	if moon == null or tip == null:
 		return false
-	var tip := _chain_tip()
-	var r: float = 80.0 * moon.scale.x
-	if tip.distance_to(moon.global_position) <= r:
+	var tail_anchor := tip.global_position + Vector2(0, 30)
+	var normal := (tail_anchor - tip.global_position).normalized()
+	var reach_point := tail_anchor + normal * REACH_HALF_BODY * PX_PER_CELL
+	var moon_r: float = float(level.get("moon", {}).get("radius", 0.6)) * PX_PER_CELL
+	var dist := reach_point.distance_to(moon.global_position)
+	if dist <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
 		_on_won()
 		return true
 	return false
@@ -425,9 +436,12 @@ func _on_won() -> void:
 		_next_button.add_theme_font_size_override("font_size", 40)
 		_next_button.pressed.connect(_go_next)
 		$HUD/Overlay/Center.add_child(_next_button)
-		_next_button.position = Vector2(360, 1092)
+		_next_button.position = Vector2(360, 1270)
 		_next_button.size = Vector2(360, 84)
 	_next_button.visible = next_path != ""
+	restart_button.position = Vector2(360, 1176)
+	restart_button.size = Vector2(360, 84)
+	restart_button.add_theme_font_size_override("font_size", 40)
 	var dim: ColorRect = overlay.get_node("Dim")
 	dim.position = Vector2.ZERO
 	dim.size = Vector2(1080, 1920)
