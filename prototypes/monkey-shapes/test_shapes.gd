@@ -32,6 +32,14 @@ func _run() -> void:
 	_check("手抓手", t_piece.anchors[0]["used"])
 	_check("连接数 2", scene.connections == 2)
 	_check("未判胜", not scene.won)
+	# 重力：未挂上的块会往下掉
+	var w_piece = scene.pieces[4]
+	var y0: float = w_piece.position.y
+	scene._process(0.5)
+	_check("未挂上会掉落", w_piece.position.y > y0)
+	# 悬挂：单锚点连接后像钟摆转到朝下
+	scene._process(1.0)
+	_check("悬挂会摆动", absf(scene.pieces[2].rotation) > 0.5)
 	# 重叠判定：把 L 块直接叠到 I 上应判定重叠
 	var l_piece = scene.pieces[1]
 	_check("重叠判定", scene._overlaps(l_piece, i_piece.position))
@@ -48,6 +56,7 @@ func _run() -> void:
 	]
 	scene._recompute_loads()
 	_check("过载被掰弯", absf(i_piece.rotation) > 0.0)
+
 
 	if failures.is_empty():
 		print("SHAPES TEST: PASS")

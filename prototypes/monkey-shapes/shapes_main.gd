@@ -9,6 +9,7 @@ const TYPE_FOOT := 1
 const TYPE_TAIL := 2
 
 const SNAP_RADIUS := 64.0
+const FLOOR_Y := 1700.0
 const MOON_RADIUS := 96.0
 
 var pieces: Array = []
@@ -137,6 +138,42 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and dragging != null:
 		dragging.position = event.position + drag_offset
 		queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if won:
+		return
+	for p in pieces:
+		if p == dragging:
+			continue
+		var conns := []
+		for l in links:
+			if l["a"] == p or l["target_piece"] == p:
+				conns.append(l)
+		if conns.is_empty():
+			# 未挂上的块受重力落到地面
+			if p.position.y < FLOOR_Y:
+				p.position.y = minf(p.position.y + 1400.0 * delta, FLOOR_Y)
+				p.rotation = lerp_angle(p.rotation, 0.0, 6.0 * delta)
+		elif conns.size() == 1:
+			var l: Dictionary = conns[0]
+			var pivot: Vector2
+			var hanging := false
+			if l["a"] == p:
+				pivot = p.anchor_world({"off": l["ao"]})
+				hanging = l["target_piece"] != null
+			else:
+				pivot = l["b"]
+				hanging = true
+			if hanging:
+				# 单锚点悬挂：绕锚点像钟摆一样转到“朝下”
+				var r: Vector2 = p.position - pivot
+				if r.length() > 2.0:
+					var cur: float = r.angle()
+					var d := wrapf(PI * 0.5 - cur, -PI, PI)
+					var step := clampf(d, -6.0 * delta, 6.0 * delta)
+					p.position = pivot + r.rotated(step)
+					p.rotation += step
 
 
 func piece_at(pos: Vector2) -> Node2D:
@@ -346,6 +383,8 @@ func _draw() -> void:
 		var c := Color("#e9c27a") if not s["used"] else Color("#6b7280")
 		draw_circle(s["pos"], 14.0, c)
 		draw_arc(s["pos"], 14.0, 0.0, TAU, 22, Color(0, 0, 0, 0.5), 2.0)
+	# 地面
+	draw_rect(Rect2(0, FLOOR_Y + 20, 1080, 220), Color(0, 0, 0, 0.22))
 	# 托盘
 	draw_rect(Rect2(60, 1500, 960, 200), Color(0, 0, 0, 0.18))
 	for l in links:
