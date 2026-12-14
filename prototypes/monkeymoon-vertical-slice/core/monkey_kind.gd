@@ -42,6 +42,16 @@ const TAIL_ANCHORS := {
 	"spring": [Vector2(0, 30)],
 }
 
+# 手锚点（握枝点，相对身体中心）；双尾猴只有一只手
+const HAND_ANCHORS := {
+	"normal": Vector2(0, -30),
+	"longtail": Vector2(0, -30),
+	"fat": Vector2(0, -34),
+	"baby": Vector2(0, -22),
+	"twintail": Vector2(0, -30),
+	"spring": Vector2(0, -30),
+}
+
 const SICK_CAPACITY_MULT := 0.67
 const SICK_WEIGHT_MULT := 0.60
 
@@ -60,6 +70,10 @@ static func capacity_of(kind_id: String, sick: bool = false) -> float:
 	var k: Dictionary = KINDS.get(kind_id, KINDS["normal"])
 	var c: float = k["capacity"]
 	return c * SICK_CAPACITY_MULT if sick else c
+
+
+static func hand_anchor(kind_id: String) -> Vector2:
+	return HAND_ANCHORS.get(kind_id, Vector2(0, -30))
 
 
 static func tail_anchors(kind_id: String) -> Array:

@@ -394,28 +394,51 @@ const REACH_EPS_CELLS := 0.02
 const REACH_HALF_BODY := 0.5
 
 
-func _chain_tip_node() -> Node2D:
-	var last: Node2D = null
+func _is_leaf(c: Node2D, all_kids: Array) -> bool:
+	for o in all_kids:
+		if o == c:
+			continue
+		if o.position.y > c.position.y + 20.0 and absf(o.position.x - c.position.x) < 80.0:
+			return false
+	return true
+
+
+func _terminal_anchor_points() -> Array:
+	var kids: Array = []
 	for c in get_node("Chain").get_children():
 		if c is Node2D:
-			last = c
-	return last
+			kids.append(c)
+	var out: Array = []
+	for c in kids:
+		if not _is_leaf(c, kids):
+			continue
+		for raw in MonkeyKindData.tail_anchors(str(c.get("kind_id"))):
+			var off: Vector2 = raw
+			var anchor: Vector2 = c.global_position + off
+			var point: Vector2 = anchor + off.normalized() * REACH_HALF_BODY * PX_PER_CELL
+			out.append({"point": point, "node": c})
+	# GDD F3 的确定性顺序：先按 -y（越高越先），再按 x，再按名字
+	out.sort_custom(func(a, b):
+		var ca: Node2D = a["node"]
+		var cb: Node2D = b["node"]
+		if absf(ca.position.y - cb.position.y) > 0.01:
+			return ca.position.y < cb.position.y
+		if absf(ca.position.x - cb.position.x) > 0.01:
+			return ca.position.x < cb.position.x
+		return str(ca.name) < str(cb.name)
+	)
+	return out
 
 
 func _check_reach() -> bool:
-	# 够月判胜（GDD #moon-reach F1/F2）：
-	# 对链尾的每个末端锚点，p = anchor + 半身长 × 外法线，与月亮圆比较。
+	# 够月判胜（GDD #moon-reach F1/F2）：遍历所有叶子节点的尾巴锚点
 	var moon: Sprite2D = get_node_or_null("Moon") as Sprite2D
-	var tip := _chain_tip_node()
-	if moon == null or tip == null:
+	if moon == null:
 		return false
-	var kind := str(tip.get("kind_id"))
 	var moon_r: float = float(level.get("moon", {}).get("radius", 0.6)) * PX_PER_CELL
-	for raw_offset in MonkeyKindData.tail_anchors(kind):
-		var offset: Vector2 = raw_offset
-		var anchor: Vector2 = tip.global_position + offset
-		var reach_point: Vector2 = anchor + offset.normalized() * REACH_HALF_BODY * PX_PER_CELL
-		if reach_point.distance_to(moon.global_position) <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
+	for item in _terminal_anchor_points():
+		var point: Vector2 = item["point"]
+		if point.distance_to(moon.global_position) <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
 			_on_won()
 			return true
 	return false
