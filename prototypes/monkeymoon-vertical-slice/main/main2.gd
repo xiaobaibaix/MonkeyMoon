@@ -180,6 +180,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _try_pick(pos: Vector2) -> void:
+	if _frozen:
+		return
 	if not state.can_place():
 		return
 	for p in pool:
@@ -202,6 +204,8 @@ func _try_pick(pos: Vector2) -> void:
 
 
 func _try_drop(pos: Vector2) -> void:
+	if _frozen:
+		return
 	if dragging_node == null:
 		return
 	var n := dragging_node
@@ -388,6 +392,9 @@ func _return_to_tray(m: Node2D) -> void:
 
 
 var _next_button: Button = null
+var _frozen := false
+var last_win_tip_id := ""
+var last_win_point := Vector2.ZERO
 
 const PX_PER_CELL := 124.0
 const REACH_EPS_CELLS := 0.02
@@ -432,6 +439,8 @@ func _terminal_anchor_points() -> Array:
 
 func _check_reach() -> bool:
 	# 够月判胜（GDD #moon-reach F1/F2）：遍历所有叶子节点的尾巴锚点
+	if _frozen:
+		return false
 	var moon: Sprite2D = get_node_or_null("Moon") as Sprite2D
 	if moon == null:
 		return false
@@ -439,12 +448,21 @@ func _check_reach() -> bool:
 	for item in _terminal_anchor_points():
 		var point: Vector2 = item["point"]
 		if point.distance_to(moon.global_position) <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
+			last_win_tip_id = str(item["node"].name)
+			last_win_point = point
 			_on_won()
 			return true
 	return false
 
 
 func _on_won() -> void:
+	if _frozen:
+		return
+	_frozen = true
+	state.finished = true
+	if dragging_node != null:
+		_return_to_tray(dragging_node)
+		dragging_node = null
 	var used := state.count_placed()
 	var star := state.stars()
 	if str(level.get("win_by", "count")) == "reach":

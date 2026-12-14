@@ -111,3 +111,11 @@
 - 验证：双尾猴挂 2 只普通猴后，`_terminal_anchor_points().size()==2`（分叉两支各一个判定点），线性三星链仍为 1。
 - 已知：`tests/test_fork_flow.gd` 自 2026-12-11 起就 FAIL（它针对旧 `main2.tscn` 的 (250,660) 坐标与旧槽位逻辑），与本次改动无关，已在 worktree 复核。
 
+## 判胜冻结与命中记录（2026-12-14）
+
+- `_frozen`：判胜即置位，`state.finished=true`，取消进行中的拖拽并归位；`_try_pick`/`_try_drop`/`_check_reach` 全部短路，窗口计时随 `tick` 的 `finished` 分支停住（GDD #9 R4）。
+- `last_win_tip_id` / `last_win_point`：记录命中的叶子猴与锚点坐标，作为 `WinEvent.path_tip_id` 的原型落点。
+- `tests/test_win_freeze.gd`：4 只判胜后 `_frozen==true`、`state.finished==true`、拒绝继续拾取/放下，PASS。
+- `tests/test_fork_flow.gd` 已重写到 `main_world`（ART-02）：分叉后末端判定点 2、线性链 1，PASS。
+- 测试现状：`test_solver` / `test_tree` / `test_flow` / `test_break` / `test_cascade` / `test_win_freeze` / `test_fork_flow` 全 PASS。
+
