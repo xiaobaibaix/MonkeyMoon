@@ -32,6 +32,16 @@ const KINDS := {
 	},
 }
 
+# 锚点偏移（相对身体中心，像素；+y 向下）。双尾猴有两根尾巴。
+const TAIL_ANCHORS := {
+	"normal": [Vector2(0, 30)],
+	"longtail": [Vector2(0, 46)],
+	"fat": [Vector2(0, 36)],
+	"baby": [Vector2(0, 22)],
+	"twintail": [Vector2(-18, 40), Vector2(18, 40)],
+	"spring": [Vector2(0, 30)],
+}
+
 const SICK_CAPACITY_MULT := 0.67
 const SICK_WEIGHT_MULT := 0.60
 
@@ -50,6 +60,10 @@ static func capacity_of(kind_id: String, sick: bool = false) -> float:
 	var k: Dictionary = KINDS.get(kind_id, KINDS["normal"])
 	var c: float = k["capacity"]
 	return c * SICK_CAPACITY_MULT if sick else c
+
+
+static func tail_anchors(kind_id: String) -> Array:
+	return TAIL_ANCHORS.get(kind_id, TAIL_ANCHORS["normal"])
 
 
 static func reach_of(kind_id: String) -> float:

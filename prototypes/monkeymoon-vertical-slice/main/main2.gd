@@ -403,20 +403,21 @@ func _chain_tip_node() -> Node2D:
 
 
 func _check_reach() -> bool:
-	# 够月判胜（GDD #moon-reach F1/F2 的像素近似）：
-	# 判定点 = 末端锚点(尾巴) + 0.5 格 × 外法线；再与月亮圆比较
+	# 够月判胜（GDD #moon-reach F1/F2）：
+	# 对链尾的每个末端锚点，p = anchor + 半身长 × 外法线，与月亮圆比较。
 	var moon: Sprite2D = get_node_or_null("Moon") as Sprite2D
 	var tip := _chain_tip_node()
 	if moon == null or tip == null:
 		return false
-	var tail_anchor := tip.global_position + Vector2(0, 30)
-	var normal := (tail_anchor - tip.global_position).normalized()
-	var reach_point := tail_anchor + normal * REACH_HALF_BODY * PX_PER_CELL
+	var kind := str(tip.get("kind_id"))
 	var moon_r: float = float(level.get("moon", {}).get("radius", 0.6)) * PX_PER_CELL
-	var dist := reach_point.distance_to(moon.global_position)
-	if dist <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
-		_on_won()
-		return true
+	for raw_offset in MonkeyKindData.tail_anchors(kind):
+		var offset: Vector2 = raw_offset
+		var anchor: Vector2 = tip.global_position + offset
+		var reach_point: Vector2 = anchor + offset.normalized() * REACH_HALF_BODY * PX_PER_CELL
+		if reach_point.distance_to(moon.global_position) <= moon_r + REACH_EPS_CELLS * PX_PER_CELL:
+			_on_won()
+			return true
 	return false
 
 
