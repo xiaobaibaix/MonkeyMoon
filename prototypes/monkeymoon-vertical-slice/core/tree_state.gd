@@ -23,6 +23,7 @@ const RATIO_WARN := 1.2
 const RATIO_COMMIT_MAX := 1.5
 
 var target_length := 5
+var optimal := 5
 var nodes: Array = []     # {kind, sick, parent:-1, x, y, side}
 var roots: Array = []     # 枝的初始两口机位 [{x, y}]
 var water_y := 1300.0
@@ -38,6 +39,7 @@ var pending_cascade := false
 
 func setup(level: Dictionary) -> void:
 	target_length = int(level.get("target_length", 5))
+	optimal = int(level.get("expected", {}).get("used", target_length))
 	water_y = float(level.get("water_y", 1300.0))
 	roots = []
 	for r in level.get("roots", []):
@@ -135,7 +137,7 @@ func can_place() -> bool:
 	return window_state != "counting"
 
 
-func try_place(kind_id: String, sick: bool, slot_index: int) -> String:
+func try_place(kind_id: String, sick: bool, slot_index: int, decoy := false) -> String:
 	if not can_place():
 		return "busy"
 	var slots := free_slots()
@@ -143,7 +145,7 @@ func try_place(kind_id: String, sick: bool, slot_index: int) -> String:
 		return "rejected"
 	var s: Dictionary = slots[slot_index]
 	var node := {
-		"kind": kind_id, "sick": sick,
+		"kind": kind_id, "sick": sick, "decoy": decoy,
 		"parent": int(s["parent"]),
 		"x": float(s["x"]), "y": float(s["y"]),
 		"side": int(s["side"]), "dead": false,
@@ -159,13 +161,13 @@ func try_place(kind_id: String, sick: bool, slot_index: int) -> String:
 
 
 ## 拖动悬停预览：临时挂上再求值，返回 [{index, ratio}]
-func preview_ratios(kind_id: String, sick: bool, slot_index: int) -> Array:
+func preview_ratios(kind_id: String, sick: bool, slot_index: int, decoy := false) -> Array:
 	var slots := free_slots()
 	if slot_index < 0 or slot_index >= slots.size():
 		return []
 	var slot: Dictionary = slots[slot_index]
 	nodes.append({
-		"kind": kind_id, "sick": sick,
+		"kind": kind_id, "sick": sick, "decoy": decoy,
 		"parent": int(slot["parent"]), "x": float(slot["x"]),
 		"y": float(slot["y"]), "side": int(slot["side"]), "dead": false,
 	})
@@ -173,6 +175,25 @@ func preview_ratios(kind_id: String, sick: bool, slot_index: int) -> Array:
 	nodes.pop_back()
 	return out
 
+
+func _node_capacity(n: Dictionary) -> float:
+	if bool(n.get("decoy", false)):
+		# 诱饵是假猴：给一个极小承重，保证“放上去必断”，而不是被 0 承重跳过判定
+		return 0.01
+	return MonkeyKindData.capacity_of(n["kind"], bool(n.get("sick", false)))
+
+func _node_weight(n: Dictionary) -> float:
+	if bool(n.get("decoy", false)):
+		return MonkeyKindData.weight_of("fat", bool(n.get("sick", false)))
+	return MonkeyKindData.weight_of(n["kind"], bool(n.get("sick", false)))
+
+func stars() -> int:
+	var used := count_placed()
+	if used <= optimal:
+		return 3
+	if used <= optimal + 1:
+		return 2
+	return 1
 
 func _subtree_has_break() -> bool:
 	for r in ratios():
@@ -189,7 +210,7 @@ func load_of(idx: int) -> float:
 	var total := 0.0
 	for c in children_of(idx):
 		var cn: Dictionary = nodes[c]
-		var w := MonkeyKindData.weight_of(cn["kind"], cn.get("sick", false))
+		var w := _node_weight(cn)
 		var dx := absf(float(cn["x"]) - float(nodes[idx]["x"]))
 		total += w + BETA * (dx / PIXELS_PER_CELL) + load_of(c)
 	return total
@@ -210,7 +231,7 @@ func ratios() -> Array:
 		if not alive(i):
 			continue
 		var n: Dictionary = nodes[i]
-		var c := MonkeyKindData.capacity_of(n["kind"], n.get("sick", false))
+		var c := _node_capacity(n)
 		var r: float = float(loads.get(i, 0.0)) / c if c > 0.0 else 999.0
 		out.append({"index": i, "ratio": r})
 	return out
@@ -238,7 +259,7 @@ func first_break_index() -> int:
 	for i in range(nodes.size()):
 		if not alive(i):
 			continue
-		var c := MonkeyKindData.capacity_of(nodes[i]["kind"], nodes[i].get("sick", false))
+		var c := _node_capacity(nodes[i])
 		if c <= 0.0:
 			continue
 		var l := load_of(i)
@@ -266,6 +287,11 @@ func tick(delta: float) -> void:
 			_resolve_window()
 
 
+func force_break(node_index: int) -> void:
+	# 诱饵专用：放上去立即断，不等窗口
+	if node_index >= 0 and node_index < nodes.size() and alive(node_index):
+		_break_at(node_index)
+
 func _resolve_window() -> void:
 	var idx := first_break_index()
 	if idx >= 0:
@@ -274,7 +300,7 @@ func _resolve_window() -> void:
 	window_state = "locked"
 	if _last_placed >= 0 and alive(_last_placed):
 		var n: Dictionary = nodes[_last_placed]
-		var w := MonkeyKindData.weight_of(n["kind"], n.get("sick", false))
+		var w := _node_weight(n)
 		var l := load_of(_last_placed)
 		if l < LIGHT_LOAD * w and count_placed() > 1:
 			window_state = "idle"

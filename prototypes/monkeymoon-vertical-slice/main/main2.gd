@@ -87,6 +87,7 @@ func _restart() -> void:
 	_sag_cur.clear()
 	state.setup(level)
 	overlay.visible = false
+	result_label.text = ""
 	lost_delay = -1.0
 	message_timer = 0.0
 	message_label.text = ""
@@ -107,6 +108,7 @@ func _rebuild_slots() -> void:
 
 func _process(delta: float) -> void:
 	state.tick(delta)
+	queue_redraw()
 	_tick_falling(delta)
 	if message_timer > 0.0:
 		message_timer -= delta
@@ -146,6 +148,16 @@ func _try_pick(pos: Vector2) -> void:
 		var n: Area2D = p["node"]
 		if pos.distance_to(n.global_position) <= 56.0:
 			dragging_node = n
+			var decoy_name: String = str(level.get("decoy_name", ""))
+			if decoy_name != "" and str(n.name) == decoy_name:
+				n.set_meta("decoy", true)
+				_flash("诱饵！它扛不住任何猴")
+				var tw := create_tween()
+				tw.tween_property(n, "rotation", 0.12, 0.05)
+				tw.tween_property(n, "rotation", -0.12, 0.05)
+				tw.tween_property(n, "rotation", 0.0, 0.05)
+			elif bool(n.get("sick")):
+				_flash("病猴：承重只有 2/3")
 			return
 
 
@@ -163,12 +175,17 @@ func _try_drop(pos: Vector2) -> void:
 	var slot: Dictionary = slots[idx]
 	_pending_node = n
 	_last_slot = slot
-	var res: String = state.try_place(n.get("kind_id"), n.get("sick"), idx)
+	var res: String = state.try_place(n.get("kind_id"), n.get("sick"), idx, bool(n.get_meta("decoy", false)))
 	if res != "ok":
 		_pending_node = null
 		n.global_position = _home_of(n)
 		_flash("超重，这只猴扛不住" if res == "rejected" else "窗口还没结算完")
 		return
+	if bool(n.get_meta("decoy", false)):
+		# 诱饵：挂上即断，整条链跟着掉
+		var idx_placed: int = state.nodes.size() - 1
+		_flash("诱饵露馅！整条链断了")
+		state.force_break(idx_placed)
 
 
 var _last_slot: Dictionary = {}
@@ -251,6 +268,19 @@ func _tick_falling(delta: float) -> void:
 		i -= 1
 
 
+func _draw() -> void:
+	# 分叉/链条关系可视化：从父猴到子猴画一根细尾巴线，双尾自然呈 Y 形
+	for idx in node_monkeys.keys():
+		var i := int(idx)
+		if i < 0 or i >= state.nodes.size():
+			continue
+		var pi := int(state.nodes[i]["parent"])
+		if pi < 0 or not node_monkeys.has(pi):
+			continue
+		var a: Node2D = node_monkeys[pi]
+		var b: Node2D = node_monkeys[i]
+		draw_line(a.position + Vector2(0, 18), b.position + Vector2(0, -18), Color(0.85, 0.68, 0.40, 0.55), 3.0)
+
 func _water_surface_y() -> float:
 	return float(level.get("water_y", 1300.0))
 
@@ -316,7 +346,9 @@ func _return_to_tray(m: Node2D) -> void:
 
 
 func _on_won() -> void:
-	result_label.text = "通关！"
+	var used := state.count_placed()
+	var star := state.stars()
+	result_label.text = "通关！  %s\n用猴 %d / 目标 %d" % ["★".repeat(star), used, state.target_length]
 	overlay.visible = true
 
 
@@ -337,7 +369,7 @@ func _drag_preview() -> Dictionary:
 	var idx := state.nearest_slot(get_global_mouse_position())
 	if idx < 0:
 		return out
-	var rs: Array = state.preview_ratios(dragging_node.get("kind_id"), dragging_node.get("sick"), idx)
+	var rs: Array = state.preview_ratios(dragging_node.get("kind_id"), dragging_node.get("sick"), idx, bool(dragging_node.get_meta("decoy", false)))
 	for r in rs:
 		var i := int(r["index"])
 		if i < state.nodes.size():

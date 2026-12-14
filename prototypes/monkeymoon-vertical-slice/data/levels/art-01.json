@@ -34,7 +34,7 @@
     "x": 700,
     "y": 1000
   },
-  "target_length": 6,
+  "target_length": 4,
   "pool": [
     {
       "kind": "normal",
@@ -45,20 +45,20 @@
       "sick": false
     },
     {
-      "kind": "normal",
+      "kind": "twintail",
       "sick": false
     },
     {
       "kind": "fat",
-      "sick": false
+      "sick": true
     },
     {
-      "kind": "twintail",
+      "kind": "normal",
       "sick": false
     }
   ],
   "expected": {
-    "used": 5,
+    "used": 4,
     "conflict_commit": false,
     "stars": 3
   },
@@ -152,5 +152,6 @@
       "x": 700,
       "y": 1010
     }
-  }
+  },
+  "decoy_name": "Monkey5"
 }

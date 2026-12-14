@@ -28,12 +28,23 @@ func _run() -> void:
 	_check("开局两个机位", st.free_slots().size() == 2)
 	_check("根上直接挂双尾", st.try_place("twintail", false, 0) == "ok")
 	st.tick(0.5)
-	_check("双尾分出左右两个槽", st.free_slots().size() == 2)
+	var fork: Array = []
 	for s in st.free_slots():
+		if int(s["parent"]) == 0:
+			fork.append(s)
+	_check("双尾分出左右两个槽", fork.size() == 2)
+	for s in fork:
 		_check("两根尾巴各偏 56px", absf(absf(float(s["x"]) - 250.0) - 56.0) < 0.5)
 	_check("左尾放胖猴", st.try_place("fat", false, 0) == "ok")
 	st.tick(0.5)
-	_check("左尾长出子槽、右尾仍开放", st.free_slots().size() == 2)
+	var fork2: Array = []
+	var kid2: Array = []
+	for s in st.free_slots():
+		if int(s["parent"]) == 0:
+			fork2.append(s)
+		elif int(s["parent"]) == 1:
+			kid2.append(s)
+	_check("左尾长出子槽、右尾仍开放", fork2.size() == 1 and kid2.size() == 1)
 	_check("右尾放胖猴", st.try_place("fat", false, 0) == "ok")
 	st.tick(0.5)
 	_check("双尾被两只胖猴压断", st.count_placed() == 0)
