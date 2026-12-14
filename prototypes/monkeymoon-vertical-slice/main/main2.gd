@@ -89,6 +89,25 @@ func _apply_level_traits() -> void:
 			n.remove_meta("decoy")
 		n.call("refresh")
 
+func _stars_pop(count: int) -> void:
+	# 三星逐个弹出：先 0.2 倍缩放再回弹
+	for i in range(3):
+		var lab := Label.new()
+		lab.text = "★"
+		lab.add_theme_font_size_override("font_size", 96)
+		lab.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3) if i < count else Color(0.35, 0.4, 0.46))
+		lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lab.size = Vector2(160, 110)
+		lab.position = Vector2(300 + i * 180, 540)
+		lab.pivot_offset = Vector2(80, 55)
+		lab.scale = Vector2(0.2, 0.2)
+		overlay.get_node("Center").add_child(lab)
+		var tw := create_tween()
+		tw.tween_interval(0.12 * i + 0.05)
+		tw.tween_property(lab, "scale", Vector2(1.15, 1.15), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(lab, "scale", Vector2(1.0, 1.0), 0.08)
+
+
 func _restart() -> void:
 	_apply_level_traits()
 	for p in pool:
@@ -368,16 +387,22 @@ var _next_button: Button = null
 func _on_won() -> void:
 	var used := state.count_placed()
 	var star := state.stars()
-	result_label.text = "通关！  %s\n用猴 %d / 目标 %d" % ["★".repeat(star), used, state.target_length]
+	result_label.text = "用猴 %d / 目标 %d" % [used, state.target_length]
+	_stars_pop(star)
 	var next_path := str(level.get("next", ""))
 	if _next_button == null:
 		_next_button = Button.new()
 		_next_button.text = "下一关"
-		_next_button.custom_minimum_size = Vector2(220, 64)
+		_next_button.custom_minimum_size = Vector2(360, 84)
+		_next_button.add_theme_font_size_override("font_size", 40)
 		_next_button.pressed.connect(_go_next)
 		$HUD/Overlay/Center.add_child(_next_button)
-		_next_button.position = Vector2(70, 120)
+		_next_button.position = Vector2(360, 1092)
+		_next_button.size = Vector2(360, 84)
 	_next_button.visible = next_path != ""
+	var dim: ColorRect = overlay.get_node("Dim")
+	dim.position = Vector2.ZERO
+	dim.size = Vector2(1080, 1920)
 	overlay.visible = true
 
 func _go_next() -> void:

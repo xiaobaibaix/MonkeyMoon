@@ -1,0 +1,70 @@
+{
+  "id": "ART-03",
+  "title": "场景模板：分叉枝",
+  "act": 1,
+  "roots": [
+    [
+      620,
+      760
+    ],
+    [
+      700,
+      700
+    ],
+    [
+      780,
+      880
+    ],
+    [
+      860,
+      920
+    ]
+  ],
+  "branch_y": 680,
+  "water_y": 1420,
+  "moon": {
+    "x": 760,
+    "y": 980
+  },
+  "target_length": 4,
+  "pool": [
+    {
+      "kind": "normal",
+      "sick": false
+    },
+    {
+      "kind": "longtail",
+      "sick": false
+    },
+    {
+      "kind": "twintail",
+      "sick": false
+    },
+    {
+      "kind": "fat",
+      "sick": false
+    },
+    {
+      "kind": "normal",
+      "sick": true
+    }
+  ],
+  "expected": {
+    "used": 4,
+    "conflict_commit": false,
+    "stars": 3
+  },
+  "art": {
+    "bark": "res://prototypes/monkeymoon-vertical-slice/assets/scene_night_cart1.jpg",
+    "tree_x": 48,
+    "branch_y": 300,
+    "branch_right": 900,
+    "grip": 124,
+    "trunk_width": 124
+  },
+  "next": "res://prototypes/monkeymoon-vertical-slice/data/levels/art-01.json",
+  "sick_names": [],
+  "decoy_name": "Monkey5",
+  "display_name": "第三关 · 满枝",
+  "level_title": "第三关 · 满枝"
+}
