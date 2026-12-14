@@ -2561,3 +2561,19 @@ a753849 feat(prototype): 分叉连线、病猴/诱饵提示、星级结算
 2494f37 feat(prototype): 代码场景跑通全流程（拖拽→悬挂→超载断链→归位→重开）
 ---
 
+## Session End: 20261214_131411
+### Commits
+c4b401e prototype(monkey-shapes): 加受重力
+1ce5ba9 prototype(monkey-shapes): 吸附高亮 + 重叠拒绝 + 过载掰弯
+8322451 prototype(monkey-shapes): 多锚点拼块猴玩具原型
+8c26a6d feat(prototype): 判胜冻结 + 命中锚点记录 + 分叉测试重写
+abf6a1d feat(prototype): 手锚点 + 叶子末端锚点集合 + F3 排序
+c7bf98c feat(prototype): 尾巴锚点表 + 双尾判定点
+b098de5 feat(prototype): 够月判定按 F1/F2 锚点公式实现
+29354f1 feat(prototype): 够月判胜最小验证
+717843f feat(prototype): 第三关 + 结算三星弹出 + 下一关按钮样式
+26b6e92 feat(prototype): 第二关分叉枝 + 关卡切换 + 病猴/诱饵按关配置
+a753849 feat(prototype): 分叉连线、病猴/诱饵提示、星级结算
+2494f37 feat(prototype): 代码场景跑通全流程（拖拽→悬挂→超载断链→归位→重开）
+---
+

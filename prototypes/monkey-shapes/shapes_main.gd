@@ -10,6 +10,8 @@ const TYPE_TAIL := 2
 
 const SNAP_RADIUS := 64.0
 const FLOOR_Y := 1700.0
+const GRAV := 1400.0
+const INERTIA := 12000.0
 const MOON_RADIUS := 96.0
 
 var pieces: Array = []
@@ -167,13 +169,17 @@ func _process(delta: float) -> void:
 				hanging = true
 			if hanging:
 				# 单锚点悬挂：绕锚点像钟摆一样转到“朝下”
-				var r: Vector2 = p.position - pivot
+				var c: Vector2 = _centroid(p.polygon)
+				var r: Vector2 = p.position + c.rotated(p.rotation) - pivot
 				if r.length() > 2.0:
-					var cur: float = r.angle()
-					var d := wrapf(PI * 0.5 - cur, -PI, PI)
-					var step := clampf(d, -6.0 * delta, 6.0 * delta)
-					p.position = pivot + r.rotated(step)
-					p.rotation += step
+					# 绕锚点的角加速度由质心位置决定：质量偏向哪边就朝哪边垂
+					var w: float = p.get_meta("ang_vel", 0.0)
+					w += (r.x * GRAV) / INERTIA * delta
+					w *= exp(-1.4 * delta)
+					p.set_meta("ang_vel", w)
+					var d := w * delta
+					p.position = pivot + (p.position - pivot).rotated(d)
+					p.rotation += d
 
 
 func piece_at(pos: Vector2) -> Node2D:
@@ -265,6 +271,19 @@ func _overlaps(p: Node2D, new_pos: Vector2, ignore: Node2D = null) -> bool:
 		if area > 600.0:
 			return true
 	return false
+
+
+func _centroid(poly: PackedVector2Array) -> Vector2:
+	var area := 0.0
+	var c := Vector2.ZERO
+	for i in range(poly.size()):
+		var j := (i + 1) % poly.size()
+		var cross := poly[i].x * poly[j].y - poly[j].x * poly[i].y
+		area += cross
+		c += (poly[i] + poly[j]) * cross
+	if absf(area) < 1e-6:
+		return Vector2.ZERO
+	return c / (3.0 * area)
 
 
 func _poly_area(poly: PackedVector2Array) -> float:
