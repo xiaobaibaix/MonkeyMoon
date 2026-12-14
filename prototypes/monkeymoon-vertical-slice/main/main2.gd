@@ -53,6 +53,9 @@ func _ready() -> void:
 	restart_button.pressed.connect(_restart)
 	if has_node("WorldArt"):
 		$WorldArt.setup(level)
+	if has_node("Moon") and level.has("moon"):
+		$Moon.position = Vector2(float(level["moon"]["x"]), float(level["moon"]["y"]))
+		$Moon.visible = true
 	_build_pool()
 	_restart()
 
@@ -223,6 +226,8 @@ func _try_drop(pos: Vector2) -> void:
 		var idx_placed: int = state.nodes.size() - 1
 		_flash("诱饵露馅！整条链断了")
 		state.force_break(idx_placed)
+	elif str(level.get("win_by", "count")) == "reach":
+		_check_reach()
 
 
 var _last_slot: Dictionary = {}
@@ -384,10 +389,33 @@ func _return_to_tray(m: Node2D) -> void:
 
 var _next_button: Button = null
 
+func _chain_tip() -> Vector2:
+	var last: Node2D = null
+	for c in get_node("Chain").get_children():
+		if c is Node2D:
+			last = c
+	return last.global_position + Vector2(0, 40) if last else Vector2.ZERO
+
+
+func _check_reach() -> bool:
+	var moon: Sprite2D = get_node_or_null("Moon") as Sprite2D
+	if moon == null:
+		return false
+	var tip := _chain_tip()
+	var r: float = 80.0 * moon.scale.x
+	if tip.distance_to(moon.global_position) <= r:
+		_on_won()
+		return true
+	return false
+
+
 func _on_won() -> void:
 	var used := state.count_placed()
 	var star := state.stars()
-	result_label.text = "用猴 %d / 目标 %d" % [used, state.target_length]
+	if str(level.get("win_by", "count")) == "reach":
+		result_label.text = "够到月亮了！"
+	else:
+		result_label.text = "用猴 %d / 目标 %d" % [used, state.target_length]
 	_stars_pop(star)
 	var next_path := str(level.get("next", ""))
 	if _next_button == null:

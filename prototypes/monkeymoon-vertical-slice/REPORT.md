@@ -84,3 +84,10 @@
 - 验证：`test_solver` / `test_tree` / `test_flow` / `test_break` / `test_cascade` 全 PASS；实机脚本验证三关切换与星级显示。
 - 已知限制：窗口失焦时 `get_game_screenshot` 可能取到旧帧，以游戏内 `force_draw` 截图与状态查询为准。
 
+## 够月判胜（2026-12-14）
+
+- 按 `design/gdd/moon-reach.md` 的“唯一胜利条件”做了最小验证：`win_by: "reach"` 的关卡在挂载成功后，用链尾判定点与月亮圆比较，命中即胜（显示“够到月亮了！”），不再看用猴数量。
+- `ART-03` 改为够月关：月亮放在 `(620, 1050)`、半径 0.78 格（≈96px），4 只猴的链尾恰好入圆。
+- 判定点实现为“链尾猴位置 + 40px 向下”，与 GDD 的“末端锚点 + 半身长”是近似（原型足够，正式实现要接 `#2` 的锚点几何）。
+- 验证：脚本挂满 4 只 → `overlay=true`、文案“够到月亮了！”、`_check_reach()` 命中；`test_flow`/`test_break`/`test_cascade` 仍全 PASS。
+
