@@ -26,7 +26,7 @@
     "x": 760,
     "y": 980
   },
-  "target_length": 6,
+  "target_length": 4,
   "pool": [
     {
       "kind": "normal",
@@ -37,16 +37,16 @@
       "sick": false
     },
     {
+      "kind": "twintail",
+      "sick": false
+    },
+    {
       "kind": "fat",
       "sick": false
     },
     {
-      "kind": "baby",
-      "sick": false
-    },
-    {
-      "kind": "twintail",
-      "sick": false
+      "kind": "normal",
+      "sick": true
     }
   ],
   "expected": {
@@ -148,5 +148,10 @@
       "x": 760,
       "y": 960
     }
-  }
+  },
+  "next": "res://prototypes/monkeymoon-vertical-slice/data/levels/art-01.json",
+  "sick_names": [
+    "Monkey3"
+  ],
+  "decoy_name": "Monkey5"
 }

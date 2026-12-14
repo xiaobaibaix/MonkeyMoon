@@ -153,5 +153,7 @@
       "y": 1010
     }
   },
-  "decoy_name": "Monkey5"
+  "decoy_name": "Monkey5",
+  "next": "res://prototypes/monkeymoon-vertical-slice/data/levels/art-02.json",
+  "sick_names": []
 }

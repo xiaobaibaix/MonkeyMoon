@@ -5,7 +5,9 @@ extends Node2D
 
 const FALL_G := 2600.0  # px/s²，自由落体加速度（整组共用）
 
-@export var level_path := "res://prototypes/monkeymoon-vertical-slice/data/levels/a1-08.json"
+static var pending_level_path := ""
+
+@export var level_path := "res://prototypes/monkeymoon-vertical-slice/data/levels/art-01.json"
 @export var bg_path := ""
 
 @onready var slots_root: Node2D = $Slots
@@ -36,6 +38,9 @@ func _ready() -> void:
 		DisplayServer.window_set_position(
 			(DisplayServer.screen_get_size() - Vector2i(540, 960)) / 2
 		)
+	if pending_level_path != "":
+		level_path = pending_level_path
+		pending_level_path = ""
 	var f := FileAccess.open(level_path, FileAccess.READ)
 	if f:
 		level = JSON.parse_string(f.get_as_text())
@@ -72,7 +77,20 @@ func _build_pool() -> void:
 			pool.append({"node": child, "home": child.position, "used": false})
 
 
+func _apply_level_traits() -> void:
+	var decoy_name := str(level.get("decoy_name", ""))
+	var sick_names: Array = level.get("sick_names", [])
+	for p in pool:
+		var n: Area2D = p["node"]
+		n.set("sick", sick_names.has(str(n.name)))
+		if decoy_name != "" and str(n.name) == decoy_name:
+			n.set_meta("decoy", true)
+		else:
+			n.remove_meta("decoy")
+		n.call("refresh")
+
 func _restart() -> void:
+	_apply_level_traits()
 	for p in pool:
 		var n: Area2D = p["node"]
 		n.reparent(tray)
@@ -345,11 +363,29 @@ func _return_to_tray(m: Node2D) -> void:
 	m.call("clear_ratio")
 
 
+var _next_button: Button = null
+
 func _on_won() -> void:
 	var used := state.count_placed()
 	var star := state.stars()
 	result_label.text = "通关！  %s\n用猴 %d / 目标 %d" % ["★".repeat(star), used, state.target_length]
+	var next_path := str(level.get("next", ""))
+	if _next_button == null:
+		_next_button = Button.new()
+		_next_button.text = "下一关"
+		_next_button.custom_minimum_size = Vector2(220, 64)
+		_next_button.pressed.connect(_go_next)
+		$HUD/Overlay/Center.add_child(_next_button)
+		_next_button.position = Vector2(70, 120)
+	_next_button.visible = next_path != ""
 	overlay.visible = true
+
+func _go_next() -> void:
+	var next_path := str(level.get("next", ""))
+	if next_path == "":
+		return
+	pending_level_path = next_path
+	get_tree().reload_current_scene()
 
 
 func _on_lost() -> void:

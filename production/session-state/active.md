@@ -112,3 +112,12 @@
 - **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
 - **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
 - **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **现状**：`cu` 显示 disconnected —— 该插件 spawn `/Applications/KimiCU.app/Contents/MacOS/kimi-cu mcp`，而 KimiCU.app 尚未安装。
+- **下一步（用户已选 [A]）**：从 kimi.com 装 KimiCU.app（本机 Apple Silicon / macOS 26.7.3 满足），登录后开「辅助功能」「屏幕录制」并保持运行；然后重启 DSH 或新开会话让 MCP 重连，实测 `mcp__cu__list_apps` → Godot 窗口后台点/拖是否不抢光标。不适用则回退方案 A：删两处 `warp_mouse`。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
