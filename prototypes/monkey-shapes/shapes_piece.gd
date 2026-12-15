@@ -24,6 +24,8 @@ func setup(def: Dictionary) -> void:
 	for a in def["anchors"]:
 		anchors.append({"off": a["off"], "type": a["type"], "used": false})
 	mass = 1.0
+	collision_layer = 1
+	collision_mask = 1
 	gravity_scale = 1.0
 	freeze = true
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC

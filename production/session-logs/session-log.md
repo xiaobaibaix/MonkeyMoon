@@ -2605,3 +2605,10 @@ ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂
 ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
 ---
 
+## Session End: 20261215_092843
+### Commits
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+

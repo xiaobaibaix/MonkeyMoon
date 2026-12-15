@@ -224,6 +224,7 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	anchor["used"] = true
 	var joint := PinJoint2D.new()
 	joint.softness = 0.0
+	joint.disable_collision = false  # 关节两端仍然互相碰撞，防止穿模
 	joint.position = best["pos"]
 	add_child(joint)
 	joint.node_a = joint.get_path_to(p)
@@ -258,7 +259,10 @@ func _check_win() -> void:
 
 func _covers(p: RigidBody2D, point: Vector2) -> bool:
 	var local := p.to_local(point)
-	return Geometry2D.is_point_in_polygon(local, p.polygon)
+	# 凹形块（L/W/十字）中心可能不在多边形内，给一个中心附近容差
+	if Geometry2D.is_point_in_polygon(local, p.polygon):
+		return true
+	return local.length() < 140.0 * PIECE_SCALE
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:
@@ -274,10 +278,19 @@ func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool
 		var area: Array = Geometry2D.intersect_polygons(pts, o)
 		var total := 0.0
 		for poly in area:
-			total += abs(poly)
+			total += abs(_poly_area(poly))
 		if total > 600.0:
 			return true
 	return false
+
+
+func _poly_area(points: PackedVector2Array) -> float:
+	var a := 0.0
+	for i in range(points.size()):
+		var p1: Vector2 = points[i]
+		var p2: Vector2 = points[(i + 1) % points.size()]
+		a += p1.x * p2.y - p2.x * p1.y
+	return a * 0.5
 
 
 func debug_state() -> Dictionary:
