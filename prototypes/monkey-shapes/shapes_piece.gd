@@ -1,7 +1,6 @@
 # Monkey Shapes prototype (throwaway)
-
-# 每个“猴块” = 一块有轮廓的拼图 + 若干锚点（手/脚/尾）
-extends Node2D
+# 每个“猴块” = 一个刚体 + 若干锚点（手/脚/尾）
+extends RigidBody2D
 
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
@@ -24,6 +23,15 @@ func setup(def: Dictionary) -> void:
 	anchors = []
 	for a in def["anchors"]:
 		anchors.append({"off": a["off"], "type": a["type"], "used": false})
+	mass = 1.0
+	gravity_scale = 1.0
+	freeze = true
+	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+	linear_damp = 0.0
+	angular_damp = 0.0
+	var col := CollisionPolygon2D.new()
+	col.polygon = polygon
+	add_child(col)
 	queue_redraw()
 
 

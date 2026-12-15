@@ -2599,3 +2599,9 @@ a753849 feat(prototype): 分叉连线、病猴/诱饵提示、星级结算
 ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
 ---
 
+## Session End: 20261215_091952
+### Commits
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+
