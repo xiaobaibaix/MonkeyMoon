@@ -119,7 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _try_pick(mouse_pos: Vector2) -> void:
 	for p in pieces:
-		if p.get_meta("joint", null) != null:
+		if p.has_meta("joint"):
 			continue
 		if p.contains_local(p.to_local(mouse_pos)):
 			dragging = p
