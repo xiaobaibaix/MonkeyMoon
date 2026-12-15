@@ -165,12 +165,16 @@ func bounds_width() -> float:
 
 func _draw() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
+	# 整块一起抖：同一个相位、同一个位移，幅度由整块最大应力决定
+	var shake_amp: float = clampf((max_stress - 0.6) * 5.0, 0.0, 3.0)
+	var shake := Vector2(sin(t * 28.0), cos(t * 25.0)) * shake_amp
 	for i in range(cells.size()):
 		var c = cells[i]
 		var s: float = stress.get(c, 0.0)
-		var shake := Vector2(sin(t * 34.0 + i * 1.7), cos(t * 29.0 + i * 2.3)) * (3.0 * s * s)
 		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5 + shake, Vector2(U, U))
-		var fill := color.lerp(Color("#e6412e"), clamp((s - 0.45) * 1.8, 0.0, 1.0))
+		# 只有受压严重的格子才变红，其余保持本色
+		var hot: float = clampf((s - 0.6) / 0.4, 0.0, 1.0)
+		var fill := color.lerp(Color("#e6412e"), hot)
 		draw_rect(r, fill)
 		draw_rect(r, fill.darkened(0.35), false, 3.0)
 	for a in anchors:
