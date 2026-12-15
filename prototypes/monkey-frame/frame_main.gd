@@ -22,8 +22,8 @@ var stiff := 0.30
 var delta_ratio := 0.10
 var iterations := 8
 var gravity := 1800.0
-var lod_max := 2        # 挂点密度级别：2 或 4
-var lod_rings := 1      # 加密范围（圈数），再往外是 1x1
+var lod_max := 4          # 挂点处的细分数（1..6，整数）
+var lod_falloff := 1.2    # 密度衰减半径（格）：越大，外围越晚降到 1x1
 
 var info: Label
 
@@ -34,8 +34,8 @@ func _ready() -> void:
 			stiff = float(a.split("=")[1])
 		elif a.begins_with("--lod="):
 			lod_max = int(a.split("=")[1])
-		elif a.begins_with("--rings="):
-			lod_rings = int(a.split("=")[1])
+		elif a.begins_with("--falloff="):
+			lod_falloff = float(a.split("=")[1])
 	_rebuild()
 	_build_ui()
 
@@ -54,12 +54,9 @@ func _add_node(p: Vector2, tag: int) -> int:
 
 
 func _level(c: Vector2i) -> int:
-	if c in LOAD_CELLS:
-		return lod_max
 	var d: int = maxi(absi(c.x), absi(c.y))
-	if d <= lod_rings:
-		return maxi(1, lod_max >> d) if lod_max > 2 else (2 if d == 1 else 1) if lod_max == 2 else 1
-	return 1
+	var n := int(round(float(lod_max) * exp(-float(d) / maxf(0.3, lod_falloff))))
+	return clampi(n, 1, lod_max)
 
 
 func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
@@ -114,15 +111,15 @@ func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void
 func _rebuild() -> void:
 	pos.clear(); prev.clear(); pinned.clear(); piece_of.clear()
 	index_at.clear(); rods.clear()
-	anchor_i = -1; bottom_lug = -1; lug2 = -1
+	anchor_i = _add_node(Vector2(0.0, -0.5), 0)
+	bottom_lug = _add_node(Vector2(0.0, 1.5), 0)
+	lug2 = bottom_lug
+	pinned[anchor_i] = true
 	var seen := {}
 	_add_cells(TCELLS, Vector2.ZERO, 0, seen)
 	_add_cells(LCELLS, L_BASE, 1, seen)
-	anchor_i = index_at[_key(Vector2(0.0, -0.5))]
-	pinned[anchor_i] = true
-	bottom_lug = index_at[_key(Vector2(0.0, 1.5))]
-	lug2 = index_at[_key(Vector2(0.0, 1.5))]
 	queue_redraw()
+	_update_info()
 
 
 func _physics_process(delta: float) -> void:
@@ -199,20 +196,21 @@ func _build_ui() -> void:
 	box.add_child(s3)
 	var l4 := Label.new(); l4.add_theme_font_size_override("font_size", 14); l4.text = "挂点密度 1/%d 格" % lod_max
 	box.add_child(l4)
-	var s4 := HSlider.new(); s4.min_value = 0; s4.max_value = 1; s4.step = 1; s4.value = 0 if lod_max == 2 else 1
+	var s4 := HSlider.new(); s4.min_value = 1; s4.max_value = 6; s4.step = 1; s4.value = lod_max
 	s4.custom_minimum_size = Vector2(220, 16)
 	s4.value_changed.connect(func(v):
-		lod_max = 2 if int(v) == 0 else 4
+		lod_max = int(v)
 		l4.text = "挂点密度 1/%d 格" % lod_max
-		_rebuild(); _update_info())
+		_rebuild())
 	box.add_child(s4)
-	var l5 := Label.new(); l5.add_theme_font_size_override("font_size", 14); l5.text = "加密范围 %d 圈" % lod_rings
+	var l5 := Label.new(); l5.add_theme_font_size_override("font_size", 14); l5.text = "衰减半径 %.1f 格" % lod_falloff
 	box.add_child(l5)
-	var s5 := HSlider.new(); s5.min_value = 0; s5.max_value = 3; s5.step = 1; s5.value = lod_rings
+	var s5 := HSlider.new(); s5.min_value = 0.3; s5.max_value = 4.0; s5.step = 0.1; s5.value = lod_falloff
 	s5.custom_minimum_size = Vector2(220, 16)
 	s5.value_changed.connect(func(v):
-		lod_rings = int(v); l5.text = "加密范围 %d 圈" % lod_rings
-		_rebuild(); _update_info())
+		lod_falloff = v
+		l5.text = "衰减半径 %.1f 格" % lod_falloff
+		_rebuild())
 	box.add_child(s5)
 	info = Label.new(); info.add_theme_font_size_override("font_size", 13); info.modulate = Color(1, 1, 1, 0.7)
 	box.add_child(info)
@@ -220,7 +218,8 @@ func _build_ui() -> void:
 
 
 func _update_info() -> void:
-	info.text = "节点 %d · 杆 %d" % [pos.size(), rods.size()]
+	if info != null:
+		info.text = "节点 %d · 杆 %d" % [pos.size(), rods.size()]
 
 
 func debug_state() -> Dictionary:
@@ -234,4 +233,4 @@ func debug_state() -> Dictionary:
 		maxy = maxf(maxy, p.y)
 	return {"nodes": pos.size(), "rods": rods.size(), "max_stress": mx,
 		"top": miny, "bottom": maxy, "anchor": pos[anchor_i],
-		"weld_gap": (pos[bottom_lug] - pos[lug2]).length(), "lod": lod_max, "rings": lod_rings}
+		"weld_gap": (pos[bottom_lug] - pos[lug2]).length(), "lod": lod_max, "falloff": lod_falloff}

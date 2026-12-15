@@ -1,12 +1,12 @@
 extends SceneTree
 
 func _init() -> void:
-	for cfg in [[2, 1], [4, 2]]:
+	for cfg in [[2, 0.8], [4, 1.6]]:
 		var scene = load("res://prototypes/monkey-frame/frame_main.tscn").instantiate()
 		root.add_child(scene)
 		await process_frame
 		scene.lod_max = cfg[0]
-		scene.lod_rings = cfg[1]
+		scene.lod_falloff = cfg[1]
 		scene._rebuild()
 		await create_timer(1.6).timeout
 		var st: Dictionary = scene.debug_state()
