@@ -156,8 +156,6 @@ func _best_snap(p: RigidBody2D, piece_pos: Vector2, radius: float) -> Dictionary
 		if s["used"]:
 			continue
 		for a in p.free_anchors():
-			if a["type"] == 2:
-				continue  # 尾巴不挂树枝
 			var cand: Vector2 = s["pos"] - a["off"].rotated(p.rotation)
 			var disp: float = cand.distance_to(piece_pos)
 			if disp < best_score and not _overlaps(p, cand):
@@ -168,12 +166,7 @@ func _best_snap(p: RigidBody2D, piece_pos: Vector2, radius: float) -> Dictionary
 			continue
 		for a in p.free_anchors():
 			for b in q.free_anchors():
-				if a["type"] == 2 and b["type"] == 2:
-					continue
-				if a["type"] == 2 or b["type"] == 2:
-					continue  # 先只允许手/脚互挂，尾巴留作后续
-				if a["type"] == b["type"]:
-					continue
+				# 任意挂点之间都能连（同色也能连），只要求两个锚点不是同一个
 				var wb: Vector2 = q.anchor_world(b)
 				var cand2: Vector2 = wb - a["off"].rotated(p.rotation)
 				var disp2: float = cand2.distance_to(piece_pos)

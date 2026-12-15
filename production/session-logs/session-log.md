@@ -2620,3 +2620,15 @@ af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
 ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
 ---
 
+## Session End: 20261215_094018
+### Commits
+b584bda chore(monkey-shapes): 文案同步 80px
+25a4568 chore(monkey-shapes): 单位格 80px，五块完整放进托盘
+27fb769 fix(monkey-shapes): has_meta 替代 get_meta 默认值，避免报错
+3f66771 feat(monkey-shapes): 猴块改为单位方格拼成（俄罗斯方块式）
+e4315f2 fix(monkey-shapes): 关节两端保持碰撞，防止穿模
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+
