@@ -26,6 +26,7 @@ const SHAPES := [
 ]
 
 const PIECE_SCRIPT := preload("res://prototypes/monkey-shapes/shapes_piece.gd")
+const PieceFEMLib := preload("res://prototypes/monkey-shapes/piece_fem.gd")
 
 var pieces: Array = []
 var slots: Array = []
@@ -302,10 +303,10 @@ func _recompute_stress() -> void:
 			var other_idx := -1
 			if r["a"] == p:
 				other = r["b"]
-				other_idx = r["b_idx"]
+				other_idx = r["a_idx"]   # 连接落在 p 这一侧的挂点
 			elif r["b"] == p:
 				other = r["a"]
-				other_idx = r["a_idx"]
+				other_idx = r["b_idx"]   # 连接落在 p 这一侧的挂点
 			if other == null or parent.has(other):
 				continue
 			parent[other] = {"p": p, "anchor": other_idx}
@@ -327,33 +328,31 @@ func _recompute_stress() -> void:
 				if p.cells.has(o) and not dist.has(o):
 					dist[o] = int(dist[c]) + 1
 					q2.append(o)
+		# 用桁架 FEM 算这块的应力：固定挂点，施加自重 + 下方子块重量
+		var loads: Array = []
+		for r in connections_info:
+			if r["b_kind"] != "piece":
+				continue
+			var child = null
+			var child_idx := -1
+			if r["a"] == p:
+				child = r["b"]
+				child_idx = r["a_idx"]   # 子块挂在 p 的这个锚点上
+			elif r["b"] == p:
+				child = r["a"]
+				child_idx = r["b_idx"]
+			if child == null or parent.get(child, {}).get("p") != p:
+				continue
+			loads.append({
+				"off": p.anchors[child_idx]["off"],
+				"weight": _piece_weight(child, memo),
+			})
+		var fem: Dictionary = PieceFEMLib.solve(p.cells, sup_off, loads)
+		var ratios: Dictionary = fem["cell_ratio"]
 		var st: Dictionary = {}
-		var mx := 0.0
 		for c in p.cells:
-			var load := 0.0
-			for c2 in p.cells:
-				if dist.get(c2, 0) > dist.get(c, 0):
-					load += 1.0
-			for r in connections_info:
-				if r["b_kind"] != "piece":
-					continue
-				var child = null
-				var child_idx := -1
-				if r["a"] == p:
-					child = r["b"]
-					child_idx = r["b_idx"]
-				elif r["b"] == p:
-					child = r["a"]
-					child_idx = r["a_idx"]
-				if child == null or parent.get(child, {}).get("p") != p:
-					continue
-				var cc := _anchor_cell(p, p.anchors[child_idx]["off"])
-				if int(dist.get(c, 0)) <= int(dist.get(cc, 0)):
-					load += _piece_weight(child, memo)
-			var s: float = load / CELL_CAPACITY
-			st[c] = clamp(s, 0.0, 1.0)
-			mx = max(mx, s)
-		p.set_stress(st, mx)
+			st[c] = ratios.get(c, 0.0)
+		p.set_stress(st, fem["max_ratio"])
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:

@@ -8,7 +8,11 @@ func _init() -> void:
 	await process_frame
 	await physics_frame
 	var t = scene.pieces[2]
+	# 用最靠上的锚点挂到树枝，最靠下的锚点挂子块，避免载荷落在支点上
 	var a: Dictionary = t.anchors[0]
+	for an in t.anchors:
+		if an["off"].y < a["off"].y:
+			a = an
 	var slot: Dictionary = scene.slots[1]
 	scene._attach(t, {"anchor": a, "target": slot["node"], "target_kind": "slot",
 		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]})
@@ -17,7 +21,9 @@ func _init() -> void:
 	var before: float = t.max_stress
 	var foot := {}
 	for an in t.anchors:
-		if an["normal"].y < -0.5:
+		if an == a:
+			continue
+		if foot.is_empty() or an["off"].y > foot["off"].y:
 			foot = an
 	if foot.is_empty():
 		print("STRESS TEST: FAIL (no foot anchor)"); quit(); return
