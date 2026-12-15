@@ -161,74 +161,10 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 粗格挨着细格时，用“格子中心”把它切成 4 个小三角形；
-	# 共边上的每个细节点连到它所属那个最小三角形的顶点（也就是中心），
-	# 而不是一律连到某个固定的角。
-	var have := {}
-	for r in rods:
-		var a0: int = r["a"]
-		var b0: int = r["b"]
-		have["%d|%d" % [mini(a0, b0), maxi(a0, b0)]] = true
-	var pieces := [[TCELLS, Vector2.ZERO, 0], [LCELLS, L_BASE, 1]]
-	var occ := {}
-	for pc in pieces:
-		for c in pc[0]:
-			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
-	for pc in pieces:
-		for c0 in pc[0]:
-			var c: Vector2i = c0
-			var n: int = _level(c)
-			var neighbours_finer := false
-			for d in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
-				var nb: Vector2i = c + d
-				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
-				if occ.has(key) and int(occ[key]) > n:
-					neighbours_finer = true
-			if not neighbours_finer:
-				continue
-			var ck := _key(Vector2(c) + pc[1])
-			if not index_at.has(ck):
-				_add_node(Vector2(c) + pc[1], pc[2])
-			var ci: int = index_at[ck]
-			# 中心到四角
-			var corners := []
-			for sx in [-0.5, 0.5]:
-				for sy in [-0.5, 0.5]:
-					corners.append(_key(Vector2(c.x + sx, c.y + sy) + pc[1]))
-			for corner in corners:
-				if not index_at.has(corner):
-					continue
-				var pair := "%d|%d" % [mini(ci, index_at[corner]), maxi(ci, index_at[corner])]
-				if have.has(pair):
-					continue
-				have[pair] = true
-				rods.append({"a": ci, "b": index_at[corner],
-					"rest": (pos[ci] - pos[index_at[corner]]).length(), "w": 2.4})
-			# 共边细节点连到中心（它所属最小三角形的顶点）
-			for d2 in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
-				var nb2: Vector2i = c + d2
-				var key2 := "%d,%d,%d" % [pc[2], nb2.x, nb2.y]
-				if not occ.has(key2) or int(occ[key2]) <= n:
-					continue
-				var mid: Vector2 = Vector2(c) + Vector2(d2) * 0.5 + Vector2(pc[1])
-				var perp := Vector2(-d2.y, d2.x) * 0.5
-				var e1: Vector2 = mid + perp
-				var e2: Vector2 = mid - perp
-				var pa := ORIGIN + _key(e1) * U
-				var pb := ORIGIN + _key(e2) * U
-				var dd := pb - pa
-				for i in range(pos.size()):
-					var pp: Vector2 = pos[i]
-					var t: float = (pp - pa).dot(dd) / maxf(dd.length_squared(), 0.001)
-					if t <= 0.02 or t >= 0.98:
-						continue
-					if (pa + dd * t).distance_to(pp) >= 0.5:
-						continue
-					var pair2 := "%d|%d" % [mini(i, ci), maxi(i, ci)]
-					if have.has(pair2):
-						continue
-					have[pair2] = true
-					rods.append({"a": i, "b": ci, "rest": (pos[i] - pos[ci]).length(), "w": 2.4})
+	# 不额外连任何点：每格只留一条 TL→BR 对角线，
+	# 邻格的细节点落在粗格的边/对角线上时，由后面的 resplit_rods 把杆在该点拆成两段。
+	# 这样得到的就是严格共形的三角网格（与参考手绘一致）。
+	pass
 
 
 func _physics_process(delta: float) -> void:
