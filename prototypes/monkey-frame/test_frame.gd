@@ -1,7 +1,7 @@
 extends SceneTree
 
 func _init() -> void:
-	for cfg in [[2, 0.8], [4, 1.6]]:
+	for cfg in [[2, 1.0], [4, 1.0]]:
 		var scene = load("res://prototypes/monkey-frame/frame_main.tscn").instantiate()
 		root.add_child(scene)
 		await process_frame

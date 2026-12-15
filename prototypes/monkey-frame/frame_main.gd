@@ -22,7 +22,7 @@ var stiff := 0.30
 var delta_ratio := 0.10
 var iterations := 8
 var gravity := 1800.0
-var lod_max := 4          # 挂点处的细分数（1..6，整数）
+var lod_max := 4          # 挂点处的细分数（只取 2 的幂：1/2/4/8）
 var lod_falloff := 1.2    # 密度衰减半径（格）：越大，外围越晚降到 1x1
 
 var info: Label
@@ -54,8 +54,10 @@ func _add_node(p: Vector2, tag: int) -> int:
 
 
 func _level(c: Vector2i) -> int:
+	# 只按 2 的幂逐级减半：4 -> 2 -> 1，不会出现 3、5 这类非对齐倍数
 	var d: int = maxi(absi(c.x), absi(c.y))
-	var n := int(round(float(lod_max) * exp(-float(d) / maxf(0.3, lod_falloff))))
+	var ring := int(floor(float(d) / maxf(0.3, lod_falloff)))
+	var n := lod_max >> ring
 	return clampi(n, 1, lod_max)
 
 
@@ -118,8 +120,39 @@ func _rebuild() -> void:
 	var seen := {}
 	_add_cells(TCELLS, Vector2.ZERO, 0, seen)
 	_add_cells(LCELLS, L_BASE, 1, seen)
+	_resplit_rods()
 	queue_redraw()
 	_update_info()
+
+
+func _resplit_rods() -> void:
+	# 后建的节点可能落在更早建好的杆内部，这里统一再拆一遍，保证没有 T 型缝
+	var out: Array = []
+	for r in rods:
+		var ka: Vector2 = pos[r["a"]] / U
+		var kb: Vector2 = pos[r["b"]] / U
+		var pa := ORIGIN + ka * U
+		var pb := ORIGIN + kb * U
+		var d := pb - pa
+		var pts: Array = []
+		for i in range(pos.size()):
+			if i == int(r["a"]) or i == int(r["b"]):
+				continue
+			var pp: Vector2 = pos[i]
+			var t: float = (pp - pa).dot(d) / maxf(d.length_squared(), 0.001)
+			if t <= 0.02 or t >= 0.98:
+				continue
+			if (pa + d * t).distance_to(pp) < 0.5:
+				pts.append({"i": i, "t": t})
+		pts.sort_custom(func(a, b): return a["t"] < b["t"])
+		var chain: Array = [int(r["a"])]
+		for e in pts:
+			chain.append(int(e["i"]))
+		chain.append(int(r["b"]))
+		for i in range(chain.size() - 1):
+			out.append({"a": chain[i], "b": chain[i + 1],
+				"rest": (pos[chain[i]] - pos[chain[i + 1]]).length(), "w": r["w"]})
+	rods = out
 
 
 func _physics_process(delta: float) -> void:
@@ -196,10 +229,11 @@ func _build_ui() -> void:
 	box.add_child(s3)
 	var l4 := Label.new(); l4.add_theme_font_size_override("font_size", 14); l4.text = "挂点密度 1/%d 格" % lod_max
 	box.add_child(l4)
-	var s4 := HSlider.new(); s4.min_value = 1; s4.max_value = 6; s4.step = 1; s4.value = lod_max
+	var s4 := HSlider.new(); s4.min_value = 0; s4.max_value = 3; s4.step = 1
+	s4.value = [1, 2, 4, 8].find(lod_max) if lod_max in [1, 2, 4, 8] else 2
 	s4.custom_minimum_size = Vector2(220, 16)
 	s4.value_changed.connect(func(v):
-		lod_max = int(v)
+		lod_max = [1, 2, 4, 8][int(v)]
 		l4.text = "挂点密度 1/%d 格" % lod_max
 		_rebuild())
 	box.add_child(s4)
