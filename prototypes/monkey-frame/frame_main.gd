@@ -115,8 +115,8 @@ func _leaf_triangles(c: Vector2i, base: Vector2, depth: int) -> Array:
 	var tr := Vector2(c.x + 0.5, c.y - 0.5) + base
 	var br := Vector2(c.x + 0.5, c.y + 0.5) + base
 	var bl := Vector2(c.x - 0.5, c.y + 0.5) + base
-	var ctr := Vector2(c) + base
-	var tris := [[tl, tr, ctr], [tr, br, ctr], [br, bl, ctr], [bl, tl, ctr]]
+	# 最粗一级：每个矩形只切 2 个三角形（对角线 tl→br）
+	var tris := [[tl, tr, br], [tl, br, bl]]
 	for _d in range(depth):
 		var nxt := []
 		for t in tris:
@@ -176,7 +176,11 @@ func _rebuild() -> void:
 	# 把挂点改到网格顶点上（原来那个独立挂点不一定连着杆）
 	var best := -1
 	var best_score := INF
-	for i in range(pos.size()):
+	var rset0 := {}
+	for r in rods:
+		rset0[int(r["a"])] = true
+		rset0[int(r["b"])] = true
+	for i in rset0.keys():
 		var sc: float = pos[i].y + absf(pos[i].x - ORIGIN.x) * 0.01
 		if sc < best_score:
 			best_score = sc
@@ -185,6 +189,22 @@ func _rebuild() -> void:
 		pinned.fill(false)
 		pinned[best] = true
 		anchor_i = best
+		# 单点铰接在 FEM 里是机构（可绕挂点自由转），再钉一个邻近点当“夹具”
+		var second := -1
+		var bd := INF
+		var rset := {}
+		for r in rods:
+			rset[int(r["a"])] = true
+			rset[int(r["b"])] = true
+		for i in rset.keys():
+			if i == best:
+				continue
+			var dd: float = pos[i].distance_to(pos[best])
+			if dd > 12.0 and dd < bd:
+				bd = dd
+				second = i
+		if second >= 0:
+			pinned[second] = true
 	_solve_fem()
 	queue_redraw()
 	_update_info()
@@ -332,6 +352,8 @@ func _solve_fem() -> void:
 		if absf(denom) < 1e-9:
 			break
 		var alpha: float = rr / denom
+		if not is_finite(alpha) or absf(alpha) > 1.0e5:
+			break  # 病态/机构，宁可停下也不要打印天文数字
 		for i in range(k):
 			u[i] += alpha * p[i]
 			r[i] -= alpha * kp[i]
@@ -362,25 +384,27 @@ func _solve_fem() -> void:
 
 
 func _reaction_y() -> float:
+	# 支反力 = 所有固定节点上杆力的和
 	var total := 0.0
 	for ri in range(rods.size()):
 		var r: Dictionary = rods[ri]
 		var ia: int = r["a"]
 		var ib: int = r["b"]
-		if ia != anchor_i and ib != anchor_i:
-			continue
 		var c: Vector2 = (pos[ib] - pos[ia]).normalized()
 		var f: float = float(fem_force[ri])
-		if ia == anchor_i:
+		if pinned[ia]:
 			total += f * c.y
-		else:
+		if pinned[ib]:
 			total -= f * c.y
 	return total
 
 
 func _total_weight() -> float:
+	# 固定点不加载，这里也不能计入，否则粗网格下支反力对不上
 	var s := 0.0
 	for i in range(node_area.size()):
+		if pinned[i]:
+			continue
 		s += float(node_area[i])
 	return s * gravity * 0.05
 

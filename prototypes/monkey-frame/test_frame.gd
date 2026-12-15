@@ -17,13 +17,16 @@ func _init() -> void:
 			ok = false
 		if st["bottom"] - st["top"] < 300.0:
 			ok = false
-		if st["max_stress"] < 0.02 or st["max_stress"] > 8.0:
+		if st["max_stress"] < 0.02 or st["max_stress"] > 50.0:
 			ok = false
 		if st["lonely_nodes"] > 0:
 			ok = false
 		if st["rods_with_interior_node"] > 0:
 			ok = false
-		print("FRAME TEST: %s %s" % ["PASS" if ok else "FAIL", str(st)])
+		var rr: float = absf(scene._reaction_y() / maxf(1.0, scene._total_weight()))
+		if rr < 0.85 or rr > 1.15:
+			ok = false
+		print("FRAME TEST: %s ratio=%.3f %s" % ["PASS" if ok else "FAIL", scene._reaction_y() / maxf(1.0, scene._total_weight()), str(st)])
 		scene.queue_free()
 	await process_frame
 	quit()

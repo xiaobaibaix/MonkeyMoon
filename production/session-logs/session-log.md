@@ -3308,3 +3308,121 @@ production/session-logs/.session-end.hash
 production/session-logs/session-log.md
 ---
 
+## Session End: 20261215_133035
+### Commits
+f132707 feat(monkey-frame): 接入桁架 FEM 静力解与平衡校核
+9262d5e feat(monkey-frame): 递归四分三角网格（4/16/64）
+69b7509 feat(monkey-frame): 过渡改为格心扇形，避免补线交叉
+92c98b0 exp(monkey-frame): 对角线翻转为 TR→BL 试验
+d15fe6d feat(monkey-frame): 过渡补线恢复为三角形对顶点并黄色高亮
+e58cd6c fix(monkey-frame): 过渡改为共形三角网格
+6d69b40 feat(monkey-frame): 过渡按最小三角形顶点（格心）连接
+40f1fdc fix(monkey-frame): 过渡按三角形对顶点拆分
+7b614ac fix(monkey-frame): 过渡只连粗格四角
+e1525a8 feat(monkey-frame): 高低密度交界加三角过渡斜撑
+6746276 fix(monkey-frame): 衰减半径改整数圈（按本级格单位），交界连通性断言
+5b0147c fix(monkey-frame): 密度限定 2 的幂，交界统一共形拆杆
+6d1daf9 feat(monkey-frame): 密度连续可调，去掉固定 2x/环数
+a9fe634 feat(monkey-frame): LOD 密度与范围可调
+b5c970c feat(monkey-frame): 只在挂点附近加密，外侧保持 1x1
+1ef4a21 feat(monkey-frame): 框架密度加倍，挂点落回格点
+f2a2ae4 feat(monkey-frame): 第二块 L 用吊耳对接挂到 T 下
+f95a4f8 feat(monkey-frame): PBD 软框架原型
+fb06536 feat(monkey-shapes): 塔吊式框架视图，挂点并入框架
+8e05e62 fix(monkey-shapes): 受力改为树形静力学，加负载必须更红
+2f063ef feat(monkey-shapes): D 键杆网调试视图（纯绘制）
+e6fb087 feat(monkey-shapes): 虚拟杆网受力染色与抖动
+fc5f6ec fix(monkey-shapes): 挂点带法线，仅允许面对面连接
+22f699f fix(monkey-shapes): 加阻尼 + 120Hz 物理，缓解挂上抖动
+d8149a9 fix(monkey-shapes): 去掉同色不能连的规则，任意挂点可互连
+b584bda chore(monkey-shapes): 文案同步 80px
+25a4568 chore(monkey-shapes): 单位格 80px，五块完整放进托盘
+27fb769 fix(monkey-shapes): has_meta 替代 get_meta 默认值，避免报错
+3f66771 feat(monkey-shapes): 猴块改为单位方格拼成（俄罗斯方块式）
+e4315f2 fix(monkey-shapes): 关节两端保持碰撞，防止穿模
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+
+## Session End: 20261215_133741
+### Commits
+f132707 feat(monkey-frame): 接入桁架 FEM 静力解与平衡校核
+9262d5e feat(monkey-frame): 递归四分三角网格（4/16/64）
+69b7509 feat(monkey-frame): 过渡改为格心扇形，避免补线交叉
+92c98b0 exp(monkey-frame): 对角线翻转为 TR→BL 试验
+d15fe6d feat(monkey-frame): 过渡补线恢复为三角形对顶点并黄色高亮
+e58cd6c fix(monkey-frame): 过渡改为共形三角网格
+6d69b40 feat(monkey-frame): 过渡按最小三角形顶点（格心）连接
+40f1fdc fix(monkey-frame): 过渡按三角形对顶点拆分
+7b614ac fix(monkey-frame): 过渡只连粗格四角
+e1525a8 feat(monkey-frame): 高低密度交界加三角过渡斜撑
+6746276 fix(monkey-frame): 衰减半径改整数圈（按本级格单位），交界连通性断言
+5b0147c fix(monkey-frame): 密度限定 2 的幂，交界统一共形拆杆
+6d1daf9 feat(monkey-frame): 密度连续可调，去掉固定 2x/环数
+a9fe634 feat(monkey-frame): LOD 密度与范围可调
+b5c970c feat(monkey-frame): 只在挂点附近加密，外侧保持 1x1
+1ef4a21 feat(monkey-frame): 框架密度加倍，挂点落回格点
+f2a2ae4 feat(monkey-frame): 第二块 L 用吊耳对接挂到 T 下
+f95a4f8 feat(monkey-frame): PBD 软框架原型
+fb06536 feat(monkey-shapes): 塔吊式框架视图，挂点并入框架
+8e05e62 fix(monkey-shapes): 受力改为树形静力学，加负载必须更红
+2f063ef feat(monkey-shapes): D 键杆网调试视图（纯绘制）
+e6fb087 feat(monkey-shapes): 虚拟杆网受力染色与抖动
+fc5f6ec fix(monkey-shapes): 挂点带法线，仅允许面对面连接
+22f699f fix(monkey-shapes): 加阻尼 + 120Hz 物理，缓解挂上抖动
+d8149a9 fix(monkey-shapes): 去掉同色不能连的规则，任意挂点可互连
+b584bda chore(monkey-shapes): 文案同步 80px
+25a4568 chore(monkey-shapes): 单位格 80px，五块完整放进托盘
+27fb769 fix(monkey-shapes): has_meta 替代 get_meta 默认值，避免报错
+3f66771 feat(monkey-shapes): 猴块改为单位方格拼成（俄罗斯方块式）
+e4315f2 fix(monkey-shapes): 关节两端保持碰撞，防止穿模
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+
+## Session End: 20261215_135116
+### Commits
+73ee485 feat(monkey-frame): 反向密度开关，挂点可粗、远处可细
+f132707 feat(monkey-frame): 接入桁架 FEM 静力解与平衡校核
+9262d5e feat(monkey-frame): 递归四分三角网格（4/16/64）
+69b7509 feat(monkey-frame): 过渡改为格心扇形，避免补线交叉
+92c98b0 exp(monkey-frame): 对角线翻转为 TR→BL 试验
+d15fe6d feat(monkey-frame): 过渡补线恢复为三角形对顶点并黄色高亮
+e58cd6c fix(monkey-frame): 过渡改为共形三角网格
+6d69b40 feat(monkey-frame): 过渡按最小三角形顶点（格心）连接
+40f1fdc fix(monkey-frame): 过渡按三角形对顶点拆分
+7b614ac fix(monkey-frame): 过渡只连粗格四角
+e1525a8 feat(monkey-frame): 高低密度交界加三角过渡斜撑
+6746276 fix(monkey-frame): 衰减半径改整数圈（按本级格单位），交界连通性断言
+5b0147c fix(monkey-frame): 密度限定 2 的幂，交界统一共形拆杆
+6d1daf9 feat(monkey-frame): 密度连续可调，去掉固定 2x/环数
+a9fe634 feat(monkey-frame): LOD 密度与范围可调
+b5c970c feat(monkey-frame): 只在挂点附近加密，外侧保持 1x1
+1ef4a21 feat(monkey-frame): 框架密度加倍，挂点落回格点
+f2a2ae4 feat(monkey-frame): 第二块 L 用吊耳对接挂到 T 下
+f95a4f8 feat(monkey-frame): PBD 软框架原型
+fb06536 feat(monkey-shapes): 塔吊式框架视图，挂点并入框架
+8e05e62 fix(monkey-shapes): 受力改为树形静力学，加负载必须更红
+2f063ef feat(monkey-shapes): D 键杆网调试视图（纯绘制）
+e6fb087 feat(monkey-shapes): 虚拟杆网受力染色与抖动
+fc5f6ec fix(monkey-shapes): 挂点带法线，仅允许面对面连接
+22f699f fix(monkey-shapes): 加阻尼 + 120Hz 物理，缓解挂上抖动
+d8149a9 fix(monkey-shapes): 去掉同色不能连的规则，任意挂点可互连
+b584bda chore(monkey-shapes): 文案同步 80px
+25a4568 chore(monkey-shapes): 单位格 80px，五块完整放进托盘
+27fb769 fix(monkey-shapes): has_meta 替代 get_meta 默认值，避免报错
+3f66771 feat(monkey-shapes): 猴块改为单位方格拼成（俄罗斯方块式）
+e4315f2 fix(monkey-shapes): 关节两端保持碰撞，防止穿模
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+
