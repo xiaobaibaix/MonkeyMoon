@@ -47,46 +47,42 @@ func _add_node(p: Vector2, tag: int) -> int:
 
 
 func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void:
+	# 密度加倍：每个格拆成 2x2 个半格，挂点(边中点)就落在格点上
 	for c in cells:
-		var cs: Array = []
-		for dx in [-0.5, 0.5]:
-			for dy in [-0.5, 0.5]:
-				var k := _key(Vector2(c.x + dx + base.x, c.y + dy + base.y))
-				cs.append(k)
-				if not index_at.has(k):
-					_add_node(Vector2(c.x + dx + base.x, c.y + dy + base.y), tag)
-		for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3], [1, 2]]:
-			var ka: Vector2 = cs[pr[0]]
-			var kb: Vector2 = cs[pr[1]]
-			var sk: String = str(ka) + "|" + str(kb) if str(ka) < str(kb) else str(kb) + "|" + str(ka)
-			if seen.has(sk):
-				continue
-			seen[sk] = true
-			rods.append({"a": index_at[ka], "b": index_at[kb], "rest": (pos[index_at[ka]] - pos[index_at[kb]]).length(), "w": 3.5})
+		for sx in [0.0, 0.5]:
+			for sy in [0.0, 0.5]:
+				var ctr := Vector2(c.x + sx - 0.25, c.y + sy - 0.25)
+				var cs: Array = []
+				for dx in [-0.25, 0.25]:
+					for dy in [-0.25, 0.25]:
+						var k := _key(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y))
+						cs.append(k)
+						if not index_at.has(k):
+							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
+				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
+					var ka: Vector2 = cs[pr[0]]
+					var kb: Vector2 = cs[pr[1]]
+					var sk: String = str(ka) + "|" + str(kb) if str(ka) < str(kb) else str(kb) + "|" + str(ka)
+					if seen.has(sk):
+						continue
+					seen[sk] = true
+					rods.append({"a": index_at[ka], "b": index_at[kb], "rest": (pos[index_at[ka]] - pos[index_at[kb]]).length(), "w": 2.2})
 
 
 func _build() -> void:
 	var seen := {}
 	_add_cells(TCELLS, Vector2.ZERO, 0, seen)
 	_add_cells(LCELLS, L_BASE, 1, seen)
-	# T 上吊耳（固定到树枝）
-	anchor_i = _add_node(Vector2(0.0, -0.5), 0)
+	# 上挂点：T 顶边的格点（密度加倍后它就是框架节点）
+	anchor_i = index_at[_key(Vector2(0.0, -0.5))]
 	pinned[anchor_i] = true
-	for k in [Vector2(-0.5, -0.5), Vector2(0.5, -0.5)]:
-		var ki: int = index_at[_key(k)]
-		rods.append({"a": anchor_i, "b": ki, "rest": (pos[anchor_i] - pos[ki]).length(), "w": 5.0})
-	# T 下吊耳
-	bottom_lug = _add_node(Vector2(0.0, 1.5), 0)
-	for k in [Vector2(-0.5, 1.5), Vector2(0.5, 1.5)]:
-		var ki: int = index_at[_key(k)]
-		rods.append({"a": bottom_lug, "b": ki, "rest": (pos[bottom_lug] - pos[ki]).length(), "w": 5.0})
-	# L 上吊耳（与 T 下吊耳同点，零长度杆=轴承式对接）
-	lug2 = _add_node(Vector2(0.0, 1.5), 1)
-	for k in [Vector2(-0.5, 1.5), Vector2(0.5, 1.5)]:
-		var ki: int = index_at[_key(k)]
-		rods.append({"a": lug2, "b": ki, "rest": (pos[lug2] - pos[ki]).length(), "w": 5.0})
-	weld = {"a": bottom_lug, "b": lug2, "rest": 0.0, "w": 6.0, "weld": true}
-	rods.append(weld)
+	# 下挂点：T 底边的格点
+	bottom_lug = index_at[_key(Vector2(0.0, 1.5))]
+	# L 顶边格点与 T 底边格点重合，零长度杆焊住（平移约束、转动自由）
+	lug2 = index_at[_key(Vector2(0.0, 1.5 + 0.0))]
+	weld = {"a": bottom_lug, "b": lug2, "rest": 0.0, "w": 5.0, "weld": true}
+	if lug2 != bottom_lug:
+		rods.append(weld)
 
 
 func _physics_process(delta: float) -> void:

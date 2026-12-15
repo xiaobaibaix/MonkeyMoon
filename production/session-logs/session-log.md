@@ -2847,3 +2847,24 @@ production/session-logs/.session-end.hash
 production/session-logs/session-log.md
 ---
 
+## Session End: 20261215_110157
+### Commits
+f2a2ae4 feat(monkey-frame): 第二块 L 用吊耳对接挂到 T 下
+f95a4f8 feat(monkey-frame): PBD 软框架原型
+fb06536 feat(monkey-shapes): 塔吊式框架视图，挂点并入框架
+8e05e62 fix(monkey-shapes): 受力改为树形静力学，加负载必须更红
+2f063ef feat(monkey-shapes): D 键杆网调试视图（纯绘制）
+e6fb087 feat(monkey-shapes): 虚拟杆网受力染色与抖动
+fc5f6ec fix(monkey-shapes): 挂点带法线，仅允许面对面连接
+22f699f fix(monkey-shapes): 加阻尼 + 120Hz 物理，缓解挂上抖动
+d8149a9 fix(monkey-shapes): 去掉同色不能连的规则，任意挂点可互连
+b584bda chore(monkey-shapes): 文案同步 80px
+25a4568 chore(monkey-shapes): 单位格 80px，五块完整放进托盘
+27fb769 fix(monkey-shapes): has_meta 替代 get_meta 默认值，避免报错
+3f66771 feat(monkey-shapes): 猴块改为单位方格拼成（俄罗斯方块式）
+e4315f2 fix(monkey-shapes): 关节两端保持碰撞，防止穿模
+af0bf55 feat(monkey-shapes): 改用真物理刚体 + PinJoint2D 关节
+904254e fix(monkey-shapes): 开局不落、整块丢上枝也能挂
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+
