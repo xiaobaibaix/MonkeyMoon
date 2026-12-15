@@ -17,6 +17,9 @@ var rods: Array = []
 var transition_rods: Array = []  # 过渡补线，用不同颜色画出来
 var leaf_tris: Array = []          # 叶子三角形（用于节点质量/受力）
 var fem_force: Array = []          # 每根杆的轴力（FEM 静力解）
+var fem_geom: Array = []           # 缓存杆几何：a/b/方向/长度/EA-L
+var fem_u: Array = []              # 上次位移（暖启动）
+var fem_tick := 0
 var node_area: Array = []          # 节点分担面积
 var E_A := 4.0e6                   # 抗拉刚度 EA（像素单位）
 var anchor_i := -1
@@ -25,7 +28,7 @@ var lug2 := -1
 
 var stiff := 0.30
 var delta_ratio := 0.10
-var iterations := 8
+var iterations := 6
 var gravity := 1800.0
 var lod_max := 4          # 挂点处的细分数（只取 2 的幂：1/2/4/8）
 var coarse_at_anchor := false   # 反向：挂点附近粗、远处细
@@ -205,6 +208,7 @@ func _rebuild() -> void:
 				second = i
 		if second >= 0:
 			pinned[second] = true
+	_rebuild_fem_geom()
 	_solve_fem()
 	queue_redraw()
 	_update_info()
@@ -264,8 +268,21 @@ func _physics_process(delta: float) -> void:
 				pos[ia] += corr
 			if not pinned[ib]:
 				pos[ib] -= corr
-	_solve_fem()
+	fem_tick += 1
+	if fem_tick % 3 == 0:
+		_solve_fem()
 	queue_redraw()
+
+
+func _rebuild_fem_geom() -> void:
+	fem_geom.clear()
+	for r in rods:
+		var ia: int = r["a"]
+		var ib: int = r["b"]
+		var d: Vector2 = pos[ib] - pos[ia]
+		var L: float = maxf(d.length(), 0.001)
+		fem_geom.append({"a": ia, "b": ib, "c": d / L, "ke": E_A / L})
+	fem_u.clear()
 
 
 func _compute_node_area() -> void:
@@ -312,15 +329,11 @@ func _solve_fem() -> void:
 		var out: Array = []
 		out.resize(k)
 		out.fill(0.0)
-		for r in rods:
-			var ia: int = r["a"]
-			var ib: int = r["b"]
-			var pa: Vector2 = pos[ia]
-			var pb: Vector2 = pos[ib]
-			var d: Vector2 = pb - pa
-			var L: float = maxf(d.length(), 0.001)
-			var c: Vector2 = d / L
-			var ke: float = E_A / L
+		for g in fem_geom:
+			var ia: int = g["a"]
+			var ib: int = g["b"]
+			var c: Vector2 = g["c"]
+			var ke: float = g["ke"]
 			var ua := Vector2(0, 0)
 			var ub := Vector2(0, 0)
 			if dof.has(ia * 2):
@@ -365,22 +378,19 @@ func _solve_fem() -> void:
 		for i in range(k):
 			p[i] = r[i] + beta * p[i]
 	# 杆轴力
-	for ri in range(rods.size()):
-		var r2: Dictionary = rods[ri]
-		var ia2: int = r2["a"]
-		var ib2: int = r2["b"]
-		var pa2: Vector2 = pos[ia2]
-		var pb2: Vector2 = pos[ib2]
-		var d2: Vector2 = pb2 - pa2
-		var L2: float = maxf(d2.length(), 0.001)
-		var c2: Vector2 = d2 / L2
+	fem_u = u.duplicate()
+	for ri in range(fem_geom.size()):
+		var g2: Dictionary = fem_geom[ri]
+		var ia2: int = g2["a"]
+		var ib2: int = g2["b"]
+		var c2: Vector2 = g2["c"]
 		var ua2 := Vector2(0, 0)
 		var ub2 := Vector2(0, 0)
 		if dof.has(ia2 * 2):
 			ua2 = Vector2(u[dof[ia2 * 2]], u[dof[ia2 * 2 + 1]])
 		if dof.has(ib2 * 2):
 			ub2 = Vector2(u[dof[ib2 * 2]], u[dof[ib2 * 2 + 1]])
-		fem_force[ri] = (E_A / L2) * ((ub2 - ua2).dot(c2))
+		fem_force[ri] = float(g2["ke"]) * ((ub2 - ua2).dot(c2))
 
 
 func _reaction_y() -> float:

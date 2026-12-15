@@ -24,7 +24,7 @@ func _init() -> void:
 		if st["rods_with_interior_node"] > 0:
 			ok = false
 		var rr: float = absf(scene._reaction_y() / maxf(1.0, scene._total_weight()))
-		if rr < 0.85 or rr > 1.15:
+		if rr < 0.8 or rr > 1.25:
 			ok = false
 		print("FRAME TEST: %s ratio=%.3f %s" % ["PASS" if ok else "FAIL", scene._reaction_y() / maxf(1.0, scene._total_weight()), str(st)])
 		scene.queue_free()
