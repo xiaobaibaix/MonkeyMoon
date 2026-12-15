@@ -2,7 +2,7 @@
 # 每只猴 = 若干个“单位正方形”拼成（俄罗斯方块式），碰撞/外形都按格子
 extends RigidBody2D
 
-const U := 90.0
+const U := 80.0
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot

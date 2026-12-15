@@ -2,7 +2,7 @@
 # 猴块 = 单位正方形拼成的俄罗斯方块形状；挂点 = 方块边的中点
 extends Node2D
 
-const U := 90.0
+const U := 80.0
 const SLOT_RADIUS := 24.0
 const SNAP_RADIUS := 64.0
 const BODY_SNAP_BRANCH := 170.0
