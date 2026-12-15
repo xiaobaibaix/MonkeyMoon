@@ -1,7 +1,7 @@
 extends SceneTree
 
 func _init() -> void:
-	for cfg in [[2, 1.0], [4, 1.0]]:
+	for cfg in [[2, 2], [4, 2]]:
 		var scene = load("res://prototypes/monkey-frame/frame_main.tscn").instantiate()
 		root.add_child(scene)
 		await process_frame
@@ -18,6 +18,10 @@ func _init() -> void:
 		if st["bottom"] - st["top"] < 300.0:
 			ok = false
 		if st["max_stress"] < 0.02 or st["max_stress"] > 8.0:
+			ok = false
+		if st["lonely_nodes"] > 0:
+			ok = false
+		if st["rods_with_interior_node"] > 0:
 			ok = false
 		print("FRAME TEST: %s %s" % ["PASS" if ok else "FAIL", str(st)])
 		scene.queue_free()

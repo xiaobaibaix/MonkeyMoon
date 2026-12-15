@@ -23,7 +23,7 @@ var delta_ratio := 0.10
 var iterations := 8
 var gravity := 1800.0
 var lod_max := 4          # 挂点处的细分数（只取 2 的幂：1/2/4/8）
-var lod_falloff := 1.2    # 密度衰减半径（格）：越大，外围越晚降到 1x1
+var lod_falloff := 2      # 衰减半径：以“当地密度格”为单位的整数圈数
 
 var info: Label
 
@@ -54,11 +54,16 @@ func _add_node(p: Vector2, tag: int) -> int:
 
 
 func _level(c: Vector2i) -> int:
-	# 只按 2 的幂逐级减半：4 -> 2 -> 1，不会出现 3、5 这类非对齐倍数
-	var d: int = maxi(absi(c.x), absi(c.y))
-	var ring := int(floor(float(d) / maxf(0.3, lod_falloff)))
-	var n := lod_max >> ring
-	return clampi(n, 1, lod_max)
+	# 衰减半径以“该级的格”为单位：4x4 格的 2 圈 = 0.5 格，2x2 格的 2 圈 = 1 格
+	var d: float = float(maxi(absi(c.x), absi(c.y)))
+	var lvl := lod_max
+	var acc := 0.0
+	while lvl > 1:
+		acc += float(lod_falloff) / float(lvl)
+		if d <= acc:
+			return lvl
+		lvl >>= 1
+	return 1
 
 
 func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
@@ -129,10 +134,8 @@ func _resplit_rods() -> void:
 	# 后建的节点可能落在更早建好的杆内部，这里统一再拆一遍，保证没有 T 型缝
 	var out: Array = []
 	for r in rods:
-		var ka: Vector2 = pos[r["a"]] / U
-		var kb: Vector2 = pos[r["b"]] / U
-		var pa := ORIGIN + ka * U
-		var pb := ORIGIN + kb * U
+		var pa: Vector2 = pos[r["a"]]
+		var pb: Vector2 = pos[r["b"]]
 		var d := pb - pa
 		var pts: Array = []
 		for i in range(pos.size()):
@@ -237,13 +240,13 @@ func _build_ui() -> void:
 		l4.text = "挂点密度 1/%d 格" % lod_max
 		_rebuild())
 	box.add_child(s4)
-	var l5 := Label.new(); l5.add_theme_font_size_override("font_size", 14); l5.text = "衰减半径 %.1f 格" % lod_falloff
+	var l5 := Label.new(); l5.add_theme_font_size_override("font_size", 14); l5.text = "衰减半径 %d 圈" % lod_falloff
 	box.add_child(l5)
-	var s5 := HSlider.new(); s5.min_value = 0.3; s5.max_value = 4.0; s5.step = 0.1; s5.value = lod_falloff
+	var s5 := HSlider.new(); s5.min_value = 1; s5.max_value = 4; s5.step = 1; s5.value = lod_falloff
 	s5.custom_minimum_size = Vector2(220, 16)
 	s5.value_changed.connect(func(v):
-		lod_falloff = v
-		l5.text = "衰减半径 %.1f 格" % lod_falloff
+		lod_falloff = int(v)
+		l5.text = "衰减半径 %d 圈" % lod_falloff
 		_rebuild())
 	box.add_child(s5)
 	info = Label.new(); info.add_theme_font_size_override("font_size", 13); info.modulate = Color(1, 1, 1, 0.7)
@@ -265,6 +268,28 @@ func debug_state() -> Dictionary:
 	for p in pos:
 		miny = minf(miny, p.y)
 		maxy = maxf(maxy, p.y)
+	var deg := {}
+	for r in rods:
+		deg[r["a"]] = int(deg.get(r["a"], 0)) + 1
+		deg[r["b"]] = int(deg.get(r["b"], 0)) + 1
+	var lonely := 0
+	for i in range(pos.size()):
+		if int(deg.get(i, 0)) < 2:
+			lonely += 1
+	var interior := 0
+	for r in rods:
+		var pa: Vector2 = pos[r["a"]]
+		var pb: Vector2 = pos[r["b"]]
+		var dd := pb - pa
+		for i in range(pos.size()):
+			if i == int(r["a"]) or i == int(r["b"]):
+				continue
+			var pp: Vector2 = pos[i]
+			var t: float = (pp - pa).dot(dd) / maxf(dd.length_squared(), 0.001)
+			if t > 0.02 and t < 0.98 and (pa + dd * t).distance_to(pp) < 0.5:
+				interior += 1
+				break
 	return {"nodes": pos.size(), "rods": rods.size(), "max_stress": mx,
+		"lonely_nodes": lonely, "rods_with_interior_node": interior,
 		"top": miny, "bottom": maxy, "anchor": pos[anchor_i],
 		"weld_gap": (pos[bottom_lug] - pos[lug2]).length(), "lod": lod_max, "falloff": lod_falloff}
