@@ -26,7 +26,7 @@ const SHAPES := [
 ]
 
 const PIECE_SCRIPT := preload("res://prototypes/monkey-shapes/shapes_piece.gd")
-const PieceFEMLib := preload("res://prototypes/monkey-shapes/piece_fem.gd")
+const PieceLatticeLib := preload("res://prototypes/monkey-shapes/piece_lattice.gd")
 
 var pieces: Array = []
 var slots: Array = []
@@ -241,7 +241,11 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	queue_redraw()
 
 
-const CELL_CAPACITY := 4.0   # 每格最多承几个格子的重量；调它=调杆厚
+const CELL_CAPACITY := 4.0
+
+@export var lod_max := 2          # 挂点附近细分数（2 的幂）
+@export var lod_falloff := 2      # 密度衰减圈数
+@export var coarse_at_anchor := false   # 每格最多承几个格子的重量；调它=调杆厚
 
 
 func _anchor_cell(p: RigidBody2D, off: Vector2) -> Vector2i:
@@ -348,7 +352,10 @@ func _recompute_stress() -> void:
 				"off": p.anchors[child_idx]["off"],
 				"weight": _piece_weight(child, memo),
 			})
-		var fem: Dictionary = PieceFEMLib.solve(p.cells, sup_off, loads)
+		var fem: Dictionary = PieceLatticeLib.build(
+			p.cells, sup_off, loads, lod_max, lod_falloff, coarse_at_anchor
+		)
+		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"])
 		var ratios: Dictionary = fem["cell_ratio"]
 		var st: Dictionary = {}
 		for c in p.cells:

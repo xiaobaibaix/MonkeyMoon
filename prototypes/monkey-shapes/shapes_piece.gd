@@ -18,6 +18,9 @@ var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
 var global_stress := 0.0   # 整棵悬挂结构的最大应力：让整片一起抖
 var show_truss := false     # 调试：显示内部杆网（纯绘制，不参与物理）
+var lattice_nodes: Array = []   # 桁架节点（本地像素）
+var lattice_rods: Array = []    # [[i, j], ...]
+var lattice_ratio: Array = []   # 每根杆的应力比
 
 
 func setup(def: Dictionary) -> void:
@@ -154,6 +157,12 @@ func set_stress(st: Dictionary, mx: float) -> void:
 	queue_redraw()
 
 
+func set_lattice(nodes: Array, rods: Array, ratio: Array) -> void:
+	lattice_nodes = nodes
+	lattice_rods = rods
+	lattice_ratio = ratio
+
+
 func _process(_delta: float) -> void:
 	if max_stress > 0.35:
 		queue_redraw()
@@ -180,8 +189,17 @@ func _draw() -> void:
 		# 只有受压严重的格子才变红，其余保持本色
 		var hot: float = clampf((s - 0.6) / 0.4, 0.0, 1.0)
 		var fill := color.lerp(Color("#e6412e"), hot)
-		draw_rect(r, fill)
-		draw_rect(r, fill.darkened(0.35), false, 3.0)
+		draw_rect(r, Color(fill.r, fill.g, fill.b, 0.55))
+		draw_rect(r, fill.darkened(0.35), false, 2.0)
+	# 桁架杆网：颜色随杆应力变红
+	for k in range(lattice_rods.size()):
+		var e: Array = lattice_rods[k]
+		var a: Vector2 = lattice_nodes[e[0]] + shake
+		var b: Vector2 = lattice_nodes[e[1]] + shake
+		var q: float = lattice_ratio[k] if k < lattice_ratio.size() else 0.0
+		var hotq: float = clampf((q - 0.6) / 0.4, 0.0, 1.0)
+		var col: Color = color.lerp(Color("#ff3b2f"), hotq)
+		draw_line(a, b, col, 2.5 + hotq * 2.0)
 	for a in anchors:
 		var col: Color = TYPE_COLORS[a["type"]]
 		if a["used"]:
