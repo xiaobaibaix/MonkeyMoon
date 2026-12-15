@@ -30,6 +30,7 @@ const PIECE_SCRIPT := preload("res://prototypes/monkey-shapes/shapes_piece.gd")
 var pieces: Array = []
 var slots: Array = []
 var joints: Array = []
+var connections_info: Array = []
 var connections := 0
 var won := false
 var debug_truss := false
@@ -222,39 +223,132 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 		joint.node_b = joint.get_path_to(best["target"])
 	p.set_meta("joint", joint)
 	joints.append(joint)
+	var rec := {"a": p, "a_idx": p.anchors.find(anchor), "b_kind": best["target_kind"]}
+	if best["target_kind"] == "slot":
+		rec["b"] = null
+		rec["b_idx"] = -1
+	else:
+		rec["b"] = best["target"]
+		rec["b_idx"] = best["target"].anchors.find(best["target_anchor"])
+	connections_info.append(rec)
 	connections += 1
 	_recompute_stress()
 	queue_redraw()
 
 
+const CELL_CAPACITY := 4.0   # 每格最多承几个格子的重量；调它=调杆厚
+
+
+func _anchor_cell(p: RigidBody2D, off: Vector2) -> Vector2i:
+	var best: Vector2i = Vector2i.ZERO
+	var bd := 1e9
+	for c in p.cells:
+		var d: float = Vector2(c.x, c.y).distance_squared_to(off / U)
+		if d < bd:
+			bd = d
+			best = c
+	return best
+
+
+func _piece_weight(p: RigidBody2D, memo: Dictionary) -> float:
+	if memo.has(p):
+		return memo[p]
+	var w := float(p.cells.size())
+	for r in connections_info:
+		if r["b_kind"] != "piece":
+			continue
+		var child = null
+		if r["a"] == p:
+			child = r["b"]
+		elif r["b"] == p:
+			child = r["a"]
+		if child == null:
+			continue
+		if _parent_of(child) == p:
+			w += _piece_weight(child, memo)
+	memo[p] = w
+	return w
+
+
+func _parent_of(p: RigidBody2D):
+	for r in connections_info:
+		if r["b_kind"] != "piece":
+			continue
+		if r["a"] == p:
+			return r["b"]   # 近似：先连上的当父
+	return null
+
+
 func _recompute_stress() -> void:
+	# 从树枝上的块出发，按连接关系建树
+	var parent := {}
+	var queue: Array = []
+	for r in connections_info:
+		if r["b_kind"] == "slot":
+			parent[r["a"]] = {"p": null, "anchor": r["a_idx"]}
+			queue.append(r["a"])
+	var guard := 0
+	while not queue.is_empty() and guard < 64:
+		guard += 1
+		var p = queue.pop_front()
+		for r in connections_info:
+			if r["b_kind"] != "piece":
+				continue
+			var other = null
+			var other_idx := -1
+			if r["a"] == p:
+				other = r["b"]
+				other_idx = r["b_idx"]
+			elif r["b"] == p:
+				other = r["a"]
+				other_idx = r["a_idx"]
+			if other == null or parent.has(other):
+				continue
+			parent[other] = {"p": p, "anchor": other_idx}
+			queue.append(other)
+
+	var memo: Dictionary = {}
 	for p in pieces:
-		var roots := []
-		for a in p.anchors:
-			if a["used"]:
-				roots.append(a["off"])
-		var total: int = p.cells.size()
-		var dist: Dictionary = {}
-		var maxd := 0.0
-		for c in p.cells:
-			var center := Vector2(c.x, c.y) * U
-			var best := 0.0
-			if not roots.is_empty():
-				best = 1e9
-				for r in roots:
-					best = min(best, center.distance_to(r))
-			dist[c] = best
-			maxd = max(maxd, best)
+		if not parent.has(p):
+			p.set_stress({}, 0.0)
+			continue
+		var sup_off: Vector2 = p.anchors[parent[p]["anchor"]]["off"]
+		var sup_cell := _anchor_cell(p, sup_off)
+		var dist := {sup_cell: 0}
+		var q2: Array = [sup_cell]
+		while not q2.is_empty():
+			var c: Vector2i = q2.pop_front()
+			for n in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var o: Vector2i = c + n
+				if p.cells.has(o) and not dist.has(o):
+					dist[o] = int(dist[c]) + 1
+					q2.append(o)
 		var st: Dictionary = {}
 		var mx := 0.0
 		for c in p.cells:
 			var load := 0.0
 			for c2 in p.cells:
-				if dist[c2] > dist[c] + 0.01:
+				if dist.get(c2, 0) > dist.get(c, 0):
 					load += 1.0
-			var s: float = load / max(1.0, float(total - 1))
+			for r in connections_info:
+				if r["b_kind"] != "piece":
+					continue
+				var child = null
+				var child_idx := -1
+				if r["a"] == p:
+					child = r["b"]
+					child_idx = r["b_idx"]
+				elif r["b"] == p:
+					child = r["a"]
+					child_idx = r["a_idx"]
+				if child == null or parent.get(child, {}).get("p") != p:
+					continue
+				var cc := _anchor_cell(p, p.anchors[child_idx]["off"])
+				if int(dist.get(c, 0)) <= int(dist.get(cc, 0)):
+					load += _piece_weight(child, memo)
+			var s: float = load / CELL_CAPACITY
 			st[c] = clamp(s, 0.0, 1.0)
-			mx = max(mx, st[c])
+			mx = max(mx, s)
 		p.set_stress(st, mx)
 
 
@@ -278,10 +372,21 @@ func debug_state() -> Dictionary:
 
 
 func _demo_attach() -> void:
-	var p: RigidBody2D = pieces[3]
-	var a: Dictionary = p.anchors[0]
-	var slot: Dictionary = slots[0]
+	var t: RigidBody2D = pieces[2]
+	var a: Dictionary = t.anchors[0]
+	var slot: Dictionary = slots[1]
 	var best := {"anchor": a, "target": slot["node"], "target_kind": "slot",
 		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]}
 	await get_tree().physics_frame
-	_attach(p, best)
+	_attach(t, best)
+	await get_tree().create_timer(1.5).timeout
+	var i: RigidBody2D = pieces[0]
+	var foot := {}
+	for an in t.anchors:
+		if an["normal"].y < -0.5:
+			foot = an
+	var ia: Dictionary = i.anchors[0]
+	var world: Vector2 = t.anchor_world(foot)
+	var best2 := {"anchor": ia, "target": t, "target_kind": "piece", "target_anchor": foot,
+		"pos": world, "piece_pos": world - ia["off"]}
+	_attach(i, best2)
