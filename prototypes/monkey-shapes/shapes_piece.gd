@@ -14,6 +14,8 @@ var shape_name := ""
 var color := Color.WHITE
 var cells: Array = []      # Array[Vector2i]，每个格子中心 = cell * U
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
+var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
+var max_stress := 0.0
 
 
 func setup(def: Dictionary) -> void:
@@ -90,6 +92,17 @@ func contains_local(point: Vector2) -> bool:
 	return false
 
 
+func set_stress(st: Dictionary, mx: float) -> void:
+	stress = st
+	max_stress = mx
+	queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	if max_stress > 0.35:
+		queue_redraw()
+
+
 func bounds_width() -> float:
 	var mn := 9999.0
 	var mx := -9999.0
@@ -100,10 +113,15 @@ func bounds_width() -> float:
 
 
 func _draw() -> void:
-	for c in cells:
-		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
-		draw_rect(r, color)
-		draw_rect(r, color.darkened(0.35), false, 3.0)
+	var t := Time.get_ticks_msec() / 1000.0
+	for i in range(cells.size()):
+		var c = cells[i]
+		var s: float = stress.get(c, 0.0)
+		var shake := Vector2(sin(t * 34.0 + i * 1.7), cos(t * 29.0 + i * 2.3)) * (3.0 * s * s)
+		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5 + shake, Vector2(U, U))
+		var fill := color.lerp(Color("#e6412e"), clamp((s - 0.45) * 1.8, 0.0, 1.0))
+		draw_rect(r, fill)
+		draw_rect(r, fill.darkened(0.35), false, 3.0)
 	for a in anchors:
 		var col: Color = TYPE_COLORS[a["type"]]
 		if a["used"]:

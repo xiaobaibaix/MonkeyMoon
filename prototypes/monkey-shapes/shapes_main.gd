@@ -37,6 +37,8 @@ var drag_offset := Vector2.ZERO
 
 
 func _ready() -> void:
+	if "--stress-demo" in OS.get_cmdline_args():
+		_demo_attach.call_deferred()
 	_build_ground()
 	_build_slots()
 	_build_pieces()
@@ -212,7 +214,39 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	p.set_meta("joint", joint)
 	joints.append(joint)
 	connections += 1
+	_recompute_stress()
 	queue_redraw()
+
+
+func _recompute_stress() -> void:
+	for p in pieces:
+		var roots := []
+		for a in p.anchors:
+			if a["used"]:
+				roots.append(a["off"])
+		var total: int = p.cells.size()
+		var dist: Dictionary = {}
+		var maxd := 0.0
+		for c in p.cells:
+			var center := Vector2(c.x, c.y) * U
+			var best := 0.0
+			if not roots.is_empty():
+				best = 1e9
+				for r in roots:
+					best = min(best, center.distance_to(r))
+			dist[c] = best
+			maxd = max(maxd, best)
+		var st: Dictionary = {}
+		var mx := 0.0
+		for c in p.cells:
+			var load := 0.0
+			for c2 in p.cells:
+				if dist[c2] > dist[c] + 0.01:
+					load += 1.0
+			var s: float = load / max(1.0, float(total - 1))
+			st[c] = clamp(s, 0.0, 1.0)
+			mx = max(mx, st[c])
+		p.set_stress(st, mx)
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:
@@ -232,3 +266,13 @@ func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool
 
 func debug_state() -> Dictionary:
 	return {"connections": connections, "won": won, "joints": joints.size(), "pieces": pieces.size()}
+
+
+func _demo_attach() -> void:
+	var p: RigidBody2D = pieces[3]
+	var a: Dictionary = p.anchors[0]
+	var slot: Dictionary = slots[0]
+	var best := {"anchor": a, "target": slot["node"], "target_kind": "slot",
+		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]}
+	await get_tree().physics_frame
+	_attach(p, best)
