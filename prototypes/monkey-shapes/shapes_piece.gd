@@ -16,6 +16,7 @@ var cells: Array = []      # Array[Vector2i]，每个格子中心 = cell * U
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
+var show_truss := false     # 调试：显示内部杆网（纯绘制，不参与物理）
 
 
 func setup(def: Dictionary) -> void:
@@ -92,6 +93,23 @@ func contains_local(point: Vector2) -> bool:
 	return false
 
 
+func _draw_truss(_t: float) -> void:
+	# 只画：格心之间的杆，颜色=杆上最大应力；旁边半透明格子让结构可见
+	for c in cells:
+		for n in [Vector2i(1, 0), Vector2i(0, 1)]:
+			var o: Vector2i = c + n
+			if not cells.has(o):
+				continue
+			var s: float = max(stress.get(c, 0.0), stress.get(o, 0.0))
+			var col := Color("#58d68d").lerp(Color("#ff3b2f"), s)
+			draw_line(Vector2(c.x, c.y) * U, Vector2(o.x, o.y) * U, col, 9.0)
+			draw_circle(Vector2(c.x, c.y) * U, 5.0, col)
+	for c in cells:
+		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
+		var fill := Color(color.r, color.g, color.b, 0.22)
+		draw_rect(r, fill)
+
+
 func set_stress(st: Dictionary, mx: float) -> void:
 	stress = st
 	max_stress = mx
@@ -128,3 +146,5 @@ func _draw() -> void:
 			col = Color("#6b7280")
 		draw_circle(a["off"], 10.0, col)
 		draw_arc(a["off"], 10.0, 0.0, TAU, 18, Color(0, 0, 0, 0.7), 2.0)
+	if show_truss:
+		_draw_truss(t)

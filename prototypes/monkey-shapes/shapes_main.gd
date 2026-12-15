@@ -32,6 +32,7 @@ var slots: Array = []
 var joints: Array = []
 var connections := 0
 var won := false
+var debug_truss := false
 var dragging: RigidBody2D = null
 var drag_offset := Vector2.ZERO
 
@@ -99,7 +100,9 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(40, 50), "Monkey Shapes · 方格物理版", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
 	draw_string(font, Vector2(40, 90), "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1, 0.7))
-	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · 拖动时 Q/E 旋转 · R 重开", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
+	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · 拖动时 Q/E 旋转 · R 重开 · D 受力杆网", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
+	if debug_truss:
+		draw_string(font, Vector2(40, 150), "杆网视图：绿=轻载 红=过载；只画在画面上，不参与物理", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#ffd166"))
 	if won:
 		draw_string(font, Vector2(240, 420), "WIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 80, Color("#ffe9a3"))
 
@@ -116,7 +119,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		dragging.position = event.position + drag_offset
 		queue_redraw()
 	elif event is InputEventKey and event.pressed:
-		if event.keycode == KEY_R:
+		if event.keycode == KEY_D:
+			debug_truss = not debug_truss
+			for p in pieces:
+				p.show_truss = debug_truss
+				p.queue_redraw()
+			queue_redraw()
+		elif event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		elif dragging != null and (event.keycode == KEY_Q or event.keycode == KEY_E):
 			dragging.rotation += -PI / 2.0 if event.keycode == KEY_Q else PI / 2.0
