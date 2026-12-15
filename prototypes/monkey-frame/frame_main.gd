@@ -1,11 +1,12 @@
-# Monkey Frame prototype (throwaway): PBD 杆框架，两块用吊耳对接
+# Monkey Frame prototype (throwaway): PBD 杆框架 + LOD 密度
 extends Node2D
 
 const U := 80.0
-const ORIGIN := Vector2(270.0, 240.0)
+const ORIGIN := Vector2(270.0, 300.0)
 const TCELLS := [Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)]
 const LCELLS := [Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 1)]
-const L_BASE := Vector2(0.0, 3.0)      # L 的上吊耳正好落在 T 的下吊耳上
+const L_BASE := Vector2(0.0, 3.0)
+const LOAD_CELLS := [Vector2i(0, 0), Vector2i(0, 1)]
 
 var pos: Array = []
 var prev: Array = []
@@ -13,7 +14,6 @@ var pinned: Array = []
 var piece_of: Array = []
 var index_at: Dictionary = {}
 var rods: Array = []
-var weld: Dictionary = {}
 var anchor_i := -1
 var bottom_lug := -1
 var lug2 := -1
@@ -22,15 +22,22 @@ var stiff := 0.30
 var delta_ratio := 0.10
 var iterations := 8
 var gravity := 1800.0
+var lod_max := 2        # 挂点密度级别：2 或 4
+var lod_rings := 1      # 加密范围（圈数），再往外是 1x1
+
+var info: Label
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_args() + OS.get_cmdline_user_args():
 		if a.begins_with("--stiff="):
 			stiff = float(a.split("=")[1])
-	_build()
+		elif a.begins_with("--lod="):
+			lod_max = int(a.split("=")[1])
+		elif a.begins_with("--rings="):
+			lod_rings = int(a.split("=")[1])
+	_rebuild()
 	_build_ui()
-	queue_redraw()
 
 
 func _key(p: Vector2) -> Vector2:
@@ -46,8 +53,16 @@ func _add_node(p: Vector2, tag: int) -> int:
 	return pos.size() - 1
 
 
+func _level(c: Vector2i) -> int:
+	if c in LOAD_CELLS:
+		return lod_max
+	var d: int = maxi(absi(c.x), absi(c.y))
+	if d <= lod_rings:
+		return maxi(1, lod_max >> d) if lod_max > 2 else (2 if d == 1 else 1) if lod_max == 2 else 1
+	return 1
+
+
 func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
-	# 若两个格点之间已有共线节点（粗细网格过渡），就拆成多段
 	var pa := ORIGIN + ka * U
 	var pb := ORIGIN + kb * U
 	var pts: Array = []
@@ -56,12 +71,11 @@ func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
 		if kk == ka or kk == kb:
 			continue
 		var pp := ORIGIN + kk * U
-		var d := (pb - pa)
+		var d := pb - pa
 		var t := (pp - pa).dot(d) / maxf(d.length_squared(), 0.001)
 		if t <= 0.01 or t >= 0.99:
 			continue
-		var proj := pa + d * t
-		if proj.distance_to(pp) < 0.5:
+		if (pa + d * t).distance_to(pp) < 0.5:
 			pts.append({"k": kk, "t": t})
 	pts.sort_custom(func(a, b): return a["t"] < b["t"])
 	var chain: Array = [ka]
@@ -75,12 +89,13 @@ func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
 		if seen.has(sk):
 			continue
 		seen[sk] = true
-		rods.append({"a": index_at[a], "b": index_at[b], "rest": (pos[index_at[a]] - pos[index_at[b]]).length(), "w": w})
+		rods.append({"a": index_at[a], "b": index_at[b],
+			"rest": (pos[index_at[a]] - pos[index_at[b]]).length(), "w": w})
 
 
-func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary, refined: Array) -> void:
+func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void:
 	for c in cells:
-		var n: int = 2 if c in refined else 1
+		var n := _level(c)
 		var step := 1.0 / float(n)
 		for ix in range(n):
 			for iy in range(n):
@@ -93,24 +108,25 @@ func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary, refined
 						if not index_at.has(k):
 							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
 				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
-					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, 0.5 * step * 4.4)
+					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, maxf(1.6, 4.5 * step))
 
 
-func _build() -> void:
+func _rebuild() -> void:
+	pos.clear(); prev.clear(); pinned.clear(); piece_of.clear()
+	index_at.clear(); rods.clear()
+	anchor_i = -1; bottom_lug = -1; lug2 = -1
 	var seen := {}
-	# 只在挂点所在的中心格加密，其余保持 1x1，杆在过渡处自动拆段
-	_add_cells(TCELLS, Vector2.ZERO, 0, seen, [Vector2i(0, 0), Vector2i(0, 1)])
-	_add_cells(LCELLS, L_BASE, 1, seen, [])
+	_add_cells(TCELLS, Vector2.ZERO, 0, seen)
+	_add_cells(LCELLS, L_BASE, 1, seen)
 	anchor_i = index_at[_key(Vector2(0.0, -0.5))]
 	pinned[anchor_i] = true
 	bottom_lug = index_at[_key(Vector2(0.0, 1.5))]
 	lug2 = index_at[_key(Vector2(0.0, 1.5))]
-	weld = {"a": bottom_lug, "b": lug2, "rest": 0.0, "w": 5.0, "weld": true}
+	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
-	var dt := delta
-	var g := gravity * dt * dt
+	var g := gravity * delta * delta
 	for i in range(pos.size()):
 		if pinned[i]:
 			prev[i] = pos[i]
@@ -125,10 +141,7 @@ func _physics_process(delta: float) -> void:
 			var ib: int = r["b"]
 			var d: Vector2 = pos[ib] - pos[ia]
 			var dist: float = maxf(d.length(), 0.001)
-			var rest: float = r["rest"]
-			var diff := (dist - rest) / dist
-			var k: float = 1.0 if r.get("weld", false) else stiff
-			var corr := d * (diff * 0.5 * k)
+			var corr := d * ((dist - float(r["rest"])) / dist * 0.5 * stiff)
 			if not pinned[ia]:
 				pos[ia] += corr
 			if not pinned[ib]:
@@ -150,51 +163,70 @@ func _cell_poly(c: Vector2i, base: Vector2) -> PackedVector2Array:
 
 func _draw() -> void:
 	for c in TCELLS:
-		draw_colored_polygon(_cell_poly(c, Vector2.ZERO), Color(0.95, 0.75, 0.45, 0.16))
+		draw_colored_polygon(_cell_poly(c, Vector2.ZERO), Color(0.95, 0.75, 0.45, 0.10))
 	for c in LCELLS:
-		draw_colored_polygon(_cell_poly(c, L_BASE), Color(0.55, 0.75, 0.95, 0.16))
+		draw_colored_polygon(_cell_poly(c, L_BASE), Color(0.55, 0.75, 0.95, 0.10))
 	for r in rods:
-		if r.get("weld", false):
-			draw_circle(pos[r["a"]], 6.0, Color("#ffd166"))
-			continue
 		var s: float = clampf(_stress(r), 0.0, 1.4)
-		var col := Color("#7dff9a").lerp(Color("#ff3b2f"), clampf(s, 0.0, 1.0))
-		draw_line(pos[r["a"]], pos[r["b"]], col, float(r["w"]))
+		draw_line(pos[r["a"]], pos[r["b"]], Color("#7dff9a").lerp(Color("#ff3b2f"), clampf(s, 0.0, 1.0)), float(r["w"]))
+	draw_circle(pos[anchor_i], 7.0, Color("#ffd166"))
 	for i in range(pos.size()):
-		draw_circle(pos[i], 4.0, Color(0.08, 0.08, 0.1, 0.9))
-	draw_circle(pos[anchor_i], 8.0, Color("#ffd166"))
+		draw_circle(pos[i], 3.0, Color(0.08, 0.08, 0.1, 0.9))
 
 
 func _build_ui() -> void:
 	var box := VBoxContainer.new()
-	box.position = Vector2(20, 20)
-	box.add_theme_constant_override("separation", 2)
+	box.position = Vector2(16, 12)
+	box.add_theme_constant_override("separation", 1)
 	add_child(box)
-	var l1 := Label.new(); l1.text = "刚度 %.2f" % stiff
+	var l1 := Label.new(); l1.add_theme_font_size_override("font_size", 14); l1.text = "刚度 %.2f" % stiff
 	box.add_child(l1)
 	var s1 := HSlider.new(); s1.min_value = 0.1; s1.max_value = 1.0; s1.value = stiff
-	s1.custom_minimum_size = Vector2(240, 18)
+	s1.custom_minimum_size = Vector2(220, 16)
 	s1.value_changed.connect(func(v): stiff = v; l1.text = "刚度 %.2f" % stiff)
 	box.add_child(s1)
-	var l2 := Label.new(); l2.text = "伸缩范围 %.0f%%" % (delta_ratio * 100.0)
+	var l2 := Label.new(); l2.add_theme_font_size_override("font_size", 14); l2.text = "伸缩范围 %.0f%%" % (delta_ratio * 100.0)
 	box.add_child(l2)
 	var s2 := HSlider.new(); s2.min_value = 2; s2.max_value = 40; s2.value = delta_ratio * 100.0
-	s2.custom_minimum_size = Vector2(240, 18)
+	s2.custom_minimum_size = Vector2(220, 16)
 	s2.value_changed.connect(func(v): delta_ratio = v / 100.0; l2.text = "伸缩范围 %.0f%%" % (delta_ratio * 100.0))
 	box.add_child(s2)
-	var l3 := Label.new(); l3.text = "约束迭代 %d" % iterations
+	var l3 := Label.new(); l3.add_theme_font_size_override("font_size", 14); l3.text = "迭代 %d" % iterations
 	box.add_child(l3)
 	var s3 := HSlider.new(); s3.min_value = 2; s3.max_value = 24; s3.value = iterations
-	s3.custom_minimum_size = Vector2(240, 18)
-	s3.value_changed.connect(func(v): iterations = int(v); l3.text = "约束迭代 %d" % iterations)
+	s3.custom_minimum_size = Vector2(220, 16)
+	s3.value_changed.connect(func(v): iterations = int(v); l3.text = "迭代 %d" % iterations)
 	box.add_child(s3)
+	var l4 := Label.new(); l4.add_theme_font_size_override("font_size", 14); l4.text = "挂点密度 1/%d 格" % lod_max
+	box.add_child(l4)
+	var s4 := HSlider.new(); s4.min_value = 0; s4.max_value = 1; s4.step = 1; s4.value = 0 if lod_max == 2 else 1
+	s4.custom_minimum_size = Vector2(220, 16)
+	s4.value_changed.connect(func(v):
+		lod_max = 2 if int(v) == 0 else 4
+		l4.text = "挂点密度 1/%d 格" % lod_max
+		_rebuild(); _update_info())
+	box.add_child(s4)
+	var l5 := Label.new(); l5.add_theme_font_size_override("font_size", 14); l5.text = "加密范围 %d 圈" % lod_rings
+	box.add_child(l5)
+	var s5 := HSlider.new(); s5.min_value = 0; s5.max_value = 3; s5.step = 1; s5.value = lod_rings
+	s5.custom_minimum_size = Vector2(220, 16)
+	s5.value_changed.connect(func(v):
+		lod_rings = int(v); l5.text = "加密范围 %d 圈" % lod_rings
+		_rebuild(); _update_info())
+	box.add_child(s5)
+	info = Label.new(); info.add_theme_font_size_override("font_size", 13); info.modulate = Color(1, 1, 1, 0.7)
+	box.add_child(info)
+	_update_info()
+
+
+func _update_info() -> void:
+	info.text = "节点 %d · 杆 %d" % [pos.size(), rods.size()]
 
 
 func debug_state() -> Dictionary:
 	var mx := 0.0
 	for r in rods:
-		if not r.get("weld", false):
-			mx = maxf(mx, _stress(r))
+		mx = maxf(mx, _stress(r))
 	var miny := 1e9
 	var maxy := -1e9
 	for p in pos:
@@ -202,4 +234,4 @@ func debug_state() -> Dictionary:
 		maxy = maxf(maxy, p.y)
 	return {"nodes": pos.size(), "rods": rods.size(), "max_stress": mx,
 		"top": miny, "bottom": maxy, "anchor": pos[anchor_i],
-		"weld_gap": (pos[weld["a"]] - pos[weld["b"]]).length()}
+		"weld_gap": (pos[bottom_lug] - pos[lug2]).length(), "lod": lod_max, "rings": lod_rings}
