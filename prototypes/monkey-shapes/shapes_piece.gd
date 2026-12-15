@@ -1,7 +1,8 @@
 # Monkey Shapes prototype (throwaway)
-# 每个“猴块” = 一个刚体 + 若干锚点（手/脚/尾）
+# 每只猴 = 若干个“单位正方形”拼成（俄罗斯方块式），碰撞/外形都按格子
 extends RigidBody2D
 
+const U := 90.0
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot
@@ -11,18 +12,16 @@ const TYPE_COLORS := [
 var shape_id := ""
 var shape_name := ""
 var color := Color.WHITE
-var polygon := PackedVector2Array()
-var anchors: Array = []  # [{off: Vector2, type: int, used: bool}]
+var cells: Array = []      # Array[Vector2i]，每个格子中心 = cell * U
+var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 
 
 func setup(def: Dictionary) -> void:
 	shape_id = def["id"]
 	shape_name = def["name"]
 	color = def["color"]
-	polygon = def["polygon"]
-	anchors = []
-	for a in def["anchors"]:
-		anchors.append({"off": a["off"], "type": a["type"], "used": false})
+	cells = def["cells"].duplicate()
+	_compute_anchors()
 	mass = 1.0
 	collision_layer = 1
 	collision_mask = 1
@@ -31,10 +30,36 @@ func setup(def: Dictionary) -> void:
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	linear_damp = 0.0
 	angular_damp = 0.0
-	var col := CollisionPolygon2D.new()
-	col.polygon = polygon
-	add_child(col)
+	for c in cells:
+		var cs := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(U, U)
+		cs.shape = rect
+		cs.position = Vector2(c.x, c.y) * U
+		add_child(cs)
 	queue_redraw()
+
+
+func _compute_anchors() -> void:
+	var top: Vector2i = cells[0]
+	var bottom: Vector2i = cells[0]
+	var left: Vector2i = cells[0]
+	var right: Vector2i = cells[0]
+	for c in cells:
+		if c.y < top.y:
+			top = c
+		if c.y > bottom.y:
+			bottom = c
+		if c.x < left.x:
+			left = c
+		if c.x > right.x:
+			right = c
+	anchors = [
+		{"off": Vector2(top.x * U, top.y * U - U * 0.5), "type": 0, "used": false},
+		{"off": Vector2(bottom.x * U, bottom.y * U + U * 0.5), "type": 1, "used": false},
+		{"off": Vector2(left.x * U - U * 0.5, left.y * U), "type": 2, "used": false},
+		{"off": Vector2(right.x * U + U * 0.5, right.y * U), "type": 2, "used": false},
+	]
 
 
 func free_anchors() -> Array:
@@ -49,14 +74,38 @@ func anchor_world(a: Dictionary) -> Vector2:
 	return position + a["off"].rotated(rotation)
 
 
+func cell_rects(offset: Vector2 = Vector2.ZERO) -> Array:
+	var out := []
+	for c in cells:
+		out.append(Rect2(offset + Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U)))
+	return out
+
+
+func contains_local(point: Vector2) -> bool:
+	for c in cells:
+		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
+		if r.has_point(point):
+			return true
+	return false
+
+
+func bounds_width() -> float:
+	var mn := 9999.0
+	var mx := -9999.0
+	for c in cells:
+		mn = min(mn, c.x * U - U * 0.5)
+		mx = max(mx, c.x * U + U * 0.5)
+	return mx - mn
+
+
 func _draw() -> void:
-	draw_colored_polygon(polygon, color)
-	var outline := polygon.duplicate()
-	outline.append(polygon[0])
-	draw_polyline(outline, color.darkened(0.45), 3.0)
+	for c in cells:
+		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
+		draw_rect(r, color)
+		draw_rect(r, color.darkened(0.35), false, 3.0)
 	for a in anchors:
-		var c: Color = TYPE_COLORS[a["type"]]
+		var col: Color = TYPE_COLORS[a["type"]]
 		if a["used"]:
-			c = Color("#6b7280")
-		draw_circle(a["off"], 10.0, c)
+			col = Color("#6b7280")
+		draw_circle(a["off"], 10.0, col)
 		draw_arc(a["off"], 10.0, 0.0, TAU, 18, Color(0, 0, 0, 0.7), 2.0)
