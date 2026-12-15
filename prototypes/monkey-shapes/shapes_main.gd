@@ -97,7 +97,7 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(40, 50), "Monkey Shapes · 方格物理版", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
 	draw_string(font, Vector2(40, 90), "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1, 0.7))
-	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · R 重开", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
+	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · 拖动时 Q/E 旋转 · R 重开", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
 	if won:
 		draw_string(font, Vector2(240, 420), "WIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 80, Color("#ffe9a3"))
 
@@ -113,8 +113,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and dragging != null:
 		dragging.position = event.position + drag_offset
 		queue_redraw()
-	elif event is InputEventKey and event.pressed and event.keycode == KEY_R:
-		get_tree().reload_current_scene()
+	elif event is InputEventKey and event.pressed:
+		if event.keycode == KEY_R:
+			get_tree().reload_current_scene()
+		elif dragging != null and (event.keycode == KEY_Q or event.keycode == KEY_E):
+			dragging.rotation += -PI / 2.0 if event.keycode == KEY_Q else PI / 2.0
+			queue_redraw()
 
 
 func _try_pick(mouse_pos: Vector2) -> void:
@@ -166,7 +170,11 @@ func _best_snap(p: RigidBody2D, piece_pos: Vector2, radius: float) -> Dictionary
 			continue
 		for a in p.free_anchors():
 			for b in q.free_anchors():
-				# 任意挂点之间都能连（同色也能连），只要求两个锚点不是同一个
+				# 两个挂点的朝向必须相对（面对面），否则两块身体会挤在同一侧
+				var na: Vector2 = a["normal"].rotated(p.rotation)
+				var nb: Vector2 = b["normal"].rotated(q.rotation)
+				if na.dot(nb) > -0.2:
+					continue
 				var wb: Vector2 = q.anchor_world(b)
 				var cand2: Vector2 = wb - a["off"].rotated(p.rotation)
 				var disp2: float = cand2.distance_to(piece_pos)

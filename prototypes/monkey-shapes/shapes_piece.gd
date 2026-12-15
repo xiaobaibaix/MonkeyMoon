@@ -56,10 +56,10 @@ func _compute_anchors() -> void:
 		if c.x > right.x:
 			right = c
 	anchors = [
-		{"off": Vector2(top.x * U, top.y * U - U * 0.5), "type": 0, "used": false},
-		{"off": Vector2(bottom.x * U, bottom.y * U + U * 0.5), "type": 1, "used": false},
-		{"off": Vector2(left.x * U - U * 0.5, left.y * U), "type": 2, "used": false},
-		{"off": Vector2(right.x * U + U * 0.5, right.y * U), "type": 2, "used": false},
+		{"off": Vector2(top.x * U, top.y * U - U * 0.5), "type": 0, "normal": Vector2(0, -1), "used": false},
+		{"off": Vector2(bottom.x * U, bottom.y * U + U * 0.5), "type": 1, "normal": Vector2(0, 1), "used": false},
+		{"off": Vector2(left.x * U - U * 0.5, left.y * U), "type": 2, "normal": Vector2(-1, 0), "used": false},
+		{"off": Vector2(right.x * U + U * 0.5, right.y * U), "type": 2, "normal": Vector2(1, 0), "used": false},
 	]
 
 
