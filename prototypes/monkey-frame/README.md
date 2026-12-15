@@ -1,0 +1,28 @@
+# Monkey Frame（软框架原型，throwaway）
+
+## Hypothesis
+把猴块的内部做成真正的框架：格子四角是刚体节点，边和斜撑是弹簧杆，挂点是轴承节点。
+杆的“可伸缩范围”是柔软度旋钮；杆的伸缩量直接换算成受力颜色。
+
+## Run
+```sh
+export HOME="$PWD/prototypes/.godot-home"
+/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --path . res://prototypes/monkey-frame/frame_main.tscn
+```
+左上角三个滑杆：刚度 / 阻尼 / 伸缩范围。
+
+## Test
+```sh
+/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path . --script res://prototypes/monkey-frame/test_frame.gd
+```
+
+## Status
+in-progress。目标：单块 T 形挂住不下塌、可调软硬、杆色随伸缩变化。
+
+## Findings (2026-12-15)
+- 引擎自带的 `DampedSpringJoint2D` 在这个尺度下调不稳：刚度低就拉长、刚度高一两秒内就发散，已放弃。
+- 改为 PBD（位置约束）：节点自由（等价于轴承），杆是距离约束，迭代若干次；稳定、可调。
+- 杆的受力直接由“当前长度与静止长度之差 / 可伸缩范围”得到，不再靠计数。
+- 三个旋钮：刚度（约束修正系数）、伸缩范围（红色阈值/柔软度）、约束迭代次数。
+- `test_frame.gd`：刚度 0.2/0.3/0.5/0.8 均 PASS（吊耳固定、下垂 150–420px、应力>0.02）。
+(待填)
