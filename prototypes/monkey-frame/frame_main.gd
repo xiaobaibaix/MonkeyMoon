@@ -161,8 +161,9 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 只有在“粗格与更细的邻格共边”上，把边上的细节点连到该三角形唯一的对顶点，
-	# 把那个三角形一分为二；不碰细格自己的内部网格，也不连别的点。
+	# 粗格挨着细格时，用“格子中心”把它切成 4 个小三角形；
+	# 共边上的每个细节点连到它所属那个最小三角形的顶点（也就是中心），
+	# 而不是一律连到某个固定的角。
 	var have := {}
 	for r in rods:
 		var a0: int = r["a"]
@@ -173,31 +174,48 @@ func _add_transition_rods() -> void:
 	for pc in pieces:
 		for c in pc[0]:
 			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
-	# 共享边 (角索引 a,b) 与所在三角形的对顶点 c
-	var edge_for := {
-		Vector2i(0, -1): [0, 1, 3],
-		Vector2i(1, 0): [1, 3, 0],
-		Vector2i(0, 1): [2, 3, 0],
-		Vector2i(-1, 0): [0, 2, 3],
-	}
 	for pc in pieces:
 		for c0 in pc[0]:
 			var c: Vector2i = c0
 			var n: int = _level(c)
-			for d0 in edge_for.keys():
-				var d: Vector2i = d0
+			var neighbours_finer := false
+			for d in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
 				var nb: Vector2i = c + d
 				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
-				if not occ.has(key) or int(occ[key]) <= n:
+				if occ.has(key) and int(occ[key]) > n:
+					neighbours_finer = true
+			if not neighbours_finer:
+				continue
+			var ck := _key(Vector2(c) + pc[1])
+			if not index_at.has(ck):
+				_add_node(Vector2(c) + pc[1], pc[2])
+			var ci: int = index_at[ck]
+			# 中心到四角
+			var corners := []
+			for sx in [-0.5, 0.5]:
+				for sy in [-0.5, 0.5]:
+					corners.append(_key(Vector2(c.x + sx, c.y + sy) + pc[1]))
+			for corner in corners:
+				if not index_at.has(corner):
 					continue
-				var e: Array = edge_for[d]
-				var ka := _key(Vector2(c.x - 0.5 + float(e[0] % 2) + 0.0, c.y - 0.5 + float(e[0] / 2)) + pc[1])
-				var kb := _key(Vector2(c.x - 0.5 + float(e[1] % 2) + 0.0, c.y - 0.5 + float(e[1] / 2)) + pc[1])
-				var kc := _key(Vector2(c.x - 0.5 + float(e[2] % 2) + 0.0, c.y - 0.5 + float(e[2] / 2)) + pc[1])
-				if not index_at.has(ka) or not index_at.has(kb) or not index_at.has(kc):
+				var pair := "%d|%d" % [mini(ci, index_at[corner]), maxi(ci, index_at[corner])]
+				if have.has(pair):
 					continue
-				var pa := ORIGIN + ka * U
-				var pb := ORIGIN + kb * U
+				have[pair] = true
+				rods.append({"a": ci, "b": index_at[corner],
+					"rest": (pos[ci] - pos[index_at[corner]]).length(), "w": 2.4})
+			# 共边细节点连到中心（它所属最小三角形的顶点）
+			for d2 in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+				var nb2: Vector2i = c + d2
+				var key2 := "%d,%d,%d" % [pc[2], nb2.x, nb2.y]
+				if not occ.has(key2) or int(occ[key2]) <= n:
+					continue
+				var mid: Vector2 = Vector2(c) + Vector2(d2) * 0.5 + Vector2(pc[1])
+				var perp := Vector2(-d2.y, d2.x) * 0.5
+				var e1: Vector2 = mid + perp
+				var e2: Vector2 = mid - perp
+				var pa := ORIGIN + _key(e1) * U
+				var pb := ORIGIN + _key(e2) * U
 				var dd := pb - pa
 				for i in range(pos.size()):
 					var pp: Vector2 = pos[i]
@@ -206,12 +224,11 @@ func _add_transition_rods() -> void:
 						continue
 					if (pa + dd * t).distance_to(pp) >= 0.5:
 						continue
-					var pair := "%d|%d" % [mini(i, index_at[kc]), maxi(i, index_at[kc])]
-					if have.has(pair):
+					var pair2 := "%d|%d" % [mini(i, ci), maxi(i, ci)]
+					if have.has(pair2):
 						continue
-					have[pair] = true
-					rods.append({"a": i, "b": index_at[kc],
-						"rest": (pos[i] - pos[index_at[kc]]).length(), "w": 2.4})
+					have[pair2] = true
+					rods.append({"a": i, "b": ci, "rest": (pos[i] - pos[ci]).length(), "w": 2.4})
 
 
 func _physics_process(delta: float) -> void:
