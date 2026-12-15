@@ -14,6 +14,7 @@ var pinned: Array = []
 var piece_of: Array = []
 var index_at: Dictionary = {}
 var rods: Array = []
+var transition_rods: Array = []  # 过渡补线，用不同颜色画出来
 var anchor_i := -1
 var bottom_lug := -1
 var lug2 := -1
@@ -161,10 +162,58 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 不额外连任何点：每格只留一条 TL→BR 对角线，
-	# 邻格的细节点落在粗格的边/对角线上时，由后面的 resplit_rods 把杆在该点拆成两段。
-	# 这样得到的就是严格共形的三角网格（与参考手绘一致）。
-	pass
+	# 只有在“粗格与更细的邻格共边”上，把边上的细节点连到该三角形唯一的对顶点，
+	# 把那个三角形一分为二；不碰细格自己的内部网格，也不连别的点。
+	var have := {}
+	for r in rods:
+		var a0: int = r["a"]
+		var b0: int = r["b"]
+		have["%d|%d" % [mini(a0, b0), maxi(a0, b0)]] = true
+	var pieces := [[TCELLS, Vector2.ZERO, 0], [LCELLS, L_BASE, 1]]
+	var occ := {}
+	for pc in pieces:
+		for c in pc[0]:
+			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
+	# 共享边 (角索引 a,b) 与所在三角形的对顶点 c
+	var edge_for := {
+		Vector2i(0, -1): [0, 1, 3],
+		Vector2i(1, 0): [1, 3, 0],
+		Vector2i(0, 1): [2, 3, 0],
+		Vector2i(-1, 0): [0, 2, 3],
+	}
+	for pc in pieces:
+		for c0 in pc[0]:
+			var c: Vector2i = c0
+			var n: int = _level(c)
+			for d0 in edge_for.keys():
+				var d: Vector2i = d0
+				var nb: Vector2i = c + d
+				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
+				if not occ.has(key) or int(occ[key]) <= n:
+					continue
+				var e: Array = edge_for[d]
+				var ka := _key(Vector2(c.x - 0.5 + float(e[0] % 2) + 0.0, c.y - 0.5 + float(e[0] / 2)) + pc[1])
+				var kb := _key(Vector2(c.x - 0.5 + float(e[1] % 2) + 0.0, c.y - 0.5 + float(e[1] / 2)) + pc[1])
+				var kc := _key(Vector2(c.x - 0.5 + float(e[2] % 2) + 0.0, c.y - 0.5 + float(e[2] / 2)) + pc[1])
+				if not index_at.has(ka) or not index_at.has(kb) or not index_at.has(kc):
+					continue
+				var pa := ORIGIN + ka * U
+				var pb := ORIGIN + kb * U
+				var dd := pb - pa
+				for i in range(pos.size()):
+					var pp: Vector2 = pos[i]
+					var t: float = (pp - pa).dot(dd) / maxf(dd.length_squared(), 0.001)
+					if t <= 0.02 or t >= 0.98:
+						continue
+					if (pa + dd * t).distance_to(pp) >= 0.5:
+						continue
+					var pair := "%d|%d" % [mini(i, index_at[kc]), maxi(i, index_at[kc])]
+					if have.has(pair):
+						continue
+					have[pair] = true
+					transition_rods.append(rods.size())
+					rods.append({"a": i, "b": index_at[kc],
+						"rest": (pos[i] - pos[index_at[kc]]).length(), "w": 2.4})
 
 
 func _physics_process(delta: float) -> void:
