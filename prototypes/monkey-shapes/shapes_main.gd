@@ -133,12 +133,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_restart()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		var m := get_global_mouse_position()
 		if event.pressed:
-			_try_pick(event.position)
+			_try_pick(m)
 		else:
-			_try_drop(event.position)
+			_try_drop(m)
 	elif event is InputEventMouseMotion and dragging != null:
-		dragging.position = event.position + drag_offset
+		dragging.position = get_global_mouse_position() + drag_offset
 		queue_redraw()
 
 
