@@ -28,8 +28,9 @@ func setup(def: Dictionary) -> void:
 	gravity_scale = 1.0
 	freeze = true
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	linear_damp = 0.0
-	angular_damp = 0.0
+	# 一点点阻尼：不让关节/碰撞的微小求解误差无限震下去
+	linear_damp = 0.6
+	angular_damp = 1.8
 	for c in cells:
 		var cs := CollisionShape2D.new()
 		var rect := RectangleShape2D.new()
