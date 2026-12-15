@@ -28,6 +28,7 @@ var delta_ratio := 0.10
 var iterations := 8
 var gravity := 1800.0
 var lod_max := 4          # 挂点处的细分数（只取 2 的幂：1/2/4/8）
+var coarse_at_anchor := false   # 反向：挂点附近粗、远处细
 var lod_falloff := 2      # 衰减半径：以“当地密度格”为单位的整数圈数
 
 var info: Label
@@ -135,8 +136,11 @@ func _leaf_triangles(c: Vector2i, base: Vector2, depth: int) -> Array:
 
 func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void:
 	# 一级：每个方块由格心切成 4 个三角形；每升一级，每个三角形按三边中点再切 4 个
+	var maxd := _depth_of(lod_max)
 	for c in cells:
 		var depth := _depth_of(_level(c))
+		if coarse_at_anchor:
+			depth = maxi(0, maxd - depth)
 		for t in _leaf_triangles(c, base, depth):
 			var keys: Array = []
 			for p in t:
