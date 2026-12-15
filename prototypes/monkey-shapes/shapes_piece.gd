@@ -29,15 +29,19 @@ func setup(def: Dictionary) -> void:
 	color = def["color"]
 	cells = def["cells"].duplicate()
 	_compute_anchors()
-	mass = 1.0
+	mass = maxf(1.5, float(cells.size()) * 0.9)
 	collision_layer = 1
 	collision_mask = 1
-	gravity_scale = 1.0
+	# 更“重”的手感：重力拉满、阻尼降低、角阻尼加大（摆几下就停）
+	gravity_scale = 2.4
 	freeze = true
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	# 一点点阻尼：不让关节/碰撞的微小求解误差无限震下去
-	linear_damp = 0.6
-	angular_damp = 1.8
+	linear_damp = 0.15
+	angular_damp = 3.2
+	var pm := PhysicsMaterial.new()
+	pm.friction = 1.0
+	pm.bounce = 0.0
+	physics_material_override = pm
 	for c in cells:
 		var cs := CollisionShape2D.new()
 		var rect := RectangleShape2D.new()
