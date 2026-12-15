@@ -46,43 +46,66 @@ func _add_node(p: Vector2, tag: int) -> int:
 	return pos.size() - 1
 
 
-func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void:
-	# 密度加倍：每个格拆成 2x2 个半格，挂点(边中点)就落在格点上
+func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
+	# 若两个格点之间已有共线节点（粗细网格过渡），就拆成多段
+	var pa := ORIGIN + ka * U
+	var pb := ORIGIN + kb * U
+	var pts: Array = []
+	for k in index_at.keys():
+		var kk: Vector2 = k
+		if kk == ka or kk == kb:
+			continue
+		var pp := ORIGIN + kk * U
+		var d := (pb - pa)
+		var t := (pp - pa).dot(d) / maxf(d.length_squared(), 0.001)
+		if t <= 0.01 or t >= 0.99:
+			continue
+		var proj := pa + d * t
+		if proj.distance_to(pp) < 0.5:
+			pts.append({"k": kk, "t": t})
+	pts.sort_custom(func(a, b): return a["t"] < b["t"])
+	var chain: Array = [ka]
+	for e in pts:
+		chain.append(e["k"])
+	chain.append(kb)
+	for i in range(chain.size() - 1):
+		var a: Vector2 = chain[i]
+		var b: Vector2 = chain[i + 1]
+		var sk: String = str(a) + "|" + str(b) if str(a) < str(b) else str(b) + "|" + str(a)
+		if seen.has(sk):
+			continue
+		seen[sk] = true
+		rods.append({"a": index_at[a], "b": index_at[b], "rest": (pos[index_at[a]] - pos[index_at[b]]).length(), "w": w})
+
+
+func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary, refined: Array) -> void:
 	for c in cells:
-		for sx in [0.0, 0.5]:
-			for sy in [0.0, 0.5]:
-				var ctr := Vector2(c.x + sx - 0.25, c.y + sy - 0.25)
+		var n: int = 2 if c in refined else 1
+		var step := 1.0 / float(n)
+		for ix in range(n):
+			for iy in range(n):
+				var ctr := Vector2(c.x - 0.5 + step * (float(ix) + 0.5), c.y - 0.5 + step * (float(iy) + 0.5))
 				var cs: Array = []
-				for dx in [-0.25, 0.25]:
-					for dy in [-0.25, 0.25]:
+				for dx in [-step * 0.5, step * 0.5]:
+					for dy in [-step * 0.5, step * 0.5]:
 						var k := _key(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y))
 						cs.append(k)
 						if not index_at.has(k):
 							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
 				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
-					var ka: Vector2 = cs[pr[0]]
-					var kb: Vector2 = cs[pr[1]]
-					var sk: String = str(ka) + "|" + str(kb) if str(ka) < str(kb) else str(kb) + "|" + str(ka)
-					if seen.has(sk):
-						continue
-					seen[sk] = true
-					rods.append({"a": index_at[ka], "b": index_at[kb], "rest": (pos[index_at[ka]] - pos[index_at[kb]]).length(), "w": 2.2})
+					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, 0.5 * step * 4.4)
 
 
 func _build() -> void:
 	var seen := {}
-	_add_cells(TCELLS, Vector2.ZERO, 0, seen)
-	_add_cells(LCELLS, L_BASE, 1, seen)
-	# 上挂点：T 顶边的格点（密度加倍后它就是框架节点）
+	# 只在挂点所在的中心格加密，其余保持 1x1，杆在过渡处自动拆段
+	_add_cells(TCELLS, Vector2.ZERO, 0, seen, [Vector2i(0, 0), Vector2i(0, 1)])
+	_add_cells(LCELLS, L_BASE, 1, seen, [])
 	anchor_i = index_at[_key(Vector2(0.0, -0.5))]
 	pinned[anchor_i] = true
-	# 下挂点：T 底边的格点
 	bottom_lug = index_at[_key(Vector2(0.0, 1.5))]
-	# L 顶边格点与 T 底边格点重合，零长度杆焊住（平移约束、转动自由）
-	lug2 = index_at[_key(Vector2(0.0, 1.5 + 0.0))]
+	lug2 = index_at[_key(Vector2(0.0, 1.5))]
 	weld = {"a": bottom_lug, "b": lug2, "rest": 0.0, "w": 5.0, "weld": true}
-	if lug2 != bottom_lug:
-		rods.append(weld)
 
 
 func _physics_process(delta: float) -> void:
