@@ -478,11 +478,37 @@ func _draw() -> void:
 		draw_circle(pos[i], 3.0, Color(0.08, 0.08, 0.1, 0.9))
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_1: stiff = clampf(stiff - 0.05, 0.05, 1.0)
+		KEY_2: stiff = clampf(stiff + 0.05, 0.05, 1.0)
+		KEY_3: delta_ratio = clampf(delta_ratio - 0.02, 0.02, 0.6)
+		KEY_4: delta_ratio = clampf(delta_ratio + 0.02, 0.02, 0.6)
+		KEY_5: iterations = maxi(1, iterations - 1)
+		KEY_6: iterations = mini(24, iterations + 1)
+		KEY_7: lod_falloff = maxi(1, lod_falloff - 1); _rebuild()
+		KEY_8: lod_falloff = mini(4, lod_falloff + 1); _rebuild()
+		KEY_9:
+			var opts := [1, 2, 4, 8]
+			lod_max = opts[(opts.find(lod_max) + 1) % opts.size()]
+			_rebuild()
+		KEY_0:
+			coarse_at_anchor = not coarse_at_anchor
+			_rebuild()
+		KEY_ESCAPE: get_tree().quit()
+		_: return
+	_update_info()
+
+
 func _build_ui() -> void:
 	var box := VBoxContainer.new()
 	box.position = Vector2(16, 12)
 	box.add_theme_constant_override("separation", 1)
-	add_child(box)
+	var layer := CanvasLayer.new()
+	layer.add_child(box)
+	add_child(layer)
 	var l1 := Label.new(); l1.add_theme_font_size_override("font_size", 14); l1.text = "刚度 %.2f" % stiff
 	box.add_child(l1)
 	var s1 := HSlider.new(); s1.min_value = 0.1; s1.max_value = 1.0; s1.value = stiff
