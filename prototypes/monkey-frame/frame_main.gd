@@ -248,6 +248,9 @@ func _add_transition_rods() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# 项目设置是 120Hz，这里强制 60，避免一帧跑两次 PBD
+	if Engine.physics_ticks_per_second != 60:
+		Engine.physics_ticks_per_second = 60
 	var g := gravity * delta * delta
 	for i in range(pos.size()):
 		if pinned[i]:
