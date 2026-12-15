@@ -127,6 +127,7 @@ func _rebuild() -> void:
 	_add_cells(LCELLS, L_BASE, 1, seen)
 	_resplit_rods()
 	_add_transition_rods()
+	_resplit_rods()
 	queue_redraw()
 	_update_info()
 
@@ -160,7 +161,8 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 粗格挨着细格时，把共边上的细节点用斜撑连到粗格的两个远角（三角过渡）
+	# 只在“粗格挨着细格”的格子四角之间补另一条对角线（X 连接），
+	# 不把共边上的每个细节点都拉过去，避免中间点全部连成扇面。
 	var have := {}
 	for r in rods:
 		var a: int = r["a"]
@@ -175,38 +177,31 @@ func _add_transition_rods() -> void:
 		for c0 in pc[0]:
 			var c: Vector2i = c0
 			var n: int = _level(c)
+			var touches_fine := false
 			for d in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
 				var nb: Vector2i = c + d
 				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
-				if not occ.has(key):
+				if occ.has(key) and int(occ[key]) > n:
+					touches_fine = true
+			if not touches_fine:
+				continue
+			var corners := []
+			for sx in [-0.5, 0.5]:
+				for sy in [-0.5, 0.5]:
+					corners.append(_key(Vector2(c.x + sx, c.y + sy) + pc[1]))
+			# 两条对角线都补上（本来只画了一条）
+			for pr in [[0, 3], [1, 2]]:
+				var ka: Vector2 = corners[pr[0]]
+				var kb: Vector2 = corners[pr[1]]
+				if not index_at.has(ka) or not index_at.has(kb):
 					continue
-				var m: int = occ[key]
-				if m <= n:
+				var ia: int = index_at[ka]
+				var ib: int = index_at[kb]
+				var pair := "%d|%d" % [mini(ia, ib), maxi(ia, ib)]
+				if have.has(pair):
 					continue
-				var mid := Vector2(c) + Vector2(d) * 0.5
-				var perp := Vector2(-d.y, d.x) * 0.5
-				var e1 := mid + perp
-				var e2 := mid - perp
-				var far := Vector2(c) - Vector2(d) * 0.5
-				var f1 := far + perp
-				var f2 := far - perp
-				for k in range(1, m):
-					var pt: Vector2 = (e1 * float(m - k) + e2 * float(k)) / float(m)
-					var pk := _key(pt + pc[1])
-					if not index_at.has(pk):
-						continue
-					for fk_raw in [f1 + pc[1], f2 + pc[1]]:
-						var fk := _key(fk_raw)
-						if not index_at.has(fk):
-							continue
-						var ia: int = index_at[pk]
-						var ib: int = index_at[fk]
-						var pair := "%d|%d" % [mini(ia, ib), maxi(ia, ib)]
-						if have.has(pair):
-							continue
-						have[pair] = true
-						rods.append({"a": ia, "b": ib,
-							"rest": (pos[ia] - pos[ib]).length(), "w": 2.6})
+				have[pair] = true
+				rods.append({"a": ia, "b": ib, "rest": (pos[ia] - pos[ib]).length(), "w": 2.6})
 
 
 func _physics_process(delta: float) -> void:
