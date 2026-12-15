@@ -93,21 +93,54 @@ func contains_local(point: Vector2) -> bool:
 	return false
 
 
+func _nearest_cell(off: Vector2) -> Vector2i:
+	var best: Vector2i = Vector2i.ZERO
+	var bd := 1e9
+	for c in cells:
+		var d: float = Vector2(c).distance_squared_to(off)
+		if d < bd:
+			bd = d
+			best = c
+	return best
+
+
 func _draw_truss(_t: float) -> void:
-	# 只画：格心之间的杆，颜色=杆上最大应力；旁边半透明格子让结构可见
+	# 塔吊式框架：格子的四个角是节点，边是杆，每格一条斜撑；
+	# 挂点是边中点上的“吊耳节点”，用两根短杆接到该边的两个角，框架与外轮廓同尺寸。
+	var segs: Array = []   # [{a: Vector2(格), b: Vector2(格), s: float, w: float}]
+	var nodes: Array = []
 	for c in cells:
-		for n in [Vector2i(1, 0), Vector2i(0, 1)]:
-			var o: Vector2i = c + n
-			if not cells.has(o):
-				continue
-			var s: float = max(stress.get(c, 0.0), stress.get(o, 0.0))
-			var col := Color("#58d68d").lerp(Color("#ff3b2f"), s)
-			draw_line(Vector2(c.x, c.y) * U, Vector2(o.x, o.y) * U, col, 9.0)
-			draw_circle(Vector2(c.x, c.y) * U, 5.0, col)
-	for c in cells:
-		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
-		var fill := Color(color.r, color.g, color.b, 0.22)
-		draw_rect(r, fill)
+		var cen := Vector2(c)
+		var s: float = stress.get(c, 0.0)
+		var cs := [cen + Vector2(-0.5, -0.5), cen + Vector2(0.5, -0.5),
+			cen + Vector2(0.5, 0.5), cen + Vector2(-0.5, 0.5)]
+		nodes.append_array(cs)
+		for k in range(4):
+			segs.append({"a": cs[k], "b": cs[(k + 1) % 4], "s": s, "w": 6.0})
+		if (c.x + c.y) % 2 == 0:
+			segs.append({"a": cs[0], "b": cs[2], "s": s, "w": 4.0})
+		else:
+			segs.append({"a": cs[1], "b": cs[3], "s": s, "w": 4.0})
+	for a in anchors:
+		var cen2 := _nearest_cell(a["off"])
+		var s2: float = stress.get(cen2, 0.0)
+		var n: Vector2 = a["normal"]
+		var tan := Vector2(-n.y, n.x) * 0.5
+		nodes.append(a["off"])
+		segs.append({"a": a["off"], "b": a["off"] + tan, "s": s2, "w": 5.0})
+		segs.append({"a": a["off"], "b": a["off"] - tan, "s": s2, "w": 5.0})
+	for sg in segs:
+		var s3: float = sg["s"]
+		var col := Color("#58d68d").lerp(Color("#ff3b2f"), s3)
+		draw_line(sg["a"] * U, sg["b"] * U, col, sg["w"])
+	for p in nodes:
+		var v: Vector2 = p
+		draw_circle(v * U, 4.0, Color(0.05, 0.05, 0.06, 0.85))
+	for a in anchors:
+		var col2: Color = Color("#ffd166")
+		if a["used"]:
+			col2 = Color("#e6412e")
+		draw_arc(a["off"] * U, 9.0, 0.0, TAU, 16, col2, 3.0)
 
 
 func set_stress(st: Dictionary, mx: float) -> void:

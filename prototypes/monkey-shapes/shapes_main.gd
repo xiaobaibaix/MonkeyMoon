@@ -39,11 +39,15 @@ var drag_offset := Vector2.ZERO
 
 
 func _ready() -> void:
-	if "--stress-demo" in OS.get_cmdline_args():
+	if "--stress-demo" in OS.get_cmdline_args() or "--frame-demo" in OS.get_cmdline_args():
 		_demo_attach.call_deferred()
 	_build_ground()
 	_build_slots()
 	_build_pieces()
+	if "--stress-demo" in OS.get_cmdline_args() or "--frame-demo" in OS.get_cmdline_args():
+		debug_truss = true
+		for p in pieces:
+			p.show_truss = true
 	queue_redraw()
 
 
@@ -101,9 +105,9 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(40, 50), "Monkey Shapes · 方格物理版", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
 	draw_string(font, Vector2(40, 90), "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1, 0.7))
-	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · 拖动时 Q/E 旋转 · R 重开 · D 受力杆网", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
+	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · 拖动时 Q/E 旋转 · R 重开 · D 受力框架", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
 	if debug_truss:
-		draw_string(font, Vector2(40, 150), "杆网视图：绿=轻载 红=过载；只画在画面上，不参与物理", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#ffd166"))
+		draw_string(font, Vector2(40, 150), "受力框架：绿=轻载 红=过载；只画在画面上，不参与物理", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#ffd166"))
 	if won:
 		draw_string(font, Vector2(240, 420), "WIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 80, Color("#ffe9a3"))
 
@@ -379,6 +383,8 @@ func _demo_attach() -> void:
 		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]}
 	await get_tree().physics_frame
 	_attach(t, best)
+	if "--frame-demo" in OS.get_cmdline_args():
+		return
 	await get_tree().create_timer(1.5).timeout
 	var i: RigidBody2D = pieces[0]
 	var foot := {}
@@ -390,3 +396,5 @@ func _demo_attach() -> void:
 	var best2 := {"anchor": ia, "target": t, "target_kind": "piece", "target_anchor": foot,
 		"pos": world, "piece_pos": world - ia["off"]}
 	_attach(i, best2)
+	await get_tree().create_timer(1.0).timeout
+	print("DEMO STATE ", debug_state(), " pos=", pieces[0].position, " ", pieces[2].position)
