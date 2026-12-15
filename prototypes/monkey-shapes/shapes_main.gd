@@ -96,7 +96,7 @@ func _draw() -> void:
 			draw_circle(j.global_position, 6.0, Color("#ffffff"))
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(40, 50), "Monkey Shapes · 方格物理版", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
-	draw_string(font, Vector2(40, 90), "每只猴由 90px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1, 0.7))
+	draw_string(font, Vector2(40, 90), "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 1, 1, 0.7))
 	draw_string(font, Vector2(40, 120), "连接 " + str(connections) + " · R 重开", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, 0.7))
 	if won:
 		draw_string(font, Vector2(240, 420), "WIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 80, Color("#ffe9a3"))
