@@ -18,8 +18,18 @@ var transition_rods: Array = []  # 过渡补线，用不同颜色画出来
 var leaf_tris: Array = []          # 叶子三角形（用于节点质量/受力）
 var fem_force: Array = []          # 每根杆的轴力（FEM 静力解）
 var fem_geom: Array = []           # 缓存杆几何：a/b/方向/长度/EA-L
+var fem_a := PackedInt32Array()
+var fem_b := PackedInt32Array()
+var fem_c := PackedVector2Array()
+var fem_ke := PackedFloat32Array()
+var fem_dofx := PackedInt32Array()
+var fem_dofy := PackedInt32Array()
+var fem_k := 0
 var fem_u: Array = []              # 上次位移（暖启动）
 var fem_tick := 0
+var dbg_pbd := 0.0
+var dbg_fem := 0.0
+var dbg_n := 0
 var node_area: Array = []          # 节点分担面积
 var E_A := 4.0e6                   # 抗拉刚度 EA（像素单位）
 var anchor_i := -1
@@ -251,6 +261,7 @@ func _physics_process(delta: float) -> void:
 	# 项目设置是 120Hz，这里强制 60，避免一帧跑两次 PBD
 	if Engine.physics_ticks_per_second != 60:
 		Engine.physics_ticks_per_second = 60
+	var t_pbd := Time.get_ticks_usec()
 	var g := gravity * delta * delta
 	for i in range(pos.size()):
 		if pinned[i]:
@@ -271,21 +282,38 @@ func _physics_process(delta: float) -> void:
 				pos[ia] += corr
 			if not pinned[ib]:
 				pos[ib] -= corr
+	dbg_pbd += float(Time.get_ticks_usec() - t_pbd) / 1000.0
+	dbg_n += 1
 	fem_tick += 1
-	if fem_tick % 3 == 0:
+	if fem_tick % 4 == 0:
+		var t_fem := Time.get_ticks_usec()
 		_solve_fem()
+		dbg_fem += float(Time.get_ticks_usec() - t_fem) / 1000.0
 	queue_redraw()
 
 
 func _rebuild_fem_geom() -> void:
-	fem_geom.clear()
+	fem_a.clear(); fem_b.clear(); fem_c.clear(); fem_ke.clear()
+	fem_dofx.resize(pos.size()); fem_dofy.resize(pos.size())
+	var k := 0
+	for i in range(pos.size()):
+		if pinned[i]:
+			fem_dofx[i] = -1
+			fem_dofy[i] = -1
+		else:
+			fem_dofx[i] = k
+			fem_dofy[i] = k + 1
+			k += 2
+	fem_k = k
 	for r in rods:
 		var ia: int = r["a"]
 		var ib: int = r["b"]
 		var d: Vector2 = pos[ib] - pos[ia]
 		var L: float = maxf(d.length(), 0.001)
-		fem_geom.append({"a": ia, "b": ib, "c": d / L, "ke": E_A / L})
-	fem_u.clear()
+		fem_a.append(ia)
+		fem_b.append(ib)
+		fem_c.append(d / L)
+		fem_ke.append(E_A / L)
 
 
 func _compute_node_area() -> void:
@@ -301,109 +329,110 @@ func _compute_node_area() -> void:
 		node_area[int(t[2])] += ar / 3.0
 
 
+func _fem_matvec(x: PackedFloat64Array, out: PackedFloat64Array) -> void:
+	for i in range(out.size()):
+		out[i] = 0.0
+	for ri in range(fem_a.size()):
+		var ia: int = fem_a[ri]
+		var ib: int = fem_b[ri]
+		var c: Vector2 = fem_c[ri]
+		var ke: float = fem_ke[ri]
+		var ax: int = fem_dofx[ia]
+		var ay: int = fem_dofy[ia]
+		var bx: int = fem_dofx[ib]
+		var by: int = fem_dofy[ib]
+		var uax := 0.0
+		var uay := 0.0
+		var ubx := 0.0
+		var uby := 0.0
+		if ax >= 0:
+			uax = x[ax]
+			uay = x[ay]
+		if bx >= 0:
+			ubx = x[bx]
+			uby = x[by]
+		var rel: float = (ubx - uax) * c.x + (uby - uay) * c.y
+		var fx: float = c.x * ke * rel
+		var fy: float = c.y * ke * rel
+		if ax >= 0:
+			out[ax] -= fx
+			out[ay] -= fy
+		if bx >= 0:
+			out[bx] += fx
+			out[by] += fy
+
+
 func _solve_fem() -> void:
 	fem_force.resize(rods.size())
 	fem_force.fill(0.0)
-	var n: int = pos.size()
-	# 自由度：每个非固定节点 2 个；固定点位移恒 0
-	var dof := {}
-	var k := 0
-	for i in range(n):
-		if pinned[i]:
-			continue
-		dof[i * 2] = k
-		dof[i * 2 + 1] = k + 1
-		k += 2
+	var k: int = fem_k
 	if k == 0:
 		return
-	var u: Array = []
+	var u := PackedFloat64Array()
 	u.resize(k)
-	u.fill(0.0)
-	# 载荷：重力 * 节点面积
-	var f: Array = []
+	var f := PackedFloat64Array()
 	f.resize(k)
-	f.fill(0.0)
-	for i in range(n):
-		if pinned[i]:
-			continue
-		f[dof[i * 2 + 1]] += -gravity * 0.05 * float(node_area[i])
-	# K u 的矩阵-向量乘
-	var matvec := func(x: Array) -> Array:
-		var out: Array = []
-		out.resize(k)
-		out.fill(0.0)
-		for g in fem_geom:
-			var ia: int = g["a"]
-			var ib: int = g["b"]
-			var c: Vector2 = g["c"]
-			var ke: float = g["ke"]
-			var ua := Vector2(0, 0)
-			var ub := Vector2(0, 0)
-			if dof.has(ia * 2):
-				ua = Vector2(x[dof[ia * 2]], x[dof[ia * 2 + 1]])
-			if dof.has(ib * 2):
-				ub = Vector2(x[dof[ib * 2]], x[dof[ib * 2 + 1]])
-			var rel: float = (ub - ua).dot(c)
-			var fv: Vector2 = c * ke * rel
-			if dof.has(ia * 2):
-				out[dof[ia * 2]] -= fv.x
-				out[dof[ia * 2 + 1]] -= fv.y
-			if dof.has(ib * 2):
-				out[dof[ib * 2]] += fv.x
-				out[dof[ib * 2 + 1]] += fv.y
-		return out
-	# 共轭梯度
-	var r: Array = f.duplicate()
-	var p: Array = r.duplicate()
-	var rr: float = 0.0
+	for i in range(pos.size()):
+		var dy: int = fem_dofy[i]
+		if dy >= 0:
+			f[dy] += -gravity * 0.05 * float(node_area[i])
+	var r := f.duplicate()
+	var p := f.duplicate()
+	var kp := PackedFloat64Array()
+	kp.resize(k)
+	var rr := 0.0
 	for i in range(k):
 		rr += r[i] * r[i]
 	for _it in range(80):
 		if rr < 1e-8:
 			break
-		var kp: Array = matvec.call(p)
-		var denom: float = 0.0
+		_fem_matvec(p, kp)
+		var denom := 0.0
 		for i in range(k):
 			denom += p[i] * kp[i]
 		if absf(denom) < 1e-9:
 			break
 		var alpha: float = rr / denom
 		if not is_finite(alpha) or absf(alpha) > 1.0e5:
-			break  # 病态/机构，宁可停下也不要打印天文数字
+			break
 		for i in range(k):
 			u[i] += alpha * p[i]
 			r[i] -= alpha * kp[i]
-		var rr2: float = 0.0
+		var rr2 := 0.0
 		for i in range(k):
 			rr2 += r[i] * r[i]
 		var beta: float = rr2 / rr
 		rr = rr2
 		for i in range(k):
 			p[i] = r[i] + beta * p[i]
-	# 杆轴力
-	fem_u = u.duplicate()
-	for ri in range(fem_geom.size()):
-		var g2: Dictionary = fem_geom[ri]
-		var ia2: int = g2["a"]
-		var ib2: int = g2["b"]
-		var c2: Vector2 = g2["c"]
-		var ua2 := Vector2(0, 0)
-		var ub2 := Vector2(0, 0)
-		if dof.has(ia2 * 2):
-			ua2 = Vector2(u[dof[ia2 * 2]], u[dof[ia2 * 2 + 1]])
-		if dof.has(ib2 * 2):
-			ub2 = Vector2(u[dof[ib2 * 2]], u[dof[ib2 * 2 + 1]])
-		fem_force[ri] = float(g2["ke"]) * ((ub2 - ua2).dot(c2))
+	for ri in range(fem_a.size()):
+		var ia: int = fem_a[ri]
+		var ib: int = fem_b[ri]
+		var c: Vector2 = fem_c[ri]
+		var ax: int = fem_dofx[ia]
+		var ay: int = fem_dofy[ia]
+		var bx: int = fem_dofx[ib]
+		var by: int = fem_dofy[ib]
+		var uax := 0.0
+		var uay := 0.0
+		var ubx := 0.0
+		var uby := 0.0
+		if ax >= 0:
+			uax = u[ax]
+			uay = u[ay]
+		if bx >= 0:
+			ubx = u[bx]
+			uby = u[by]
+		var rel: float = (ubx - uax) * c.x + (uby - uay) * c.y
+		fem_force[ri] = fem_ke[ri] * rel
 
 
 func _reaction_y() -> float:
-	# 支反力 = 所有固定节点上杆力的和
 	var total := 0.0
-	for ri in range(rods.size()):
-		var r: Dictionary = rods[ri]
-		var ia: int = r["a"]
-		var ib: int = r["b"]
-		var c: Vector2 = (pos[ib] - pos[ia]).normalized()
+	for ri in range(fem_a.size()):
+		var ia: int = fem_a[ri]
+		var ib: int = fem_b[ri]
+		var c: Vector2 = fem_c[ri]
 		var f: float = float(fem_force[ri])
 		if pinned[ia]:
 			total += f * c.y
@@ -413,7 +442,6 @@ func _reaction_y() -> float:
 
 
 func _total_weight() -> float:
-	# 固定点不加载，这里也不能计入，否则粗网格下支反力对不上
 	var s := 0.0
 	for i in range(node_area.size()):
 		if pinned[i]:
