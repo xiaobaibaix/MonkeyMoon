@@ -313,6 +313,7 @@ func _recompute_stress() -> void:
 			queue.append(other)
 
 	var memo: Dictionary = {}
+	var structure_max := 0.0
 	for p in pieces:
 		if not parent.has(p):
 			p.set_stress({}, 0.0)
@@ -352,7 +353,10 @@ func _recompute_stress() -> void:
 		var st: Dictionary = {}
 		for c in p.cells:
 			st[c] = ratios.get(c, 0.0)
+		structure_max = maxf(structure_max, float(fem["max_ratio"]))
 		p.set_stress(st, fem["max_ratio"])
+	for p in pieces:
+		p.set_global_stress(structure_max)
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:

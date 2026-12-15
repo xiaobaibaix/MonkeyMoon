@@ -16,6 +16,7 @@ var cells: Array = []      # Array[Vector2i]，每个格子中心 = cell * U
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
+var global_stress := 0.0   # 整棵悬挂结构的最大应力：让整片一起抖
 var show_truss := false     # 调试：显示内部杆网（纯绘制，不参与物理）
 
 
@@ -143,6 +144,10 @@ func _draw_truss(_t: float) -> void:
 		draw_arc(a["off"] * U, 9.0, 0.0, TAU, 16, col2, 3.0)
 
 
+func set_global_stress(v: float) -> void:
+	global_stress = v
+
+
 func set_stress(st: Dictionary, mx: float) -> void:
 	stress = st
 	max_stress = mx
@@ -166,7 +171,7 @@ func bounds_width() -> float:
 func _draw() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	# 整块一起抖：同一个相位、同一个位移，幅度由整块最大应力决定
-	var shake_amp: float = clampf((max_stress - 0.6) * 5.0, 0.0, 3.0)
+	var shake_amp: float = clampf((global_stress - 0.6) * 5.0, 0.0, 3.0)
 	var shake := Vector2(sin(t * 28.0), cos(t * 25.0)) * shake_amp
 	for i in range(cells.size()):
 		var c = cells[i]
