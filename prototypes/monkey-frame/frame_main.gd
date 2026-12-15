@@ -15,6 +15,10 @@ var piece_of: Array = []
 var index_at: Dictionary = {}
 var rods: Array = []
 var transition_rods: Array = []  # 过渡补线，用不同颜色画出来
+var leaf_tris: Array = []          # 叶子三角形（用于节点质量/受力）
+var fem_force: Array = []          # 每根杆的轴力（FEM 静力解）
+var node_area: Array = []          # 节点分担面积
+var E_A := 4.0e6                   # 抗拉刚度 EA（像素单位）
 var anchor_i := -1
 var bottom_lug := -1
 var lug2 := -1
@@ -141,13 +145,18 @@ func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void
 				if not index_at.has(k):
 					_add_node(p, tag)
 			var w := maxf(1.4, 4.5 / float(1 << depth))
+			var i0: int = index_at[keys[0]]
+			var i1: int = index_at[keys[1]]
+			var i2: int = index_at[keys[2]]
+			if i0 < pos.size() and i1 < pos.size() and i2 < pos.size():
+				leaf_tris.append([i0, i1, i2])
 			_add_rod_key(keys[0], keys[1], seen, w)
 			_add_rod_key(keys[1], keys[2], seen, w)
 			_add_rod_key(keys[2], keys[0], seen, w)
 
 
 func _rebuild() -> void:
-	pos.clear(); prev.clear(); pinned.clear(); piece_of.clear()
+	pos.clear(); prev.clear(); pinned.clear(); piece_of.clear(); leaf_tris.clear(); fem_force.clear(); node_area.clear()
 	index_at.clear(); rods.clear()
 	anchor_i = _add_node(Vector2(0.0, -0.5), 0)
 	bottom_lug = _add_node(Vector2(0.0, 1.5), 0)
@@ -159,6 +168,20 @@ func _rebuild() -> void:
 	_resplit_rods()
 	_add_transition_rods()
 	_resplit_rods()
+	_compute_node_area()
+	# 把挂点改到网格顶点上（原来那个独立挂点不一定连着杆）
+	var best := -1
+	var best_score := INF
+	for i in range(pos.size()):
+		var sc: float = pos[i].y + absf(pos[i].x - ORIGIN.x) * 0.01
+		if sc < best_score:
+			best_score = sc
+			best = i
+	if best >= 0:
+		pinned.fill(false)
+		pinned[best] = true
+		anchor_i = best
+	_solve_fem()
 	queue_redraw()
 	_update_info()
 
@@ -217,12 +240,152 @@ func _physics_process(delta: float) -> void:
 				pos[ia] += corr
 			if not pinned[ib]:
 				pos[ib] -= corr
+	_solve_fem()
 	queue_redraw()
 
 
-func _stress(r: Dictionary) -> float:
-	var d: float = (pos[r["a"]] - pos[r["b"]]).length()
-	return absf(d - float(r["rest"])) / maxf(1.0, float(r["rest"]) * delta_ratio)
+func _compute_node_area() -> void:
+	node_area.resize(pos.size())
+	node_area.fill(0.0)
+	for t in leaf_tris:
+		var a: Vector2 = pos[int(t[0])]
+		var b: Vector2 = pos[int(t[1])]
+		var c: Vector2 = pos[int(t[2])]
+		var ar: float = absf((b - a).cross(c - a)) * 0.5
+		node_area[int(t[0])] += ar / 3.0
+		node_area[int(t[1])] += ar / 3.0
+		node_area[int(t[2])] += ar / 3.0
+
+
+func _solve_fem() -> void:
+	fem_force.resize(rods.size())
+	fem_force.fill(0.0)
+	var n: int = pos.size()
+	# 自由度：每个非固定节点 2 个；固定点位移恒 0
+	var dof := {}
+	var k := 0
+	for i in range(n):
+		if pinned[i]:
+			continue
+		dof[i * 2] = k
+		dof[i * 2 + 1] = k + 1
+		k += 2
+	if k == 0:
+		return
+	var u: Array = []
+	u.resize(k)
+	u.fill(0.0)
+	# 载荷：重力 * 节点面积
+	var f: Array = []
+	f.resize(k)
+	f.fill(0.0)
+	for i in range(n):
+		if pinned[i]:
+			continue
+		f[dof[i * 2 + 1]] += -gravity * 0.05 * float(node_area[i])
+	# K u 的矩阵-向量乘
+	var matvec := func(x: Array) -> Array:
+		var out: Array = []
+		out.resize(k)
+		out.fill(0.0)
+		for r in rods:
+			var ia: int = r["a"]
+			var ib: int = r["b"]
+			var pa: Vector2 = pos[ia]
+			var pb: Vector2 = pos[ib]
+			var d: Vector2 = pb - pa
+			var L: float = maxf(d.length(), 0.001)
+			var c: Vector2 = d / L
+			var ke: float = E_A / L
+			var ua := Vector2(0, 0)
+			var ub := Vector2(0, 0)
+			if dof.has(ia * 2):
+				ua = Vector2(x[dof[ia * 2]], x[dof[ia * 2 + 1]])
+			if dof.has(ib * 2):
+				ub = Vector2(x[dof[ib * 2]], x[dof[ib * 2 + 1]])
+			var rel: float = (ub - ua).dot(c)
+			var fv: Vector2 = c * ke * rel
+			if dof.has(ia * 2):
+				out[dof[ia * 2]] -= fv.x
+				out[dof[ia * 2 + 1]] -= fv.y
+			if dof.has(ib * 2):
+				out[dof[ib * 2]] += fv.x
+				out[dof[ib * 2 + 1]] += fv.y
+		return out
+	# 共轭梯度
+	var r: Array = f.duplicate()
+	var p: Array = r.duplicate()
+	var rr: float = 0.0
+	for i in range(k):
+		rr += r[i] * r[i]
+	for _it in range(80):
+		if rr < 1e-8:
+			break
+		var kp: Array = matvec.call(p)
+		var denom: float = 0.0
+		for i in range(k):
+			denom += p[i] * kp[i]
+		if absf(denom) < 1e-9:
+			break
+		var alpha: float = rr / denom
+		for i in range(k):
+			u[i] += alpha * p[i]
+			r[i] -= alpha * kp[i]
+		var rr2: float = 0.0
+		for i in range(k):
+			rr2 += r[i] * r[i]
+		var beta: float = rr2 / rr
+		rr = rr2
+		for i in range(k):
+			p[i] = r[i] + beta * p[i]
+	# 杆轴力
+	for ri in range(rods.size()):
+		var r2: Dictionary = rods[ri]
+		var ia2: int = r2["a"]
+		var ib2: int = r2["b"]
+		var pa2: Vector2 = pos[ia2]
+		var pb2: Vector2 = pos[ib2]
+		var d2: Vector2 = pb2 - pa2
+		var L2: float = maxf(d2.length(), 0.001)
+		var c2: Vector2 = d2 / L2
+		var ua2 := Vector2(0, 0)
+		var ub2 := Vector2(0, 0)
+		if dof.has(ia2 * 2):
+			ua2 = Vector2(u[dof[ia2 * 2]], u[dof[ia2 * 2 + 1]])
+		if dof.has(ib2 * 2):
+			ub2 = Vector2(u[dof[ib2 * 2]], u[dof[ib2 * 2 + 1]])
+		fem_force[ri] = (E_A / L2) * ((ub2 - ua2).dot(c2))
+
+
+func _reaction_y() -> float:
+	var total := 0.0
+	for ri in range(rods.size()):
+		var r: Dictionary = rods[ri]
+		var ia: int = r["a"]
+		var ib: int = r["b"]
+		if ia != anchor_i and ib != anchor_i:
+			continue
+		var c: Vector2 = (pos[ib] - pos[ia]).normalized()
+		var f: float = float(fem_force[ri])
+		if ia == anchor_i:
+			total += f * c.y
+		else:
+			total -= f * c.y
+	return total
+
+
+func _total_weight() -> float:
+	var s := 0.0
+	for i in range(node_area.size()):
+		s += float(node_area[i])
+	return s * gravity * 0.05
+
+
+func _stress(i: int) -> float:
+	# FEM 轴力换算成相对应变：σ/E = F/EA，再除以允许伸缩比例
+	if i < 0 or i >= fem_force.size():
+		return 0.0
+	return absf(float(fem_force[i])) / maxf(1.0, E_A * delta_ratio)
 
 
 func _cell_poly(c: Vector2i, base: Vector2) -> PackedVector2Array:
@@ -237,8 +400,9 @@ func _draw() -> void:
 		draw_colored_polygon(_cell_poly(c, Vector2.ZERO), Color(0.95, 0.75, 0.45, 0.10))
 	for c in LCELLS:
 		draw_colored_polygon(_cell_poly(c, L_BASE), Color(0.55, 0.75, 0.95, 0.10))
-	for r in rods:
-		var s: float = clampf(_stress(r), 0.0, 1.4)
+	for i in range(rods.size()):
+		var r: Dictionary = rods[i]
+		var s: float = clampf(_stress(i), 0.0, 1.4)
 		draw_line(pos[r["a"]], pos[r["b"]], Color("#7dff9a").lerp(Color("#ff3b2f"), clampf(s, 0.0, 1.0)), float(r["w"]))
 	draw_circle(pos[anchor_i], 7.0, Color("#ffd166"))
 	for i in range(pos.size()):
@@ -299,8 +463,8 @@ func _update_info() -> void:
 
 func debug_state() -> Dictionary:
 	var mx := 0.0
-	for r in rods:
-		mx = maxf(mx, _stress(r))
+	for i in range(rods.size()):
+		mx = maxf(mx, _stress(i))
 	var miny := 1e9
 	var maxy := -1e9
 	for p in pos:
