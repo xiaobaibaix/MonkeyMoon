@@ -34,6 +34,8 @@ func _run() -> void:
 	_check("未判胜", not scene.won)
 	# 重力：未挂上的块会往下掉
 	var w_piece = scene.pieces[4]
+	scene._try_pick(w_piece.position)
+	scene._try_drop(Vector2(300, 400))
 	var y0: float = w_piece.position.y
 	scene._process(0.5)
 	_check("未挂上会掉落", w_piece.position.y > y0)

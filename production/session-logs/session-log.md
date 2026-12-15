@@ -2594,3 +2594,8 @@ a753849 feat(prototype): 分叉连线、病猴/诱饵提示、星级结算
 2494f37 feat(prototype): 代码场景跑通全流程（拖拽→悬挂→超载断链→归位→重开）
 ---
 
+## Session End: 20261215_090438
+### Commits
+ed75ccf fix(monkey-shapes): 用 canvas 坐标取鼠标，修复 540 窗口下挂不上
+---
+

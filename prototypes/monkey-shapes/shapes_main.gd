@@ -23,6 +23,7 @@ var connections := 0
 var won := false
 var moon_pos := Vector2(620, 250)
 var status_label: Label
+var dbg: Array = []
 
 
 func _ready() -> void:
@@ -128,18 +129,28 @@ func _shape_defs() -> Array:
 	]
 
 
+func _mouse_pos(event: InputEvent) -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * event.position
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		_restart()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		var m := get_global_mouse_position()
+		var m := _mouse_pos(event)
+		dbg.append(["btn", event.pressed, event.position, m, dragging != null])
+		if dbg.size() > 40:
+			dbg.pop_front()
 		if event.pressed:
 			_try_pick(m)
 		else:
 			_try_drop(m)
 	elif event is InputEventMouseMotion and dragging != null:
-		dragging.position = get_global_mouse_position() + drag_offset
+		var m := _mouse_pos(event)
+		if dbg.size() < 20 or dbg.size() % 10 == 0:
+			dbg.append(["mv", event.position, m, dragging.position])
+		dragging.position = m + drag_offset
 		queue_redraw()
 
 
@@ -147,7 +158,7 @@ func _process(delta: float) -> void:
 	if won:
 		return
 	for p in pieces:
-		if p == dragging:
+		if p == dragging or not p.get_meta("awake", false):
 			continue
 		var conns := []
 		for l in links:
@@ -198,6 +209,7 @@ func _try_pick(pos: Vector2) -> void:
 	if p == null:
 		return
 	dragging = p
+	p.set_meta("awake", true)
 	drag_offset = p.position - pos
 	move_child(p, get_child_count() - 1)
 
@@ -210,6 +222,9 @@ func _try_drop(pos: Vector2) -> void:
 	dragging = null
 	var best := _best_snap(p, pos)
 	if best.is_empty():
+		best = _best_snap(p, pos, 150.0)
+	if best.is_empty():
+		queue_redraw()
 		_update_label()
 		return
 	p.position = best["piece_pos"]
@@ -226,21 +241,20 @@ func _try_drop(pos: Vector2) -> void:
 	_update_label()
 
 
-func _best_snap(p: Node2D, pos: Vector2) -> Dictionary:
+func _best_snap(p: Node2D, pos: Vector2, radius: float = SNAP_RADIUS) -> Dictionary:
 	var best := {}
-	var best_d := SNAP_RADIUS
+	var best_score := INF
 	var piece_pos := pos + drag_offset
+	# 1) 锚点精确吸附
 	for a in p.free_anchors():
 		var anchor_world: Vector2 = piece_pos + a["off"].rotated(p.rotation)
 		for s in slots:
-			if s["used"]:
-				continue
-			if not _slot_accepts(a["type"]):
+			if s["used"] or not _slot_accepts(a["type"]):
 				continue
 			var d: float = anchor_world.distance_to(s["pos"])
-			if d < best_d and not _overlaps(p, s["pos"] - a["off"]):
-				best_d = d
-				best = {"anchor": a, "target": s, "target_kind": "slot", "target_pos": s["pos"], "piece_pos": s["pos"] - a["off"]}
+			if d <= radius and d < best_score:
+				best_score = d
+				best = {"anchor": a, "target": s, "target_kind": "slot", "target_pos": s["pos"], "piece_pos": s["pos"] - a["off"].rotated(p.rotation)}
 		for q in pieces:
 			if q == p:
 				continue
@@ -249,9 +263,38 @@ func _best_snap(p: Node2D, pos: Vector2) -> Dictionary:
 					continue
 				var wb: Vector2 = q.anchor_world(b)
 				var d2: float = anchor_world.distance_to(wb)
-				if d2 < best_d and not _overlaps(p, wb - a["off"], q):
-					best_d = d2
-					best = {"anchor": a, "target": b, "target_kind": "anchor", "target_pos": wb, "piece_pos": wb - a["off"], "target_piece": q}
+				if d2 <= radius and d2 < best_score:
+					best_score = d2
+					best = {"anchor": a, "target": b, "target_kind": "anchor", "target_pos": wb, "piece_pos": wb - a["off"].rotated(p.rotation), "target_piece": q}
+	if not best.is_empty():
+		return best
+	# 2) 宽松层：把整块丢到树枝/别的猴附近，自动用最近锚点挂上
+	for s in slots:
+		if s["used"]:
+			continue
+		if piece_pos.distance_to(s["pos"]) > 170.0:
+			continue
+		for a in p.free_anchors():
+			if not _slot_accepts(a["type"]):
+				continue
+			var cand: Vector2 = s["pos"] - a["off"].rotated(p.rotation)
+			var near: float = (piece_pos + a["off"].rotated(p.rotation)).distance_to(s["pos"])
+			if near < best_score and not _overlaps(p, cand):
+				best_score = near
+				best = {"anchor": a, "target": s, "target_kind": "slot", "target_pos": s["pos"], "piece_pos": cand}
+	for q in pieces:
+		if q == p or piece_pos.distance_to(q.position) > 220.0:
+			continue
+		for a in p.free_anchors():
+			for b in q.free_anchors():
+				if not _anchors_match(a["type"], b["type"]):
+					continue
+				var wb: Vector2 = q.anchor_world(b)
+				var cand2: Vector2 = wb - a["off"].rotated(p.rotation)
+				var near2: float = (piece_pos + a["off"].rotated(p.rotation)).distance_to(wb)
+				if near2 < best_score and not _overlaps(p, cand2, q):
+					best_score = near2
+					best = {"anchor": a, "target": b, "target_kind": "anchor", "target_pos": wb, "piece_pos": cand2, "target_piece": q}
 	return best
 
 
@@ -310,16 +353,9 @@ func _recompute_loads() -> void:
 	var seen := {}
 	var queue: Array = []
 	for l in links:
-		if l["target_piece"] != null and l["a"] not in seen:
-			# 与枝相连的块作为支撑方
-			var vs = l["a"]
-			var has_slot := false
-			for l2 in links:
-				if l2["a"] == vs and l2["target_piece"] == null:
-					has_slot = true
-			if has_slot:
-				seen[vs] = true
-				queue.append(vs)
+		if l["target_piece"] == null and l["a"] not in seen:
+			seen[l["a"]] = true
+			queue.append(l["a"])
 	while not queue.is_empty():
 		var v = queue.pop_front()
 		for w in adj.get(v, []):
@@ -327,13 +363,10 @@ func _recompute_loads() -> void:
 				continue
 			seen[w] = v
 			queue.append(w)
-	# 子树大小
 	var size := {}
 	for v in seen:
 		size[v] = 1
-	var order: Array = []
-	for v in seen:
-		order.append(v)
+	var order: Array = seen.keys()
 	order.sort_custom(func(a, b): return _depth(a, seen) > _depth(b, seen))
 	for v in order:
 		var par = seen[v]
