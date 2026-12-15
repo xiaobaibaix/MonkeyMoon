@@ -112,7 +112,7 @@ func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void
 						cs.append(k)
 						if not index_at.has(k):
 							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
-				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [1, 2]]:
+				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
 					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, maxf(1.6, 4.5 * step))
 
 
@@ -162,45 +162,47 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 只有在“粗格与更细的邻格共边”上，把边上的细节点连到该三角形唯一的对顶点，
-	# 把那个三角形一分为二；不碰细格自己的内部网格，也不连别的点。
-	var have := {}
-	for r in rods:
-		var a0: int = r["a"]
-		var b0: int = r["b"]
-		have["%d|%d" % [mini(a0, b0), maxi(a0, b0)]] = true
+	# 粗格挨着细格时，用格心做扇形三角化：格心连四角 + 连共边上的每个细节点。
+	# 扇形不会自交；粗格原来的对角线会经过格心，随后被 resplit 在格心处拆开。
 	var pieces := [[TCELLS, Vector2.ZERO, 0], [LCELLS, L_BASE, 1]]
 	var occ := {}
 	for pc in pieces:
 		for c in pc[0]:
 			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
-	# 共享边 (角索引 a,b) 与所在三角形的对顶点 c
-	# 对角线 TR(1)→BL(2)：上/右边属于三角形 (1,2,3)，对顶点 BL(2)；
-	# 下/左边属于三角形 (0,1,2)，对顶点 TR(1)。
-	var edge_for := {
-		Vector2i(0, -1): [0, 1, 2],
-		Vector2i(1, 0): [1, 3, 2],
-		Vector2i(0, 1): [2, 3, 1],
-		Vector2i(-1, 0): [0, 2, 1],
-	}
+	var dirs := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 	for pc in pieces:
 		for c0 in pc[0]:
 			var c: Vector2i = c0
 			var n: int = _level(c)
-			for d0 in edge_for.keys():
-				var d: Vector2i = d0
+			var has_finer := false
+			for d in dirs:
 				var nb: Vector2i = c + d
 				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
-				if not occ.has(key) or int(occ[key]) <= n:
+				if occ.has(key) and int(occ[key]) > n:
+					has_finer = true
+			if not has_finer:
+				continue
+			var ck := _key(Vector2(c) + pc[1])
+			if not index_at.has(ck):
+				_add_node(Vector2(c) + pc[1], pc[2])
+			var ci: int = index_at[ck]
+			# 格心连四角
+			for sx in [-0.5, 0.5]:
+				for sy in [-0.5, 0.5]:
+					var kk := _key(Vector2(c.x + sx, c.y + sy) + pc[1])
+					if index_at.has(kk):
+						_add_rod_key(ck, kk, {}, 2.4)
+			# 格心连四边上的细节点（共边上的切点）
+			var corners := [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(0.5, 0.5), Vector2(-0.5, 0.5)]
+			for ei in range(4):
+				var ca: Vector2 = corners[ei]
+				var cb: Vector2 = corners[(ei + 1) % 4]
+				var ka := _key(Vector2(c) + ca + pc[1])
+				var kb := _key(Vector2(c) + cb + pc[1])
+				if not index_at.has(ka) or not index_at.has(kb):
 					continue
-				var e: Array = edge_for[d]
-				var ka := _key(Vector2(c.x - 0.5 + float(e[0] % 2) + 0.0, c.y - 0.5 + float(e[0] / 2)) + pc[1])
-				var kb := _key(Vector2(c.x - 0.5 + float(e[1] % 2) + 0.0, c.y - 0.5 + float(e[1] / 2)) + pc[1])
-				var kc := _key(Vector2(c.x - 0.5 + float(e[2] % 2) + 0.0, c.y - 0.5 + float(e[2] / 2)) + pc[1])
-				if not index_at.has(ka) or not index_at.has(kb) or not index_at.has(kc):
-					continue
-				var pa := ORIGIN + ka * U
-				var pb := ORIGIN + kb * U
+				var pa: Vector2 = ORIGIN + ka * U
+				var pb: Vector2 = ORIGIN + kb * U
 				var dd := pb - pa
 				for i in range(pos.size()):
 					var pp: Vector2 = pos[i]
@@ -209,13 +211,8 @@ func _add_transition_rods() -> void:
 						continue
 					if (pa + dd * t).distance_to(pp) >= 0.5:
 						continue
-					var pair := "%d|%d" % [mini(i, index_at[kc]), maxi(i, index_at[kc])]
-					if have.has(pair):
-						continue
-					have[pair] = true
-					transition_rods.append(rods.size())
-					rods.append({"a": i, "b": index_at[kc],
-						"rest": (pos[i] - pos[index_at[kc]]).length(), "w": 2.4})
+					var kp: Vector2 = (pp - ORIGIN) / U
+					_add_rod_key(ck, kp, {}, 2.4)
 
 
 func _physics_process(delta: float) -> void:
