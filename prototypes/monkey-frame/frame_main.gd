@@ -36,13 +36,25 @@ var anchor_i := -1
 var bottom_lug := -1
 var lug2 := -1
 
-var stiff := 0.30
-var delta_ratio := 0.10
-var iterations := 6
-var gravity := 1800.0
-var lod_max := 4          # 挂点处的细分数（只取 2 的幂：1/2/4/8）
-var coarse_at_anchor := false   # 反向：挂点附近粗、远处细
-var lod_falloff := 2      # 衰减半径：以“当地密度格”为单位的整数圈数
+@export_range(0.05, 1.0, 0.05) var stiff: float = 0.30
+@export_range(0.02, 0.6, 0.01) var delta_ratio: float = 0.10
+@export_range(1, 24, 1) var iterations: int = 6
+@export var gravity: float = 1800.0
+@export_range(1, 8, 1) var lod_max: int = 4:
+	set(v):
+		lod_max = v if v in [1, 2, 4, 8] else [1, 2, 4, 8][clampi(int(log(float(v)) / log(2.0)), 0, 3)]
+		if is_inside_tree() and pos.size() > 0:
+			_rebuild()
+@export var coarse_at_anchor: bool = false:
+	set(v):
+		coarse_at_anchor = v
+		if is_inside_tree() and pos.size() > 0:
+			_rebuild()
+@export_range(1, 4, 1) var lod_falloff: int = 2:
+	set(v):
+		lod_falloff = v
+		if is_inside_tree() and pos.size() > 0:
+			_rebuild()
 
 var info: Label
 
@@ -57,6 +69,7 @@ func _ready() -> void:
 			lod_falloff = float(a.split("=")[1])
 	_rebuild()
 	_build_ui()
+	# 参数也可在编辑器“细节”面板里改（@export）
 
 
 func _key(p: Vector2) -> Vector2:
