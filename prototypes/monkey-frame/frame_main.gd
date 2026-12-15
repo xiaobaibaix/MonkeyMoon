@@ -98,22 +98,52 @@ func _add_rod_key(ka: Vector2, kb: Vector2, seen: Dictionary, w: float) -> void:
 			"rest": (pos[index_at[a]] - pos[index_at[b]]).length(), "w": w})
 
 
+func _depth_of(n: int) -> int:
+	var d := 0
+	while (1 << (d + 1)) <= n:
+		d += 1
+	return d
+
+
+func _leaf_triangles(c: Vector2i, base: Vector2, depth: int) -> Array:
+	var tl := Vector2(c.x - 0.5, c.y - 0.5) + base
+	var tr := Vector2(c.x + 0.5, c.y - 0.5) + base
+	var br := Vector2(c.x + 0.5, c.y + 0.5) + base
+	var bl := Vector2(c.x - 0.5, c.y + 0.5) + base
+	var ctr := Vector2(c) + base
+	var tris := [[tl, tr, ctr], [tr, br, ctr], [br, bl, ctr], [bl, tl, ctr]]
+	for _d in range(depth):
+		var nxt := []
+		for t in tris:
+			var a: Vector2 = t[0]
+			var b: Vector2 = t[1]
+			var cc: Vector2 = t[2]
+			var mab := (a + b) * 0.5
+			var mbc := (b + cc) * 0.5
+			var mca := (cc + a) * 0.5
+			nxt.append([a, mab, mca])
+			nxt.append([mab, b, mbc])
+			nxt.append([mca, mbc, cc])
+			nxt.append([mab, mbc, mca])
+		tris = nxt
+	return tris
+
+
 func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void:
+	# 一级：每个方块由格心切成 4 个三角形；每升一级，每个三角形按三边中点再切 4 个
 	for c in cells:
-		var n := _level(c)
-		var step := 1.0 / float(n)
-		for ix in range(n):
-			for iy in range(n):
-				var ctr := Vector2(c.x - 0.5 + step * (float(ix) + 0.5), c.y - 0.5 + step * (float(iy) + 0.5))
-				var cs: Array = []
-				for dx in [-step * 0.5, step * 0.5]:
-					for dy in [-step * 0.5, step * 0.5]:
-						var k := _key(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y))
-						cs.append(k)
-						if not index_at.has(k):
-							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
-				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
-					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, maxf(1.6, 4.5 * step))
+		var depth := _depth_of(_level(c))
+		for t in _leaf_triangles(c, base, depth):
+			var keys: Array = []
+			for p in t:
+				var k := _key(p)
+				keys.append(k)
+				if not index_at.has(k):
+					_add_node(p, tag)
+			var w := maxf(1.4, 4.5 / float(1 << depth))
+			_add_rod_key(keys[0], keys[1], seen, w)
+			_add_rod_key(keys[1], keys[2], seen, w)
+			_add_rod_key(keys[2], keys[0], seen, w)
 
 
 func _rebuild() -> void:
@@ -162,57 +192,8 @@ func _resplit_rods() -> void:
 
 
 func _add_transition_rods() -> void:
-	# 粗格挨着细格时，用格心做扇形三角化：格心连四角 + 连共边上的每个细节点。
-	# 扇形不会自交；粗格原来的对角线会经过格心，随后被 resplit 在格心处拆开。
-	var pieces := [[TCELLS, Vector2.ZERO, 0], [LCELLS, L_BASE, 1]]
-	var occ := {}
-	for pc in pieces:
-		for c in pc[0]:
-			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
-	var dirs := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
-	for pc in pieces:
-		for c0 in pc[0]:
-			var c: Vector2i = c0
-			var n: int = _level(c)
-			var has_finer := false
-			for d in dirs:
-				var nb: Vector2i = c + d
-				var key := "%d,%d,%d" % [pc[2], nb.x, nb.y]
-				if occ.has(key) and int(occ[key]) > n:
-					has_finer = true
-			if not has_finer:
-				continue
-			var ck := _key(Vector2(c) + pc[1])
-			if not index_at.has(ck):
-				_add_node(Vector2(c) + pc[1], pc[2])
-			var ci: int = index_at[ck]
-			# 格心连四角
-			for sx in [-0.5, 0.5]:
-				for sy in [-0.5, 0.5]:
-					var kk := _key(Vector2(c.x + sx, c.y + sy) + pc[1])
-					if index_at.has(kk):
-						_add_rod_key(ck, kk, {}, 2.4)
-			# 格心连四边上的细节点（共边上的切点）
-			var corners := [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(0.5, 0.5), Vector2(-0.5, 0.5)]
-			for ei in range(4):
-				var ca: Vector2 = corners[ei]
-				var cb: Vector2 = corners[(ei + 1) % 4]
-				var ka := _key(Vector2(c) + ca + pc[1])
-				var kb := _key(Vector2(c) + cb + pc[1])
-				if not index_at.has(ka) or not index_at.has(kb):
-					continue
-				var pa: Vector2 = ORIGIN + ka * U
-				var pb: Vector2 = ORIGIN + kb * U
-				var dd := pb - pa
-				for i in range(pos.size()):
-					var pp: Vector2 = pos[i]
-					var t: float = (pp - pa).dot(dd) / maxf(dd.length_squared(), 0.001)
-					if t <= 0.02 or t >= 0.98:
-						continue
-					if (pa + dd * t).distance_to(pp) >= 0.5:
-						continue
-					var kp: Vector2 = (pp - ORIGIN) / U
-					_add_rod_key(ck, kp, {}, 2.4)
+	# 4 分细分的边界节点会自然落在粗格三角形边上，由 resplit 拆杆即可共形。
+	pass
 
 
 func _physics_process(delta: float) -> void:
