@@ -112,7 +112,7 @@ func _add_cells(cells: Array, base: Vector2, tag: int, seen: Dictionary) -> void
 						cs.append(k)
 						if not index_at.has(k):
 							_add_node(Vector2(ctr.x + dx + base.x, ctr.y + dy + base.y), tag)
-				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [0, 3]]:
+				for pr in [[0, 1], [1, 3], [3, 2], [2, 0], [1, 2]]:
 					_add_rod_key(cs[pr[0]], cs[pr[1]], seen, maxf(1.6, 4.5 * step))
 
 
@@ -175,11 +175,13 @@ func _add_transition_rods() -> void:
 		for c in pc[0]:
 			occ["%d,%d,%d" % [pc[2], c.x, c.y]] = _level(c)
 	# 共享边 (角索引 a,b) 与所在三角形的对顶点 c
+	# 对角线 TR(1)→BL(2)：上/右边属于三角形 (1,2,3)，对顶点 BL(2)；
+	# 下/左边属于三角形 (0,1,2)，对顶点 TR(1)。
 	var edge_for := {
-		Vector2i(0, -1): [0, 1, 3],
-		Vector2i(1, 0): [1, 3, 0],
-		Vector2i(0, 1): [2, 3, 0],
-		Vector2i(-1, 0): [0, 2, 3],
+		Vector2i(0, -1): [0, 1, 2],
+		Vector2i(1, 0): [1, 3, 2],
+		Vector2i(0, 1): [2, 3, 1],
+		Vector2i(-1, 0): [0, 2, 1],
 	}
 	for pc in pieces:
 		for c0 in pc[0]:
