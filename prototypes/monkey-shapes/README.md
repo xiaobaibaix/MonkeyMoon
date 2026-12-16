@@ -1,4 +1,6 @@
-# Monkey Shapes prototype（一次性原型）
+# Monkey Shapes prototype（已迁移）
+
+> 2026-12-16：代码已移到 `src/game/`（`board.tscn` / `board.gd` / `piece.gd` / `lattice.gd`），本目录仅留这个说明与历史记录。
 
 ## 验证假设
 把猴子做成“有形状 + 多锚点”的拼块（手 / 脚 / 尾巴），靠锚点咬合挂树，

@@ -3,7 +3,7 @@ extends SceneTree
 
 func _init() -> void:
 	var ok := true
-	var scene = load("res://prototypes/monkey-shapes/shapes_board.tscn").instantiate()
+	var scene = load("res://src/game/board.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
 	await physics_frame

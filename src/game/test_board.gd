@@ -1,6 +1,6 @@
 extends SceneTree
 
-const SCENE := preload("res://prototypes/monkey-shapes/shapes_board.tscn")
+const SCENE := preload("res://src/game/board.tscn")
 
 var fails: Array = []
 

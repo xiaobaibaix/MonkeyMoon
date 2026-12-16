@@ -25,8 +25,8 @@ const SHAPES := [
 		"cells": [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(0, 0), Vector2i(1, 0)]},
 ]
 
-const PIECE_SCRIPT := preload("res://prototypes/monkey-shapes/shapes_piece.gd")
-const PieceLatticeLib := preload("res://prototypes/monkey-shapes/piece_lattice.gd")
+const PIECE_SCRIPT := preload("res://src/game/piece.gd")
+const PieceLatticeLib := preload("res://src/game/lattice.gd")
 
 var pieces: Array = []
 var slots: Array = []
