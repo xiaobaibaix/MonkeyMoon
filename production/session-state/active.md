@@ -123,3 +123,13 @@
 - **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
 - **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
 - **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
