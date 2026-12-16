@@ -249,8 +249,8 @@ Test name: "<Project>.[System].[Scenario]"
 the web scaffold, and the Playwright config here must be that scaffold's file:
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-scaffold.sh" web --dry-run   # Phase 2: the plan
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-scaffold.sh" web             # after the approval
+bash ".dsh/scripts/test-scaffold.sh" web --dry-run   # Phase 2: the plan
+bash ".dsh/scripts/test-scaffold.sh" web             # after the approval
 ```
 
 It creates `tests/README.md`, `production/qa/evidence/.gitkeep`,
@@ -269,7 +269,7 @@ against `dist-single/index.html`, opened from disk, with the browser
 ```bash
 npm test              # Vitest, then Playwright
 npm run smoke         # build:single, then the @boot test
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-run.sh" web   # both halves, each run and read apart
+bash ".dsh/scripts/test-run.sh" web   # both halves, each run and read apart
 ```
 
 Each half exits 0 when every test passed and non-zero when one failed. A half

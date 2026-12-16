@@ -40,6 +40,7 @@ engine:
   rendering: "Compatibility"
   physics: "Godot Physics 2D"
   path: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot"
+  project_dir: "godot"
 
 specialists:
   code: "godot-gdscript-specialist"
@@ -59,8 +60,8 @@ naming:
 # 在 Godot 里建好预设后，用 /settings 把 build 里的 [TO BE CONFIGURED] 换成真实预设名。
 # gdUnit4 尚未装进 addons/，commands.test 在装好之前跑不通（addons/gdUnit4/bin/GdUnitCmdTool.gd 不存在）。
 commands:
-  build: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --export-debug '[TO BE CONFIGURED]'"
-  test: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode"
-  run: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --path . --windowed --resolution 1280x720"
-  smoke: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --quit-after 5"
+  build: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --export-debug '[TO BE CONFIGURED]'"
+  test: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --script res://src/game/test_board.gd"
+  run: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --path godot --windowed"
+  smoke: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --quit-after 5"
 

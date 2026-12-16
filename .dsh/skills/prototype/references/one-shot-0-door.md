@@ -19,7 +19,7 @@ a one-shot. The original is only ever read: nothing in it is edited, moved or de
 ## 2. Look first
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" <path> --dry-run
+bash ".dsh/scripts/door-in.sh" <path> --dry-run
 ```
 
 It writes nothing. Its rows say what it found:
@@ -49,7 +49,7 @@ project, that it stays where it is and the copy is the one you will change.
 ## 4. Copy, commit, tag
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" <path>
+bash ".dsh/scripts/door-in.sh" <path>
 ```
 
 It copies every file byte for byte (a single file becomes `index.html`), checks each copy's
@@ -59,7 +59,7 @@ are (`attributes`). Then, with git:
 1. `git add -- prototypes/<name>`
 2. `git commit -m "feat: bring in <name> as it is" -- prototypes/<name>`: only the game's files.
 3. `git tag baseline/<name>`
-4. `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" --verify <name> <path>`: every `verify` row must say `same`.
+4. `bash ".dsh/scripts/door-in.sh" --verify <name> <path>`: every `verify` row must say `same`.
    One that differs or is missing stops the door: say which file, and that nothing else was done.
 
 Without git: say "Not a git project: your original is the backup, and there are no checkpoints."
@@ -71,7 +71,7 @@ came in. First read its controls in the code: the keys its `keydown` listeners c
 starts a game (`Enter`, `Space`, a click) and which move and act. Then:
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" --shots <name> --start <start keys> --play "<a few seconds of play>"
+bash ".dsh/scripts/door-in.sh" --shots <name> --start <start keys> --play "<a few seconds of play>"
 ```
 
 `--play` is an input log as `one-shot-run.sh` reads it (`KeyW:1 KeyJ KeyD:1 Space`), repeated to
@@ -86,7 +86,7 @@ first screen, after the start key, and after 10 and 30 seconds of play, into
 - **`not_assessed`:** that run could not play (no browser here, or a page that must be served);
   say which and why.
 
-Then `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" --after <name> <path>`: it adds `assets/provenance.yaml`
+Then `bash ".dsh/scripts/door-in.sh" --after <name> <path>`: it adds `assets/provenance.yaml`
 (section 7), `evidence/door.md` (the record of where the game came from, with every file's
 hash) and a line in the project's `.gitattributes` that keeps the game's bytes as they are in
 any copy of the project. None of them changes a file the game brought.
@@ -153,7 +153,7 @@ remake instead:
   the numbers a designer would tune (speeds, damage, timings) become `window.CONFIG` entries with
   value, min, max and step (plus `seed` only when the game has a seeded random), the code reads
   `tune.<name>`, and the page gains the `config.js` and `tune.js` lines (`one-shot-files.md`).
-  Then `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" --shots <name> --check` must say `same` four times: the
+  Then `bash ".dsh/scripts/door-in.sh" --shots <name> --check` must say `same` four times: the
   game still plays exactly as it came in. Commit it as One-shot 4 commits a change. On no: it is
   changed without sliders, and not asked again unless they ask to tune.
 - **Then** it is a one-shot after its handover: each change is One-shot 4's, a checkpoint each.

@@ -1,10 +1,19 @@
 {
   "generatedBy": "tools/build-dsh.mjs",
-  "inputsDigest": "3f068f3bd6004cb6",
+  "inputsDigest": "5628b68f141c8975",
   "generatedFrom": "content-source",
   "output": ".dsh",
-  "fileCount": 601,
+  "fileCount": 602,
   "files": [
+    {
+      "kind": "skill",
+      "source": "skills/adopt/SKILL.md",
+      "output": ".dsh/skills/adopt/SKILL.md",
+      "upstreamFrontmatter": "name: adopt\ndescription: \"Brownfield audit — do existing artifacts actually work? Numbered migration plan. Unlike /project-stage-detect, checks compliance not existence.\"\nargument-hint: \"[focus: full | gdds | adrs | stories | infra]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, AskUserQuestion, Bash(bash \"*/.claude/skills/adopt/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "9f126d50097315a0",
+      "outputSha256": "07a011cda216b0f2",
+      "rewritten": true
+    },
     {
       "kind": "skill-reference",
       "source": "skills/adopt/references/1-detect.md",
@@ -62,20 +71,20 @@
       "rewritten": true
     },
     {
-      "kind": "skill",
-      "source": "skills/adopt/SKILL.md",
-      "output": ".dsh/skills/adopt/SKILL.md",
-      "upstreamFrontmatter": "name: adopt\ndescription: \"Brownfield audit — do existing artifacts actually work? Numbered migration plan. Unlike /project-stage-detect, checks compliance not existence.\"\nargument-hint: \"[focus: full | gdds | adrs | stories | infra]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, AskUserQuestion, Bash(bash \"*/.claude/skills/adopt/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "9f126d50097315a0",
-      "outputSha256": "07a011cda216b0f2",
-      "rewritten": true
-    },
-    {
       "kind": "skill-reference",
       "source": "skills/architecture-decision/CONTRACT.md",
       "output": ".dsh/skills/architecture-decision/CONTRACT.md",
       "sourceSha256": "f295ec9326ff3050",
       "outputSha256": "3b29f4a657682fe6",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/architecture-decision/SKILL.md",
+      "output": ".dsh/skills/architecture-decision/SKILL.md",
+      "upstreamFrontmatter": "name: architecture-decision\ndescription: \"Create an ADR documenting a technical decision: context, alternatives considered, consequences.\"\nargument-hint: \"[title | retrofit <path> | accept <ADR-id>] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(wc -c *), Bash(bash \"*/.claude/skills/architecture-decision/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "6b3b43c9d0f4ace6",
+      "outputSha256": "0464a77dece51b03",
       "rewritten": true
     },
     {
@@ -128,11 +137,11 @@
     },
     {
       "kind": "skill",
-      "source": "skills/architecture-decision/SKILL.md",
-      "output": ".dsh/skills/architecture-decision/SKILL.md",
-      "upstreamFrontmatter": "name: architecture-decision\ndescription: \"Create an ADR documenting a technical decision: context, alternatives considered, consequences.\"\nargument-hint: \"[title | retrofit <path> | accept <ADR-id>] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(wc -c *), Bash(bash \"*/.claude/skills/architecture-decision/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "6b3b43c9d0f4ace6",
-      "outputSha256": "0464a77dece51b03",
+      "source": "skills/architecture-review/SKILL.md",
+      "output": ".dsh/skills/architecture-review/SKILL.md",
+      "upstreamFrontmatter": "name: architecture-review\ndescription: \"Traceability matrix mapping GDD requirements to ADRs. Finds gaps, cross-ADR conflicts, engine compatibility. PASS/CONCERNS/NOT ASSESSED/FAIL.\"\nargument-hint: \"[focus: full | coverage | consistency | engine | single-gdd path/to/gdd.md]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/architecture-review/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
+      "sourceSha256": "a08fbede25d5f2cb",
+      "outputSha256": "668c36fa1283daf5",
       "rewritten": true
     },
     {
@@ -217,11 +226,11 @@
     },
     {
       "kind": "skill",
-      "source": "skills/architecture-review/SKILL.md",
-      "output": ".dsh/skills/architecture-review/SKILL.md",
-      "upstreamFrontmatter": "name: architecture-review\ndescription: \"Traceability matrix mapping GDD requirements to ADRs. Finds gaps, cross-ADR conflicts, engine compatibility. PASS/CONCERNS/NOT ASSESSED/FAIL.\"\nargument-hint: \"[focus: full | coverage | consistency | engine | single-gdd path/to/gdd.md]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/architecture-review/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
-      "sourceSha256": "a08fbede25d5f2cb",
-      "outputSha256": "668c36fa1283daf5",
+      "source": "skills/art-bible/SKILL.md",
+      "output": ".dsh/skills/art-bible/SKILL.md",
+      "upstreamFrontmatter": "name: art-bible\ndescription: \"Author the Art Bible — visual identity gating asset production. Run before /map-systems.\"\nargument-hint: \"[--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/art-bible/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "7cb412d112f443dd",
+      "outputSha256": "437b090974c52a7e",
       "rewritten": true
     },
     {
@@ -247,15 +256,6 @@
       "sourceSha256": "a7381144df5014eb",
       "outputSha256": "a7381144df5014eb",
       "rewritten": false
-    },
-    {
-      "kind": "skill",
-      "source": "skills/art-bible/SKILL.md",
-      "output": ".dsh/skills/art-bible/SKILL.md",
-      "upstreamFrontmatter": "name: art-bible\ndescription: \"Author the Art Bible — visual identity gating asset production. Run before /map-systems.\"\nargument-hint: \"[--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/art-bible/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "7cb412d112f443dd",
-      "outputSha256": "437b090974c52a7e",
-      "rewritten": true
     },
     {
       "kind": "skill",
@@ -285,20 +285,20 @@
       "rewritten": true
     },
     {
-      "kind": "skill-reference",
-      "source": "skills/brainstorm/references/full-concept.md",
-      "output": ".dsh/skills/brainstorm/references/full-concept.md",
-      "sourceSha256": "614ea764eb466d77",
-      "outputSha256": "39f29641114f3661",
-      "rewritten": true
-    },
-    {
       "kind": "skill",
       "source": "skills/brainstorm/SKILL.md",
       "output": ".dsh/skills/brainstorm/SKILL.md",
       "upstreamFrontmatter": "name: brainstorm\ndescription: \"Guided concept ideation using professional studio techniques, player psychology, creative exploration.\"\nargument-hint: \"[genre or theme hint, or 'open'] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, WebSearch, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/brainstorm/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "a7e0babdf3681b26",
       "outputSha256": "7f8339094bcdd786",
+      "rewritten": true
+    },
+    {
+      "kind": "skill-reference",
+      "source": "skills/brainstorm/references/full-concept.md",
+      "output": ".dsh/skills/brainstorm/references/full-concept.md",
+      "sourceSha256": "614ea764eb466d77",
+      "outputSha256": "39f29641114f3661",
       "rewritten": true
     },
     {
@@ -325,15 +325,7 @@
       "output": ".dsh/skills/changelog/SKILL.md",
       "upstreamFrontmatter": "name: changelog\ndescription: \"Auto-generate a changelog from git commits and sprint data. Internal and player-facing versions.\"\nargument-hint: \"[version|sprint-number]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Bash(bash \"*/.claude/skills/changelog/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "5684779b602f8588",
-      "outputSha256": "925e7984771f1587",
-      "rewritten": true
-    },
-    {
-      "kind": "skill-reference",
-      "source": "skills/code-review/references/lens-engine.md",
-      "output": ".dsh/skills/code-review/references/lens-engine.md",
-      "sourceSha256": "5fb9b0bb370c62db",
-      "outputSha256": "cade037c5e3db4f7",
+      "outputSha256": "8b6bef5403909ffa",
       "rewritten": true
     },
     {
@@ -343,6 +335,14 @@
       "upstreamFrontmatter": "name: code-review\ndescription: \"Architectural code review — coding standards, SOLID, testability, performance concerns.\"\nargument-hint: \"[path-to-file-or-directory]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/code-review/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "a104c61223768f22",
       "outputSha256": "e20af35a40a71ed1",
+      "rewritten": true
+    },
+    {
+      "kind": "skill-reference",
+      "source": "skills/code-review/references/lens-engine.md",
+      "output": ".dsh/skills/code-review/references/lens-engine.md",
+      "sourceSha256": "5fb9b0bb370c62db",
+      "outputSha256": "cade037c5e3db4f7",
       "rewritten": true
     },
     {
@@ -361,6 +361,15 @@
       "upstreamFrontmatter": "name: content-audit\ndescription: \"Audit GDD content counts against what's implemented — planned vs built.\"\nargument-hint: \"[system-name | --summary | (no arg = full audit)]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash(bash \"*/.claude/skills/content-audit/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "bc5e242b46fd05e0",
       "outputSha256": "6e2d2f868eb6b41e",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/create-architecture/SKILL.md",
+      "output": ".dsh/skills/create-architecture/SKILL.md",
+      "upstreamFrontmatter": "name: create-architecture\ndescription: \"Author the architecture blueprint before code is written. Validates decisions against the pinned engine, flags knowledge gaps.\"\nargument-hint: \"[focus-area: full | layers | data-flow | api-boundaries | adr-audit] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/create-architecture/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "7521c92f713a754d",
+      "outputSha256": "51ce1b87fe87e6de",
       "rewritten": true
     },
     {
@@ -437,15 +446,6 @@
     },
     {
       "kind": "skill",
-      "source": "skills/create-architecture/SKILL.md",
-      "output": ".dsh/skills/create-architecture/SKILL.md",
-      "upstreamFrontmatter": "name: create-architecture\ndescription: \"Author the architecture blueprint before code is written. Validates decisions against the pinned engine, flags knowledge gaps.\"\nargument-hint: \"[focus-area: full | layers | data-flow | api-boundaries | adr-audit] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/create-architecture/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "7521c92f713a754d",
-      "outputSha256": "51ce1b87fe87e6de",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
       "source": "skills/create-control-manifest/SKILL.md",
       "output": ".dsh/skills/create-control-manifest/SKILL.md",
       "upstreamFrontmatter": "name: create-control-manifest\ndescription: \"Flat must-do/never-do rules sheet per system and layer, extracted from Accepted ADRs. ADRs explain why; this is actionable.\"\nargument-hint: \"[update — regenerate from current ADRs] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/create-control-manifest/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
@@ -462,14 +462,6 @@
       "rewritten": false
     },
     {
-      "kind": "skill-reference",
-      "source": "skills/create-epics/references/pr-epic-gate.md",
-      "output": ".dsh/skills/create-epics/references/pr-epic-gate.md",
-      "sourceSha256": "990efdfb2d6955ac",
-      "outputSha256": "990efdfb2d6955ac",
-      "rewritten": false
-    },
-    {
       "kind": "skill",
       "source": "skills/create-epics/SKILL.md",
       "output": ".dsh/skills/create-epics/SKILL.md",
@@ -480,18 +472,18 @@
     },
     {
       "kind": "skill-reference",
-      "source": "skills/create-stories/CONTRACT.md",
-      "output": ".dsh/skills/create-stories/CONTRACT.md",
-      "sourceSha256": "0957b1d243a6139b",
-      "outputSha256": "0957b1d243a6139b",
+      "source": "skills/create-epics/references/pr-epic-gate.md",
+      "output": ".dsh/skills/create-epics/references/pr-epic-gate.md",
+      "sourceSha256": "990efdfb2d6955ac",
+      "outputSha256": "990efdfb2d6955ac",
       "rewritten": false
     },
     {
       "kind": "skill-reference",
-      "source": "skills/create-stories/references/qa-lead-gate.md",
-      "output": ".dsh/skills/create-stories/references/qa-lead-gate.md",
-      "sourceSha256": "752d3bc7d4d5de0f",
-      "outputSha256": "752d3bc7d4d5de0f",
+      "source": "skills/create-stories/CONTRACT.md",
+      "output": ".dsh/skills/create-stories/CONTRACT.md",
+      "sourceSha256": "0957b1d243a6139b",
+      "outputSha256": "0957b1d243a6139b",
       "rewritten": false
     },
     {
@@ -502,6 +494,14 @@
       "sourceSha256": "83d5918b53fc215a",
       "outputSha256": "cbbd806c48d53984",
       "rewritten": true
+    },
+    {
+      "kind": "skill-reference",
+      "source": "skills/create-stories/references/qa-lead-gate.md",
+      "output": ".dsh/skills/create-stories/references/qa-lead-gate.md",
+      "sourceSha256": "752d3bc7d4d5de0f",
+      "outputSha256": "752d3bc7d4d5de0f",
+      "rewritten": false
     },
     {
       "kind": "skill",
@@ -528,6 +528,15 @@
       "upstreamFrontmatter": "name: design-review\ndescription: \"Reviews one design document for completeness, internal consistency, implementability, and design standards. Before handing to programmers.\"\nargument-hint: \"[path-to-design-doc] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/design-review/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "d21b65ae0895cc21",
       "outputSha256": "0496ab39520cf8fa",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/design-system/SKILL.md",
+      "output": ".dsh/skills/design-system/SKILL.md",
+      "upstreamFrontmatter": "name: design-system\ndescription: \"Section-by-section GDD authoring for one system — walks through each required section, cross-references dependencies.\"\nargument-hint: \"<system-name> [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, TaskCreate, TaskGet, TaskList, TaskUpdate, Bash(bash \"*/.claude/skills/design-system/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "92e55d07242e080f",
+      "outputSha256": "8268c5b98f7c46fe",
       "rewritten": true
     },
     {
@@ -603,20 +612,20 @@
       "rewritten": false
     },
     {
-      "kind": "skill",
-      "source": "skills/design-system/SKILL.md",
-      "output": ".dsh/skills/design-system/SKILL.md",
-      "upstreamFrontmatter": "name: design-system\ndescription: \"Section-by-section GDD authoring for one system — walks through each required section, cross-references dependencies.\"\nargument-hint: \"<system-name> [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, TaskCreate, TaskGet, TaskList, TaskUpdate, Bash(bash \"*/.claude/skills/design-system/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "92e55d07242e080f",
-      "outputSha256": "8268c5b98f7c46fe",
-      "rewritten": true
-    },
-    {
       "kind": "skill-reference",
       "source": "skills/dev-story/CONTRACT.md",
       "output": ".dsh/skills/dev-story/CONTRACT.md",
       "sourceSha256": "4d2ae82e2e21a8ce",
       "outputSha256": "16701b3609814588",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/dev-story/SKILL.md",
+      "output": ".dsh/skills/dev-story/SKILL.md",
+      "upstreamFrontmatter": "name: dev-story\ndescription: \"Implement a story: ADR guidelines, right programmer agent, code plus test. Then /story-done (/story-readiness before, /code-review after, at standard/full).\"\nargument-hint: \"[story-path]\"\nuser-invocable: true\ndisable-model-invocation: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/dev-story/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "d7d1298109e094e8",
+      "outputSha256": "62d69eaa55a7f586",
       "rewritten": true
     },
     {
@@ -632,16 +641,7 @@
       "source": "skills/dev-story/references/version-mismatch.md",
       "output": ".dsh/skills/dev-story/references/version-mismatch.md",
       "sourceSha256": "2f38c7964569cba3",
-      "outputSha256": "3a96e5abd0744eee",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
-      "source": "skills/dev-story/SKILL.md",
-      "output": ".dsh/skills/dev-story/SKILL.md",
-      "upstreamFrontmatter": "name: dev-story\ndescription: \"Implement a story: ADR guidelines, right programmer agent, code plus test. Then /story-done (/story-readiness before, /code-review after, at standard/full).\"\nargument-hint: \"[story-path]\"\nuser-invocable: true\ndisable-model-invocation: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/dev-story/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "d7d1298109e094e8",
-      "outputSha256": "62d69eaa55a7f586",
+      "outputSha256": "0f8dc37c5cb343dc",
       "rewritten": true
     },
     {
@@ -659,6 +659,15 @@
       "output": ".dsh/skills/gate-check/CONTRACT.md",
       "sourceSha256": "d0049c77e7edd803",
       "outputSha256": "aef6fa6cf7eeed1b",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/gate-check/SKILL.md",
+      "output": ".dsh/skills/gate-check/SKILL.md",
+      "upstreamFrontmatter": "name: gate-check\ndescription: \"Ready to advance between development phases? PASS/CONCERNS/NOT ASSESSED/FAIL with blockers and required artifacts. 'Can we move to production?'\"\nargument-hint: \"[target-phase: systems-design | technical-setup | pre-production | production | polish | release] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Edit, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/gate-check/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
+      "sourceSha256": "be9c7ee9b8c0489c",
+      "outputSha256": "7cbd2f6c73e4e766",
       "rewritten": true
     },
     {
@@ -698,7 +707,7 @@
       "source": "skills/gate-check/references/6-update-stage.md",
       "output": ".dsh/skills/gate-check/references/6-update-stage.md",
       "sourceSha256": "1e85a5785c7cdf8f",
-      "outputSha256": "6f32319ea6ff9215",
+      "outputSha256": "f63c97b1f050c67e",
       "rewritten": true
     },
     {
@@ -755,15 +764,6 @@
       "output": ".dsh/skills/gate-check/references/gate-technical-setup.md",
       "sourceSha256": "d7939a8c27e86df4",
       "outputSha256": "a40bf41e7db0737b",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
-      "source": "skills/gate-check/SKILL.md",
-      "output": ".dsh/skills/gate-check/SKILL.md",
-      "upstreamFrontmatter": "name: gate-check\ndescription: \"Ready to advance between development phases? PASS/CONCERNS/NOT ASSESSED/FAIL with blockers and required artifacts. 'Can we move to production?'\"\nargument-hint: \"[target-phase: systems-design | technical-setup | pre-production | production | polish | release] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Edit, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/gate-check/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
-      "sourceSha256": "be9c7ee9b8c0489c",
-      "outputSha256": "7cbd2f6c73e4e766",
       "rewritten": true
     },
     {
@@ -893,6 +893,15 @@
       "rewritten": true
     },
     {
+      "kind": "skill",
+      "source": "skills/prototype/SKILL.md",
+      "output": ".dsh/skills/prototype/SKILL.md",
+      "upstreamFrontmatter": "name: prototype\ndescription: \"Concept prototype before GDDs — throwaway HTML, Engine or Paper build, PROCEED/PIVOT/KILL/NOT ASSESSED. After /brainstorm and /setup-engine.\"\nargument-hint: \"[concept-description] [--path html|engine|paper] [--review full|lean|solo] [--spike]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/prototype/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "6b4e186d6b5215fd",
+      "outputSha256": "a9d1e20d6c46e3d9",
+      "rewritten": true
+    },
+    {
       "kind": "skill-reference",
       "source": "skills/prototype/references/1-question.md",
       "output": ".dsh/skills/prototype/references/1-question.md",
@@ -969,7 +978,7 @@
       "source": "skills/prototype/references/one-shot-0-door.md",
       "output": ".dsh/skills/prototype/references/one-shot-0-door.md",
       "sourceSha256": "c0c62fde52f1db92",
-      "outputSha256": "f8935e1755d10831",
+      "outputSha256": "7781e142a2d0a0da",
       "rewritten": true
     },
     {
@@ -977,7 +986,7 @@
       "source": "skills/prototype/references/one-shot-1-card.md",
       "output": ".dsh/skills/prototype/references/one-shot-1-card.md",
       "sourceSha256": "974ca2b4ae2b4b8a",
-      "outputSha256": "2ca4f7ef59f019a7",
+      "outputSha256": "1047b19fe32ca30f",
       "rewritten": true
     },
     {
@@ -985,7 +994,7 @@
       "source": "skills/prototype/references/one-shot-2-build.md",
       "output": ".dsh/skills/prototype/references/one-shot-2-build.md",
       "sourceSha256": "b2f3ec40e52d25b8",
-      "outputSha256": "56e2c012f932b91d",
+      "outputSha256": "f9f44f4da347f0fc",
       "rewritten": true
     },
     {
@@ -1009,7 +1018,7 @@
       "source": "skills/prototype/references/one-shot-4-change.md",
       "output": ".dsh/skills/prototype/references/one-shot-4-change.md",
       "sourceSha256": "3153068f503b216a",
-      "outputSha256": "a3fab8b3fbfeb01d",
+      "outputSha256": "aad1d346169f151e",
       "rewritten": true
     },
     {
@@ -1017,7 +1026,7 @@
       "source": "skills/prototype/references/one-shot-5-grow.md",
       "output": ".dsh/skills/prototype/references/one-shot-5-grow.md",
       "sourceSha256": "eb270c3a8b0cdcd4",
-      "outputSha256": "c52841753676d643",
+      "outputSha256": "61e2d5429bc9c423",
       "rewritten": true
     },
     {
@@ -1025,7 +1034,7 @@
       "source": "skills/prototype/references/one-shot-files.md",
       "output": ".dsh/skills/prototype/references/one-shot-files.md",
       "sourceSha256": "2f9694230f1387a0",
-      "outputSha256": "825ffbf8e19eab06",
+      "outputSha256": "2b8842c3bea4cf03",
       "rewritten": true
     },
     {
@@ -1035,15 +1044,6 @@
       "sourceSha256": "16d03a37e1ae3a08",
       "outputSha256": "16d03a37e1ae3a08",
       "rewritten": false
-    },
-    {
-      "kind": "skill",
-      "source": "skills/prototype/SKILL.md",
-      "output": ".dsh/skills/prototype/SKILL.md",
-      "upstreamFrontmatter": "name: prototype\ndescription: \"Concept prototype before GDDs — throwaway HTML, Engine or Paper build, PROCEED/PIVOT/KILL/NOT ASSESSED. After /brainstorm and /setup-engine.\"\nargument-hint: \"[concept-description] [--path html|engine|paper] [--review full|lean|solo] [--spike]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/prototype/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "6b4e186d6b5215fd",
-      "outputSha256": "a9d1e20d6c46e3d9",
-      "rewritten": true
     },
     {
       "kind": "skill",
@@ -1091,20 +1091,29 @@
       "rewritten": true
     },
     {
-      "kind": "skill-reference",
-      "source": "skills/reverse-document/references/from-a-game.md",
-      "output": ".dsh/skills/reverse-document/references/from-a-game.md",
-      "sourceSha256": "d34e6e479323c387",
-      "outputSha256": "6fdb16f95aab18a8",
-      "rewritten": true
-    },
-    {
       "kind": "skill",
       "source": "skills/reverse-document/SKILL.md",
       "output": ".dsh/skills/reverse-document/SKILL.md",
       "upstreamFrontmatter": "name: reverse-document\ndescription: \"Generate missing design or architecture docs from existing implementation — works backwards from code and prototypes.\"\nargument-hint: \"<type> <path> (e.g., 'design src/gameplay/combat' or 'architecture Assets/Scripts/Core')\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash(bash \"*/.claude/skills/reverse-document/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet\n# Read-only diagnostic skill — no specialist agent delegation needed",
       "sourceSha256": "74245b18a937b50b",
       "outputSha256": "a22974d710790333",
+      "rewritten": true
+    },
+    {
+      "kind": "skill-reference",
+      "source": "skills/reverse-document/references/from-a-game.md",
+      "output": ".dsh/skills/reverse-document/references/from-a-game.md",
+      "sourceSha256": "d34e6e479323c387",
+      "outputSha256": "c6ec13fc15f02922",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/review-all-gdds/SKILL.md",
+      "output": ".dsh/skills/review-all-gdds/SKILL.md",
+      "upstreamFrontmatter": "name: review-all-gdds\ndescription: \"Holistic cross-GDD review — contradictions between systems, dominant strategies, economic imbalance, cognitive overload, pillar drift.\"\nargument-hint: \"[focus: full | consistency | design-theory | since-last-review]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/review-all-gdds/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
+      "sourceSha256": "f2bb0d7a8a05f7eb",
+      "outputSha256": "cb29e879d2e352ca",
       "rewritten": true
     },
     {
@@ -1165,15 +1174,6 @@
     },
     {
       "kind": "skill",
-      "source": "skills/review-all-gdds/SKILL.md",
-      "output": ".dsh/skills/review-all-gdds/SKILL.md",
-      "upstreamFrontmatter": "name: review-all-gdds\ndescription: \"Holistic cross-GDD review — contradictions between systems, dominant strategies, economic imbalance, cognitive overload, pillar drift.\"\nargument-hint: \"[focus: full | consistency | design-theory | since-last-review]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/review-all-gdds/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: opus",
-      "sourceSha256": "f2bb0d7a8a05f7eb",
-      "outputSha256": "cb29e879d2e352ca",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
       "source": "skills/scope-check/SKILL.md",
       "output": ".dsh/skills/scope-check/SKILL.md",
       "upstreamFrontmatter": "name: scope-check\ndescription: \"Scope creep check — current scope versus the original plan. Flags additions, quantifies bloat, recommends cuts. 'Any scope creep?'\"\nargument-hint: \"[feature-name or sprint-N]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash(git log *)\nmodel: haiku",
@@ -1200,11 +1200,20 @@
       "rewritten": true
     },
     {
+      "kind": "skill",
+      "source": "skills/setup-engine/SKILL.md",
+      "output": ".dsh/skills/setup-engine/SKILL.md",
+      "upstreamFrontmatter": "name: setup-engine\ndescription: \"Configure engine and version. Pins it in CLAUDE.md; WebSearch fills reference docs when the version is beyond LLM training data.\"\nargument-hint: \"[engine] | [engine version] | refresh | upgrade [old-version] [new-version] | no args for guided selection\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/setup-engine/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "e430997ed4c77d04",
+      "outputSha256": "b5e7054f2604d277",
+      "rewritten": true
+    },
+    {
       "kind": "skill-reference",
       "source": "skills/setup-engine/references/11-upgrade.md",
       "output": ".dsh/skills/setup-engine/references/11-upgrade.md",
       "sourceSha256": "317bc0eb662673c6",
-      "outputSha256": "6329e579ba8a3580",
+      "outputSha256": "a0381d7817357e6d",
       "rewritten": true
     },
     {
@@ -1212,7 +1221,7 @@
       "source": "skills/setup-engine/references/12-output-summary.md",
       "output": ".dsh/skills/setup-engine/references/12-output-summary.md",
       "sourceSha256": "cb997943c00a9e2d",
-      "outputSha256": "c640198e0c2ddbdf",
+      "outputSha256": "a11dbe4acb695f8c",
       "rewritten": true
     },
     {
@@ -1220,7 +1229,7 @@
       "source": "skills/setup-engine/references/2-guided-mode.md",
       "output": ".dsh/skills/setup-engine/references/2-guided-mode.md",
       "sourceSha256": "a8c29bef998bad2f",
-      "outputSha256": "814710484e6cb83c",
+      "outputSha256": "69e1d02a4c78e978",
       "rewritten": true
     },
     {
@@ -1228,7 +1237,7 @@
       "source": "skills/setup-engine/references/3-version.md",
       "output": ".dsh/skills/setup-engine/references/3-version.md",
       "sourceSha256": "3d8017fc0c919891",
-      "outputSha256": "077f58f6fa1d6bc3",
+      "outputSha256": "1bf5051e563da4e9",
       "rewritten": true
     },
     {
@@ -1236,7 +1245,7 @@
       "source": "skills/setup-engine/references/4-claude-md-stack.md",
       "output": ".dsh/skills/setup-engine/references/4-claude-md-stack.md",
       "sourceSha256": "8783e2b0bf80201f",
-      "outputSha256": "03a88c687c137bdd",
+      "outputSha256": "81dc3f3885032b84",
       "rewritten": true
     },
     {
@@ -1244,7 +1253,7 @@
       "source": "skills/setup-engine/references/5-technical-preferences.md",
       "output": ".dsh/skills/setup-engine/references/5-technical-preferences.md",
       "sourceSha256": "2bb1744c5bf557a5",
-      "outputSha256": "dc86dc496aba0f60",
+      "outputSha256": "7dea6b4d4808f8c2",
       "rewritten": true
     },
     {
@@ -1252,7 +1261,7 @@
       "source": "skills/setup-engine/references/5.5-project-yaml.md",
       "output": ".dsh/skills/setup-engine/references/5.5-project-yaml.md",
       "sourceSha256": "869d8fe7fced78b1",
-      "outputSha256": "6acb4d57afefca4a",
+      "outputSha256": "c73a4c162859fe04",
       "rewritten": true
     },
     {
@@ -1260,7 +1269,7 @@
       "source": "skills/setup-engine/references/6-knowledge-gap.md",
       "output": ".dsh/skills/setup-engine/references/6-knowledge-gap.md",
       "sourceSha256": "1c274bcfe1a98621",
-      "outputSha256": "a9e48dccb02f9f63",
+      "outputSha256": "6c32041e085a36b7",
       "rewritten": true
     },
     {
@@ -1268,7 +1277,7 @@
       "source": "skills/setup-engine/references/7-reference-docs.md",
       "output": ".dsh/skills/setup-engine/references/7-reference-docs.md",
       "sourceSha256": "8e4642bcc0e043d0",
-      "outputSha256": "efe3e4a642563f2a",
+      "outputSha256": "b582dc7285430ccd",
       "rewritten": true
     },
     {
@@ -1276,7 +1285,7 @@
       "source": "skills/setup-engine/references/7.5-scaffold.md",
       "output": ".dsh/skills/setup-engine/references/7.5-scaffold.md",
       "sourceSha256": "f27167c5c630b3e2",
-      "outputSha256": "08307a13f1d01ddd",
+      "outputSha256": "2f4bd372deafadd0",
       "rewritten": true
     },
     {
@@ -1284,7 +1293,7 @@
       "source": "skills/setup-engine/references/8-verify.md",
       "output": ".dsh/skills/setup-engine/references/8-verify.md",
       "sourceSha256": "cc0d97051177e32d",
-      "outputSha256": "c79075bcb90fc23f",
+      "outputSha256": "f7d37bd01ad3d33c",
       "rewritten": true
     },
     {
@@ -1292,7 +1301,7 @@
       "source": "skills/setup-engine/references/godot-language-config.md",
       "output": ".dsh/skills/setup-engine/references/godot-language-config.md",
       "sourceSha256": "3285a7584f5a1f74",
-      "outputSha256": "60ccf56a0d9b89f0",
+      "outputSha256": "667526c66c0ef112",
       "rewritten": true
     },
     {
@@ -1300,16 +1309,7 @@
       "source": "skills/setup-engine/references/web.md",
       "output": ".dsh/skills/setup-engine/references/web.md",
       "sourceSha256": "785d42767f422530",
-      "outputSha256": "464b0ab106be24ee",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
-      "source": "skills/setup-engine/SKILL.md",
-      "output": ".dsh/skills/setup-engine/SKILL.md",
-      "upstreamFrontmatter": "name: setup-engine\ndescription: \"Configure engine and version. Pins it in CLAUDE.md; WebSearch fills reference docs when the version is beyond LLM training data.\"\nargument-hint: \"[engine] | [engine version] | refresh | upgrade [old-version] [new-version] | no args for guided selection\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/setup-engine/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "e430997ed4c77d04",
-      "outputSha256": "095075234510760d",
+      "outputSha256": "52107336aed7ee02",
       "rewritten": true
     },
     {
@@ -1317,8 +1317,8 @@
       "source": "skills/skill-improve/SKILL.md",
       "output": ".dsh/skills/skill-improve/SKILL.md",
       "upstreamFrontmatter": "name: skill-improve\ndescription: \"Improve a skill via a test-fix-retest loop — static checks, targeted fixes, keep or revert on score change.\"\nargument-hint: \"[skill-name]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash, Bash(bash \"*/.claude/skills/skill-improve/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "8fbf8f3e51c5e6a1",
-      "outputSha256": "73afa9c19ce2455c",
+      "sourceSha256": "ba662f8c674bda1e",
+      "outputSha256": "3357228b3b207709",
       "rewritten": true
     },
     {
@@ -1326,8 +1326,17 @@
       "source": "skills/skill-test/SKILL.md",
       "output": ".dsh/skills/skill-test/SKILL.md",
       "upstreamFrontmatter": "name: skill-test\ndescription: \"Validate skill files for structural compliance and behavioral correctness. Four modes: static linter, spec, category rubric, audit.\"\nargument-hint: \"static [skill-name | all] | spec [skill-or-agent-name] | category [skill-or-agent-name | all] | audit\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash(bash \"*/.claude/skills/skill-test/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "d927ccbd6f7ff0e3",
-      "outputSha256": "d39a74b88eff7ec9",
+      "sourceSha256": "0e890af76f5c1b03",
+      "outputSha256": "cb3c0af22dc700f5",
+      "rewritten": true
+    },
+    {
+      "kind": "skill",
+      "source": "skills/smoke-check/SKILL.md",
+      "output": ".dsh/skills/smoke-check/SKILL.md",
+      "upstreamFrontmatter": "name: smoke-check\ndescription: \"Critical-path smoke gate before QA hand-off — runs the automated suite. A failed check means the build is not QA-ready.\"\nargument-hint: \"[sprint | quick | --platform pc|console|mobile|all]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, AskUserQuestion, Bash(bash \"*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "5650cf167fcc4506",
+      "outputSha256": "f9ca525e96471697",
       "rewritten": true
     },
     {
@@ -1343,7 +1352,7 @@
       "source": "skills/smoke-check/references/2-run-tests.md",
       "output": ".dsh/skills/smoke-check/references/2-run-tests.md",
       "sourceSha256": "c3cec04703f7a757",
-      "outputSha256": "d56456bee25b5ca3",
+      "outputSha256": "bdc80820862e0d43",
       "rewritten": true
     },
     {
@@ -1380,15 +1389,6 @@
     },
     {
       "kind": "skill",
-      "source": "skills/smoke-check/SKILL.md",
-      "output": ".dsh/skills/smoke-check/SKILL.md",
-      "upstreamFrontmatter": "name: smoke-check\ndescription: \"Critical-path smoke gate before QA hand-off — runs the automated suite. A failed check means the build is not QA-ready.\"\nargument-hint: \"[sprint | quick | --platform pc|console|mobile|all]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, AskUserQuestion, Bash(bash \"*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "5650cf167fcc4506",
-      "outputSha256": "f9ca525e96471697",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
       "source": "skills/soak-test/SKILL.md",
       "output": ".dsh/skills/soak-test/SKILL.md",
       "upstreamFrontmatter": "name: soak-test\ndescription: \"Soak test protocol for extended play — what to observe and log for slow leaks, fatigue, late-appearing edge cases.\"\nargument-hint: \"[duration: 30m | 1h | 2h | 4h] [focus: memory | stability | balance | all]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Bash(bash \"*/.claude/skills/soak-test/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
@@ -1402,7 +1402,7 @@
       "output": ".dsh/skills/sprint-plan/SKILL.md",
       "upstreamFrontmatter": "name: sprint-plan\ndescription: \"New or updated sprint plan from the current milestone, completed work, and available capacity.\"\nargument-hint: \"[new|update|status] [--review full|lean|solo]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/sprint-plan/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
       "sourceSha256": "92015a9bf998d507",
-      "outputSha256": "261fcd6f3b5ebc20",
+      "outputSha256": "9e798a5f4132d2c0",
       "rewritten": true
     },
     {
@@ -1432,6 +1432,15 @@
       "rewritten": true
     },
     {
+      "kind": "skill",
+      "source": "skills/story-done/SKILL.md",
+      "output": ".dsh/skills/story-done/SKILL.md",
+      "upstreamFrontmatter": "name: story-done\ndescription: \"End-of-story completion review — verifies each acceptance criterion, checks GDD/ADR deviations, prompts code review, updates status.\"\nargument-hint: \"[story-file-path] [--review full|lean|solo]\"\nuser-invocable: true\ndisable-model-invocation: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/story-done/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "07cbbed6a0d8b3d2",
+      "outputSha256": "6b040581ff6d575b",
+      "rewritten": true
+    },
+    {
       "kind": "skill-reference",
       "source": "skills/story-done/references/review-gates.md",
       "output": ".dsh/skills/story-done/references/review-gates.md",
@@ -1456,29 +1465,12 @@
       "rewritten": false
     },
     {
-      "kind": "skill",
-      "source": "skills/story-done/SKILL.md",
-      "output": ".dsh/skills/story-done/SKILL.md",
-      "upstreamFrontmatter": "name: story-done\ndescription: \"End-of-story completion review — verifies each acceptance criterion, checks GDD/ADR deviations, prompts code review, updates status.\"\nargument-hint: \"[story-file-path] [--review full|lean|solo]\"\nuser-invocable: true\ndisable-model-invocation: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/story-done/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "07cbbed6a0d8b3d2",
-      "outputSha256": "6b040581ff6d575b",
-      "rewritten": true
-    },
-    {
       "kind": "skill-reference",
       "source": "skills/story-readiness/CONTRACT.md",
       "output": ".dsh/skills/story-readiness/CONTRACT.md",
       "sourceSha256": "cedc8f301c28bad4",
       "outputSha256": "138d87efc8e5fa09",
       "rewritten": true
-    },
-    {
-      "kind": "skill-reference",
-      "source": "skills/story-readiness/references/qa-lead-gate.md",
-      "output": ".dsh/skills/story-readiness/references/qa-lead-gate.md",
-      "sourceSha256": "f919c5e0cfc94d1c",
-      "outputSha256": "f919c5e0cfc94d1c",
-      "rewritten": false
     },
     {
       "kind": "skill",
@@ -1488,6 +1480,14 @@
       "sourceSha256": "c3b8ae00afa2a873",
       "outputSha256": "f64148312902f0f1",
       "rewritten": true
+    },
+    {
+      "kind": "skill-reference",
+      "source": "skills/story-readiness/references/qa-lead-gate.md",
+      "output": ".dsh/skills/story-readiness/references/qa-lead-gate.md",
+      "sourceSha256": "f919c5e0cfc94d1c",
+      "outputSha256": "f919c5e0cfc94d1c",
+      "rewritten": false
     },
     {
       "kind": "skill",
@@ -1607,6 +1607,15 @@
       "rewritten": true
     },
     {
+      "kind": "skill",
+      "source": "skills/test-setup/SKILL.md",
+      "output": ".dsh/skills/test-setup/SKILL.md",
+      "upstreamFrontmatter": "name: test-setup\ndescription: \"Scaffold the test framework and CI — tests/ directory, engine test runner, GitHub Actions workflow. Once, before the first sprint.\"\nargument-hint: \"[force]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Bash(bash \"*/.claude/skills/test-setup/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "9fcd81170855dd61",
+      "outputSha256": "55b938dfb57ad05b",
+      "rewritten": true
+    },
+    {
       "kind": "skill-reference",
       "source": "skills/test-setup/references/1-detect.md",
       "output": ".dsh/skills/test-setup/references/1-detect.md",
@@ -1627,7 +1636,7 @@
       "source": "skills/test-setup/references/3-directories.md",
       "output": ".dsh/skills/test-setup/references/3-directories.md",
       "sourceSha256": "2c097fdc41cabdd4",
-      "outputSha256": "34cb5a0891681339",
+      "outputSha256": "905cf819f936e201",
       "rewritten": true
     },
     {
@@ -1656,11 +1665,11 @@
     },
     {
       "kind": "skill",
-      "source": "skills/test-setup/SKILL.md",
-      "output": ".dsh/skills/test-setup/SKILL.md",
-      "upstreamFrontmatter": "name: test-setup\ndescription: \"Scaffold the test framework and CI — tests/ directory, engine test runner, GitHub Actions workflow. Once, before the first sprint.\"\nargument-hint: \"[force]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash, Write, Bash(bash \"*/.claude/skills/test-setup/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "9fcd81170855dd61",
-      "outputSha256": "55b938dfb57ad05b",
+      "source": "skills/ux-design/SKILL.md",
+      "output": ".dsh/skills/ux-design/SKILL.md",
+      "upstreamFrontmatter": "name: ux-design\ndescription: \"Section-by-section UX spec authoring for a screen, flow or HUD. Reads the player journey to provide context; also project-wide accessibility.\"\nargument-hint: \"[screen/flow name] or 'hud' or 'patterns' or 'accessibility'\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/ux-design/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
+      "sourceSha256": "39287bc970c83b8b",
+      "outputSha256": "5f4b0a333430860f",
       "rewritten": true
     },
     {
@@ -1721,15 +1730,6 @@
     },
     {
       "kind": "skill",
-      "source": "skills/ux-design/SKILL.md",
-      "output": ".dsh/skills/ux-design/SKILL.md",
-      "upstreamFrontmatter": "name: ux-design\ndescription: \"Section-by-section UX spec authoring for a screen, flow or HUD. Reads the player journey to provide context; also project-wide accessibility.\"\nargument-hint: \"[screen/flow name] or 'hud' or 'patterns' or 'accessibility'\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash \"*/.claude/skills/ux-design/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
-      "sourceSha256": "39287bc970c83b8b",
-      "outputSha256": "5f4b0a333430860f",
-      "rewritten": true
-    },
-    {
-      "kind": "skill",
       "source": "skills/ux-review/SKILL.md",
       "output": ".dsh/skills/ux-review/SKILL.md",
       "upstreamFrontmatter": "name: ux-review\ndescription: \"Validate a UX spec, HUD design or pattern library — accessibility, GDD alignment, readiness. APPROVED / NOT ASSESSED / NEEDS REVISION / MAJOR REVISION NEEDED.\"\nargument-hint: \"[file-path or 'all' or 'hud' or 'patterns']\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Bash(bash \"*/.claude/skills/ux-review/../../hooks/yaml-helper.sh\" resolve_config *)\nmodel: sonnet",
@@ -1752,7 +1752,7 @@
       "output": ".dsh/skills/write-changelog/SKILL.md",
       "upstreamFrontmatter": "name: write-changelog\ndescription: \"Writes a changelog from git commits and sprint data. Use for an internal or player-facing one.\"\nargument-hint: \"[version|sprint-number]\"\nuser-invocable: true\nallowed-tools: Read, Glob, Grep, Write, Edit, Bash(bash \"*/.claude/skills/write-changelog/../../hooks/yaml-helper.sh\" resolve_config *), Bash(git log *), Bash(git tag --list*), Bash(git rev-parse *)\nmodel: sonnet",
       "sourceSha256": "532aac96745ef61f",
-      "outputSha256": "e4e70c0e145db83e",
+      "outputSha256": "286501679bb9424e",
       "rewritten": true
     },
     {
@@ -2542,8 +2542,8 @@
       "kind": "other",
       "source": "scripts/godot-parse-check.gd",
       "output": ".dsh/scripts/godot-parse-check.gd",
-      "sourceSha256": "34f8259a32d5037c",
-      "outputSha256": "34f8259a32d5037c",
+      "sourceSha256": "c009f12256161f64",
+      "outputSha256": "c009f12256161f64",
       "rewritten": false
     },
     {
@@ -2740,6 +2740,14 @@
     },
     {
       "kind": "doc",
+      "source": "docs/local-instructions-template.md",
+      "output": ".dsh/docs/local-instructions-template.md",
+      "sourceSha256": "18158b03f609cafb",
+      "outputSha256": "f17bc5840a482baf",
+      "rewritten": true
+    },
+    {
+      "kind": "doc",
       "source": "docs/agent-roster.md",
       "output": ".dsh/docs/agent-roster.md",
       "sourceSha256": "d1625dbd35a2d579",
@@ -2760,14 +2768,6 @@
       "output": ".dsh/docs/automation-modes.md",
       "sourceSha256": "ec18902a1e736a7c",
       "outputSha256": "28de153eed39adff",
-      "rewritten": true
-    },
-    {
-      "kind": "doc",
-      "source": "docs/local-instructions-template.md",
-      "output": ".dsh/docs/local-instructions-template.md",
-      "sourceSha256": "18158b03f609cafb",
-      "outputSha256": "f17bc5840a482baf",
       "rewritten": true
     },
     {
@@ -3046,8 +3046,8 @@
       "kind": "doc",
       "source": "docs/directory-structure.md",
       "output": ".dsh/docs/directory-structure.md",
-      "sourceSha256": "c43c6c42c0819b9f",
-      "outputSha256": "8120922e8aa1e739",
+      "sourceSha256": "7451274223ba5874",
+      "outputSha256": "78eeb58e45c0ad61",
       "rewritten": true
     },
     {
@@ -3174,8 +3174,8 @@
       "kind": "doc",
       "source": "docs/setup-requirements.md",
       "output": ".dsh/docs/setup-requirements.md",
-      "sourceSha256": "016fb0c0f014e17c",
-      "outputSha256": "d44a7930a4ff9baa",
+      "sourceSha256": "9e53e49165c73231",
+      "outputSha256": "1d77ce73c0493ca6",
       "rewritten": true
     },
     {
@@ -3193,6 +3193,14 @@
       "sourceSha256": "1701ea6e2a853f29",
       "outputSha256": "1701ea6e2a853f29",
       "rewritten": false
+    },
+    {
+      "kind": "doc",
+      "source": "docs/templates/SKILL-CONTRACT-TEMPLATE.md",
+      "output": ".dsh/docs/templates/SKILL-CONTRACT-TEMPLATE.md",
+      "sourceSha256": "7f80582f56140cd6",
+      "outputSha256": "6cf60d306b3c61bf",
+      "rewritten": true
     },
     {
       "kind": "doc",
@@ -3516,14 +3524,6 @@
     },
     {
       "kind": "doc",
-      "source": "docs/templates/SKILL-CONTRACT-TEMPLATE.md",
-      "output": ".dsh/docs/templates/SKILL-CONTRACT-TEMPLATE.md",
-      "sourceSha256": "7f80582f56140cd6",
-      "outputSha256": "6cf60d306b3c61bf",
-      "rewritten": true
-    },
-    {
-      "kind": "doc",
       "source": "docs/templates/sound-bible.md",
       "output": ".dsh/docs/templates/sound-bible.md",
       "sourceSha256": "f15d102361545eb9",
@@ -3590,8 +3590,8 @@
       "kind": "doc",
       "source": "docs/workflow-catalog.yaml",
       "output": ".dsh/docs/workflow-catalog.yaml",
-      "sourceSha256": "52bc3e61f3330df7",
-      "outputSha256": "cb675f1e1815fc66",
+      "sourceSha256": "9b8de147c71c084b",
+      "outputSha256": "fba5e169146020ea",
       "rewritten": true
     },
     {
@@ -3604,6 +3604,14 @@
     },
     {
       "kind": "other",
+      "source": "engines/README.md",
+      "output": ".dsh/engines/README.md",
+      "sourceSha256": "eed25e4e9f297312",
+      "outputSha256": "cdfee5a2eecd4c6f",
+      "rewritten": true
+    },
+    {
+      "kind": "other",
       "source": "engines/engines.tsv",
       "output": ".dsh/engines/engines.tsv",
       "sourceSha256": "a32474e3c67dbd23",
@@ -3612,10 +3620,10 @@
     },
     {
       "kind": "other",
-      "source": "engines/README.md",
-      "output": ".dsh/engines/README.md",
-      "sourceSha256": "eed25e4e9f297312",
-      "outputSha256": "cdfee5a2eecd4c6f",
+      "source": "engines/web/README.md",
+      "output": ".dsh/engines/web/README.md",
+      "sourceSha256": "d16bd85ac21993b5",
+      "outputSha256": "e649f599212cc67f",
       "rewritten": true
     },
     {
@@ -3633,14 +3641,6 @@
       "sourceSha256": "da62926aac1bc7b2",
       "outputSha256": "da62926aac1bc7b2",
       "rewritten": false
-    },
-    {
-      "kind": "other",
-      "source": "engines/web/README.md",
-      "output": ".dsh/engines/web/README.md",
-      "sourceSha256": "d16bd85ac21993b5",
-      "outputSha256": "aedee739531d97ee",
-      "rewritten": true
     },
     {
       "kind": "other",
@@ -4428,10 +4428,18 @@
     },
     {
       "kind": "overlay",
+      "source": "dsh-src/.DS_Store",
+      "output": ".dsh/.DS_Store",
+      "sourceSha256": "7d90780fe9047034",
+      "outputSha256": "7d90780fe9047034",
+      "rewritten": false
+    },
+    {
+      "kind": "overlay",
       "source": "dsh-src/agents/README.md",
       "output": ".dsh/agents/README.md",
-      "sourceSha256": "ef4a13169622091f",
-      "outputSha256": "f4288a2cb02069b8",
+      "sourceSha256": "f6ee61400015effa",
+      "outputSha256": "999144e63c03fa74",
       "rewritten": true
     },
     {
@@ -4452,18 +4460,42 @@
     },
     {
       "kind": "overlay",
+      "source": "dsh-src/hooks/PORTING.md",
+      "output": ".dsh/hooks/PORTING.md",
+      "sourceSha256": "7dceca919aa3c59e",
+      "outputSha256": "fec6835ee6069de3",
+      "rewritten": true
+    },
+    {
+      "kind": "overlay",
+      "source": "dsh-src/hooks/_capture.mjs",
+      "output": ".dsh/hooks/_capture.mjs",
+      "sourceSha256": "17443dcabcb6a7f9",
+      "outputSha256": "17443dcabcb6a7f9",
+      "rewritten": false
+    },
+    {
+      "kind": "overlay",
+      "source": "dsh-src/hooks/_session-state.mjs",
+      "output": ".dsh/hooks/_session-state.mjs",
+      "sourceSha256": "54b279dc8ce6a1c0",
+      "outputSha256": "26905f1dbe163be7",
+      "rewritten": true
+    },
+    {
+      "kind": "overlay",
       "source": "dsh-src/hooks/detect-gaps.mjs",
       "output": ".dsh/hooks/detect-gaps.mjs",
-      "sourceSha256": "123a9f8360499e46",
-      "outputSha256": "5bbcc92549694717",
+      "sourceSha256": "1c13efdaa4709f95",
+      "outputSha256": "de486aaa49deec24",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/hooks/dsh-hooks.json",
       "output": ".dsh/hooks/dsh-hooks.json",
-      "sourceSha256": "a425b8c6bb251122",
-      "outputSha256": "a425b8c6bb251122",
+      "sourceSha256": "db50efcd34bc8b23",
+      "outputSha256": "db50efcd34bc8b23",
       "rewritten": false
     },
     {
@@ -4494,16 +4526,8 @@
       "kind": "overlay",
       "source": "dsh-src/hooks/notify.mjs",
       "output": ".dsh/hooks/notify.mjs",
-      "sourceSha256": "86308efd01c1ed05",
-      "outputSha256": "664b9e9b1d04b40e",
-      "rewritten": true
-    },
-    {
-      "kind": "overlay",
-      "source": "dsh-src/hooks/PORTING.md",
-      "output": ".dsh/hooks/PORTING.md",
-      "sourceSha256": "3abeb5cad0afb533",
-      "outputSha256": "642cb447f3463706",
+      "sourceSha256": "a2c53425fac55302",
+      "outputSha256": "3445e1ecc41ef980",
       "rewritten": true
     },
     {
@@ -4574,16 +4598,16 @@
       "kind": "overlay",
       "source": "dsh-src/hooks/validate-assets.mjs",
       "output": ".dsh/hooks/validate-assets.mjs",
-      "sourceSha256": "3ac822e47f31b599",
-      "outputSha256": "07994602eb0c6a01",
+      "sourceSha256": "e55f7f1673d224b7",
+      "outputSha256": "1c21b6ba57446616",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/hooks/validate-commit.mjs",
       "output": ".dsh/hooks/validate-commit.mjs",
-      "sourceSha256": "d330dcdbe12851c8",
-      "outputSha256": "9841edee2115bec4",
+      "sourceSha256": "548f405fd6f5dfa3",
+      "outputSha256": "4b3f2e59d48fddbe",
       "rewritten": true
     },
     {
@@ -4598,16 +4622,16 @@
       "kind": "overlay",
       "source": "dsh-src/hooks/validate-read.mjs",
       "output": ".dsh/hooks/validate-read.mjs",
-      "sourceSha256": "a76b000b4d0eb845",
-      "outputSha256": "fba1fde01c2412c5",
+      "sourceSha256": "f82fa8f988cdb7b5",
+      "outputSha256": "50cfc8d9ce1823be",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/hooks/validate-registry.mjs",
       "output": ".dsh/hooks/validate-registry.mjs",
-      "sourceSha256": "5f3ad5b015c6202d",
-      "outputSha256": "f4075324fbdea39a",
+      "sourceSha256": "015a4445c111f66f",
+      "outputSha256": "2604d7d7662cd1da",
       "rewritten": true
     },
     {
@@ -4622,25 +4646,25 @@
       "kind": "overlay",
       "source": "dsh-src/hooks/validate-write.mjs",
       "output": ".dsh/hooks/validate-write.mjs",
-      "sourceSha256": "b7537105219d0abc",
-      "outputSha256": "045afa66fc940985",
+      "sourceSha256": "310332e25bbb1ba2",
+      "outputSha256": "7337b4e36671c117",
       "rewritten": true
     },
     {
       "kind": "overlay",
-      "source": "dsh-src/hooks/_capture.mjs",
-      "output": ".dsh/hooks/_capture.mjs",
-      "sourceSha256": "094a1e313a4eda65",
-      "outputSha256": "094a1e313a4eda65",
+      "source": "dsh-src/scripts/_fsutil.mjs",
+      "output": ".dsh/scripts/_fsutil.mjs",
+      "sourceSha256": "7e9d7906732881d3",
+      "outputSha256": "fb4f34d39d3e4f5e",
+      "rewritten": true
+    },
+    {
+      "kind": "overlay",
+      "source": "dsh-src/scripts/_runner.mjs",
+      "output": ".dsh/scripts/_runner.mjs",
+      "sourceSha256": "d4bc6e39baff6008",
+      "outputSha256": "d4bc6e39baff6008",
       "rewritten": false
-    },
-    {
-      "kind": "overlay",
-      "source": "dsh-src/hooks/_session-state.mjs",
-      "output": ".dsh/hooks/_session-state.mjs",
-      "sourceSha256": "17fcd84860c5d24a",
-      "outputSha256": "b085733aeefd5566",
-      "rewritten": true
     },
     {
       "kind": "overlay",
@@ -4662,24 +4686,24 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/config-set.mjs",
       "output": ".dsh/scripts/config-set.mjs",
-      "sourceSha256": "8bb5995e34a01b1d",
-      "outputSha256": "6df077b5f6d34d4b",
+      "sourceSha256": "6bd5329e1b69762d",
+      "outputSha256": "efc627dfaba95690",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/scripts/cut-apply.mjs",
       "output": ".dsh/scripts/cut-apply.mjs",
-      "sourceSha256": "0133beeba325a433",
-      "outputSha256": "d433cb34bbe895ac",
+      "sourceSha256": "833f4d80c67eda39",
+      "outputSha256": "38145f070d0e184e",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/scripts/cut-read.mjs",
       "output": ".dsh/scripts/cut-read.mjs",
-      "sourceSha256": "249a78691fd324cd",
-      "outputSha256": "8907c9965e1cf2ce",
+      "sourceSha256": "961f78b2454a51e3",
+      "outputSha256": "29890cd26fca211e",
       "rewritten": true
     },
     {
@@ -4694,16 +4718,16 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/godot-parse-check.mjs",
       "output": ".dsh/scripts/godot-parse-check.mjs",
-      "sourceSha256": "a90631934066ae37",
-      "outputSha256": "ed512a7c1e079fb8",
+      "sourceSha256": "ef09c0b0c76c9860",
+      "outputSha256": "71e4d910d555a3ce",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/scripts/migrate-v1-config.mjs",
       "output": ".dsh/scripts/migrate-v1-config.mjs",
-      "sourceSha256": "4ba0f75f5e73e561",
-      "outputSha256": "15e86d0ff8082cab",
+      "sourceSha256": "e040141d3deee335",
+      "outputSha256": "10fea57d059fcde9",
       "rewritten": true
     },
     {
@@ -4718,8 +4742,8 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/one-shot-grow.mjs",
       "output": ".dsh/scripts/one-shot-grow.mjs",
-      "sourceSha256": "9478e2c905430530",
-      "outputSha256": "31b77e347d546b0f",
+      "sourceSha256": "2e41bab57ea72e1a",
+      "outputSha256": "266f85e1c115cd6f",
       "rewritten": true
     },
     {
@@ -4750,8 +4774,8 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/one-shot-tune.mjs",
       "output": ".dsh/scripts/one-shot-tune.mjs",
-      "sourceSha256": "e5467b2f9d22a066",
-      "outputSha256": "279420bfef0f9150",
+      "sourceSha256": "24b827ec02f5a82c",
+      "outputSha256": "e3280ccfaffbaa9c",
       "rewritten": true
     },
     {
@@ -4766,16 +4790,16 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/plugin-update.mjs",
       "output": ".dsh/scripts/plugin-update.mjs",
-      "sourceSha256": "b7df26f8e4f30d90",
-      "outputSha256": "b7df26f8e4f30d90",
+      "sourceSha256": "818e13226fb64f55",
+      "outputSha256": "818e13226fb64f55",
       "rewritten": false
     },
     {
       "kind": "overlay",
       "source": "dsh-src/scripts/project-coherence.mjs",
       "output": ".dsh/scripts/project-coherence.mjs",
-      "sourceSha256": "83f034d867f77620",
-      "outputSha256": "de48b0459e1275e1",
+      "sourceSha256": "6d14d0103d47a77e",
+      "outputSha256": "4bbb1cae775c59ab",
       "rewritten": true
     },
     {
@@ -4798,8 +4822,8 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/render-dashboard.mjs",
       "output": ".dsh/scripts/render-dashboard.mjs",
-      "sourceSha256": "fc7937e17811a334",
-      "outputSha256": "fc7937e17811a334",
+      "sourceSha256": "5cb071d04c9578c4",
+      "outputSha256": "5cb071d04c9578c4",
       "rewritten": false
     },
     {
@@ -4822,8 +4846,8 @@
       "kind": "overlay",
       "source": "dsh-src/scripts/rotate-session-state.mjs",
       "output": ".dsh/scripts/rotate-session-state.mjs",
-      "sourceSha256": "5930c875589a4472",
-      "outputSha256": "e2dd0b8f67bc82a7",
+      "sourceSha256": "4212a5fcdaf3d435",
+      "outputSha256": "227ed29c380ddb02",
       "rewritten": true
     },
     {
@@ -4849,22 +4873,6 @@
       "sourceSha256": "58deec3e82844175",
       "outputSha256": "82fc35b137367c87",
       "rewritten": true
-    },
-    {
-      "kind": "overlay",
-      "source": "dsh-src/scripts/_fsutil.mjs",
-      "output": ".dsh/scripts/_fsutil.mjs",
-      "sourceSha256": "09261ea66b903b13",
-      "outputSha256": "97b177b0ce7f4e13",
-      "rewritten": true
-    },
-    {
-      "kind": "overlay",
-      "source": "dsh-src/scripts/_runner.mjs",
-      "output": ".dsh/scripts/_runner.mjs",
-      "sourceSha256": "830fa241d5ca49ef",
-      "outputSha256": "830fa241d5ca49ef",
-      "rewritten": false
     },
     {
       "kind": "overlay",
@@ -4902,16 +4910,16 @@
       "kind": "overlay",
       "source": "dsh-src/skill-notes/setup-engine.md",
       "output": ".dsh/skill-notes/setup-engine.md",
-      "sourceSha256": "e17e2d1d5b7e9292",
-      "outputSha256": "269242eaa84b2ef0",
+      "sourceSha256": "b35d9bc157f2dd41",
+      "outputSha256": "f483d01091fc81dc",
       "rewritten": true
     },
     {
       "kind": "overlay",
       "source": "dsh-src/skills/dashboard/SKILL.md",
       "output": ".dsh/skills/dashboard/SKILL.md",
-      "sourceSha256": "4b91caeb632fea4c",
-      "outputSha256": "4b91caeb632fea4c",
+      "sourceSha256": "988c9056f48d4426",
+      "outputSha256": "988c9056f48d4426",
       "rewritten": false
     },
     {
@@ -4934,16 +4942,16 @@
       "kind": "overlay",
       "source": "dsh-src/skills/today/SKILL.md",
       "output": ".dsh/skills/today/SKILL.md",
-      "sourceSha256": "b150c4711a74eb10",
-      "outputSha256": "b150c4711a74eb10",
+      "sourceSha256": "545786791371459c",
+      "outputSha256": "545786791371459c",
       "rewritten": false
     },
     {
       "kind": "overlay",
       "source": "dsh-src/skills/update/SKILL.md",
       "output": ".dsh/skills/update/SKILL.md",
-      "sourceSha256": "fb4d0fc8c3eeb1c2",
-      "outputSha256": "fb4d0fc8c3eeb1c2",
+      "sourceSha256": "fda72a8d13aaad9b",
+      "outputSha256": "fda72a8d13aaad9b",
       "rewritten": false
     },
     {

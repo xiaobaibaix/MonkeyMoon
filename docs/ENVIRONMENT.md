@@ -114,3 +114,14 @@ $env:HOME = "$PWD/prototypes/.godot-home"   # 沙箱里 HOME 不可写时必须
 - [ ] `mcp__godot__run_project` 能启动 `main/main2.tscn` 并截图成功
 - [ ] `python3 -c "print('py ok')"`、`node -v` 正常
 - [ ] 读完 `production/session-state/active.md` 了解当前进度
+
+## 目录重构：Godot 工程在 `godot/`（2026-12-16）
+
+- Godot 工程（`project.godot`、`src/`、`assets/`、`prototypes/`、`addons/`）全部在 **`godot/`** 下；仓库根只放 DSGS 文档与配置。
+- 运行/测试必须带 `--path godot`：
+  - `Godot --path godot res://src/game/board.tscn`
+  - `Godot --headless --path godot --script res://src/game/test_board.gd`
+- `project.yaml` 新增 `engine.project_dir: "godot"`；`commands.*` 已带 `--path godot`。
+- 框架脚本已适配：`godot-parse-check.mjs` 与 `project-coherence.mjs` 会按 `engine.project_dir`（或唯一含 `project.godot` 的子目录）定位工程，无需手动 `--root`。
+- **MCP 工具**：显式传 `projectPath` 时填仓库下的 `godot`。截图默认写 `res://.verify-logs/`（已忽略）。
+- 用 Godot 编辑器打开项目时选 `godot/`，不要选仓库根。

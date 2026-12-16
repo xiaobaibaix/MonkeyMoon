@@ -25,7 +25,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { getYamlKey } from '../../tools/yaml-helper.mjs';
 
@@ -39,10 +39,36 @@ const HERE = dirname(fileURLToPath(import.meta.url));
  * @param {string} [script] - script path inside the project (only for `check`)
  * @returns {string[]} argv for the engine
  */
-export function buildGodotArgs(phase, paths = [], script = '.dsh/scripts/godot-parse-check.gd') {
-  if (phase === 'import') return ['--headless', '--path', '.', '--import'];
-  if (phase === 'warmup') return ['--headless', '--path', '.', '--quit'];
-  return ['--headless', '--path', '.', '-s', `res://${script}`, '--', ...paths];
+export function buildGodotArgs(phase, paths = [], script = 'res://.dsh/scripts/godot-parse-check.gd', projectPath = '.') {
+  if (phase === 'import') return ['--headless', '--path', projectPath, '--import'];
+  if (phase === 'warmup') return ['--headless', '--path', projectPath, '--quit'];
+  return ['--headless', '--path', projectPath, '-s', script, '--', ...paths];
+}
+
+/**
+ * Directory that actually holds `project.godot`: the repo root, else
+ * `engine.project_dir` from project.yaml, else the one subdirectory containing it.
+ * Lets a repo keep Godot under `godot/` without the wrapper guessing wrong.
+ * @param {string} root
+ * @returns {string}
+ */
+export function godotProjectDir(root) {
+  if (existsSync(join(root, 'project.godot'))) return root;
+  try {
+    const yaml = readFileSync(join(root, 'project.yaml'), 'utf8');
+    const match = /^engine:\s*\n(?:[ \t].*\n)*?[ \t]+project_dir:[ \t]*["']?([^"'\n#]+)["']?/m.exec(yaml);
+    if (match !== null) {
+      const candidate = join(root, match[1].trim());
+      if (existsSync(join(candidate, 'project.godot'))) return candidate;
+    }
+  } catch { /* no project.yaml is fine */ }
+  try {
+    const found = readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, 'project.godot')))
+      .map((entry) => entry.name);
+    if (found.length === 1) return join(root, found[0]);
+  } catch { /* unreadable root is fine */ }
+  return root;
 }
 
 /** Walk up from `start` to the project root (the directory holding `.dsh/`). */
@@ -163,6 +189,9 @@ export function main(argv = process.argv.slice(2)) {
   }
 
   const root = options.root === undefined ? projectRoot(HERE) ?? process.cwd() : resolve(options.root);
+  const project = godotProjectDir(root);
+  const projectRel = relative(root, project) || '.';
+  const helperScript = projectRel === '.' ? 'res://.dsh/scripts/godot-parse-check.gd' : join(HERE, 'godot-parse-check.gd');
   if (paths.length === 0) {
     process.stderr.write('godot-parse-check: no scripts given. Pass res:// paths.\n');
     return 2;
@@ -180,7 +209,13 @@ export function main(argv = process.argv.slice(2)) {
 
   // Under a confined session Godot needs a writable user dir that is not the ambient profile;
   // pointing APPDATA at the project keeps logs and the class cache inside the workspace.
-  const env = { ...process.env, APPDATA: process.env.GODOT_APPDATA ?? join(root, '.godot-appdata') };
+  const env = {
+    ...process.env,
+    APPDATA: process.env.GODOT_APPDATA ?? join(root, '.godot-appdata'),
+    // macOS Godot writes editor settings under ~/Library even in headless import;
+    // a confined session cannot write there, so keep that state inside the workspace.
+    HOME: process.env.GODOT_HOME ?? join(root, '.godot-home'),
+  };
 
   /** Run Godot and inherit its stdio so its own error lines reach the caller unchanged. */
   const runGodot = (args, failureNote) => {
@@ -195,12 +230,12 @@ export function main(argv = process.argv.slice(2)) {
   if (options.import) {
     // Builds the class cache that `class_name` lookups need; a failure here is not fatal,
     // because an already-imported project imports nothing and still exits non-zero.
-    if (runGodot(buildGodotArgs('import'), 'import step failed to start') === undefined) return 3;
-  } else if (runGodot(buildGodotArgs('warmup'), 'warm-up step failed to start') === undefined) {
+    if (runGodot(buildGodotArgs('import', [], undefined, projectRel), 'import step failed to start') === undefined) return 3;
+  } else if (runGodot(buildGodotArgs('warmup', [], undefined, projectRel), 'warm-up step failed to start') === undefined) {
     return 3;
   }
 
-  const code = runGodot(buildGodotArgs('check', paths), 'parse check failed to start');
+  const code = runGodot(buildGodotArgs('check', paths, helperScript, projectRel), 'parse check failed to start');
   return code === undefined ? 3 : code;
 }
 

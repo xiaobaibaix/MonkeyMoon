@@ -16,3 +16,4 @@ godot/prototypes/*/preview/
 !godot/prototypes/monkeymoon-vertical-slice/assets/*.jpg
 .tmp/
 **/.godot-home/
+.godot-appdata/

@@ -3975,3 +3975,13 @@ e48662b fix: 恢复竖切场景引用的两张背景图，其余截图仍在仓�
 a7bd69c chore: 调试截图移出仓库（改存 ~/Pictures/MonkeyMoon/shots）
 ---
 
+## Session End: 20261216_110601
+### Commits
+ea08f1b chore: 移除误提交的 Godot 编辑器缓存目录
+bc2290b refactor: Godot 工程整体移入 godot/，根目录只保留工作室文件
+1ced7b8 docs: 根 README 说明 Godot 与 DSGS 目录边界；忽略 .tmp
+6d333bc refactor: 游戏代码从 prototypes 移到 src/game，主场景切到 board.tscn
+e48662b fix: 恢复竖切场景引用的两张背景图，其余截图仍在仓库外
+a7bd69c chore: 调试截图移出仓库（改存 ~/Pictures/MonkeyMoon/shots）
+---
+

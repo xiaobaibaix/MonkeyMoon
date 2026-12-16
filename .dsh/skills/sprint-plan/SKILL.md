@@ -37,7 +37,7 @@ defaults in `.dsh/docs/config-resolution.md`.
 ls production/sprints/ 2>/dev/null || echo "(no production/sprints/ directory yet)"
 ```
 
-用 Git Bash 运行（Windows 上显式使用 `C:/Program Files/Git/bin/bash.exe`），或改写成等价的 pwsh 命令；输出作为下文上下文。
+用 Git Bash 运行（Windows 上显式使用 `bash`），或改写成等价的 pwsh 命令；输出作为下文上下文。
 
 Resolved before this skill runs — use it to identify the previous sprint in
 Phase 1 rather than re-globbing.

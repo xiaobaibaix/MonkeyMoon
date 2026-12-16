@@ -57,7 +57,7 @@ In each, two same-seed scripted runs match (the second Playwright test).
 | `npm run test:e2e` | `build:single`, then Playwright over `tests/integration/` |
 | `npm run smoke` | `build:single`, then the `@boot` test |
 
-To ship on itch.io: `npm run build`, then `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/itch-zip.sh"`,
+To ship on itch.io: `npm run build`, then `bash ".dsh/scripts/itch-zip.sh"`,
 which zips `dist/` with `index.html` at the top and checks the zip against
 itch.io's limits. To let friends play it, on a hidden itch.io page or a web link:
 `.dsh/docs/share-link.md`.

@@ -251,7 +251,7 @@ Ask with the question tool: "Build this?" Options: Build it / Change something.
 2. **Write the brief** to `design/game-brief.md` as shown, Keep empty. A brief that lives in
    `prototypes/<name>/brief.md` alone (section 1) is written there after `one-shot-new.sh` made
    the folder (One-shot 2, section 1), never before: the script refuses a folder already there.
-3. **Pasted images:** run `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/references-save.sh" <N> [<N> ...]`, each N the
+3. **Pasted images:** run `bash ".dsh/scripts/references-save.sh" <N> [<N> ...]`, each N the
    number of an image the person pasted as a reference (`[Image #N]`). For each `saved` row,
    add `- <file>: take: <what they said of it>` to the `notes.md` beside it, or the file name
    alone when they said nothing of it. A `missing` or `not_assessed` row: say in one line that

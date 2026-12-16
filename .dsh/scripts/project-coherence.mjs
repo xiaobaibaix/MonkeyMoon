@@ -46,6 +46,7 @@
  *   - `vmm()` keeps the Unity quirk: `6000.N` is read as `6.N`, because the same
  *     editor is marketed both ways and `/setup-engine` may write either.
  */
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { runCommand } from '../hooks/_capture.mjs';
 import { isFile, readTextOr, splitLines, walkFiles, whichOnPath } from './_fsutil.mjs';
@@ -272,8 +273,31 @@ function probeUnreal() {
  * @param {string} root
  * @returns {boolean}
  */
+/**
+ * Directory holding `project.godot`: repo root, else `engine.project_dir`, else the
+ * single subdirectory that has one. Godot may live under `godot/`.
+ * @param {string} root
+ * @returns {string | undefined}
+ */
+function godotProjectDir(root) {
+  if (isFile(join(root, 'project.godot'))) return root;
+  const yaml = readTextOr(join(root, 'project.yaml'));
+  const match = /^engine:\s*\n(?:[ \t].*\n)*?[ \t]+project_dir:[ \t]*["']?([^"'\n#]+)["']?/m.exec(yaml);
+  if (match !== null) {
+    const candidate = join(root, match[1].trim());
+    if (isFile(join(candidate, 'project.godot'))) return candidate;
+  }
+  try {
+    const found = readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && isFile(join(root, entry.name, 'project.godot')))
+      .map((entry) => entry.name);
+    if (found.length === 1) return join(root, found[0]);
+  } catch { /* unreadable root is fine */ }
+  return undefined;
+}
+
 function has2DNodes(root) {
-  const files = walkFiles(join(root, 'src'), {
+  const files = walkFiles(root, {
     maxDepth: MAX_SCAN_DEPTH,
     nameMatches: (name) => name.endsWith('.gd') || name.endsWith('.tscn'),
   });
@@ -408,10 +432,11 @@ function main() {
   // --- 4/5. Godot: declared rendering + physics vs the real project file ------
   if (engineLc !== 'godot') {
     notChecked(`project-file checks — implemented for Godot only; ${engine} has no single equivalent file this script can read`);
-  } else if (!isFile(join(root, 'project.godot'))) {
+  } else if (godotProjectDir(root) === undefined) {
     notChecked('project-file checks — no project.godot in this repo');
   } else {
-    const method = projectGodotRenderingMethod(root);
+    const godotDir = godotProjectDir(root);
+    const method = projectGodotRenderingMethod(godotDir);
     if (method === '') {
       notChecked('rendering — project.godot sets no renderer/rendering_method (Godot then uses its own default, which this script will not guess)');
     } else if (rendering === '') {
@@ -436,7 +461,7 @@ function main() {
     if (physics === '') {
       notChecked('physics — project.yaml has no engine.physics');
     } else if (/jolt/i.test(physics)) {
-      if (has2DNodes(root)) {
+      if (has2DNodes(join(godotDir, 'src'))) {
         differ(`engine.physics is '${physics}', but 2D nodes were found under src/. Jolt is Godot's default 3D engine; 2D still uses Godot Physics 2D (docs/engine-reference/godot/modules/physics.md).`);
       } else {
         match(`engine.physics (${physics}) — no 2D nodes found under src/ to contradict it`);
@@ -447,13 +472,14 @@ function main() {
   }
 
   // --- 6. Declared commands reference files that exist -----------------------
+  const engineDir = godotProjectDir(root) ?? root;
   const buildCmd = yamlBlockValue(projectYaml, 'commands', 'build');
 
   if (buildCmd === '' && commandsTest === '') {
     notChecked('command checks — project.yaml declares no commands.build or commands.test');
   } else {
     if (/export-(debug|release|pack)/.test(buildCmd)) {
-      if (isFile(join(root, 'export_presets.cfg'))) {
+      if (isFile(join(engineDir, 'export_presets.cfg'))) {
         match('commands.build names an export preset and export_presets.cfg exists');
       } else {
         differ(`commands.build is '${buildCmd}' but there is no export_presets.cfg. Godot cannot resolve the preset, so this command fails the first time CI or /smoke-check runs it.`);
@@ -462,7 +488,7 @@ function main() {
 
     const runner = firstRunnerPath(commandsTest);
     if (runner !== '') {
-      if (isFile(join(root, runner))) {
+      if (isFile(join(root, runner)) || isFile(join(engineDir, runner))) {
         match(`commands.test runner exists (${runner})`);
       } else {
         const hint = runner.startsWith('addons/gdUnit4/')

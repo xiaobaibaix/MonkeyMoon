@@ -15,7 +15,7 @@ or read by `/prototype`'s door (One-shot 0) for a game it just brought in.
 ## 1. Read what is there
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/game-read.sh" <file or folder>
+bash ".dsh/scripts/game-read.sh" <file or folder>
 ```
 
 It writes nothing. Keep its rows: `title`; `script` (each script, with its length); `minified`;

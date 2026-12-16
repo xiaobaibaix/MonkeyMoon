@@ -137,7 +137,7 @@ run it again. N is the iteration number section 8 counts.
 
 **A game brought in by the door** (`evidence/door.md`) has no check hook. Step
 1's `not_assessed keep` row for no `config.js`: read the change against each Keep line yourself,
-and say that you did. Step 2 is `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/door-in.sh" --shots <name> --check`: the
+and say that you did. Step 2 is `bash ".dsh/scripts/door-in.sh" --shots <name> --check`: the
 door's four runs again, with `evidence/baseline/inputs.txt`. Errors are its `errors` rows above
 0, and a `not_assessed` row is "not checked: <why>". Each `differs` row is a screen that is no
 longer as it came in: look at it, since a change can move it on purpose. Step 3's shots are `one-shot-run.sh prototypes/<name>

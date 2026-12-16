@@ -161,7 +161,7 @@ Read the output, not the exit code: a failing test and a run that matched nothin
 single-file build. Run it through the helper, which runs the two halves one
 after the other and reads each apart:
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-run.sh" web
+bash ".dsh/scripts/test-run.sh" web
 ```
 Its `rule` row gives the verdict:
 - **`web:pass`** — every half that ran exited 0: PASS, with the `tests` row's count.

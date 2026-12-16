@@ -39,7 +39,7 @@ the override is not offered. Name each such check and what would let it run.
 After the yes, write both stage files with one command (quote a two-word stage):
 
 ```bash
-"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/set-stage.sh" "<new-stage>"
+bash ".dsh/scripts/set-stage.sh" "<new-stage>"
 ```
 
 It sets `project.stage` in `project.yaml`: it edits the `stage:` line, adds a

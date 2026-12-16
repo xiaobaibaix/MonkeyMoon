@@ -84,7 +84,7 @@ And how to build:
 - **Keep the starter's check hooks:** the fixed step, the clock hook, `window.game` (`scene`,
   `state`, `press`, `hold`, `step`) and the scene names `play` and `figures`: the small check
   plays through them.
-- **3D:** run `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/vendor-three.sh" prototypes/<name> [add-on ...]` with a
+- **3D:** run `bash ".dsh/scripts/vendor-three.sh" prototypes/<name> [add-on ...]` with a
   10-minute timeout, then follow its `mode` row (`bundled`: a `<script src="vendor/three.js">`
   above config.js; `served`: an import map, and the report gives the `serve` command). Under the
   starter's `CHEAP` (every check asks for it): no antialias, pixel ratio 0.5, no shadows, no

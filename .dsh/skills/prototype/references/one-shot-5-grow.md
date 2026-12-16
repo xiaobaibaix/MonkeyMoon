@@ -184,7 +184,7 @@ placeholders, as `/setup-engine` does, so no session loads another engine's refe
 - **The brief:** `design/game-brief.md` stays the design record. Mark each Features line from
   what the grown game does: built `[x]`, not yet `[ ]`. Keep, Avoid and Out of scope stay word
   for word; `prototypes/<name>/brief.md` is left as it was.
-- **The checks:** `npm run build`, `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-run.sh" web` (its `rule` row must be
+- **The checks:** `npm run build`, `bash ".dsh/scripts/test-run.sh" web` (its `rule` row must be
   `web:pass`), and `npm run smoke`. A failure stops here, named.
 - **The record:** `production/qa/evidence/grow-<name>/grow.md`: a table of the five steps with
   each result (`exact`, `match`, the tests' counts, the checks), the screenshot it was seen in

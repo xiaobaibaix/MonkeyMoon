@@ -51,7 +51,7 @@ as it is and **change no file of the game**. Nothing is converted: its bundler,
 language and tests stay its own. W1 replaces W2 to W6 for it (W7, and Sections
 8 and 12, still apply); the scaffold is for a project with no web code yet.
 
-1. **Read it:** `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/web-detect.sh"`. It reads files only.
+1. **Read it:** `bash ".dsh/scripts/web-detect.sh"`. It reads files only.
 2. **`workspaces yes`:** stop, writing nothing: "This is a monorepo (<where>).
    DeepSeek Game Studios does not cover workspaces yet: open one game's own folder as the project
    and run `/setup-engine web` there."
@@ -101,7 +101,7 @@ language and tests stay its own. W1 replaces W2 to W6 for it (W7, and Sections
    never fall back to `npm install`, which rewrites the lockfile. `install -`
    (no lockfile): an install would write one, so do not run it; say "install
    the dependencies your usual way, then run `/smoke-check`". Then run the
-   `build` command and `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-run.sh" web`, and report each:
+   `build` command and `bash ".dsh/scripts/test-run.sh" web`, and report each:
    command, exit code, the `runner` and `rule` rows. `web:no-test-script` is
    `NOT ASSESSED — no tests`. A build writes only to the project's own output
    folder.
@@ -261,7 +261,7 @@ differs. Do not edit `VERSION.md`: its
 After `npm ci`, run each and report its command, exit code and result:
 
 1. `npm run build`: the type check (`tsc --noEmit`), then `dist/`.
-2. `"C:/Program Files/Git/bin/bash.exe" ".dsh/scripts/test-run.sh" web`: Vitest, then Playwright on the
+2. `bash ".dsh/scripts/test-run.sh" web`: Vitest, then Playwright on the
    single-file build, each read apart (`rule` row).
    - **No browser** (`browser -` or `rule web:no-browser`): Playwright uses the
      browser `page-shot.sh --which` finds. Ask before
