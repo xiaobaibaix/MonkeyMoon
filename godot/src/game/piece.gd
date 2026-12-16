@@ -4,10 +4,29 @@ extends RigidBody2D
 
 const U := 80.0
 
+@export_group("外形")
+## 形状代号（I / L / T / X / W，调试用）
 @export var shape_id := ""
+## 形状中文名（只显示在调试信息里）
 @export var shape_name := ""
+## 方块颜色
 @export var tint := Color("#e8b04b")
+## 组成形状的格子坐标（每个格子中心 = 坐标 × 80px）
 @export var cells: Array[Vector2i] = []
+
+@export_group("物理手感")
+## 重力倍数：越大越沉
+@export var gravity_factor := 2.4
+## 线性阻尼：越大平移越快停
+@export var linear_damping := 0.15
+## 角阻尼：越大摆动越快停
+@export var angular_damping := 3.2
+## 摩擦：0 打滑，1 很涩
+@export var surface_friction := 1.0
+
+@export_group("受力框架")
+## 调试开关：显示内部三角杆网（只画，不参与物理）
+@export var 显示杆网 := false
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot
@@ -19,7 +38,6 @@ var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
 var global_stress := 0.0   # 整棵悬挂结构的最大应力：让整片一起抖
-var show_truss := false     # 调试：显示内部杆网（纯绘制，不参与物理）
 var lattice_nodes: Array = []   # 桁架节点（本地像素）
 var lattice_rods: Array = []    # [[i, j], ...]
 var lattice_ratio: Array = []   # 每根杆的应力比
@@ -34,13 +52,13 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
 	# 更“重”的手感：重力拉满、阻尼降低、角阻尼加大（摆几下就停）
-	gravity_scale = 2.4
+	gravity_scale = gravity_factor
 	freeze = true
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	linear_damp = 0.15
-	angular_damp = 3.2
+	linear_damp = linear_damping
+	angular_damp = angular_damping
 	var pm := PhysicsMaterial.new()
-	pm.friction = 1.0
+	pm.friction = surface_friction
 	pm.bounce = 0.0
 	physics_material_override = pm
 	# 碰撞体在场景里已手写好（CollisionPolygon2D）；缺省时才按格子补矩形
@@ -220,5 +238,5 @@ func _draw() -> void:
 			col = Color("#6b7280")
 		draw_circle(a["off"], 10.0, col)
 		draw_arc(a["off"], 10.0, 0.0, TAU, 18, Color(0, 0, 0, 0.7), 2.0)
-	if show_truss:
+	if 显示杆网:
 		_draw_truss(t)

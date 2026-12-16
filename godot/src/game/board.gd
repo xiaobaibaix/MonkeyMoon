@@ -3,14 +3,13 @@
 extends Node2D
 
 const U := 80.0
-const SLOT_RADIUS := 24.0
-const SNAP_RADIUS := 64.0
-const BODY_SNAP_BRANCH := 170.0
-const BODY_SNAP_MONKEY := 220.0
-const SLOT_Y := 780.0
-const TRAY_Y := 1580.0
-const FLOOR_Y := 1700.0
-const MOON_POS := Vector2(880, 240)
+
+## 挂点吸附半径（像素）：松手时锚点离树枝挂点这么近就吸上
+@export var snap_radius := 64.0
+## 贴到树枝杆身的吸附半径（像素）
+@export var body_snap_branch := 170.0
+## 贴到另一只猴子身上的吸附半径（像素）
+@export var body_snap_monkey := 220.0
 
 const PieceLatticeLib := preload("res://src/game/lattice.gd")
 
@@ -39,7 +38,7 @@ func _ready() -> void:
 	if "--stress-demo" in args or "--frame-demo" in args:
 		debug_truss = true
 		for p in pieces:
-			p.show_truss = true
+			p.显示杆网 = true
 		_demo_attach.call_deferred()
 	queue_redraw()
 
@@ -80,7 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_D:
 			debug_truss = not debug_truss
 			for p in pieces:
-				p.show_truss = debug_truss
+				p.显示杆网 = debug_truss
 				p.queue_redraw()
 			queue_redraw()
 		elif event.keycode == KEY_R:
@@ -110,11 +109,11 @@ func _try_drop(mouse_pos: Vector2) -> void:
 	if p == null:
 		return
 	var piece_pos := p.position
-	var best := _best_snap(p, piece_pos, SNAP_RADIUS)
+	var best := _best_snap(p, piece_pos, snap_radius)
 	if best.is_empty():
-		best = _best_snap(p, piece_pos, BODY_SNAP_BRANCH)
+		best = _best_snap(p, piece_pos, body_snap_branch)
 	if best.is_empty():
-		best = _best_snap(p, piece_pos, BODY_SNAP_MONKEY)
+		best = _best_snap(p, piece_pos, body_snap_monkey)
 	if best.is_empty():
 		p.freeze = false
 		queue_redraw()
@@ -197,11 +196,15 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	queue_redraw()
 
 
-const CELL_CAPACITY := 4.0
-
-@export var lod_max := 2          # 挂点附近细分数（2 的幂）
-@export var lod_falloff := 2      # 密度衰减圈数
-@export var coarse_at_anchor := false   # 每格最多承几个格子的重量；调它=调杆厚
+@export_group("受力框架")
+## 每格最多能承几个格的重量：越小越容易过载
+@export var 每格承重 := 4.0
+## 挂点附近的网格细分数（2 的幂：2=2×2，3=4×4……）
+@export var 细分级数 := 2
+## 细网格向外衰减的圈数
+@export var 衰减圈数 := 2
+## 挂点处用粗网格（省杆、但峰值应力会被抹平）
+@export var 挂点粗网格 := false
 
 
 func _anchor_cell(p: RigidBody2D, off: Vector2) -> Vector2i:
@@ -309,7 +312,7 @@ func _recompute_stress() -> void:
 				"weight": _piece_weight(child, memo),
 			})
 		var fem: Dictionary = PieceLatticeLib.build(
-			p.cells, sup_off, loads, lod_max, lod_falloff, coarse_at_anchor
+			p.cells, sup_off, loads, 细分级数, 衰减圈数, 挂点粗网格
 		)
 		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"])
 		var ratios: Dictionary = fem["cell_ratio"]
