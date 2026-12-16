@@ -27,6 +27,18 @@ const U := 80.0
 @export_group("受力框架")
 ## 调试开关：显示内部三角杆网（只画，不参与物理）
 @export var 显示杆网 := false
+## 挂点密度：1/N 格（2=1/2 格，4=1/4 格，8=1/8 格；越大越细）
+@export var 挂点密度 := 4
+## 细网格向外衰减的圈数
+@export var 衰减圈数 := 2
+## 挂点处改用粗网格（省杆，但峰值应力会被抹平）
+@export var 挂点粗网格 := false
+## 杆的抗拉刚度 EA：越大越“硬”，受力越集中
+@export var 抗拉刚度 := 4000000.0
+## 平衡方程最多迭代多少次：越大越准、越慢
+@export var 迭代次数 := 200
+## 单根杆的屈服轴力：应力比 = 轴力 / 这个值，≥1 算过载
+@export var 屈服轴力 := 4.0
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot

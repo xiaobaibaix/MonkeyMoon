@@ -196,21 +196,6 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	queue_redraw()
 
 
-@export_group("受力框架")
-## 每格最多能承几个格的重量：越小越容易过载
-@export var 每格承重 := 4.0
-## 挂点附近的网格细分数（2 的幂：2=2×2，3=4×4……）
-@export var 细分级数 := 2
-## 细网格向外衰减的圈数
-@export var 衰减圈数 := 2
-## 杆的抗拉刚度 EA：越大越“硬”，受力越集中
-@export var 抗拉刚度 := 4000000.0
-## 平衡方程最多迭代多少次：越大越准、越慢
-@export var 迭代次数 := 200
-## 挂点处用粗网格（省杆、但峰值应力会被抹平）
-@export var 挂点粗网格 := false
-
-
 func _anchor_cell(p: RigidBody2D, off: Vector2) -> Vector2i:
 	var best: Vector2i = Vector2i.ZERO
 	var bd := 1e9
@@ -315,8 +300,10 @@ func _recompute_stress() -> void:
 				"off": p.anchors[child_idx]["off"],
 				"weight": _piece_weight(child, memo),
 			})
+		# 每只猴子用自己检查器里的受力框架参数；想逐只调手感就分别改 Piece 实例
 		var fem: Dictionary = PieceLatticeLib.build(
-			p.cells, sup_off, loads, 细分级数, 衰减圈数, 挂点粗网格, 抗拉刚度, 迭代次数
+			p.cells, sup_off, loads, p.挂点密度, p.衰减圈数, p.挂点粗网格,
+			p.抗拉刚度, p.迭代次数, p.屈服轴力
 		)
 		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"])
 		var ratios: Dictionary = fem["cell_ratio"]

@@ -5,12 +5,11 @@ extends RefCounted
 ## 物理仍是刚性块，这里只负责外观网格与受力读数。
 
 const U := 80.0
-const LIMIT := 4.0
 const MASS := 1.0
 
 
 static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int, falloff: int,
-		coarse_at_anchor: bool, ea := 4.0e6, max_iter := 200) -> Dictionary:
+		coarse_at_anchor: bool, ea := 4.0e6, max_iter := 200, limit := 4.0) -> Dictionary:
 	if cells.is_empty():
 		return {"rods": [], "cell_ratio": {}, "max_ratio": 0.0, "nodes": []}
 	var index := {}
@@ -162,7 +161,7 @@ static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int
 		var ui := _disp(u, free_of[i])
 		var uj := _disp(u, free_of[j])
 		var f: float = (ea / L) * (uj - ui).dot(n)
-		var ratio := absf(f) / LIMIT
+		var ratio := absf(f) / maxf(limit, 1e-6)
 		rod_force.append(ratio)
 		max_ratio = maxf(max_ratio, ratio)
 		# 把杆的应力摊给两端节点所在的格子
