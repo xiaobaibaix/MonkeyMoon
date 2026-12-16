@@ -44,6 +44,7 @@ func _ready() -> void:
 			node.params_changed.connect(_recompute_stress)
 	_update_status()
 	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
+	_recompute_stress.call_deferred()
 	if "--stress-demo" in args or "--frame-demo" in args:
 		显示受力框架 = true
 		_demo_attach.call_deferred()
@@ -267,7 +268,12 @@ func _recompute_stress() -> void:
 	var memo: Dictionary = {}
 	for p in pieces:
 		if not parent.has(p):
-			p.set_lattice([], [], [])
+			# 没挂上树枝的块也算一份“空载杆网”：只用于检查器里看框架，受力比为 0
+			var dbg: Dictionary = PieceLatticeLib.build(
+				p.cells, p.anchors[0]["off"], [], p.挂点密度, p.衰减圈数,
+				p.挂点粗网格, p.抗拉刚度, p.迭代次数, p.屈服轴力
+			)
+			p.set_lattice(dbg["nodes"], dbg["rods"], dbg["rod_ratio"], {})
 			continue
 		var sup_off: Vector2 = p.anchors[parent[p]["anchor"]]["off"]
 		var sup_cell := _anchor_cell(p, sup_off)
