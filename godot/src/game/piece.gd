@@ -172,6 +172,8 @@ func set_lattice(nodes: Array, rods: Array, ratio: Array, cells_ratio: Dictionar
 	lattice_nodes = nodes
 	lattice_rods = rods
 	lattice_ratio = ratio
+	# 杆网常常是在首帧之后才算出（call_deferred），必须显式重绘，否则永远不显示
+	queue_redraw()
 
 
 func bounds_width() -> float:
