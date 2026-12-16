@@ -33,6 +33,7 @@ func _ready() -> void:
 	for node in $Pieces.get_children():
 		if node is RigidBody2D:
 			pieces.append(node)
+			node.params_changed.connect(_recompute_stress)
 	_update_status()
 	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
 	if "--stress-demo" in args or "--frame-demo" in args:
@@ -265,7 +266,6 @@ func _recompute_stress() -> void:
 			queue.append(other)
 
 	var memo: Dictionary = {}
-	var structure_max := 0.0
 	for p in pieces:
 		if not parent.has(p):
 			p.set_stress({}, 0.0)
@@ -310,10 +310,8 @@ func _recompute_stress() -> void:
 		var st: Dictionary = {}
 		for c in p.cells:
 			st[c] = ratios.get(c, 0.0)
-		structure_max = maxf(structure_max, float(fem["max_ratio"]))
 		p.set_stress(st, fem["max_ratio"])
-	for p in pieces:
-		p.set_global_stress(structure_max)
+
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:

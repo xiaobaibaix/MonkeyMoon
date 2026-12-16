@@ -104,7 +104,7 @@ offset_right = 1040.0
 offset_bottom = 92.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 18
-text = "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手"
+text = "每只猴由 80px 单位方格组成；拖块松手吸附 · D 杆网 · 运行时在 Debug 远程检查器调参数"
 
 [node name="Status" type="Label" parent="UI" unique_id=281583226]
 offset_left = 40.0

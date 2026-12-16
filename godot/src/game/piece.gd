@@ -25,20 +25,44 @@ const U := 80.0
 @export var 摩擦 := 1.0
 
 @export_group("受力框架")
+
+## 任一受力参数被改时发出；Board 收到后立刻重算（编辑器远程检查器里调参即时生效）。
+signal params_changed
 ## 调试开关：显示内部三角杆网（只画，不参与物理）
-@export var 显示杆网 := false
+@export var 显示杆网 := false:
+	set(v):
+		显示杆网 = v
+		queue_redraw()
 ## 挂点密度：1/N 格（2=1/2 格，4=1/4 格，8=1/8 格；越大越细）
-@export var 挂点密度 := 4
+@export var 挂点密度: int = 4:
+	set(v):
+		挂点密度 = v
+		params_changed.emit()
 ## 细网格向外衰减的圈数
-@export var 衰减圈数 := 2
+@export var 衰减圈数: int = 2:
+	set(v):
+		衰减圈数 = v
+		params_changed.emit()
 ## 挂点处改用粗网格（省杆，但峰值应力会被抹平）
-@export var 挂点粗网格 := false
+@export var 挂点粗网格: bool = false:
+	set(v):
+		挂点粗网格 = v
+		params_changed.emit()
 ## 杆的抗拉刚度 EA：越大越“硬”，受力越集中
-@export var 抗拉刚度 := 4000000.0
+@export var 抗拉刚度: float = 4000000.0:
+	set(v):
+		抗拉刚度 = v
+		params_changed.emit()
 ## 平衡方程最多迭代多少次：越大越准、越慢
-@export var 迭代次数 := 200
+@export var 迭代次数: int = 200:
+	set(v):
+		迭代次数 = v
+		params_changed.emit()
 ## 单根杆的屈服轴力：应力比 = 轴力 / 这个值，≥1 算过载
-@export var 屈服轴力 := 4.0
+@export var 屈服轴力: float = 4.0:
+	set(v):
+		屈服轴力 = v
+		params_changed.emit()
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot
@@ -49,7 +73,6 @@ var color := Color.WHITE
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
-var global_stress := 0.0   # 整棵悬挂结构的最大应力：让整片一起抖
 var lattice_nodes: Array = []   # 桁架节点（本地像素）
 var lattice_rods: Array = []    # [[i, j], ...]
 var lattice_ratio: Array = []   # 每根杆的应力比
@@ -191,10 +214,6 @@ func _draw_truss(_t: float) -> void:
 		draw_arc(a["off"] * U, 9.0, 0.0, TAU, 16, col2, 3.0)
 
 
-func set_global_stress(v: float) -> void:
-	global_stress = v
-
-
 func set_stress(st: Dictionary, mx: float) -> void:
 	stress = st
 	max_stress = mx
@@ -207,11 +226,6 @@ func set_lattice(nodes: Array, rods: Array, ratio: Array) -> void:
 	lattice_ratio = ratio
 
 
-func _process(_delta: float) -> void:
-	if max_stress > 0.35:
-		queue_redraw()
-
-
 func bounds_width() -> float:
 	var mn := 9999.0
 	var mx := -9999.0
@@ -222,14 +236,10 @@ func bounds_width() -> float:
 
 
 func _draw() -> void:
-	var t := Time.get_ticks_msec() / 1000.0
-	# 整块一起抖：同一个相位、同一个位移，幅度由整块最大应力决定
-	var shake_amp: float = clampf((global_stress - 0.6) * 5.0, 0.0, 3.0)
-	var shake := Vector2(sin(t * 28.0), cos(t * 25.0)) * shake_amp
 	for i in range(cells.size()):
 		var c = cells[i]
 		var s: float = stress.get(c, 0.0)
-		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5 + shake, Vector2(U, U))
+		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
 		# 只有受压严重的格子才变红，其余保持本色
 		var hot: float = clampf((s - 0.6) / 0.4, 0.0, 1.0)
 		var fill := color.lerp(Color("#e6412e"), hot)
@@ -238,8 +248,8 @@ func _draw() -> void:
 	# 桁架杆网：颜色随杆应力变红
 	for k in range(lattice_rods.size()):
 		var e: Array = lattice_rods[k]
-		var a: Vector2 = lattice_nodes[e[0]] + shake
-		var b: Vector2 = lattice_nodes[e[1]] + shake
+		var a: Vector2 = lattice_nodes[e[0]]
+		var b: Vector2 = lattice_nodes[e[1]]
 		var q: float = lattice_ratio[k] if k < lattice_ratio.size() else 0.0
 		var hotq: float = clampf((q - 0.6) / 0.4, 0.0, 1.0)
 		var col: Color = color.lerp(Color("#ff3b2f"), hotq)
@@ -251,4 +261,4 @@ func _draw() -> void:
 		draw_circle(a["off"], 10.0, col)
 		draw_arc(a["off"], 10.0, 0.0, TAU, 18, Color(0, 0, 0, 0.7), 2.0)
 	if 显示杆网:
-		_draw_truss(t)
+		_draw_truss(0.0)
