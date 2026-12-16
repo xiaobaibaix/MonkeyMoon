@@ -245,15 +245,16 @@ func _draw() -> void:
 		var fill := color.lerp(Color("#e6412e"), hot)
 		draw_rect(r, Color(fill.r, fill.g, fill.b, 0.55))
 		draw_rect(r, fill.darkened(0.35), false, 2.0)
-	# 桁架杆网：颜色随杆应力变红
-	for k in range(lattice_rods.size()):
-		var e: Array = lattice_rods[k]
-		var a: Vector2 = lattice_nodes[e[0]]
-		var b: Vector2 = lattice_nodes[e[1]]
-		var q: float = lattice_ratio[k] if k < lattice_ratio.size() else 0.0
-		var hotq: float = clampf((q - 0.6) / 0.4, 0.0, 1.0)
-		var col: Color = color.lerp(Color("#ff3b2f"), hotq)
-		draw_line(a, b, col, 2.5 + hotq * 2.0)
+	# 桁架杆网只用于调试：默认不画，避免把压力配色误当“框架框线”
+	if 显示杆网:
+		for k in range(lattice_rods.size()):
+			var e: Array = lattice_rods[k]
+			var a: Vector2 = lattice_nodes[e[0]]
+			var b: Vector2 = lattice_nodes[e[1]]
+			var q: float = lattice_ratio[k] if k < lattice_ratio.size() else 0.0
+			var hotq: float = clampf((q - 0.6) / 0.4, 0.0, 1.0)
+			var col: Color = color.lerp(Color("#ff3b2f"), hotq)
+			draw_line(a, b, col, 2.5 + hotq * 2.0)
 	for a in anchors:
 		var col: Color = TYPE_COLORS[a["type"]]
 		if a["used"]:

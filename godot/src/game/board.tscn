@@ -73,7 +73,6 @@ position = Vector2(56, 1580)
 "线性阻尼" = 1.26
 "角阻尼" = 3.7
 "摩擦" = 1.24
-"显示杆网" = true
 
 [node name="PieceL" parent="Pieces" unique_id=884272888 instance=ExtResource("3_piece_l")]
 position = Vector2(184, 1580)

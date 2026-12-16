@@ -19,7 +19,15 @@ var joints: Array = []
 var connections_info: Array = []
 var connections := 0
 var won := false
-var debug_truss := false
+@export_group("调试")
+## 显示所有猴子的内部杆网；在编辑器“远程”检查器里开关（手机上不依赖按键）
+@export var 显示受力框架 := false:
+	set(v):
+		显示受力框架 = v
+		if has_node("Pieces"):
+			for p in $Pieces.get_children():
+				if p is RigidBody2D and p.get("显示杆网") != null:
+					p.显示杆网 = v
 var dragging: RigidBody2D = null
 var drag_offset := Vector2.ZERO
 
@@ -37,9 +45,7 @@ func _ready() -> void:
 	_update_status()
 	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
 	if "--stress-demo" in args or "--frame-demo" in args:
-		debug_truss = true
-		for p in pieces:
-			p.显示杆网 = true
+		显示受力框架 = true
 		_demo_attach.call_deferred()
 	queue_redraw()
 
@@ -47,8 +53,7 @@ func _ready() -> void:
 func _update_status() -> void:
 	var label: Label = $UI/Status
 	if label != null:
-		var truss := " · 受力框架 ON" if debug_truss else " · D 受力框架"
-		label.text = "连接 %d · 拖动时 Q/E 旋转 · R 重开%s" % [connections, truss]
+		label.text = "连接 %d · 拖动时 Q/E 旋转 · R 重开" % connections
 
 
 func _draw() -> void:
@@ -77,13 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		dragging.position = event.position + drag_offset
 		queue_redraw()
 	elif event is InputEventKey and event.pressed:
-		if event.keycode == KEY_D:
-			debug_truss = not debug_truss
-			for p in pieces:
-				p.显示杆网 = debug_truss
-				p.queue_redraw()
-			queue_redraw()
-		elif event.keycode == KEY_R:
+		if event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		elif dragging != null and (event.keycode == KEY_Q or event.keycode == KEY_E):
 			dragging.rotation += -PI / 2.0 if event.keycode == KEY_Q else PI / 2.0
