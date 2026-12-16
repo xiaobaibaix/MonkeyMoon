@@ -267,7 +267,7 @@ func _recompute_stress() -> void:
 	var memo: Dictionary = {}
 	for p in pieces:
 		if not parent.has(p):
-			p.set_stress({}, 0.0)
+			p.set_lattice([], [], [])
 			continue
 		var sup_off: Vector2 = p.anchors[parent[p]["anchor"]]["off"]
 		var sup_cell := _anchor_cell(p, sup_off)
@@ -304,12 +304,7 @@ func _recompute_stress() -> void:
 			p.cells, sup_off, loads, p.挂点密度, p.衰减圈数, p.挂点粗网格,
 			p.抗拉刚度, p.迭代次数, p.屈服轴力
 		)
-		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"])
-		var ratios: Dictionary = fem["cell_ratio"]
-		var st: Dictionary = {}
-		for c in p.cells:
-			st[c] = ratios.get(c, 0.0)
-		p.set_stress(st, fem["max_ratio"])
+		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"], fem["cell_ratio"])
 
 
 

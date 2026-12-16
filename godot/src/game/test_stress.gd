@@ -1,4 +1,10 @@
 extends SceneTree
+
+func _max_ratio(p: RigidBody2D) -> float:
+	var mx := 0.0
+	for v in p.lattice_ratio:
+		mx = maxf(mx, float(v))
+	return mx
 # 断言：给已挂的 T 块下方再挂一块，受力必须变大（而不是变小）
 
 func _init() -> void:
@@ -18,7 +24,7 @@ func _init() -> void:
 		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]})
 	await physics_frame
 	await physics_frame
-	var before: float = t.max_stress
+	var before: float = _max_ratio(t)
 	var foot := {}
 	for an in t.anchors:
 		if an == a:
@@ -34,7 +40,7 @@ func _init() -> void:
 		"pos": world, "piece_pos": world - ia["off"]})
 	await physics_frame
 	await physics_frame
-	var after: float = t.max_stress
+	var after: float = _max_ratio(t)
 	if not (after > before + 0.01):
 		ok = false
 	print("STRESS TEST: %s (before=%.2f after=%.2f)" % ["PASS" if ok else "FAIL", before, after])

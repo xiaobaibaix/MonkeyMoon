@@ -71,11 +71,10 @@ const TYPE_COLORS := [
 
 var color := Color.WHITE
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
-var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
-var max_stress := 0.0
 var lattice_nodes: Array = []   # 桁架节点（本地像素）
 var lattice_rods: Array = []    # [[i, j], ...]
 var lattice_ratio: Array = []   # 每根杆的应力比
+var cell_ratio: Dictionary = {}   # cell -> 0..1，从杆应力聚合，用于格子热度
 
 
 func _ready() -> void:
@@ -175,52 +174,11 @@ func _nearest_cell(off: Vector2) -> Vector2i:
 	return best
 
 
-func _draw_truss(_t: float) -> void:
-	# 塔吊式框架：格子的四个角是节点，边是杆，每格一条斜撑；
-	# 挂点是边中点上的“吊耳节点”，用两根短杆接到该边的两个角，框架与外轮廓同尺寸。
-	var segs: Array = []   # [{a: Vector2(格), b: Vector2(格), s: float, w: float}]
-	var nodes: Array = []
-	for c in cells:
-		var cen := Vector2(c)
-		var s: float = stress.get(c, 0.0)
-		var cs := [cen + Vector2(-0.5, -0.5), cen + Vector2(0.5, -0.5),
-			cen + Vector2(0.5, 0.5), cen + Vector2(-0.5, 0.5)]
-		nodes.append_array(cs)
-		for k in range(4):
-			segs.append({"a": cs[k], "b": cs[(k + 1) % 4], "s": s, "w": 6.0})
-		if (c.x + c.y) % 2 == 0:
-			segs.append({"a": cs[0], "b": cs[2], "s": s, "w": 4.0})
-		else:
-			segs.append({"a": cs[1], "b": cs[3], "s": s, "w": 4.0})
-	for a in anchors:
-		var cen2 := _nearest_cell(a["off"])
-		var s2: float = stress.get(cen2, 0.0)
-		var n: Vector2 = a["normal"]
-		var tan := Vector2(-n.y, n.x) * 0.5
-		nodes.append(a["off"])
-		segs.append({"a": a["off"], "b": a["off"] + tan, "s": s2, "w": 5.0})
-		segs.append({"a": a["off"], "b": a["off"] - tan, "s": s2, "w": 5.0})
-	for sg in segs:
-		var s3: float = sg["s"]
-		var col := Color("#58d68d").lerp(Color("#ff3b2f"), s3)
-		draw_line(sg["a"] * U, sg["b"] * U, col, sg["w"])
-	for p in nodes:
-		var v: Vector2 = p
-		draw_circle(v * U, 4.0, Color(0.05, 0.05, 0.06, 0.85))
-	for a in anchors:
-		var col2: Color = Color("#ffd166")
-		if a["used"]:
-			col2 = Color("#e6412e")
-		draw_arc(a["off"] * U, 9.0, 0.0, TAU, 16, col2, 3.0)
-
-
-func set_stress(st: Dictionary, mx: float) -> void:
-	stress = st
-	max_stress = mx
 	queue_redraw()
 
 
-func set_lattice(nodes: Array, rods: Array, ratio: Array) -> void:
+func set_lattice(nodes: Array, rods: Array, ratio: Array, cells_ratio: Dictionary = {}) -> void:
+	cell_ratio = cells_ratio
 	lattice_nodes = nodes
 	lattice_rods = rods
 	lattice_ratio = ratio
@@ -238,7 +196,7 @@ func bounds_width() -> float:
 func _draw() -> void:
 	for i in range(cells.size()):
 		var c = cells[i]
-		var s: float = stress.get(c, 0.0)
+		var s: float = cell_ratio.get(c, 0.0)
 		var r := Rect2(Vector2(c.x, c.y) * U - Vector2(U, U) * 0.5, Vector2(U, U))
 		# 只有受压严重的格子才变红，其余保持本色
 		var hot: float = clampf((s - 0.6) / 0.4, 0.0, 1.0)
@@ -263,5 +221,3 @@ func _draw() -> void:
 			col = Color("#6b7280")
 		draw_circle(a["off"], 10.0, col)
 		draw_arc(a["off"], 10.0, 0.0, TAU, 18, Color(0, 0, 0, 0.7), 2.0)
-	if 显示杆网:
-		_draw_truss(0.0)
