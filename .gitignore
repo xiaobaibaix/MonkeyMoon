@@ -12,3 +12,4 @@
 **/shot_*.png
 **/shot_*.png.import
 prototypes/*/preview/
+!prototypes/monkeymoon-vertical-slice/assets/*.jpg
