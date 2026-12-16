@@ -1,6 +1,6 @@
 class_name PieceLattice
 extends RefCounted
-## 把“方块”拆成二维桁架：每格 2 个三角形，离挂点越近分得越细（2:1 过渡），
+## 把“方块”拆成二维桁架：整块统一细度（1/density 格），
 ## 用线弹性静力解算每根杆的轴力，再把每格的应力比交回给绘制。
 ## 物理仍是刚性块，这里只负责外观网格与受力读数。
 
@@ -8,19 +8,16 @@ const U := 80.0
 const MASS := 1.0
 
 
-static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int, falloff: int,
-		coarse_at_anchor: bool, ea := 4.0e6, max_iter := 200, limit := 4.0) -> Dictionary:
+static func build(cells: Array, support_off: Vector2, loads: Array, density := 4,
+		ea := 4.0e6, max_iter := 200, limit := 4.0) -> Dictionary:
 	if cells.is_empty():
 		return {"rods": [], "cell_ratio": {}, "max_ratio": 0.0, "nodes": []}
 	var index := {}
 	var pos: Array[Vector2] = []
-	var support_cell := _nearest_cell(cells, support_off / U)
-	var maxd := _depth_of(lod_max)
+	# 整块统一细度：不再按离挂点远近做 LOD 过渡
+	var depth := _depth_of(density)
 	var leaf: Array = []
 	for c in cells:
-		var depth := _depth_of(_level(c, support_cell, lod_max, falloff))
-		if coarse_at_anchor:
-			depth = maxi(0, maxd - depth)
 		for tri in _subdiv(c, depth):
 			var ids: Array[int] = []
 			for p in tri:
@@ -234,18 +231,6 @@ static func _depth_of(n: int) -> int:
 	while (1 << (d + 1)) <= n:
 		d += 1
 	return d
-
-
-static func _level(c: Vector2i, sup: Vector2i, lod_max: int, falloff: int) -> int:
-	var d := float(maxi(absi(c.x - sup.x), absi(c.y - sup.y)))
-	var lvl := lod_max
-	var acc := 0.0
-	while lvl > 1:
-		acc += float(falloff) / float(lvl)
-		if d <= acc:
-			return lvl
-		lvl >>= 1
-	return 1
 
 
 static func _key(p: Vector2) -> Vector2:

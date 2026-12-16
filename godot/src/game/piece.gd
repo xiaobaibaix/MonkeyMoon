@@ -33,20 +33,10 @@ signal params_changed
 	set(v):
 		显示杆网 = v
 		queue_redraw()
-## 挂点密度：1/N 格（2=1/2 格，4=1/4 格，8=1/8 格；越大越细）
-@export var 挂点密度: int = 4:
+## 网格细度：1/N 格（2=1/2 格，4=1/4 格，8=1/8 格；整块统一，越大越细）
+@export var 网格细度: int = 4:
 	set(v):
-		挂点密度 = v
-		params_changed.emit()
-## 细网格向外衰减的圈数
-@export var 衰减圈数: int = 2:
-	set(v):
-		衰减圈数 = v
-		params_changed.emit()
-## 挂点处改用粗网格（省杆，但峰值应力会被抹平）
-@export var 挂点粗网格: bool = false:
-	set(v):
-		挂点粗网格 = v
+		网格细度 = v
 		params_changed.emit()
 ## 杆的抗拉刚度 EA：越大越“硬”，受力越集中
 @export var 抗拉刚度: float = 4000000.0:

@@ -292,8 +292,8 @@ func _recompute_stress() -> void:
 		if not parent.has(p):
 			# 没挂上树枝的块也算一份“空载杆网”：只用于检查器里看框架，受力比为 0
 			var dbg: Dictionary = PieceLatticeLib.build(
-				p.cells, p.anchors[0]["off"], [], p.挂点密度, p.衰减圈数,
-				p.挂点粗网格, p.抗拉刚度, p.迭代次数, p.屈服轴力
+				p.cells, p.anchors[0]["off"], [], p.网格细度,
+				p.抗拉刚度, p.迭代次数, p.屈服轴力
 			)
 			p.set_lattice(dbg["nodes"], dbg["rods"], dbg["rod_ratio"], {})
 			continue
@@ -329,7 +329,7 @@ func _recompute_stress() -> void:
 			})
 		# 每只猴子用自己检查器里的受力框架参数；想逐只调手感就分别改 Piece 实例
 		var fem: Dictionary = PieceLatticeLib.build(
-			p.cells, sup_off, loads, p.挂点密度, p.衰减圈数, p.挂点粗网格,
+			p.cells, sup_off, loads, p.网格细度,
 			p.抗拉刚度, p.迭代次数, p.屈服轴力
 		)
 		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"], fem["cell_ratio"])
