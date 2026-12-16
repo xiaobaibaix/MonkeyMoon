@@ -159,15 +159,15 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	p.angular_velocity = 0.02
 	p.freeze = false
 	p.sleeping = false
-	p.can_sleep = false
+	p.can_sleep = true
 	if best["target_kind"] == "piece":
 		best["target"].sleeping = false
 	var anchor: Dictionary = best["anchor"]
 	anchor["used"] = true
 	var joint := PinJoint2D.new()
 	joint.softness = 0.0
-	# 相连的两块不互相碰撞：铰点附近的重叠接触会一直顶来顶去，看起来像“抖不停”
-	joint.disable_collision = true
+	# 保持碰撞：相连块也必须互相顶住，否则会像“没有碰撞”一样互相穿插
+	joint.disable_collision = false
 	joint.position = best["pos"]
 	add_child(joint)
 	joint.node_a = joint.get_path_to(p)
