@@ -5,11 +5,11 @@ extends Node2D
 const U := 80.0
 
 ## 挂点吸附半径（像素）：松手时锚点离树枝挂点这么近就吸上
-@export var snap_radius := 64.0
+@export var 吸附半径 := 64.0
 ## 贴到树枝杆身的吸附半径（像素）
-@export var body_snap_branch := 170.0
+@export var 树枝吸附半径 := 170.0
 ## 贴到另一只猴子身上的吸附半径（像素）
-@export var body_snap_monkey := 220.0
+@export var 猴子吸附半径 := 220.0
 
 const PieceLatticeLib := preload("res://src/game/lattice.gd")
 
@@ -109,11 +109,11 @@ func _try_drop(mouse_pos: Vector2) -> void:
 	if p == null:
 		return
 	var piece_pos := p.position
-	var best := _best_snap(p, piece_pos, snap_radius)
+	var best := _best_snap(p, piece_pos, 吸附半径)
 	if best.is_empty():
-		best = _best_snap(p, piece_pos, body_snap_branch)
+		best = _best_snap(p, piece_pos, 树枝吸附半径)
 	if best.is_empty():
-		best = _best_snap(p, piece_pos, body_snap_monkey)
+		best = _best_snap(p, piece_pos, 猴子吸附半径)
 	if best.is_empty():
 		p.freeze = false
 		queue_redraw()

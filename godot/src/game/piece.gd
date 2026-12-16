@@ -16,13 +16,13 @@ const U := 80.0
 
 @export_group("物理手感")
 ## 重力倍数：越大越沉
-@export var gravity_factor := 2.4
+@export var 重力倍数 := 2.4
 ## 线性阻尼：越大平移越快停
-@export var linear_damping := 0.15
+@export var 线性阻尼 := 0.15
 ## 角阻尼：越大摆动越快停
-@export var angular_damping := 3.2
+@export var 角阻尼 := 3.2
 ## 摩擦：0 打滑，1 很涩
-@export var surface_friction := 1.0
+@export var 摩擦 := 1.0
 
 @export_group("受力框架")
 ## 调试开关：显示内部三角杆网（只画，不参与物理）
@@ -52,13 +52,13 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
 	# 更“重”的手感：重力拉满、阻尼降低、角阻尼加大（摆几下就停）
-	gravity_scale = gravity_factor
+	gravity_scale = 重力倍数
 	freeze = true
 	freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	linear_damp = linear_damping
-	angular_damp = angular_damping
+	linear_damp = 线性阻尼
+	angular_damp = 角阻尼
 	var pm := PhysicsMaterial.new()
-	pm.friction = surface_friction
+	pm.friction = 摩擦
 	pm.bounce = 0.0
 	physics_material_override = pm
 	# 碰撞体在场景里已手写好（CollisionPolygon2D）；缺省时才按格子补矩形
