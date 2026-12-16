@@ -13,6 +13,8 @@
 | `lattice.gd` | 桁架网格生成 + 线弹性静力解（2 三角形/格，2:1 细分） |
 | `test_board.gd` / `test_stress.gd` | headless 断言 |
 
+> 从仓库根运行时，Godot 的 `--path` 要指向 `godot/`；用编辑器打开也选 `godot/` 目录。
+
 ## 运行
 ```bash
 Godot --path . res://src/game/board.tscn

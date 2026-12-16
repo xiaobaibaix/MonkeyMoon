@@ -3968,3 +3968,10 @@ e48662b fix: 恢复竖切场景引用的两张背景图，其余截图仍在仓�
 a7bd69c chore: 调试截图移出仓库（改存 ~/Pictures/MonkeyMoon/shots）
 ---
 
+## Session End: 20261216_110154
+### Commits
+6d333bc refactor: 游戏代码从 prototypes 移到 src/game，主场景切到 board.tscn
+e48662b fix: 恢复竖切场景引用的两张背景图，其余截图仍在仓库外
+a7bd69c chore: 调试截图移出仓库（改存 ~/Pictures/MonkeyMoon/shots）
+---
+
