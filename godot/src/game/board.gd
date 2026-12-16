@@ -203,6 +203,10 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 @export var 细分级数 := 2
 ## 细网格向外衰减的圈数
 @export var 衰减圈数 := 2
+## 杆的抗拉刚度 EA：越大越“硬”，受力越集中
+@export var 抗拉刚度 := 4000000.0
+## 平衡方程最多迭代多少次：越大越准、越慢
+@export var 迭代次数 := 200
 ## 挂点处用粗网格（省杆、但峰值应力会被抹平）
 @export var 挂点粗网格 := false
 
@@ -312,7 +316,7 @@ func _recompute_stress() -> void:
 				"weight": _piece_weight(child, memo),
 			})
 		var fem: Dictionary = PieceLatticeLib.build(
-			p.cells, sup_off, loads, 细分级数, 衰减圈数, 挂点粗网格
+			p.cells, sup_off, loads, 细分级数, 衰减圈数, 挂点粗网格, 抗拉刚度, 迭代次数
 		)
 		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"])
 		var ratios: Dictionary = fem["cell_ratio"]

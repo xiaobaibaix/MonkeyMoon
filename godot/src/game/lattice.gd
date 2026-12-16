@@ -5,12 +5,12 @@ extends RefCounted
 ## 物理仍是刚性块，这里只负责外观网格与受力读数。
 
 const U := 80.0
-const E_A := 4.0e6
 const LIMIT := 4.0
 const MASS := 1.0
 
 
-static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int, falloff: int, coarse_at_anchor: bool) -> Dictionary:
+static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int, falloff: int,
+		coarse_at_anchor: bool, ea := 4.0e6, max_iter := 200) -> Dictionary:
 	if cells.is_empty():
 		return {"rods": [], "cell_ratio": {}, "max_ratio": 0.0, "nodes": []}
 	var index := {}
@@ -118,7 +118,7 @@ static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int
 		if L < 1e-6:
 			continue
 		var n: Vector2 = d / L
-		var k: float = E_A / L
+		var k: float = ea / L
 		var blk := [
 			[k * n.x * n.x, k * n.x * n.y, -k * n.x * n.x, -k * n.x * n.y],
 			[k * n.y * n.x, k * n.y * n.y, -k * n.y * n.x, -k * n.y * n.y],
@@ -146,7 +146,7 @@ static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int
 		F[i * 2 + 1] = -mass[free_nodes[i]]
 
 	# 共轭梯度
-	var u := _cg(K, F, nd)
+	var u := _cg(K, F, nd, max_iter)
 
 	var rod_force := []
 	var max_ratio := 0.0
@@ -161,7 +161,7 @@ static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int
 		var n: Vector2 = d / L
 		var ui := _disp(u, free_of[i])
 		var uj := _disp(u, free_of[j])
-		var f: float = (E_A / L) * (uj - ui).dot(n)
+		var f: float = (ea / L) * (uj - ui).dot(n)
 		var ratio := absf(f) / LIMIT
 		rod_force.append(ratio)
 		max_ratio = maxf(max_ratio, ratio)
@@ -174,7 +174,7 @@ static func build(cells: Array, support_off: Vector2, loads: Array, lod_max: int
 		"max_ratio": max_ratio, "nodes": pos}
 
 
-static func _cg(K: PackedFloat64Array, F: PackedFloat64Array, n: int) -> PackedFloat64Array:
+static func _cg(K: PackedFloat64Array, F: PackedFloat64Array, n: int, max_iter := 200) -> PackedFloat64Array:
 	var u := PackedFloat64Array()
 	u.resize(n)
 	var r := F.duplicate()
@@ -183,7 +183,7 @@ static func _cg(K: PackedFloat64Array, F: PackedFloat64Array, n: int) -> PackedF
 	for i in range(n):
 		rs += r[i] * r[i]
 	var tol := maxf(1e-12, rs * 1e-12)
-	for _it in range(200):
+	for _it in range(max_iter):
 		if rs <= tol:
 			break
 		var Ap := PackedFloat64Array()

@@ -1,90 +1,95 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://o5nrwxflqv2i"]
 
-[ext_resource type="Script" path="res://src/game/board.gd" id="1_board"]
+[ext_resource type="Script" uid="uid://bab0frkuvs7pi" path="res://src/game/board.gd" id="1_board"]
 [ext_resource type="PackedScene" path="res://src/game/slot.tscn" id="2_slot"]
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_i.tscn" id="3_piece_i"]
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_l.tscn" id="3_piece_l"]
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_t.tscn" id="3_piece_t"]
-[ext_resource type="PackedScene" path="res://src/game/pieces/piece_x.tscn" id="3_piece_x"]
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_w.tscn" id="3_piece_w"]
-[ext_resource type="Texture2D" path="res://assets/ui/moon.svg" id="4_moon"]
+[ext_resource type="PackedScene" path="res://src/game/pieces/piece_x.tscn" id="3_piece_x"]
+[ext_resource type="Texture2D" uid="uid://dcjstf7sb2ec2" path="res://assets/ui/moon.svg" id="4_moon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1400, 40)
 
-[node name="Board" type="Node2D"]
+[node name="Board" type="Node2D" unique_id=420401970]
 script = ExtResource("1_board")
 
-[node name="Branch" type="Node2D" parent="."]
+[node name="Branch" type="Node2D" parent="." unique_id=1807052947]
 
-[node name="Top" type="ColorRect" parent="Branch"]
+[node name="Top" type="ColorRect" parent="Branch" unique_id=2089693788]
 offset_left = 80.0
 offset_top = 774.0
 offset_right = 1000.0
 offset_bottom = 786.0
 color = Color(0.419608, 0.290196, 0.168627, 1)
 
-[node name="Bottom" type="ColorRect" parent="Branch"]
+[node name="Bottom" type="ColorRect" parent="Branch" unique_id=624335325]
 offset_left = 80.0
 offset_top = 786.0
 offset_right = 1000.0
 offset_bottom = 796.0
 color = Color(0.305882, 0.211765, 0.12549, 1)
 
-[node name="Moon" type="Sprite2D" parent="."]
+[node name="Moon" type="Sprite2D" parent="." unique_id=1564717628]
 position = Vector2(880, 240)
 scale = Vector2(0.425, 0.425)
 texture = ExtResource("4_moon")
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2145594455]
 position = Vector2(540, 1720)
 
-[node name="Collision" type="CollisionShape2D" parent="Ground"]
+[node name="Collision" type="CollisionShape2D" parent="Ground" unique_id=704776080]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="Slots" type="Node2D" parent="."]
+[node name="Slots" type="Node2D" parent="." unique_id=1540776781]
 
-[node name="Slot0" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot0" parent="Slots" unique_id=1414604645 instance=ExtResource("2_slot")]
 position = Vector2(540, 780)
 
-[node name="Slot1" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot1" parent="Slots" unique_id=751116127 instance=ExtResource("2_slot")]
 position = Vector2(600, 780)
 
-[node name="Slot2" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot2" parent="Slots" unique_id=710234900 instance=ExtResource("2_slot")]
 position = Vector2(660, 780)
 
-[node name="Slot3" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot3" parent="Slots" unique_id=700888311 instance=ExtResource("2_slot")]
 position = Vector2(720, 780)
 
-[node name="Slot4" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot4" parent="Slots" unique_id=1119422428 instance=ExtResource("2_slot")]
 position = Vector2(780, 780)
 
-[node name="Slot5" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot5" parent="Slots" unique_id=1272635369 instance=ExtResource("2_slot")]
 position = Vector2(260, 780)
 
-[node name="Slot6" parent="Slots" instance=ExtResource("2_slot")]
+[node name="Slot6" parent="Slots" unique_id=1990428781 instance=ExtResource("2_slot")]
 position = Vector2(900, 780)
 
-[node name="Pieces" type="Node2D" parent="."]
+[node name="Pieces" type="Node2D" parent="." unique_id=1648253649]
 
-[node name="PieceI" parent="Pieces" instance=ExtResource("3_piece_i")]
+[node name="PieceI" parent="Pieces" unique_id=620510874 instance=ExtResource("3_piece_i")]
 position = Vector2(56, 1580)
+"重力倍数" = 6.26
+"线性阻尼" = 1.26
+"角阻尼" = 3.7
+"摩擦" = 1.24
+"显示杆网" = true
 
-[node name="PieceL" parent="Pieces" instance=ExtResource("3_piece_l")]
+[node name="PieceL" parent="Pieces" unique_id=884272888 instance=ExtResource("3_piece_l")]
 position = Vector2(184, 1580)
 
-[node name="PieceT" parent="Pieces" instance=ExtResource("3_piece_t")]
+[node name="PieceT" parent="Pieces" unique_id=1150311800 instance=ExtResource("3_piece_t")]
 position = Vector2(392, 1580)
 
-[node name="PieceX" parent="Pieces" instance=ExtResource("3_piece_x")]
+[node name="PieceX" parent="Pieces" unique_id=1187507392 instance=ExtResource("3_piece_x")]
 position = Vector2(640, 1580)
 
-[node name="PieceW" parent="Pieces" instance=ExtResource("3_piece_w")]
+[node name="PieceW" parent="Pieces" unique_id=523574492 instance=ExtResource("3_piece_w")]
 position = Vector2(888, 1580)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=319721880]
 
-[node name="Title" type="Label" parent="UI"]
+[node name="Title" type="Label" parent="UI" unique_id=1368973714]
 offset_left = 40.0
 offset_top = 20.0
 offset_right = 700.0
@@ -92,7 +97,7 @@ offset_bottom = 60.0
 theme_override_font_sizes/font_size = 26
 text = "Monkey Shapes · 方格物理版"
 
-[node name="Hint" type="Label" parent="UI"]
+[node name="Hint" type="Label" parent="UI" unique_id=1827156085]
 offset_left = 40.0
 offset_top = 62.0
 offset_right = 1040.0
@@ -101,7 +106,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 18
 text = "每只猴由 80px 单位方格组成；拖块 → 方块边上的挂点靠近树枝/猴子松手"
 
-[node name="Status" type="Label" parent="UI"]
+[node name="Status" type="Label" parent="UI" unique_id=281583226]
 offset_left = 40.0
 offset_top = 94.0
 offset_right = 1040.0
@@ -110,7 +115,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 20
 text = "连接 0"
 
-[node name="Win" type="Label" parent="UI"]
+[node name="Win" type="Label" parent="UI" unique_id=1802056935]
 visible = false
 offset_left = 240.0
 offset_top = 380.0
