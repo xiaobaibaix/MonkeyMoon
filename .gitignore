@@ -7,3 +7,8 @@
 *.log
 .mcp/
 .shots/
+
+# 调试截图移出仓库，放在 ~/Pictures/MonkeyMoon/shots
+**/shot_*.png
+**/shot_*.png.import
+prototypes/*/preview/
