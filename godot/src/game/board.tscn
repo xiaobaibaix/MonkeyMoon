@@ -73,18 +73,23 @@ position = Vector2(56, 1580)
 "线性阻尼" = 1.26
 "角阻尼" = 3.7
 "摩擦" = 1.24
+"显示杆网" = true
 
 [node name="PieceL" parent="Pieces" unique_id=884272888 instance=ExtResource("3_piece_l")]
 position = Vector2(184, 1580)
+"显示杆网" = true
 
 [node name="PieceT" parent="Pieces" unique_id=1150311800 instance=ExtResource("3_piece_t")]
 position = Vector2(392, 1580)
+"显示杆网" = true
 
 [node name="PieceX" parent="Pieces" unique_id=1187507392 instance=ExtResource("3_piece_x")]
 position = Vector2(640, 1580)
+"显示杆网" = true
 
 [node name="PieceW" parent="Pieces" unique_id=523574492 instance=ExtResource("3_piece_w")]
 position = Vector2(888, 1580)
+"显示杆网" = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=319721880]
 
@@ -103,7 +108,7 @@ offset_right = 1040.0
 offset_bottom = 92.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 18
-text = "每只猴由 80px 单位方格组成；拖块松手吸附 · D 杆网 · 运行时在 Debug 远程检查器调参数"
+text = "每只猴由 80px 单位方格组成；拖块松手吸附 · 检查器可调参数"
 
 [node name="Status" type="Label" parent="UI" unique_id=281583226]
 offset_left = 40.0
