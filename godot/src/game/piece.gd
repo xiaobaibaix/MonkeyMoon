@@ -3,16 +3,18 @@
 extends RigidBody2D
 
 const U := 80.0
+
+@export var shape_id := ""
+@export var shape_name := ""
+@export var tint := Color("#e8b04b")
+@export var cells: Array[Vector2i] = []
 const TYPE_COLORS := [
 	Color("#e8b04b"),  # hand
 	Color("#7fd1ff"),  # foot
 	Color("#ff8bd1"),  # tail
 ]
 
-var shape_id := ""
-var shape_name := ""
 var color := Color.WHITE
-var cells: Array = []      # Array[Vector2i]，每个格子中心 = cell * U
 var anchors: Array = []    # [{off: Vector2, type: int, used: bool}]
 var stress: Dictionary = {}  # cell -> 0..1，虚拟杆网的受力
 var max_stress := 0.0
@@ -23,11 +25,10 @@ var lattice_rods: Array = []    # [[i, j], ...]
 var lattice_ratio: Array = []   # 每根杆的应力比
 
 
-func setup(def: Dictionary) -> void:
-	shape_id = def["id"]
-	shape_name = def["name"]
-	color = def["color"]
-	cells = def["cells"].duplicate()
+func _ready() -> void:
+	if cells.is_empty():
+		return
+	color = tint
 	_compute_anchors()
 	mass = maxf(1.5, float(cells.size()) * 0.9)
 	collision_layer = 1
@@ -42,14 +43,23 @@ func setup(def: Dictionary) -> void:
 	pm.friction = 1.0
 	pm.bounce = 0.0
 	physics_material_override = pm
-	for c in cells:
-		var cs := CollisionShape2D.new()
-		var rect := RectangleShape2D.new()
-		rect.size = Vector2(U, U)
-		cs.shape = rect
-		cs.position = Vector2(c.x, c.y) * U
-		add_child(cs)
+	# 碰撞体在场景里已手写好（CollisionPolygon2D）；缺省时才按格子补矩形
+	if not _has_collision_child():
+		for c in cells:
+			var cs := CollisionShape2D.new()
+			var rect := RectangleShape2D.new()
+			rect.size = Vector2(U, U)
+			cs.shape = rect
+			cs.position = Vector2(c.x, c.y) * U
+			add_child(cs)
 	queue_redraw()
+
+
+func _has_collision_child() -> bool:
+	for child in get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			return true
+	return false
 
 
 func _compute_anchors() -> void:
