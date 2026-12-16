@@ -244,7 +244,9 @@ func _draw() -> void:
 		var hot: float = clampf((s - 0.6) / 0.4, 0.0, 1.0)
 		var fill := color.lerp(Color("#e6412e"), hot)
 		draw_rect(r, Color(fill.r, fill.g, fill.b, 0.55))
-		draw_rect(r, fill.darkened(0.35), false, 2.0)
+		# 打开杆网时不再描格子边：否则“粗格线 + 桁架线”会叠成两版框线
+		if not 显示杆网:
+			draw_rect(r, fill.darkened(0.35), false, 2.0)
 	# 桁架杆网只用于调试：默认不画，避免把压力配色误当“框架框线”
 	if 显示杆网:
 		for k in range(lattice_rods.size()):
