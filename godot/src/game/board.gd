@@ -35,7 +35,8 @@ func _ready() -> void:
 		if node is RigidBody2D:
 			pieces.append(node)
 	_update_status()
-	if "--stress-demo" in OS.get_cmdline_args() or "--frame-demo" in OS.get_cmdline_args():
+	var args := OS.get_cmdline_args() + OS.get_cmdline_user_args()
+	if "--stress-demo" in args or "--frame-demo" in args:
 		debug_truss = true
 		for p in pieces:
 			p.show_truss = true
@@ -51,9 +52,17 @@ func _update_status() -> void:
 
 
 func _draw() -> void:
-	for j in joints:
-		if j != null and is_instance_valid(j):
-			draw_circle(j.global_position, 6.0, Color("#ffffff"))
+	# 关节白点画在“块自己锚点的世界坐标”上，而不是画在 PinJoint2D 节点位置：
+	# 两个刚体相连时它们的铰点是会跟着摇摆走的，节点本身停在落点不动，直接画节点就会留下
+	# 一串和块脱开的幽灵白点。
+	for rec in connections_info:
+		var a: RigidBody2D = rec["a"]
+		if a == null or not is_instance_valid(a):
+			continue
+		var idx: int = rec["a_idx"]
+		if idx < 0 or idx >= a.anchors.size():
+			continue
+		draw_circle(a.to_global(a.anchors[idx]["off"]), 6.0, Color("#ffffff"))
 
 
 func _unhandled_input(event: InputEvent) -> void:
