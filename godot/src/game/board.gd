@@ -160,11 +160,14 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	p.freeze = false
 	p.sleeping = false
 	p.can_sleep = false
+	if best["target_kind"] == "piece":
+		best["target"].sleeping = false
 	var anchor: Dictionary = best["anchor"]
 	anchor["used"] = true
 	var joint := PinJoint2D.new()
 	joint.softness = 0.0
-	joint.disable_collision = false
+	# 相连的两块不互相碰撞：铰点附近的重叠接触会一直顶来顶去，看起来像“抖不停”
+	joint.disable_collision = true
 	joint.position = best["pos"]
 	add_child(joint)
 	joint.node_a = joint.get_path_to(p)
@@ -235,6 +238,25 @@ func _parent_of(p: RigidBody2D):
 		if r["a"] == p:
 			return r["b"]   # 近似：先连上的当父
 	return null
+
+
+func _physics_process(_delta: float) -> void:
+	# 铰链结构不会自己睡：慢到一定程度后主动让它睡，止住残余抖动；拖动/连接时会被唤醒
+	for p in pieces:
+		if p.freeze or p == dragging:
+			p.set_meta("quiet", 0)
+			continue
+		p.can_sleep = true
+		var slow: bool = p.linear_velocity.length() < 40.0 and absf(p.angular_velocity) < 2.0
+		var q: int = int(p.get_meta("quiet", 0))
+		q = mini(q + 1, 120) if slow else 0
+		p.set_meta("quiet", q)
+		p.linear_damp = 6.0 if slow else 0.5
+		p.angular_damp = 12.0 if slow else 3.0
+		if q >= 60:
+			p.linear_velocity = Vector2.ZERO
+			p.angular_velocity = 0.0
+			p.sleeping = true
 
 
 func _recompute_stress() -> void:
