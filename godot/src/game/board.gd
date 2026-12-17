@@ -165,7 +165,7 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	var anchor: Dictionary = best["anchor"]
 	anchor["used"] = true
 	var joint := PinJoint2D.new()
-	joint.softness = 0.5
+	joint.softness = 0.0
 	# 保持碰撞：相连块也必须互相顶住，否则会像“没有碰撞”一样互相穿插
 	joint.disable_collision = false
 	joint.position = best["pos"]
