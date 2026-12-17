@@ -22,8 +22,10 @@ func _init() -> void:
 	var slot: Dictionary = scene.slots[1]
 	scene._attach(t, {"anchor": a, "target": slot["node"], "target_kind": "slot",
 		"pos": slot["pos"], "piece_pos": slot["pos"] - a["off"]})
-	await physics_frame
-	await physics_frame
+	for w in range(120):
+		await physics_frame
+		if scene._stress_queue.is_empty():
+			break
 	var before: float = _max_ratio(t)
 	var foot := {}
 	for an in t.anchors:
@@ -38,8 +40,10 @@ func _init() -> void:
 	var world: Vector2 = t.anchor_world(foot)
 	scene._attach(i, {"anchor": ia, "target": t, "target_kind": "piece", "target_anchor": foot,
 		"pos": world, "piece_pos": world - ia["off"]})
-	await physics_frame
-	await physics_frame
+	for w in range(120):
+		await physics_frame
+		if scene._stress_queue.is_empty():
+			break
 	var after: float = _max_ratio(t)
 	if not (after > before + 0.01):
 		ok = false

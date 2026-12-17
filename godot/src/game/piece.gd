@@ -44,7 +44,7 @@ signal params_changed
 		抗拉刚度 = v
 		params_changed.emit()
 ## 平衡方程最多迭代多少次：越大越准、越慢
-@export var 迭代次数: int = 200:
+@export var 迭代次数: int = 40:
 	set(v):
 		迭代次数 = v
 		params_changed.emit()

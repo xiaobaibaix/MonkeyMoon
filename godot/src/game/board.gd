@@ -165,7 +165,7 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	var anchor: Dictionary = best["anchor"]
 	anchor["used"] = true
 	var joint := PinJoint2D.new()
-	joint.softness = 0.0
+	joint.softness = 0.5
 	# 保持碰撞：相连块也必须互相顶住，否则会像“没有碰撞”一样互相穿插
 	joint.disable_collision = false
 	joint.position = best["pos"]
@@ -196,7 +196,7 @@ func _attach(p: RigidBody2D, best: Dictionary) -> void:
 	connections_info.append(rec)
 	connections += 1
 	_update_status()
-	_recompute_stress()
+	_mark_stress_ancestors(p)
 	queue_redraw()
 
 
@@ -241,6 +241,7 @@ func _parent_of(p: RigidBody2D):
 
 
 func _physics_process(_delta: float) -> void:
+	_stress_tick()
 	# 铰链结构不会自己睡：慢到一定程度后主动让它睡，止住残余抖动；拖动/连接时会被唤醒
 	for p in pieces:
 		if p.freeze or p == dragging:
@@ -259,8 +260,32 @@ func _physics_process(_delta: float) -> void:
 			p.sleeping = true
 
 
+var _stress_parent := {}
+var _stress_queue: Array = []
+var _stress_need_parent := true
+
+
 func _recompute_stress() -> void:
-	# 从树枝上的块出发，按连接关系建树
+	# 参数改了：所有块标脏，分帧重算，避免一帧里算 5 块造成明显掉帧
+	_stress_need_parent = true
+	for p in pieces:
+		if not _stress_queue.has(p):
+			_stress_queue.append(p)
+
+
+func _mark_stress_ancestors(p) -> void:
+	# 新块挂上后，只有它自己和上游祖先的载荷变了；下游块的应力不变
+	_stress_need_parent = true
+	var cur = p
+	var guard := 0
+	while cur != null and guard < 64:
+		guard += 1
+		if not _stress_queue.has(cur):
+			_stress_queue.append(cur)
+		cur = _parent_of(cur)
+
+
+func _build_parent_map() -> Dictionary:
 	var parent := {}
 	var queue: Array = []
 	for r in connections_info:
@@ -278,62 +303,63 @@ func _recompute_stress() -> void:
 			var other_idx := -1
 			if r["a"] == p:
 				other = r["b"]
-				other_idx = r["a_idx"]   # 连接落在 p 这一侧的挂点
+				other_idx = r["a_idx"]
 			elif r["b"] == p:
 				other = r["a"]
-				other_idx = r["b_idx"]   # 连接落在 p 这一侧的挂点
+				other_idx = r["b_idx"]
 			if other == null or parent.has(other):
 				continue
 			parent[other] = {"p": p, "anchor": other_idx}
 			queue.append(other)
+	return parent
 
+
+func _stress_tick() -> void:
+	if _stress_queue.is_empty():
+		return
+	if _stress_need_parent:
+		_stress_parent = _build_parent_map()
+		_stress_need_parent = false
+	var t0 := Time.get_ticks_usec()
+	while not _stress_queue.is_empty():
+		var p = _stress_queue.pop_front()
+		_build_lattice(p)
+		# 每帧只给 8ms，剩余的下一帧继续，挂块时不再整帧卡住
+		if Time.get_ticks_usec() - t0 > 8000:
+			break
+
+
+func _build_lattice(p) -> void:
+	var parent := _stress_parent
 	var memo: Dictionary = {}
-	for p in pieces:
-		if not parent.has(p):
-			# 没挂上树枝的块也算一份“空载杆网”：只用于检查器里看框架，受力比为 0
-			var dbg: Dictionary = PieceLatticeLib.build(
-				p.cells, p.anchors[0]["off"], [], p.网格细度,
-				p.抗拉刚度, p.迭代次数, p.屈服轴力
-			)
-			p.set_lattice(dbg["nodes"], dbg["rods"], dbg["rod_ratio"], {})
-			continue
-		var sup_off: Vector2 = p.anchors[parent[p]["anchor"]]["off"]
-		var sup_cell := _anchor_cell(p, sup_off)
-		var dist := {sup_cell: 0}
-		var q2: Array = [sup_cell]
-		while not q2.is_empty():
-			var c: Vector2i = q2.pop_front()
-			for n in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var o: Vector2i = c + n
-				if p.cells.has(o) and not dist.has(o):
-					dist[o] = int(dist[c]) + 1
-					q2.append(o)
-		# 用桁架 FEM 算这块的应力：固定挂点，施加自重 + 下方子块重量
-		var loads: Array = []
-		for r in connections_info:
-			if r["b_kind"] != "piece":
-				continue
-			var child = null
-			var child_idx := -1
-			if r["a"] == p:
-				child = r["b"]
-				child_idx = r["a_idx"]   # 子块挂在 p 的这个锚点上
-			elif r["b"] == p:
-				child = r["a"]
-				child_idx = r["b_idx"]
-			if child == null or parent.get(child, {}).get("p") != p:
-				continue
-			loads.append({
-				"off": p.anchors[child_idx]["off"],
-				"weight": _piece_weight(child, memo),
-			})
-		# 每只猴子用自己检查器里的受力框架参数；想逐只调手感就分别改 Piece 实例
-		var fem: Dictionary = PieceLatticeLib.build(
-			p.cells, sup_off, loads, p.网格细度,
+	if not parent.has(p):
+		var dbg: Dictionary = PieceLattice.build(
+			p.cells, p.anchors[0]["off"], [], p.网格细度,
 			p.抗拉刚度, p.迭代次数, p.屈服轴力
 		)
-		p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"], fem["cell_ratio"])
-
+		p.set_lattice(dbg["nodes"], dbg["rods"], dbg["rod_ratio"], {})
+		return
+	var sup_off: Vector2 = p.anchors[parent[p]["anchor"]]["off"]
+	var loads: Array = []
+	for r in connections_info:
+		if r["b_kind"] != "piece":
+			continue
+		var child = null
+		var child_idx := -1
+		if r["a"] == p:
+			child = r["b"]
+			child_idx = r["a_idx"]
+		elif r["b"] == p:
+			child = r["a"]
+			child_idx = r["b_idx"]
+		if child == null or parent.get(child, {}).get("p") != p:
+			continue
+		loads.append({"off": p.anchors[child_idx]["off"], "weight": _piece_weight(child, memo)})
+	var fem: Dictionary = PieceLattice.build(
+		p.cells, sup_off, loads, p.网格细度,
+		p.抗拉刚度, p.迭代次数, p.屈服轴力
+	)
+	p.set_lattice(fem["nodes"], fem["rods"], fem["rod_ratio"], fem["cell_ratio"])
 
 
 func _overlaps(p: RigidBody2D, cand: Vector2, other: RigidBody2D = null) -> bool:
