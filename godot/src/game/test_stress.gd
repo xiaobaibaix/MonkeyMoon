@@ -40,11 +40,12 @@ func _init() -> void:
 	var world: Vector2 = t.anchor_world(foot)
 	scene._attach(i, {"anchor": ia, "target": t, "target_kind": "piece", "target_anchor": foot,
 		"pos": world, "piece_pos": world - ia["off"]})
-	for w in range(120):
+	# PBD：挂上去只登记新载荷（_stress_queue 清空）；节点应变要等随后的物理帧才长出来。
+	# 所以采样一段时间的应力峰值，而不是在队列刚清空、杆网尚未变形那一帧就读数。
+	var after: float = before
+	for w in range(180):
 		await physics_frame
-		if scene._stress_queue.is_empty():
-			break
-	var after: float = _max_ratio(t)
+		after = maxf(after, _max_ratio(t))
 	if not (after > before + 0.01):
 		ok = false
 	print("STRESS TEST: %s (before=%.2f after=%.2f)" % ["PASS" if ok else "FAIL", before, after])

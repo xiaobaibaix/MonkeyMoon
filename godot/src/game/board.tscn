@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_w.tscn" id="3_piece_w"]
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_x.tscn" id="3_piece_x"]
 [ext_resource type="Texture2D" uid="uid://dcjstf7sb2ec2" path="res://assets/ui/moon.svg" id="4_moon"]
+[ext_resource type="PackedScene" path="res://src/game/tuning_panel.tscn" id="5_tuning"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1400, 40)
@@ -108,7 +109,7 @@ offset_right = 1040.0
 offset_bottom = 92.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 18
-text = "每只猴由 80px 单位方格组成；拖块松手吸附 · 检查器可调参数"
+text = "每只猴由 80px 单位方格组成；拖块松手吸附 · F1 实时调参"
 
 [node name="Status" type="Label" parent="UI" unique_id=281583226]
 offset_left = 40.0
@@ -128,3 +129,13 @@ offset_bottom = 480.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.639216, 1)
 theme_override_font_sizes/font_size = 80
 text = "WIN"
+
+[node name="TuneButton" type="Button" parent="UI"]
+offset_left = 842.0
+offset_top = 16.0
+offset_right = 1040.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 17
+text = "收起调参 (F1)"
+
+[node name="TuningPanel" parent="UI" instance=ExtResource("5_tuning")]

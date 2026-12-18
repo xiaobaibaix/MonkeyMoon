@@ -133,3 +133,71 @@
 - **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
 - **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
 - **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
