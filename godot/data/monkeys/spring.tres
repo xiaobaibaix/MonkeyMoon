@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MonkeyKind" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/monkey_kind.gd" id="1_monkey_kind"]
+
+[resource]
+script = ExtResource("1_monkey_kind")
+id = &"spring"
+display_name = "弹簧猴"
+weight = 1.0
+capacity = 2.5
+length = 2.0
+hand_anchors = 1
+tail_anchors = 0
+shear_factor = 0.6

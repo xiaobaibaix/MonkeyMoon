@@ -45,3 +45,119 @@ Findings:
 - [MINOR] F5 上限 25.7 vs 31.1、F1 下限 0.0、得意档瞬态不可判定、`max_children` 2/3 未同步、窗口提前量冲突、`Δx≤10` 无推导、状态字不一致、`data/monkeys.json` 不存在。
 Reviewed-Content-Hash: design/gdd/monkey-data-model.md a9de30e80da0a9295528a7d67b38c66eab489bc4
 Reviewed-Content-Hash: design/registry/entities.yaml 7779074118b435dd045b2526e28161dd648d3a55
+
+## Review — 2026-12-21 — Verdict: NEEDS REVISION
+Scope signal: L
+Specialists: none (lean mode — 本轮为主代理自审，未经专家代理复核)
+Blocking items: 4
+Summary: `Δx` 坐标来源、F6 托举分摊、R3 合法搜索口径、03/registry 同步四处阻塞契约不成立或相互矛盾。已获用户批准修订：关闭 Q2（`x_i=ChainNode.position.x`、`x(joint)=joint.parent_anchor.x`）；统一 `A/L_in/L_eff` 链式托举；R3 改为 `optimal` 整数口径，件集合只在夹具 `solution`；同步 03 §4.1/§5.1–5.3/§9.2 与 registry 范围。
+Prior verdict resolved: 2026-12-10 独立复审三处契约缺陷已完成文档修订，本轮重新核对后另列四项。
+Findings:
+- [BLOCKING] F1 / Q2: `Δx` 的 `x_i` 与 `n.pos.x` 未定义，`ChainNode` 没有 position 字段，跨帧坐标来源不定。
+- [BLOCKING] F6 / 托举: #2/#3/#5 的托举分摊不完整且互相冲突：只定义被托链减半，未定义托举者上方关节怎样承接附加负载，也未定义链式托举是否重算 Δx/β_eff。
+- [BLOCKING] R3 / Acceptance Criteria: AC 声称 `solution` 或 `optimal` 含诱饵/病猴，但 `optimal` 是整数、件数组只在夹具 `solution`；#6 R5 应排除两类件，无解则 R1 FAIL 且消息含 `no reachable solution`。
+- [BLOCKING] 依赖 / registry: 03 仍用 `max_children/has_tail_port/shear_mult` 旧字段，registry F1 上限 12.0、F3 下限 0.2、F8 缺 `+1e-6`、F6 仍写“不递归”；systems-index 状态与 GDD/评审记录不一致。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md d5889e7410ba6c54c83fdd4fe4fb499de86640f3
+Reviewed-Content-Hash: design/registry/entities.yaml 3bd492ced2967193edef342202376c97cab4af89
+
+## Review — 2026-12-21 — Verdict: APPROVED
+Scope signal: L
+Specialists: none (lean mode — 主代理按用户“批准 #2 并继续 #3”的明确选择；此前自审与只读复核，未经专家代理复核)
+Blocking items: 0 | Recommended: 0
+Summary: 第二轮 NEEDS REVISION 的 4 个阻塞项均已按 #2/#3/#5/#6/#7 的现行契约修复并收口：统一 L_base/A/L_in/L_eff 托举公式；R3 使用 #6 合法搜索口径；F9 静态锚点几何与 Port.normal 补齐；03/registry/systems-index 同步。用户 2026-12-21 明确批准当前版本；批准后状态改为 Approved、计入 1 本已批准。
+Prior verdict resolved: Yes
+Findings:
+- none
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 2ae4d49741c8b4db97c2047d710c349f959cef4a
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（批准后跨 GDD 同步，待重新确认）
+Scope signal: L
+Specialists: none（lean 模式；主代理自查，未经专家代理复核）
+Blocking items: 0 | Recommended: 0
+Status: In Review — 旧 APPROVED 仅覆盖 2ae4d497…/cb9c77c8… 那一版；此后交叉评审修订了本文件的 Player Fantasy、Pillar 指向与 MVP 边界，本轮又同步 #5 R8 多断全序（补 String(joint.id) 升序）和 #3 的负载归属措辞。旧批准不再代表当前内容，故不把它计入 Approved；按设计评审流程回退 In Review，等待用户重新确认当前版本。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 05bf4c72301ecbd36b81a077b3a08a303791503d
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（重新确认）— Verdict: APPROVED
+Scope signal: L
+Specialists: none（lean 模式；主代理按用户明确选择“批准 #2、#3、#4、#5，并继续 #6”；此前自审与只读协查，未经专家代理复核）
+Blocking items: 0 | Recommended: 0
+Summary: 用户已阅读当前状态并明确批准当前版本（含跨 GDD 后的内容）；#2 重新记为 Approved，systems-index 计入 1 本。旧的 `2ae4d497…` 批准条目为历史记录，仅此次当前哈希生效。
+Prior verdict resolved: Yes
+Findings:
+- none
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 3eefd10e84b8615311b4403937e8f15f31bb1d4d
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（#6 复审发现批准后锚点几何阻塞）— Verdict: NEEDS REVISION
+Scope signal: L
+Specialists: none（lean 模式：主代理 + 只读子代理复核，未经专家代理复核）
+Blocking items: 1
+Summary: #6 AC298 的逐只向下链由 (2,6) 枝端口延伸到中心 (2,5),(2,3),(2,1)…；但获批 #2 F9 把 HAND 放在 (0,+L/2)，而 #4 F7 snap 是 P−(0,L/2)，导致第二只仍吸附到 (2,5)，完全重叠，3/4 只示例的 terminal anchor (2,0)/(2,−2) 均不可达。根因修正在 #2 F9：HAND 是朝下的出端口，offset=(0,−L/2)、normal=(0,−1)；#4 F7 的 snap_pose 不动，#3 注释同步。此修改在用户批准后发生，原 APPROVED 失效，状态回退 In Review 待重新确认。
+Prior verdict resolved: Yes（旧批准仅覆盖哈希 3eefd10e…；当前版本已不同）
+Findings:
+- [BLOCKING] F9 HAND 朝上使正常 HAND 链 100% 重叠，#6 R5/AC298 无解；改为朝下出端口并更新表/示例（twintail HAND anchor_pos 改 (100,−80)）及 #4/#3 接触点文案。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 3eefd10e84b8615311b4403937e8f15f31bb1d4d
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（#6 续审跨 GDD 同步后，待重新确认）— 非批准
+Scope signal: L
+Specialists: none（lean 自审，未经专家代理复核）
+Summary: 批准后因 F9 几何/接口跨文档同步，内容再次变化；旧审批失效。当前待重新确认，In Review。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 24f68ddd153e54e1730352993269fe1a872077b8
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（当前版本重新批准）— Verdict: APPROVED
+Scope signal: L
+Specialists: none（lean 模式：主代理 + 只读代理复核；未经专家代理复核）
+Blocking items: 0 | Recommended: 0
+Summary: 用户明确选择“批准 #2–#6 当前版本，并继续 #7”，按当前内容批准。此批准覆盖本条目所列当前内容哈希；旧批准条目仅为历史。
+Prior verdict resolved: Yes
+Findings:
+- none
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 21aeed22bb95eb812591eaf88b7448348854b23f
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21（#7 续审跨 GDD 同步后，待重新确认）— 非批准
+Scope signal: L
+Specialists: none（lean 模式：主代理修订 + 只读子代理复核请求；未经专家代理复核）
+Summary: 为闭合 #7 链尖取下缺口，仅同步位置状态表对 Staged/Mounted 离开条件的描述；旧批准仅覆盖旧哈希，内容改变后 Status 回退 In Review，待用户按当前版本重新确认。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 4cd28935820d94ca1672552f54fa30af3389efb7
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## 2026-12-21 — warning 清理后复审待确认（非批准）
+
+- 状态：文档仍为 **In Review**；该记录只是待复审回执，不是 APPROVED，用户尚未确认本版内容。
+- 清理：W4：Staged 离开条件只保留“被拖起→Dragging”；R6b 取下只从 PRE_PLACED/Mounted 开始。
+- 只读复核（未经专家代理复核）：`gdd7-fresh` / `gdd4-5` 对上一轮修正确认 0 BLOCKING；本轮 warning 文字清理后主代理复核 0 BLOCKING。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md dfedf158f543865718fd94897998e228258c666c
+- Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21 — Verdict: NEEDS REVISION（#8 fresh review supporter 例外同步；非批准）
+Scope signal: M
+Specialists: none（lean 主代理；未经专家代理复核）
+Blocking items: 1 open before edit | Recommended: 0
+Summary: 规则8的无例外“其余窗口不重置”与 #5 R8/AC24/AC27 的一次性 supporter 失效清理冲突；已补唯一例外（仍有效 T 可写 STABLE/0 或 STRAINING+完整新窗口，含 T 是未中选零窗候选），仍只有 #5 写状态且仅一单 BreakEvent。内容已改，旧批准无效，Status In Review 待重新批准。
+Findings:
+- [BLOCKING，已修订] 规则 8 无例外与 #5 R8:114/117 不一致。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 98e0338448cba41bab135149ee2f6af21d44f4f2
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21 — Verdict: NEEDS REVISION（supporter 例外后的残留半句已清；非批准）
+Scope signal: M
+Specialists: none（lean 主代理；未经专家代理复核）
+Blocking items: 1 open before edit | Recommended: 0
+Summary: 只读复核发现补例外后的同一句仍写“后续帧逐段掉”，与 #5 R13 break_pending 冻结（直到 R14 RestoreFinished/reset_attempt）冲突。已改为“断链挂起期间不再断第二个关节，直到 #5 R14.RestoreFinished 或 reset_attempt”，其余例外保留。#8 reviewer 确认 #8 0 blocker。本稿仍 In Review，旧批准不覆盖当前哈希。
+Findings:
+- [BLOCKING，已修订] #2 规则 8 残留“后续帧逐段掉”。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 6e8489d1808eb8a4d12e83fea741d94cdfd371a0
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4
+
+## Review — 2026-12-21 — Verdict: APPROVED（用户明确批准当前版本）
+Scope signal: M
+Specialists: none — lean 模式（主代理自查 + 只读子代理交叉复核；未经专家代理复核；最终为用户明确批准）
+Blocking items: 0 | Recommended: 0
+Summary: 用户于 2026-12-21 在询问“批准 #2/#4/#5/#6/#7/#8 当前版本，并继续 #9？”后选择“批准 #2/#4/#5/#6/#7/#8 当前版本，并继续 #9”。#2 当前哈希获批准。规则8同帧多断补上 #5 R8 一次性 supporter 失效清理例外，并删除旧“后续帧逐段掉”，改为挂起期间直到 #5 R14.RestoreFinished/reset_attempt 不再断第二个关节。
+Reviewed-Content-Hash: design/gdd/monkey-data-model.md 7b96d1fef376e03c05dfada278302b57ed549fb9
+Reviewed-Content-Hash: design/registry/entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4

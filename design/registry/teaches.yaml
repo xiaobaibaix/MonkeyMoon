@@ -6,8 +6,9 @@ owner: 主设计师
 
 # 规则
 # 1) 关卡 JSON 的 teaches[] 只能取本文件的键或 aliases；新增机制先加这里再写关卡。
-# 2) 判定（#6 D8）：本关 index 的 teaches 必须满足 first_index <= index；
-#    first_index == index 表示"本关就是首次教学关"，合法。
+# 2) 判定（#6 D8）：用全局关序 ord(level)=act_offset(act)+index 比较：
+#    ord(first) <= ord(level) 合法（不要拿两个 act 的局部 index 比）。
+#    ord(first) == ord(level) 表示"本关就是首次教学关"，合法。
 # 3) first_index 不单独存：由 first 的 id 解析（A1-12 → act 1 / index 12），
 #    与 #6 D9 共用同一条 id↔act/index 校验。
 # 4) 未定项写 NEEDS SOURCE，不得猜一个关卡号填进去。

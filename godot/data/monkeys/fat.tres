@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MonkeyKind" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/monkey_kind.gd" id="1_monkey_kind"]
+
+[resource]
+script = ExtResource("1_monkey_kind")
+id = &"fat"
+display_name = "胖猴"
+weight = 2.0
+capacity = 4.0
+length = 2.2
+hand_anchors = 1
+tail_anchors = 0
+shear_factor = 1.0

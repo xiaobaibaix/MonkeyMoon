@@ -5,6 +5,8 @@
 // moon_type: reflection（可捞）/ water（一碰就碎）/ real（必须向上捞）。
 // 夹具专用键（正式关卡禁用）：solution / assert / note。
 // 正式关卡：data/levels/act1/A1-01.jsonc … 一关一文件，便于 git diff。
+// Superseded（2026-12-21）：这是旧格式/旧夹具草案。其中 A1-05 的 par/pool/optimal 与
+// optimal_reachable/min_used 为已作废数值，不作为可解性证据；正式格式与数值见 #6 R1/R5 与最终关卡 JSON。
 
 {
   "schema_version": 1,

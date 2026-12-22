@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "slice-01-first-grip",
+  "act": 1,
+  "index": 1,
+  "title": "第一握",
+  "teaches": [],
+  "branches": [
+    {
+      "id": "br1",
+      "pos": [
+        1,
+        7
+      ],
+      "angle": -90,
+      "length": 2,
+      "grip": 0,
+      "anchor": "hand"
+    }
+  ],
+  "pool": [
+    {
+      "id": "n1",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    }
+  ],
+  "moon_type": "water",
+  "moon_pos": [
+    1,
+    2.5
+  ],
+  "moon_radius": 0.45,
+  "water_y": 1.2,
+  "wind": 0,
+  "env": {},
+  "tutorial": null,
+  "par": 1,
+  "optimal": 1
+}

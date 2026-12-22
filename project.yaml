@@ -8,7 +8,7 @@ framework:
   last_upgraded: 2026-09-25
 
 project:
-  stage: Systems Design
+  stage: Technical Setup
 
 modes:
   rigor: standard
@@ -58,10 +58,10 @@ naming:
 
 # TODO: commands.build 需要导出预设名，仓库里还没有 export_presets.cfg。
 # 在 Godot 里建好预设后，用 /settings 把 build 里的 [TO BE CONFIGURED] 换成真实预设名。
-# gdUnit4 尚未装进 addons/，commands.test 在装好之前跑不通（addons/gdUnit4/bin/GdUnitCmdTool.gd 不存在）。
+# commands.test 使用已安装的 gdUnit4 6.2.3 运行 `godot/tests/{unit,integration}`。
+# 现有切片回归保留为 `bash godot/tests/slice/run_all.sh`（隔离 HOME/XDG；215 项 headless 断言）。
 commands:
   build: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --export-debug '[TO BE CONFIGURED]'"
-  test: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --script res://src/game/test_board.gd"
+  test: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --import && /Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode"
   run: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --path godot --windowed"
   smoke: "/Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot --headless --path godot --quit-after 5"
-

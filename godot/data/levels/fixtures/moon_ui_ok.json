@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "fixture-moon-ui-ok",
+  "act": 1,
+  "index": 1,
+  "title": "Fixture moon-ui ok",
+  "teaches": [],
+  "branches": [
+    {
+      "id": "br1",
+      "pos": [
+        0,
+        5
+      ],
+      "angle": 90,
+      "length": 1.5,
+      "grip": 0,
+      "anchor": "hand"
+    }
+  ],
+  "pool": [
+    {
+      "id": "n1",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    }
+  ],
+  "moon_type": "reflection",
+  "moon_pos": [
+    0,
+    -1
+  ],
+  "moon_radius": 0.5,
+  "water_y": 0,
+  "wind": 0,
+  "env": {},
+  "tutorial": null,
+  "par": 1,
+  "optimal": 1,
+  "fixture": true
+}

@@ -2,7 +2,8 @@
 
 > **Status**: Draft
 > **Author**: 主设计师
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-21
+> **Sync (2026-12-21)**: AC 的结算按钮引用同步 #13 现行口径（非 MVP，未做逐篇 design-review）。
 > **Source**: `docs/game-design/02-设计方案.md` §11（商业模式与广告点位）、§12.2（元系统奖励）、`docs/game-design/01-项目报告.md`（市场与 eCPM 参考）、`design/gdd/systems-index.md`（系统 #20）
 
 ## Overview
@@ -135,7 +136,7 @@ trial_end = now + 24h；到期恢复默认皮肤，不弹购买
 - **GIVEN** 每日挑战（v1），**WHEN** 完成，**THEN** 不发任何货币/道具（`R9`/`#19 R10`）。
 
 - **GIVEN** 广告超时 8s，**WHEN** 该次结束，**THEN** 不发奖、`ads_attempted_today += 1`，当日入口消失（`R4`）。
-- **GIVEN** **胜利**结算面板显示三行，**WHEN** 检查按钮，**THEN** 主按钮「下一关」+ 次按钮「重玩本关」都可见（`#13 R3`；失败面板只给「重玩本关」，每日超时面板只给「回主菜单」，见 `#13 R4`/`#19 R11`）。
+- **GIVEN** **主线胜利**结算面板显示三行，**WHEN** 检查按钮，**THEN** 主按钮「下一关」+ 次按钮「重玩本关」都可见；**每日胜利**为「回主菜单」+「重玩本日」；**每日超时**只有「回主菜单」；主线断链没有失败面板、只归位（`#13 R3/R4`、`#19 R11`）。
 - **GIVEN** `consent.ads.granted == false` 且 v2 有广告，**WHEN** 进入结算，**THEN** 不出现提示广告入口（`R7`/`R11`）。
 
 ## Open Questions

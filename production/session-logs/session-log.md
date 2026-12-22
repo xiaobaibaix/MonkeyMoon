@@ -6002,3 +6002,5578 @@ production/session-logs/.session-end.hash
 production/session-logs/session-log.md
 ---
 
+## Session End: 20261218_180004
+### Commits
+e261a6e docs: 记录 2026-12-18 会话日志
+62f0d3c feat: 猴子块改为真软体，节点碰撞随受力形变
+---
+
+## Session End: 20261221_102633
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_103538
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_104628
+### Uncommitted Changes
+design/gdd/monkey-data-model.md
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_105053
+### Uncommitted Changes
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/mounting-state-machine.md
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_105940
+### Uncommitted Changes
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_110241
+### Uncommitted Changes
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_110743
+### Uncommitted Changes
+design/gdd/drag-and-snap.md
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_112533
+### Uncommitted Changes
+design/gdd/chain-break-and-fall.md
+design/gdd/drag-and-snap.md
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/scene-and-level-structure.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_113821
+### Uncommitted Changes
+design/gdd/chain-break-and-fall.md
+design/gdd/drag-and-snap.md
+design/gdd/fail-and-restore.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monkey-data-model.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_114530
+### Uncommitted Changes
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/fail-and-restore.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_115945
+### Uncommitted Changes
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/fail-and-restore.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_120426
+### Uncommitted Changes
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_120621
+### Uncommitted Changes
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Session End: 20261221_124044
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20261221_124444
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核），状态均为 **In Review**，尚无 Approved。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准 13 本 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+
+---
+
+## Session End: 20261221_124444
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+---
+
+## Archived Session State: 20261221_124723
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核），状态均为 **In Review**，尚无 Approved。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准 13 本 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+
+---
+
+## Archived Session State: 20261221_125156
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `cb9c77c8…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+
+---
+
+## Session End: 20261221_125943
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/drag-and-snap-review-log.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+---
+
+## Archived Session State: 20261221_130209
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+---
+
+## Archived Session State: 20261221_131541
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+
+
+---
+
+## Archived Session State: 20261221_132934
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 用户决策：设计范围先锁 **MVP 13 个系统**（14–20 保留清单，暂不排设计顺序）
+- #2/#3/#4/#5 均为 `In Review`；#2 待复审（哈希已变）、#3/#4 已按评审修订待复审
+- #1 已写 v2（`Designed`）并经三方 workflow 代理评审闭环；**仍未人工定稿**，待裁决的 Q：Q6 横屏/平板、Q7 水位轴、Q8 样例关卡不可解
+- #5 已写 v2.1（In Review），Q1–Q4 已裁决落盘；剩 Q5（`03 §5.1` 单父树回退，技术评审）、Q6（枝根槽位/链宽，转 #4）
+- #4 已写 v2（In Review）：`PICK_RADIUS` shape 拾取、迟滞唯一 owner、预告只在档位变化时播表情、补托举拖拽（R13）与栖架暂存（R14）、AC1–AC19
+- #4 遗留 **G1–G7 跨文档缺口**（见 GDD「跨文档缺口」表）：Port 无主(#1)、`can_commit`/`RejectReason` 无签名(#5)、`preview_ratio` 不存在(#3)、HUD 遮挡(G4)、02§7.4/03§6.2 时序冲突(G6)
+- #3/#6/#7 均 `In Review`（#6、#7 为 v2/v2.1 修订后待复审）；#8/#9 已写 v1 Draft（In Design），均未评审
+- #8 待裁决：Q1 slip 语义、Q2 落地 dust、Q3 大子树分段坠落、Q4 系统级“减少动态效果”
+- 计数：已启动 10/20，MVP 已设计 7/13；剩余按骨架顺序：**#10 失败与归位 → #11 星级与结算 → #12 存档 → #13 HUD → #15 预挂预告 → #14 表情 → #16 音频**（#14–#16 为 Vertical Slice）
+- #2 剩余待定项（见 GDD Open Questions）：Q2 节点坐标归属拖拽/关卡结构、Q3 尾接口角度是硬还是软、Q4 病态是否需要 `visual_severity`、Q7 03 侧改写排期
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Session End: 20261221_133736
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/drag-and-snap-review-log.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+design/registry/teaches.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+---
+
+## Archived Session State: 20261221_135243
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 2026-12-21 最新：阶段 Systems Design，MVP 13 个系统 GDD 已写出并经多轮 lean 修订；实际状态以 `design/gdd/systems-index.md` 与各 GDD 头为准。
+- **当前 Approved 5 本：#2–#6**（用户 2026-12-21 明确选择“批准 #2–#6 当前版本，并继续 #7”）。#1、#7–#13 为 In Review；#14–#20 为 Draft。systems-index Progress `Design docs approved = 5`。各当前内容 SHA-1：`#2 21aeed22…`、`#3 c39e30e3…`、`#4 4d1b2bdb…`、`#5 0d143924…`、`#6 c9b0b7ae…`；registry `cb9c77c8…`。`review-receipts check` 逐本 UNCHANGED。
+- **#6 已做 fresh lean 续审并修完 blocker**：离线纯接口 #5 R12 `offline_structural_check`、候选自有 ChainModel 实例缓存/版本/wind、R6 `--write` 只修 optimal mismatch、R7/R8 接受/退出码/assert、D8 全局序号、D14 pool id、严格 RFC 8259、solution schema 等已收口；只读 gdd6-fresh CONCERNS 0 blocker，gdd6-7 CONFIRMED 0 blocker。评审记录：`design/gdd/reviews/level-data-and-validation-review-log.md`。
+- 下一步：开始 #7 猴池与翻找的 current-version fresh review，修 blocker；然后依次 #8–#13（均已 In Review 但需按当前内容复核/批准），最后重跑 `/gate-check`。
+- 最近门禁：`production/gate-checks/2026-12-21-systems-design-rerun.md` FAIL 于当时 0 Approved/缺 current-hash 正式签收；内容问题已按后续续审继续修复，尚未重跑通过。
+- 当前代码/文档未提交 git；改动主要为 design/gdd/*、reviews/*、registry、03/02 的 superseded 标注、cross-review 报告、gate 报告与 session logs。没有改 Godot 运行时代码。
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Archived Session State: 20261221_141132
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 2026-12-21 最新：阶段 Systems Design；MVP 13 个 GDD 已逐本 lean 修订；实际状态以 `design/gdd/systems-index.md` 与各 GDD 头为准。
+- **当前仅 #3 Approved**。用户 m06852 批准过旧 #2–#6，但 #7 续审的跨文档修改改动了 #2/#4/#5/#6 的内容，故其旧批准失效并回退 In Review；#7 仍在 In Review；#1/#8–#13 仍 In Review；#14–#20 Draft。`Design docs approved = 1`。当前 SHA-1：`#2 dfedf158…`、`#3 c39e30e3…`（未改）、`#4 f16d458f…`、`#5 43c34987…`、`#6 a54f4113…`、`#7 92f530c0…`；registry `cb9c77c8…`。review-receipts 最新“待确认（非批准）”记录均 UNCHANGED。
+- **#7 fresh review 的 blocker 已修**：链尖取下缺 API → 新增 #5 R6b `detach_tip`、#7 `record_detach_to_pool`，#7 `shelf_drop` 对 Mounted 先 detach 后 Staged；#4 R14 两条取下路由；EMPTY_SUBTREE 快照同帧冻结；托举者 s 与被托举 T 都 protected，`can_pick` false / `commit_check` PROTECTED，不能绕过取下。gdd7-fresh / gdd4-5 只读复核确认 0 BLOCKING（未经专家代理复核）；warning 已清理，#7 v2.8。
+- **下一步**：等用户明确批准当前 #2/#4/#5/#6/#7 版本，才可记 APPROVED 与新的最终哈希；随后逐本 fresh review #8–#13，最后重跑 `/review-all-gdds`/门禁。gdd6-7 最后一轮只读复核仍可能回信，只读不写文件。
+- 最近门禁：`production/gate-checks/2026-12-21-systems-design-rerun.md` FAIL（当时 0 Approved）；之后内容继续修缮，尚未重跑通过。
+- 当前未提交 git；改动主要为 design/gdd/*、reviews/*、registry、03/02 superseded、cross-review 报告、gate 报告与 session logs。未改 Godot 运行时代码。
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Archived Session State: 20261221_141338
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 2026-12-21 最新：阶段 Systems Design；MVP 13 个 GDD 已逐本 lean 修订；实际状态以 `design/gdd/systems-index.md` 与各 GDD 头为准。
+- **当前仅 #3 Approved**。用户 m06852 批准过旧 #2–#6，但 #7 续审的跨文档修改改动了 #2/#4/#5/#6 的内容，故其旧批准失效并回退 In Review；#7 仍在 In Review；#1/#8–#13 仍 In Review；#14–#20 Draft。`Design docs approved = 1`。当前 SHA-1：`#2 dfedf158…`、`#3 c39e30e3…`（未改）、`#4 f16d458f…`、`#5 43c34987…`、`#6 a54f4113…`、`#7 92f530c0…`；registry `cb9c77c8…`。review-receipts 最新“待确认（非批准）”记录均 UNCHANGED。
+- **#7 fresh review 的 blocker 已修**：#5 R6b 取下后重算首次超载窗口也已按 gdd6-7 回信修正并确认（旧 STABLE→完整 window_of；旧 STRAINING→保留原窗；未超载→STABLE+0；AC32；v5.8）。链尖取下缺 API → 新增 #5 R6b `detach_tip`、#7 `record_detach_to_pool`，#7 `shelf_drop` 对 Mounted 先 detach 后 Staged；#4 R14 两条取下路由；EMPTY_SUBTREE 快照同帧冻结；托举者 s 与被托举 T 都 protected，`can_pick` false / `commit_check` PROTECTED，不能绕过取下。gdd7-fresh / gdd4-5 / gdd6-7 只读复核确认 0 BLOCKING（未经专家代理复核）；warning 已清理，#7 v2.9、#5 v5.8。
+- **下一步**：等用户明确批准当前 #2/#4/#5/#6/#7 版本，才可记 APPROVED 与新的最终哈希；随后逐本 fresh review #8–#13，最后重跑 `/review-all-gdds`/门禁。gdd6-7 已回信确认 #5 R6b 的窗口阻断修复。
+- 最近门禁：`production/gate-checks/2026-12-21-systems-design-rerun.md` FAIL（当时 0 Approved）；之后内容继续修缮，尚未重跑通过。
+- 当前未提交 git；改动主要为 design/gdd/*、reviews/*、registry、03/02 superseded、cross-review 报告、gate 报告与 session logs。未改 Godot 运行时代码。
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Archived Session State: 20261221_142839
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 2026-12-21 最新：阶段 Systems Design；MVP 13 个 GDD 已逐本 lean 修订；实际状态以 `design/gdd/systems-index.md` 与各 GDD 头为准。
+- **用户于 2026-12-21 明确批准当前 #2/#4/#5/#6/#7/#8（回答“批准 #2/#4/#5/#6/#7/#8 当前版本，并继续 #9”），现在 #2–#8 共 7 本 Approved**（#3 此前仍 Approved）；#1、#9–#13 仍 In Review；#14–#20 Draft。`Design docs approved = 7`。当前批准后 SHA-1：`#2 7b96d1fe…`、`#3 c39e30e3…`、`#4 dcf479e8…`、`#5 5e026fe7…`、`#6 1e19b2d6…`、`#7 674e2ff0…`、`#8 9338afa8…`；registry `cb9c77c8…`。全部 review-receipts UNCHANGED。
+- **#7 fresh review 的 blocker 已修**：#5 R6b 取下后重算首次超载窗口也已按 gdd6-7 回信修正并确认（旧 STABLE→完整 window_of；旧 STRAINING→保留原窗；未超载→STABLE+0；AC32；v5.8）。链尖取下缺 API → 新增 #5 R6b `detach_tip`、#7 `record_detach_to_pool`，#7 `shelf_drop` 对 Mounted 先 detach 后 Staged；#4 R14 两条取下路由；EMPTY_SUBTREE 快照同帧冻结；托举者 s 与被托举 T 都 protected，`can_pick` false / `commit_check` PROTECTED，不能绕过取下。gdd7-fresh / gdd4-5 / gdd6-7 只读复核确认 0 BLOCKING（未经专家代理复核）；warning 已清理，#7 v2.9、#5 v5.8。
+- **#8 fresh review 已完成（0 blocker，lean 自查）**：R11/AC 取消位置改为 BROKEN 子树→Restoring，非 BROKEN 回拖前原位；R8/边缘/AC 补上 #5 R8 的一次性 supporter 失效清理例外，T 可写 STABLE/0 或 STRAINING+完整新窗，#8 仍无写权；同一例外同步 #2 规则8并删“后续帧逐段掉”，改为挂起期间不再断第二个关节，直到 #5 R14.RestoreFinished/reset_attempt。gdd8-10 只读确认 #8/#2 无 blocker（未经专家代理复核）。
+- **下一步**：用户批准后已记 APPROVED/新哈希；继续 fresh review #9 moon-reach，再 #10–#13，最后重跑 `/review-all-gdds`/门禁。
+- 最近门禁：`production/gate-checks/2026-12-21-systems-design-rerun.md` FAIL（当时 0 Approved）；之后内容继续修缮，尚未重跑通过。
+- 当前未提交 git；改动主要为 design/gdd/*、reviews/*、registry、03/02 superseded、cross-review 报告、gate 报告与 session logs。未改 Godot 运行时代码。
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Archived Session State: 20261221_143448
+# Session State — active
+
+> 这是会话检查点（记忆，不是对话）。压缩/崩溃/`/clear` 之后先读这里。
+
+## 当前状态
+
+- **阶段**: Systems Design（`project.yaml: stage`，`production/stage.txt` 同值）
+- **引擎**: Godot 4.7 / GDScript（Compatibility 渲染，Godot Physics 2D）
+- **配置**: `rigor: standard` → `review_mode: lean`、`workflow: standard`、`docs.density: balanced`、`automation: guided`
+
+## 最近完成
+
+| 日期 | 事项 | 产物 |
+|---|---|---|
+| 2026-12-10 | `/start` 引导（阶段判定 Systems Design） | `project.yaml` modes + stage、`production/stage.txt` |
+| 2026-12-10 | `/setup-engine godot`（4.7.1 本机二进制） | `AGENTS.md:30-33`、`project.yaml` engine/specialists/naming/commands、`docs/engine-reference/godot/VERSION.md:6` |
+| 2026-12-10 | `/adopt` 审计（0 BLOCKING / 5 HIGH / 3 MEDIUM / 1 LOW） | `docs/adoption-plan-2026-12-10.md` |
+| 2026-12-10 | 系统 #2 GDD（猴子数据模型）：骨架→全节→自查 | `design/gdd/monkey-data-model.md`、`design/registry/entities.yaml`（新建） |
+| 2026-12-10 | 系统 #4 GDD（拖拽与吸附）v1→v2：三方评审判 FAIL×2，按缺陷重写 | `design/gdd/drag-and-snap.md`（In Review，AC1–AC19、G1–G7 缺口表）、`systems-index.md:50` |
+| 2026-12-10 | `03 §5.1–5.3` 按 #3 GDD 回改：单父树 / 后缀和 / C 归承重方 / `update_state` 离队 | `03-Godot技术方案.md:188-330`（G8/G8b/G8c 全部收口） |
+| 2026-12-10 | 系统 #3 GDD（承重求解器）v1：纯计算无状态、单父树、C 归承重方、preview_ratio | `design/gdd/load-solver.md`（新建，In Design）、`systems-index.md:49` |
+| 2026-12-10 | #4 评审缺口的上游小补丁 | `03-Godot技术方案.md:550` DragLayer→CanvasLayer(layer=2)、`02-设计方案.md:248` 补挂→托举、`mounting-state-machine.md:145` F3 降为纯谓词 |
+| 2026-12-10 | #5 四条裁决落盘（锁定/托举/used/补挂） | `mounting-state-machine.md` v2.1（AC14 加 used 定义、Open Q 收口 Q1–Q4）、`02-设计方案.md:216/219` 补挂→托举唯一救援 |
+| 2026-12-10 | 系统 #5 GDD v2（挂载状态机）：三方 workflow 评审后重写 | `design/gdd/mounting-state-machine.md`；`systems-index.md`：#5 → In Review、started 3 / MVP 3/13 |
+| 2026-12-10 | 系统 #1 GDD v2（场景与关卡结构）：经 3 个 workflow 代理评审后重写 | `design/gdd/scene-and-level-structure.md`；同步 `02-设计方案.md`（`len` 字段）、`03-Godot技术方案.md`（`length`/`DragLayer`/`Shelf`/吸附换算/校验器退出码/§15 风险改写）、`levels.sample.jsonc`（`anchor` 枚举 hand/tail） |
+| 2026-12-10 | `/map-systems` 系统枚举（20 系统，MVP 13） | `design/gdd/systems-index.md` |
+| 2026-12-10 | `/design-review` #2（NEEDS REVISION，7 BLOCKING / 11 RECOMMENDED，Scope L） | `design/gdd/reviews/monkey-data-model-review-log.md` |
+| 2026-12-10 | #2 GDD 阻塞项修订（字段契约/Δx 质心/托举运行期/取整纪律/病猴诱饵节奏/缺字段校验）+ 补 Tuning Knobs | `design/gdd/monkey-data-model.md`（377 行，哈希 `240e7c6c`）、`design/gdd/systems-index.md:48` 状态 `In Review` |
+| 2026-12-10 | #3/#4 定稿评审（workflow 4 代理）+#3/#4 契约修订 | `design/gdd/reviews/load-solver-review-log.md`、`design/gdd/reviews/drag-and-snap-review-log.md`；`load-solver.md`（round1/grip INF/shear child/preview 4 参）、`drag-and-snap.md`（intersect_shape 参数、score 选取、松手重选、看门狗 5s、HUD 常驻 IGNORE）、`monkey-data-model.md` F1 shear 口径 |
+| 2026-12-10 | 系统 #6 GDD（关卡数据与校验）v1 | `design/gdd/level-data-and-validation.md`（新建，In Design）、`design/registry/entities.yaml`（LevelDef + 4 常量）、`systems-index.md`（#6 → In Design；#2/#3/#4/#5 → In Review；counts 6/4/6-13） |
+| 2026-12-10 | #6/#7 独立复评（两票 FAIL）→ 按缺陷修订；缺口三项落地 | `level-data-and-validation.md` v2（段零/D2 读原始字典/V8 拆层/F1 森林上界/port 三分/AC 夹具）、`monkey-pool.md` v2.1（堆叠塌落/五态/栖架=F7 左下 2×3）、`scene-and-level-structure.md` Port、`03 §9.3` superseded 标注；`02 §6.3.1`（诱饵 `used`）、`design/registry/teaches.yaml`（17 键）、`#7 → In Review` |
+| 2026-12-10 | #3 复核修订 v2.1（F1–F3 伪代码/字段/乘法纪律/C 约束链/`detach`/`evaluate_start_bounds`） | `design/gdd/load-solver.md` |
+| 2026-12-10 | 系统 #8 GDD（断链与坠落）v1 Draft | `design/gdd/chain-break-and-fall.md`（新建，In Design，R1–R13/F1–F5/9 Edge/8 AC）、`entities.yaml`（+4 常量）、`systems-index.md:54`、`monkey-data-model.md` 反向依赖补行 |
+| 2026-12-10 | 系统 #9 GDD（够月判定）v1 Draft | `design/gdd/moon-reach.md`（新建，In Design，R1–R12/F1–F4/9 Edge/8 AC）、`systems-index.md:55`、`entities.yaml`（+2 常量）；**契约回填**：`#5 R13+AC14`（同帧胜优先）、`#8 R13`（收 `WinEvent` 取消坠落）、`#6 R5`（判定点改引 `#9 F1`）、`#2` 反向依赖表加 `#9` 行 |
+
+## 进行中
+
+- 2026-12-21 最新：阶段 Systems Design；MVP 13 个 GDD 已逐本 lean 修订；实际状态以 `design/gdd/systems-index.md` 与各 GDD 头为准。
+- **2026-12-21 最新批准状态**：用户此前明确批准 #2/#4/#5/#6/#7/#8 当前版本并继续 #9（#3 此前仍 Approved）。随后 #9 fresh review 的三个阻断修复改了 #5 与 #9 契约：#5 的旧批准哈希失效，已回退 **In Review**（systems-index approved 7→6、篇 #15 依赖同步补 #8/#9）；现 **#2/#3/#4/#6/#7/#8 共 6 本 Approved，#1/#5/#9–#13 In Review**，#14–#20 Draft。`Design docs approved = 6`。本轮已写入待复审回执（非批准）：`#5 8696c9bbcceaa36dfc0145dcf68b93df184ec77d`、`#9 e54f001ffd49e2886b31739e9fd2994b2784a758`、`systems-index 0a5da6462baca8895a2fe2522c9c90c1ea2f165a`、registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`；两本 review-receipts 检查 UNCHANGED，但日志最新条目是待用户批准。gdd-structure-check exit0；git diff --check -- design docs exit0。
+- **#7 fresh review 的 blocker 已修**：#5 R6b 取下后重算首次超载窗口也已按 gdd6-7 回信修正并确认（旧 STABLE→完整 window_of；旧 STRAINING→保留原窗；未超载→STABLE+0；AC32；v5.8）。链尖取下缺 API → 新增 #5 R6b `detach_tip`、#7 `record_detach_to_pool`，#7 `shelf_drop` 对 Mounted 先 detach 后 Staged；#4 R14 两条取下路由；EMPTY_SUBTREE 快照同帧冻结；托举者 s 与被托举 T 都 protected，`can_pick` false / `commit_check` PROTECTED，不能绕过取下。gdd7-fresh / gdd4-5 / gdd6-7 只读复核确认 0 BLOCKING（未经专家代理复核）；warning 已清理，#7 v2.9、#5 v5.8。
+- **#8 fresh review 已完成（0 blocker，lean 自查）**：R11/AC 取消位置改为 BROKEN 子树→Restoring，非 BROKEN 回拖前原位；R8/边缘/AC 补上 #5 R8 的一次性 supporter 失效清理例外，T 可写 STABLE/0 或 STRAINING+完整新窗，#8 仍无写权；同一例外同步 #2 规则8并删“后续帧逐段掉”，改为挂起期间不再断第二个关节，直到 #5 R14.RestoreFinished/reset_attempt。gdd8-10 只读确认 #8/#2 无 blocker（未经专家代理复核）。
+- **下一步**：#9 fresh review 的 3 个阻断已修（#5 is_supporter/R11b parent guard/#9 reset_attempt 调用链/#9 合法 TAIL_A 几何），已发 gdd9-fresh、gdd4-5、gdd6-7 只读复核；#10 fail-and-restore 的 fresh review 已派 gdd10-fresh 与 gdd8-10 只读复读。等待复核后，向用户呈报并请求批准当前 #5/#9（及未批 #1/#10–#13）；随后继续 #10–#13 fresh review，最后 /review-all-gdds 同步与重跑 Systems Design 门禁。未改 Godot 代码、未提交 git。
+- 最近门禁：`production/gate-checks/2026-12-21-systems-design-rerun.md` FAIL（当时 0 Approved）；之后内容继续修缮，尚未重跑通过。
+- 当前未提交 git；改动主要为 design/gdd/*、reviews/*、registry、03/02 superseded、cross-review 报告、gate 报告与 session logs。未改 Godot 运行时代码。
+
+## 已裁决的内容冲突（2026-12-10，已落地到设计文档）
+
+| # | 冲突 | 裁决 | 落点 |
+|---|---|---|---|
+| 1 | 星级公式 vs 画面剩余口径；`par==optimal` 使 2★ 不可达 | 公式口径：3★ `used ≤ optimal`、2★ `used ≤ optimal+1`、1★ 其余；`par` 退出星级 | `02 §5.9.1/§5.9.2`、`02 §8.4` 注 |
+| 2 | 关卡 schema（`02 §8.5` 嵌套 vs `03 LevelDef` 扁平） | 以 `03 LevelDef` 为准重写 `02 §8.5`；补 `index/moon_radius/BranchDef/PieceDef/env`；单位格=100px、+y 向上 | `02 §8.5`、`03 §4.2` |
+| 3 | 教学节奏 vs 样例夹具（诱饵/病猴提前） | 样例定性为 fixture，R6/§8.2 只约束正式关卡表 | `02 §8.6 R6`、`data/levels.sample.jsonc` |
+| 3b | 双尾/双枝无法表达（单 `parent_joint`） | 挂载结构改为关节图：`parent_joints: Array[Joint]`、DAG 拓扑序、校验器状态键改 `(used_bitset, occupied_anchors)` | `03 §5.1/§5.2/§9.2` |
+| 4 | 双尾猴下家数 2 vs 3；字段契约与 `03 §4.1` 不符 | **以 GDD 锚点模型为准**（`hand_anchors`/`tail_anchors`/`shear_factor`/`display_name`，`max_children` 派生；双尾上限 3；`lift_only` 移出种类字段=运行期托举） | `monkey-data-model.md` Core Rule 6、Q1、Q5 |
+| 5 | 挂载结构树 vs 图（**反转 3b**） | **树**：尾=下家、每关节单父、双枝=多根、三角靠托举 → `03` 的 `parent_joints`/DAG 需回退为单父 `parent_joint` + 多根 + 后序 | `monkey-data-model.md` Core Rule 8、Q1、Cross-References |
+| 6 | 病猴诱饵是否成立；`02 §6.3`「不与病猴同关」与「病猴诱饵」矛盾 | 成立；「不与病猴同关」→「不与*非诱饵*病猴同关」 | `monkey-data-model.md` Core Rule 4、Q6 |
+
+## 待办（来自 adoption plan）
+
+- [ ] 2a systems-index（本条已完成，计划文件可勾掉）
+- [ ] 2b 3 份 `docs/game-design/` 设计文档迁移为模板 GDD（含 9 项内容缺陷修正）
+- [ ] 2c 补 ADR（当前 0 份）
+- [ ] 3a `/architecture-review`（bootstrap TR 注册表 + 追溯矩阵）
+- [ ] 3b `/create-control-manifest`
+- [ ] 3c `/sprint-plan update`
+- [ ] 3d `/gate-check`
+- [ ] 4a `performance.*` / `platform.*` 写入 `project.yaml`
+- [ ] 5a `export_presets.cfg` + gdUnit4（`commands.build/test` 尚不可跑）
+
+## 未提交改动
+
+`AGENTS.md`、`project.yaml`、`docs/engine-reference/godot/VERSION.md`、`production/stage.txt`、
+`docs/adoption-plan-2026-12-10.md`、`design/gdd/systems-index.md`、`design/gdd/monkey-data-model.md`、
+`design/gdd/reviews/`（新增）、`production/session-state/active.md`、
+`design/gdd/scene-and-level-structure.md`（新增）、`design/registry/entities.yaml`（新增）、
+`docs/game-design/02-设计方案.md`、`docs/game-design/03-Godot技术方案.md`、`docs/game-design/data/levels.sample.jsonc`，
+以及 DSGS 初始化产生的大量未跟踪文件。**没有用户指令不要提交。**
+
+## Session 2026-12-10 (第 10 轮)
+
+- **A 复评已做**（两票 FAIL，共 7 blocking）：`#6` 段零/ D7 / V8+V9 / F1 森林上界 / Port 枚举 / 断言“包含” / canonical 键序 / AC 夹具已修；`#7` 堆叠+`blocked_by` / 栖架左下 2×3 / 五态对齐 / `used` 单一来源 / 归位 vs 重开 / 权重标示例 / Q5 闭合已修。两文均加 Review Log，标注**修正后未再复评**。
+- **B 缺口已收**：`#6 F1` 换森林上界（pool=9,b=3 → 1.9e9；cap 只判实测）、`02 §6.3.1` 补诱饵封顶口径 + `§5.9.1` 星级公式同步 + `§8.6 R3b`、新建 `design/registry/teaches.yaml`（17 键，3 条 NEEDS SOURCE）、`03 §9.3` 旧上界标 superseded。
+- **C 已做**：`#3 load-solver.md` v2.1（n≤9、缓存键、`evaluate(joint) -> JointEval`、十分位整数、默认值列）。
+- **索引**：`#7` → In Review。`#3`/`#4`/`#5`/`#6`/`#7` 五份 GDD 均 In Review。
+- **仍未闭环**：`teaches.yaml` 的 `够月/拆除/双枝`（NEEDS SOURCE）；`02 §8.2` vs `§8.4` 的双枝关号冲突；`#1` 的 `LVL_*` 白名单依赖 `LVL_CHAIN_BAND` 的 warning 定性；`A1-05` 几何需重出题后才过 `#6 AC1`。
+
+## Session 2026-12-10 (第 11 轮)
+
+- **20 篇 GDD 全部落盘**（`design/gdd/`：#1–#20，含 #2–#9 既有版与 #10–#20 本轮新写）。
+- **独立评审**：`#14–#20` 由 4 个 workflow 代理只读评审（单 prompt、无 schema），前三份 FAIL 后已按缺陷重写定稿；`#10–#13` 由独立 workflow `gdd-review-10-13` 判定 FAIL（硬伤已修：`#10` docstring 关系方向、`#11` R7 未定义、12★ 无状态、`#13` 三口径自指、面板时序、帧序、F4 越界）；`#13` 的“省猴”口径改为 `optimal − used`。
+- **对齐修正**：`#12` 设置键清单；`#11` #16 升硬依赖；`#13 R3` 省猴口径；`#14 R11` 教学动作；`#17` 与 `02 §8.2` 教学序列对齐（`tutorial` 字段进 `#6 D2/D13`）；`#18` 解锁 0 基/F3 可用性/F2 上限；`#19`/`#20` 按 `#12 R9` schema、`02 §11` 定价与禁令重写。
+- **索引**：`systems-index.md` 计数 → started/reviewed 20、MVP 13/13、VS 7/7，状态全 `In Review`；`entities.yaml` 补 11 个标量；`#5` 删去与 `#4` 双主的两个旋钮行。
+- **未闭环**：20 篇均“未人工定稿”；`#13 Q1`（结算面板是否恢复三星）、`#17 Q3`（教学关跳关）、`#20 Q3`（体检包）待用户裁决；`git` 仍**未提交**（等用户指令）。
+
+## Session 2026-12-11
+
+- **用户裁决**：#13 Q1 恢复“三星动画”——结算面板 = 三行 + 本局点亮三星 + 上枝剩余猴；`02 §5.9.2` 已同步改口径。
+- **提交**：`6078344`（20 篇 GDD + 评审日志 + 索引/注册表）→ `47f24cb`（DSGS 框架与初始化产物入库，`.verify-logs/` 已忽略）→ 已推送 `origin/main`。
+- **仓库状态**：20 篇 GDD 全部 `In Review`，等人工定稿；下一步候选：`/design-review`（逐篇复审）或 `/architecture-review`。
+
+## Session 2026-12-11（续）
+
+- **三轮阻塞项复核**（workflow 只读代理）：`gdd-recheck-2/3/4/5` 共报 60+ 条，已修复其中约 55 条（#5 R3/R5/R11b、#7 池/状态、#11 used/幂等、#12 字段、#13 面板与触发、#14 迟滞/病猴阈值/呼吸、#15 窗口/时序、#16 时序/Foley、#17 零文字边界/tutorial、#18 F3/AC、#19 确定性/星级/seed、#20 价格/频控）。
+- **口径统一**：`used` = 已提交猴数（含链尖与诱饵，诱饵只算一次）已在 #11/02 §5.9.1 对齐；病猴现形阈值 `SICK_REVEAL_RATIO = 0.30`；结算面板失败态填 ① 结果 / ② used / ③ —；回 STABLE 唯一路径 = 托举（#5 Q4）。
+- **剩余**：复核代理每轮仍会提新细节（部分属风格/精度边界）；已知未改完的：`#6` 性能夹具“链≤3”无出处、`#14` 呼吸倍率仅引 02。待人工 `/design-review` 定稿。
+
+## Session 2026-12-11 (续)
+
+- **垂直切片 v0.1 完成**：`prototypes/monkeymoon-vertical-slice/`，4 项测试全 PASS；报告 `REPORT.md` 裁决 PROCEED；索引 `prototypes/index.md` 已登记。
+- **用户反馈已闭环**：可拖动、能通关、要红色受压表现、要断链下坠打散 + 落水后结算、要左右晃（已加占位）、圆形是美术占位。
+- **待办**：提交切片；决定“提交上限 1.2 vs 1.5”并回写；下一步（第 2 关 / 正式生产骨架 / 美术第一版）。
+
+## Session 2026-12-14（agent 自验证抢鼠标 → 装 KimiCU 插件）
+
+- **需求**：agent 用 MCP 点/拖游戏窗口时会抢用户鼠标。
+- **根因**：`addons/godot_mcp/runtime_bridge.gd:379`、`:391` 的 `Input.warp_mouse`（`_sim_mouse` / `_sim_mouse_move`）；`simulate_sequence` 复用这两个函数。
+- **已装**：`dsh-kimi-computer-use` 0.1.6 → profile `desktop`（`plugin_manager` 的 `install_bundle`，`applied`，无需重启）；`cu` MCP 行与 `kimi-computer-use` 技能已注册。
+- **已连接**（2026-12-14 11:14）：KimiCU.app 0.7.10 装到 `/Applications`（Moonshot 签名），`kimi-cu service` 进程运行；把 `include:computer-use-kimi-cu` 关/开一次让 MCP 重连，`cu` 现为 connected。
+- **已验证（2026-12-14 11:20，实测通过）**：对**被遮挡**的 Godot 编辑器窗口后台点击 ×2 + `drag_paths` 拖动，`used_backend: background_targeted`，真实光标位置 `1292.3,1007.6` 前后**完全一致**，前台应用始终是 DeepSeek Harness；期间无 `user_intervened` 标记。结论：该插件在原生窗口上点/拖不移动指针、不抢前台。
+- **以后验游戏的标准姿势**：`run_project` 后用 `mcp__cu__get_window_state` / `click` / `drag_paths`（窗口 id + 截图 id），不再用 `simulate_*`（那条路仍走 `Input.warp_mouse`）。
+- **遗留**：桥里的 `Input.warp_mouse` 两处未动（默认不启用新路线的项目无感）；若要彻底去除，删 `runtime_bridge.gd:379`、`:391` 两行。`.tmp/mcp-probe.mjs` 是一次性探针，可删。
+- **小坑**：`~/.npm` 有 root 属主缓存文件，`npm view/install` 报 EPERM（需 `sudo chown -R 501:20 ~/.npm`）；GitHub 仓库 `dshapp/dsh-kimi-computer-use` 404（npm 包可正常装）。
+
+## 2026-12-16 当前状态（覆盖上面 12-10 的阶段性描述）
+
+- **阶段**：Systems Design 的收尾 + 预制作验证。20 篇系统 GDD 全部写完（`design/gdd/`，多为 `In Review` / `In Design`，尚未人工定稿）；竖切原型已跑通并做过一轮可玩性验证；当前在方块-桁架物理原型上打磨手感与应力表现。
+- **GDD**：#10–#20 已补齐（失败归位、星级、存档、HUD、表情、预挂预告、音频、新手引导、章节解锁、每日挑战、商业化），评审日志在 `design/gdd/reviews/`。
+- **竖切**：`godot/prototypes/monkeymoon-vertical-slice/`，9 条验收全过；修过灰屏、鼠标过滤、链长、多子级联解除等 bug；玩家反馈已记录在 `REPORT.md`。
+- **当前原型**：`godot/src/game/`（主场景 `board.tscn`）——方块可拖动、自动吸附上枝、PinJoint 物理悬挂、真实链式承重、断裂/坠落/归位、桁架 FEM 应力着色与抖动。
+- **目录**：Godot 工程整体在 `godot/`；根目录只留 DSGS 文档与配置；`project.yaml` 增 `engine.project_dir`，框架脚本已适配。
+- **测试**：`test_board`、`test_stress` 均 PASS；`check-dsh` 0 error；`project-coherence` 仅剩“无导出预设”这一已知差异。
+- **下一步候选**（需用户选）：① 人工复审 GDD → `/architecture-review`；② 继续原型（两独立块、桁架/受力精度、更多关卡元素）；③ 进 Production 前的 `/gate-check`。
+
+## Session 2026-12-17（方块物理手感修复）
+
+- 用户报“碰撞失效、挂点会卡、不自然”。已修 `board.gd`：挂接清 `quiet` 并唤醒双方、`joint.disable_collision=true`、`_overlaps` 用旋转多边形并纳入目标块、`_build_parent_map` 锚点索引交换、`_stress_tick` 3000us 预算放进循环内；`piece.gd` 默认 `网格细度` 4→2；新增 `test_joint.gd`；`README.md` 同步测试清单与参数。
+- 验证：headless 5 测试全 PASS（board/settle/stress/attach_perf/joint）；改后单块求解 3–4.5ms（改前 65–100ms），最大帧间隔约 15ms（改前 58–88ms）。
+- 遗留：摆动峰值铰点拉开 46px（静止 11.8px）；相连块不互碰，摆动时可叠进父块（945px²）；`solver_iterations=64`、`default_constraint_bias=0.8` 实测无改善，已还原。树枝碰撞体仍未做。未提交。
+
+## Session 2026-12-17（续：弹簧轴铰点，碰撞恢复）
+
+- 用户打回“相连块穿模”（disable_collision=true 的后果），并提出“挂点应是稍硬的弹簧轴，有一点容错空间”。
+- 实验结论：碰撞 ON + `PinJoint2D.softness=0` 时相接块被接缝碰撞顶死（相对角 0.011 rad）；`softness=1` 时相对摆动峰值 0.274 rad、静止 0.192 rad，锚点真实间隙峰值 9.6px、静止 7.4px，格面积重叠 ≤1.8px²（改前 945px²），约 1.4s 入睡。`softness=2/5` 更软（0.5/1.0 rad）；`bias` 无效（≥3 炸）；`WeldJoint2D` 本 Godot build 没有；DampedSpring 实测不理想。
+- `board.gd`：新增导出 `铰点软度 := 1.0`（仅块间铰点用 softness，树枝挂点仍 0 刚性）；`joint.disable_collision = false` 恢复相连块碰撞。
+- `test_joint.gd` 改断言：保留碰撞、softness 生效、相对角 >0.15、格重叠 <5px²、锚点最大间隙 <16px；5 个 headless 测试全 PASS。
+- 三段链 I→T→L 实测：稳态重叠 0.5px²、最大锚点间隙 8.5px、60 帧内入睡。未提交。
+
+## Session 2026-12-17（续：重力垂摆恢复 + 后续加入能带动整链）
+
+- 用户反馈“没有受到重力垂摆的效果，动了以后再也不动，不受后续加入影响”。
+- 根因：`_attach` 只唤醒新块与直接 target，链上睡着的上游块（如 I）仍 sleeping；且 `_physics_process` 自管休眠阈值太狠（<40px/s + <2rad/s 连续 60 帧就强睡，慢时 linear_damp=6/angular_damp=12），新挂 T 162 帧就睡死。
+- 修：`board.gd` 新增 `_wake_component(p)`，`_attach` 后沿 `connections_info` 无向 BFS，唤醒整条连通链并 `quiet=0`；静置阈值改为 `静置线速度 12.0 / 静置角速度 0.5 / 静置帧数 120`（120Hz→1s），阻尼改慢时 4/8、摆动时 0.3/0.8。
+- 实测：T 挂 I 后 rel range 0.273 rad、峰值 ω 1.26 rad/s、sleep@813 帧（6.8s；原 162）；睡后自然下挂 L：整链立即 awake（原 I 仍睡），T 重新摆 0.094 rad、峰值ω 0.52、sleep@334。
+- 测试：重写 `test_settle.gd`（要求前 60 帧不睡且 early_peak>0.3、最终 ≤1200 帧睡，`early_peak=1.262 slept_at=813` PASS）；`test_joint.gd` 追加“等 I+T 睡后合法挂 L 唤醒整链并重新摆 >0.02 rad”回归；5/5 headless PASS。
+- 未提交。
+
+## Session 2026-12-17（续：单块 L 垂落——自定义质心）
+
+- 用户贴图：把 L 挂在最左 Slot5 顶部锚点，竖直不动、没有垂落。复现：挂上 60 帧就 sleep，转角只有 0.022°。
+- 根因：Godot 4.7 的 `center_of_mass_mode=AUTO` 对 `CollisionPolygon2D` 算出 (0,0)（控制实验：RectangleShape2D 偏移能给 (0,120)，CollisionPolygon2D 的 L 形状给 (0,0)）→ 重力线过质心没有力矩，L 的锚点正好在 COM 正上方，直挂。
+- 修：`piece.gd` `_ready()` 里按 `cells` 格心平均算质心并设 `CENTER_OF_MASS_MODE_CUSTOM`（L=(20,20)，T=(0,20)，I=(0,-40)，W=(0,-40)，X=(0,0)）。
+- 实测：L 挂上后摆到峰值 14.14°，停在 8.10°（理论 atan(20/140)=8.1°），sleep@522 帧；新增 `test_hang.gd`、全部 6 个 headless 测试 PASS（test_settle 的 early_peak 变 1.186、slept_at 827）。未提交。
+
+
+## Session 2026-12-18（续：睡眠语义 + 碰撞唤醒）
+
+- 用户问“最终悬垂都会睡眠？直到新的碰到它才醒？”。答：是。线速<12、角速<0.5 rad/s 连续 120 帧（120Hz→1s）→ 清零速度并 sleeping=true；`_attach` 经 `_wake_component` 唤醒整条连通链。
+- 实测漏洞：让未连接的 PieceX 自由落到已睡的 L（挂 Slot5，sleep@522）上，X 直接穿过，L 一直 sleeping。接触有记录（x.get_colliding_bodies=1，body_entered 发出）但 Godot 不自动唤醒带 PinJoint 的 sleeping body（最小对照：无关节的两矩形 sleeping 会被撞醒）。
+- 修：`board.gd` `_ready()` 给每个 piece 设 `contact_monitor=true`、`max_contacts_reported=4`、连 `body_entered` → `_on_piece_body_entered(other, p)`：other sleeping → `_wake_component(other)`；p sleeping → `_wake_component(p)`。只在“进入接触”瞬间唤醒，不每帧强醒；安静满 1s 仍会再睡。
+- 新增 `test_contact_wake.gd`：L 挂睡→落 X：woke_at=6、rot 8.10→peak 20.52°、peak ω=0.68，之后 slept_again=true、rot_end=8.11 → CONTACT TEST: PASS。7/7 headless 测试 PASS（board/settle/stress/attach_perf/joint/hang/contact_wake）。README 清单已更新。未提交。
+
+
+## Session 2026-12-18（续：休眠判据改成状态+秒）
+
+- 用户质疑“固定帧数、耗时长的摇摆会炸”：先澄清原 `quiet` 是连续达标计数（`slow=false` 立刻归零），不是挂上后的固定 120 帧；test_settle 睡在 827 帧、L 在 522 帧，都远大于 120。
+- 承认两个真问题并改：① 帧数依赖 120Hz tick；② 只有瞬时速度和帧计数，判据太单一。
+- `board.gd`：删 `静置帧数`，加 `静置时长 1.0`（`delta` 秒累计）、`静置位移 1.5` px、`静置转角 0.5°`；`quiet_time/quiet_pos/quiet_rot`（`_reset_quiet` 新建窗口）；窗口速度超标或位姿漂移超标任何一项清零重计；睡着跳过循环，外部唤醒给新窗口。`_attach`/`_wake_component` 都改调 `_reset_quiet`。
+- 新 `test_sleep_state.gd`：漂移 1° 时 q 0.99→0 且不睡；无漂移 q0.995+delta 到 1.0 才睡；4×delta0.25s 也能睡（不是 120 帧）→ PASS。`test_settle` 断言收紧为 `slept_at > 120`。
+- 复测 8/8 PASS：test_settle slept_at 925（原827），test_hang slept_at 583/final 8.20°（原522/8.10°），test_contact_wake woke_at 1/slept_again true，其余 board/stress/attach_perf/joint 全 PASS。README 参数说明与测试清单已更新。未提交。
+
+## Session 2026-12-18（运行时物理调参面板）
+
+- 用户要求把控制猴子块的全部物理参数做成运行时滑杆。新增 `piece.gd` 的“重力倍数/摩擦” setter（旧 per-piece 线性/角阻尼被 Board 全局覆盖，已注明）；`board.gd` 的 13 个全局项导出为 `@export_range`，`wake_all()`、`_apply_joint_softness()`、F1 切换调参面板。新增 `tuning_row.gd/.tscn`、`tuning_panel.gd/.tscn`（19 行滑杆，目标下拉：全部 5 只或单块；滑杆即时写回+唤醒）。`board.tscn` 加入 TuneButton/TuningPanel、Hint 加 F1；UI 都是静态场景节点（场景优先）。
+- 新增 `test_tuning_ui.gd`，全量 9/9 headless PASS（board/settle/stress/attach_perf/joint/hang/contact_wake/sleep_state/tuning_ui）；test_tuning_ui PASS `{rows:19, targets:6}`。README 更新。未提交。
+- 截图验证坑：用户编辑器的 Godot 61376/61418 在跑 `prototypes/monkey-frame/frame_main.tscn`，占着 7777 端口；此时 mcp__godot__run_project 的截图可能是那个场景。别杀用户的编辑器进程。可靠截图用自写 `godot/.tmp/shot_tuning.gd`，经 `root.get_texture().get_image().save_png` 存 `.tmp/tuning_ui_final_ok.png`（曾看到 `GodotMCP: failed to bind port 7777` 警告但脚本仍 exit0）。
+
+## 未决（2026-12-18）：用户指出“受力框架”始终是固定形状
+
+- 用户贴 `prototypes/monkey-frame/frame_main.tscn` 的变形截图，质问为什么主线不出现这种从规整变变形。已定位根因：主线只接了应力读数层，没接原型里产生变形的 PBD。
+  - `godot/src/game/lattice.gd:3-5` 自述“物理仍是刚性块，这里只负责外观网格与受力读数”；`piece.gd:3` 是 RigidBody2D，`piece.gd:186-192` 的 `set_lattice` 只存静止节点/杆/应力比并 `queue_redraw()`，`piece.gd:204-225` `_draw` 始终画 `cells` 的固定矩形 + 静止 `lattice_nodes`。
+  - `board.gd:401-406` 只在参数改时标脏、`board.gd:450-495` 分帧用 `PieceLattice.build` 重算；返回的 `nodes` 是初始 `pos`（`lattice.gd:169-170`）。`build` 在 `lattice.gd:145` 解出位移 `u`，但只在 `lattice.gd:158-162` 用它算轴力，未返回也未用于绘制；EA=4e6 下位移量级太小（约 1e-5–1e-4 px），也不该直接拿它当可见变形。
+  - 原型真正变形的是 `godot/prototypes/monkey-frame/frame_main.gd:273-305` 的 PBD（`pos/prev`、重力、距离约束、stiff/iterations），`frame_main.gd:480-491` 用实时 `pos` 画。主线没有这段，所以调“抗拉刚度/迭代次数/屈服轴力”只改应力读数/颜色，不会改形状。
+- 已向用户说明：不是碰撞回归或调参不对，是只接了“应力显示”没接“变形求解”。待用户选方向：A 保留刚体碰撞/吸附、内部 PBD 只做可见软框（快，但外形与碰撞轮廓可能不一致）；B 真软体（节点/节点碰撞/焊点，玩法代码大改）；C 不建议直接把 FEM 位移画出来（当前刚度下几乎看不见）。在用户确认前不要直接写代码。
+
+## Session 2026-12-18（真软体框架：PBD 节点 + 随形变碰撞）
+
+- 用户选 B，主线接上真正的形变求解，不再只算 FEM 应力读数。`piece.gd` 的 `lattice_nodes` 现在每 1/60 秒做一次局部系 PBD：重力乘 `soft_load_scale`（子树重量 / 自身格数）、线性阻尼、`抗拉刚度` 映射 `0.3*EA/4e6`（默认 12e6 到上限 1）、`迭代次数` 6；再用实时杆长算 `lattice_ratio/cell_ratio`。
+- 形变与碰撞同源：`_update_collision_polygon()` 把 `CollisionPolygon2D.polygon` 每个顶点设为 `lattice_nodes[soft_boundary_ids[i]]`；`_cell_draw_points()` / `_draw()` 画同一批节点，杆网可叠加显示。`anchor_world()`、`board.gd::_draw` 白点都用焊后的节点。used 挂点钉最近的真实桁架节点，另钉 >12px 的最近邻居当夹具（单点固定是机构）；`pin_used_anchors()` 保留挂接时位置，同拓扑 FEM 重算不再把 PBD 节点拽回静止点。
+- `board.gd`：`_build_lattice` 把子树重量摊进 `soft_load_scale`；`_component_all_ready` 要求整条相连醒链的全部块都静置达标才一起睡（等待时 `quiet_time` 可以停在门槛，不能每帧清零）；软体速度 `soft_motion` 也作静置入口。真实软体+夹具改变铰点手感，`铰点软度` 默认 1.0→2.0（实测间隙约 19.2px、相对峰值 0.211rad），`test_joint` 间隙门槛 16→24px。另修 `test_stress`：挂接后要等 PBD 推进再取峰值（180 帧），此前在 `_stress_queue` 清空瞬间读旧 ratio 是假失败。
+- 新增 `test_soft_body.gd`（已入 README 清单）：挂 I 到 slot0 → `disp=30.30px`、主焊点/夹具漂移 `0.0000`、碰撞顶点位移 `17.60px`、绘制格角位移 `9.55px`、逐点跟随误差 <0.01，`slept=true`；证明节点、外形、碰撞一起变。测试：10/10 headless PASS（含该新测试及 stress .06→2.03、joint max_rel .2113 overlap0 gap19.246、tuning 19 rows/6 targets）；`mcp__godot__validate_project` success（errors0 warnings0）。README 已同步软体求解/碰撞、默认值、整链休眠语义；删除 `probe_*.gd`；未提交，未碰用户编辑器/原型进程。
+
+## 2026-12-21 — GDD 一致性修订、跨 GDD 评审与门禁状态
+
+- 触发：`/gate-check`（Systems Design）2026-12-21 FAIL 后，用户授权按修复路径继续。已对 13 本 MVP GDD 做 lean 自审修订（未经专家代理复核）。2026-12-21 12:50 状态：用户明确批准 **#2 → Approved**；#3 续审待用户批准；#1、#4–#13 为 In Review。
+- 主要修复：L_base/A/L_in/L_eff 统一；#3 `evaluate_all(chain)->Array[JointEval]` 与十分位整数；preview_ratio 八字段/枚举；#4 单次提交 API 与取消回原位；#5 R13 同帧胜/断仲裁（terminal_won/break_pending）、R14 归位清链；#7 位置态唯一写者/拖起-取消-挂载回调；#10 RestoreState 唯一所有者/R8b 每日超时；#8/#9/#10 断链坠落冻结与归位交接；#11/#12/#13 used/decoy/最佳记录/HUD 收口。
+- 跨系统设计缺陷修复：关卡数 MVP 12 / v1.0 20；坠落中不能补挂翻盘；首次 BROKEN 冻结 #7 快照；托举者限于池/栖架。MVP 边界已写清：#14/#15/#16 可见反馈与病猴、#18/#19 关卡选择/每日挑战不属 MVP；MVP `sick_revealed` 恒空。
+- 产出：`design/gdd/gdd-cross-review-2026-12-21.md`，Verdict **CONCERNS**：0 个未解决 blocking 一致性问题；W1 过载贴月立即获胜为有意张力待平衡调参；W4/W7/W8 范围/注意力提醒；真实 `data/levels` JSON 为空，数值难度曲线 **NOT ASSESSED**。不要把它当专家签核。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 本必需结构+Formulas 齐；#1 advisory Player Fantasy/Tuning Knobs 仍缺）；`git diff --check -- design docs` exit 0。未改 Godot 代码、未提交。
+- 下一步：用户需明确批准剩余 GDD 为 Approved（逐本/批量，更新 systems-index + 各 GDD/批准记录），然后重跑 `/gate-check`。旧数值夹具均已标 Superseded；真实关卡数据尚未生成。
+- 复检结果：`production/gate-checks/2026-12-21-systems-design-rerun.md`，TD/Producer 均 NOT READY；Verdict FAIL，唯一阻断是 13 本仍 In Review/0 Approved 与缺少正式的 current-hash 签收。内容/依赖问题已消除；需用户明确批准后才能转 Approved 并重跑。
+- 2026-12-21 续：#2 已按用户“批准 #2 并继续 #3”记录 APPROVED（systems-index + 评审日志），最终 GDD hash `2ae4d497…`、registry `1e66a902…`，receipts UNCHANGED。继续 #3 承重求解器续审，发现并修正 1 个阻塞：`Joint.parent_anchor` 曾注“世界坐标”，但 Δx 以格计且 #1 `Port.anchor_pos` 是 px；现已明确经 `#4 F7 snap_pose` 换算为数据格才进入 #3，补 AC14，更新依赖口径。`gdd-structure-check` exit0，`git diff --check -- design docs` exit0；#3 仍 In Review，询问批准超时未获许可，**不能**记 APPROVED。未提交。
+- 工作区未提交：大量 design/docs 修改、新增审阅日志、`production/gate-checks/`、上一门禁报告、自动 session-logs。
+- 2026-12-21 续二：#3 单位阻塞已修（现 hash `699017ac…`），另发现并修正 #4 的 1 个几何 blocker（`anchor_grid(port)` 接触点 P 与 `snap_pose(port, child_kind)` 孩子中心 P−L/2 混同），同步 #4 F7/R3/R6/F3/R16/AC22、#3 R1/R4/AC14、#1 交互/AC4；#4 现 hash `fcb802a6…`，#1 `71cf9306…`，registry `1e66a902…`。只读复核 gdd4-5：CONFIRMED 0 BLOCKING（lean，未经专家签核）；gdd-structure-check exit0、git diff --check -- design docs exit0。已向用户询问批准 #3/#4，等待超时，**未获批准、两本仍 In Review**；不能记 APPROVED。下一步等用户明确批准后同步三处状态/最终哈希，再续审 #5。
+
+## 2026-12-21 续三 — #5 续审修复与批准回退
+
+- **#2 的批准已回退为 In Review（重要）**：用户曾批准的版本之后，跨 GDD 评审又改过文件（Player Fantasy、Pillar 指向、MVP 边界），#5 续审又要求其多断排序补 joint.id 第三个决胜键。旧 APPROVED 哈希不再覆盖当前内容，已同步 systems-index（approved=0）并追加评审日志说明；不得把 #2 当作当前仍 Approved。
+- #5 8 个阻塞项已修：新增/明确 #5 为 chain_version 唯一写者且先版本++再 #3.evaluate_all；A/L_in/L_eff 只由 #3 纯求值输出，#5 只写 supporter/结构/版本；R8 三键全序 (window_left, depth, String(joint.id))；统一 frozen := terminal_won ∨ break_pending ∨ timeout_closed ∨ input_locked；重置 API（#10 R1b reload、#19 timeout 离开按 #5.reset_attempt → #7.reset_attempt）；entry B null 的先写断链再冻结例外；BROKEN 关节/整子树 state 保留只读到 R14、移出求值树；生效托举者 PROTECTED/can_pick false；AC18 不可达断言改掉，新增 AC21–26。
+- 同步：#3 R7/R8 版本写者/读 JointEval；#8 R2/R3/R8/edge/AC 三键序、BROKEN 保留、supporter 失效重算；#10 R1b/R8b+AC14 reset 调用；#19 R11/AC124 timeout 离开 reset 调用；#7 reset_attempt 定义/回调列；#2 line83 三键序；#3 原“#5 F5 记账规则”转指 #2 F6/R2。
+- 审查回执哈希格式更正：review-receipts 用 git 风格 SHA-1（40位），不是 sha256。当前有效：#2 05bf4c72301ecbd36b81a077b3a08a303791503d；#3 d80e61426166a5c96a7b434636bde013274db53d；#4 02841757a0bc349ffab9ee4491b67bbe86895209；#5 8bbe2897e1706b1e958aa06536186b0bc9b5e26a；registry cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4（SHA-1）。已追加修订后待复审的 SHA-1 回执，四本 #2–#5 回执均 UNCHANGED 但状态 In Review，待用户重新确认。
+- gdd-structure-check exit 0；git diff --check -- design docs exit 0。已请 gdd4-5 只读复核 #5 是否 0 blocker，尚未收回复；不得声称已通过。
+- 下一步：收 #5 复核 → 把 #2–#5 In Review 提交用户批准（此前询问均超时，未获批准）；批准后按最终 SHA-1 写 APPROVED 回执；然后继续 #6–#13 逐本 fresh review。未提交 git。
+- 2026-12-21 收尾：#5 最后 blocker（break_pending 冻结排除同帧 supporter 失效清理）修正；只读 gdd4-5 再指出“T 也是零窗候选但未中选、与其余候选不重置冲突”，已明确 R8 一次性清理优先于无重置条款（超载按重读 #3 给新完整窗口，不算第二次断链）。只读复核最终 **CONFIRMED 0 BLOCKER**（非专家）；#5 最终 review-receipts SHA-1 `7e8730e30efb52e534b4780fb8c7757fd9d7bbab`，追加 review-log v5.1/v5.2 与修订说明。当前 #2–#5 的 review-receipts 均 UNCHANGED、结构/`git diff --check` exit0；**但 #1–#13 全部 In Review，0 Approved**。待用户明确批准 #2–#5（及后续），才能写 APPROVED 并重跑门禁。
+- **2026-12-21 13:19 用户明确选择“批准 #2、#3、#4、#5，并继续 #6”**：已将 #2–#5 的 Status/Approved 行、各自评审日志 APPROVED 条目与 systems-index 行/计数更新，当前 Approved 4 本（#2–#5），#1、#6–#13 仍 In Review。批准后最终 SHA-1：#2 `3eefd10e84b8615311b4403937e8f15f31bb1d4d`；#3 `e6da0efa20c9bbcaaf6bee1b31064d56ed35333e`；#4 `e32a31b385529102f9d6e8e5ad2caa1912268687`；#5 `cad84161da07fd41689a13b56da7c2efc9dbc991`；registry `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`。四本 review-receipts 均 UNCHANGED；结构检查 exit0。现在按用户指令进入 #6 fresh review。
+
+
+---
+
+## Archived Session State: 20261221_151937
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Systems Design
+Feature: MVP GDD current-version review & gate rerun
+subagent: none
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** 13 本 MVP GDD 当前版本已完成 lean 复审；3 Approved（#2/#3/#7），10 In Review（#1/#4/#5/#6/#8–#13）待用户明确批准。
+**Next step:** 重发当前 10 本的批准请求（上次 120s 超时，无回答≠批准）；获批后按下方哈希锁版、回执/索引更新，再跑 /review-all-gdds 与 Systems Design gate。
+**Blocked on:** 用户明确批准当前 10 本 GDD；其余复审工作全已结束。
+**Files in progress:** design/gdd/systems-index.md, design/gdd/reviews/*.md, production/session-state/active.md
+**Open questions:** 是否批准 10 本当前哈希？批准后门禁仍注意跨文 warnings、真实 data/levels 为空导致难度曲线 NOT ASSESSED。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- 阶段 Systems Design；Godot 4.7 / GDScript；`rigor: standard` → `review_mode: lean`（主代理自查 + 只读检查代理，**非专家签核**）；workflow standard。
+- **无新提交**；本任务大量改动都在 worktree。用户 m03098 “你继续吧” 授权继续修 GDD、评审、重跑门禁；批准不是 reviewer 的 PASS 可以替代的。
+- 只读评审最终全 PASS / 0 BLOCKER：#1/#6 gdd1，gdd6-7，#4/#5 gdd4-5，#8/#10/#13 gdd8-10，#9 gdd9-fresh，#11/#12/#19 gdd11-13，cross-consistency 终轮 0 BLOCKER / 0 WARNING。所有 reviewer 已结束。
+- **状态**：Approved 仅 #2 猴子数据模型、#3 承重求解器、#7 猴池与翻找。#1、#4、#5、#6、#8、#9、#10、#11、#12、#13 为 **In Review**；#14–#20 Draft（#19 每日挑战仍 Draft，只有跨界接口复核通过，不算 MVP 批准）。
+- 已用 `ask_user_question` 两次请求批准 10 本当前版本，id `approve-mvp-gdd-current`；两次 120000ms 超时（ERROR: code run failed (timeout)），没有收到选择。**不要把超时写成同意或 APPROVED。** 可在下一步用更长 `timeoutMs` 重发同一问题；若仍无回答，保留 In Review 并汇报待批准。
+- 不要在这些哈希基础上再改 GDD 正文，否则当前复核失效；任何改稿都要回退该本为 In Review 并重审。
+
+### 本轮锁定的回执哈希（review-receipts.mjs 的 40 位 git blob SHA-1，不是 sha256）
+- #1 scene-and-level-structure `f22ffb1aff8ea2d8e258522e87d78f47c467127c`
+- #2 monkey-data-model `7b96d1fef376e03c05dfada278302b57ed549fb9`（Approved，UNCHANGED）
+- #3 load-solver `c39e30e33d7108f97af8680f3c988c5759149b8a`（Approved，UNCHANGED）
+- #4 drag-and-snap `6ceea56ef1f22e2c9473e77c57084edd61a067fd`
+- #5 mounting-state-machine `cae117362e7dc23c5a0ee2ba62b90e7e5d042fa6`
+- #6 level-data-and-validation `3df5cf3428a40762c0873e66e73f3ac761c5be1d`
+- #7 monkey-pool `674e2ff0d0fe90abdaa04f0287639b910e4e46fa`（Approved，UNCHANGED）
+- #8 chain-break-and-fall `6fa6003cc09ebfbb4031aa2822c6f26ac6187dfc`
+- #9 moon-reach `003f15d2c79facbb4ba265004179d84c35f0c0bf`
+- #10 fail-and-restore `d794678a469b2ca88b8f6188d0bc03ed2d957c0c`
+- #11 stars-and-results `9b82c968ec31a3c8868b283cd9b8de633b946fc5`
+- #12 save-and-data-safety `a942c8afec1b1701ebbd2e5dabe1f5239a06983b`
+- #13 hud-and-results `94e5fd3700ab1408f41d4a64c82167969767bb5b`
+- #19 daily-challenge `d64756858702e0db93eaab71da6461e9d3212df2`（Draft，仅跨界接口复核）
+- `design/gdd/systems-index.md` `b44923571c2fa9c482e9d8c6f1d1d2bbd81f6bd3`；`design/registry/entities.yaml` `cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4`；`design/registry/teaches.yaml` `989633a603e8c32a7699bcfd39f67519ed3c6543`。
+
+### 本轮已落盘的评审证据（不是批准）
+- 9 个现有日志（#4/#5/#6/#8/#9/#10/#11/#12/#13）已追加最新条目：`Verdict: PASS（当前版本 lean 复审通过；待用户批准，仍 In Review）`，Blocking 0 / Recommended 0，并写当前 GDD 哈希和 entities.yaml 哈希。
+- 新建 `design/gdd/reviews/scene-and-level-structure-review-log.md`（#1）与 `design/gdd/reviews/daily-challenge-review-log.md`（#19，明确仍 Draft 非 MVP 批准）。
+- 对以上 11 本分别跑 `node .dsh/scripts/review-receipts.mjs check <对应日志> design/gdd/<本>.md design/registry/entities.yaml`，全部 exit 0 且两文件 UNCHANGED。
+- 校验：`node .dsh/scripts/gdd-structure-check.mjs` exit 0（23 文档；仅 #1 advisory：Player Fantasy / Tuning Knobs ABSENT）；`git diff --check -- design/gdd design/registry` exit 0。
+- 规则提醒已在写日志后收到：design-docs.md 针对 review log 的提醒只是规则文本；本轮只改评审日志/回执，没再改 GDD 正文，不改章节结构；GDD 八节标准/双向依赖等检查没有新增不合格项。
+- 旧 active.md 没有 /CHECKPOINT，`rotate-session-state` 拒绝（exit3），已原样归档到 `production/session-logs/active-state-2026-12-21-pre-systems-design.md`，本文件按模板重写。
+
+### 下一步（用户批准之后才做）
+1. 读 `design/gdd/systems-index.md` 与各 GDD 的 Status/Approved 字段；在**不改正文哈希**的前提下把 #1/#4/#5/#6/#8–#13 标 Approved（更新索引计数：13 Approved，更新尾注），向各自 review log 追加明确标注用户批准的当前哈希回执（用户选择要原文记录）。
+2. 读并执行 `/review-all-gdds` skill；生成/更新跨文评审报告（旧报告 `design/gdd/gdd-cross-review-2026-12-21.md` 为 CONCERNS）。注意 reviewer 独立 PASS 只覆哈希覆盖的跨界契约，不等于完整跨文评审通过。
+3. 读并执行 `/gate-check`（阶段 Systems Design）重跑；旧结果 `production/gate-checks/2026-12-21-systems-design-rerun.md` 是 FAIL（因 0 Approved 等）。把新证据写入新成本日期报告。历史 notes：真实 data/levels 尚空，难度曲线 NOT ASSESSED；MVP 跨文 W1 过载可立即触月无窗口阻、W4/W7/W8 可读性/注意力/永久病猴推迟 VS 仍需在门禁报告如实保留。
+4. 更新本 active.md 的结果与下一步；仅当 13 本获批、跨文/ gate 都真实完成才完成 goal（goal-b11366a5-b55b-44f6-96b6-39645e3b0ae1），不要因为问题超时或 reviewer pass 伪造完成。不要 git commit，除非用户要求。
+
+### 设计裁定/关键修复（已被哈希固定，无需重做）
+- #1 F5 真 bbox（pos 与 anchor 分量 min/max ±0.1）；撤回永不可达的 LVL_BRANCH_PILE；9:16 基准可玩带 water_y+0.6..14.1，高屏只扩上界；UILayer/UI 路径；Port.id=`owner_id:PortType` 的共享函数；SL12 六键含 id，schema_version 归 #6 D1 例外；#10 归位终点只经 #7 快照。
+- #6 D1 独有 schema_version 存在且==1；D2 顶层不含它，六键 id/pos/angle/length/grip/anchor 必填无默认，缺只报 LVL_MISSING，不做几何校验。
+- #5 sole writer/is_supporter/R11a+b、R6b detach_tip、R13 仅 #5 在非 frozen 时调用 #9、R14 reset_attempt 由 #10/#19 调用，#10 set_input_locked 唯一通道 R8/R8b/R1b。#4 任一 1→0 解锁且仍按住则整段手势丢弃到全指抬起。
+- #8 触水帧先 #10.start_restore(evt) 再同帧发 FallFinishedEvent。 #10 timeout_closed 优先拒迟到 start_restore；受理时冻结 level_id/source；同步派发 RestoreFinished #7→#5→#13；is_daily_run 隔离主线 FailRecord；同 tick #5 R13→#19 判定→#10 推进；#11 R13 首次有效主线 WinSettlement 在 #12.accept_win 前同帧清 #10 FailRecord 一次，不读内容；#12 F4 最优记录按 stars↑, used↑, won_at↑ 的字典序。
+- #10 R1c/#13 R9 退出闸门：break_pending 或 RestoreState!=IDLE 或 timeout_closed 时退出本关禁用零写入；安全时（含每日胜利回主菜单）允许 #19.is_daily_run 置 false；超时 #19 R11 接管不产生 RestoreFinished。 #19 仍 Draft 但 R12 列读者 #10 R1b/R12/F4、#11 R13、#13 R14。
+- 相关旧 02/03 段大量 superseded；GDD 为权威。所有历史评审只有当时哈希有效；中间多次因内容改动回退批准。
+
+---
+
+## Archived Session State: 20261221_152612
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Systems Design
+Feature: MVP GDD final review & gate rerun
+subagent: technical-director, producer, cross-consistency, cross-theory (read-only)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** 用户当前 goal 明确要求完成 13 本 MVP GDD 当前版本 design-review、更新评审记录与 systems-index 状态/依赖，直至 Systems Design → Technical Setup 门可重检通过；按该指令 13/13 已更新 Approved，latest APPROVED receipts 均 UNCHANGED。跨文报告已更新至当前状态；最终 gate 面板复核进行中。
+**Next step:** 收 gate panel / 刷新跨文复核，写最终 gate 报告；PASS 时按 goal 指令更新 project.stage 与 production/stage.txt 并校验，然后完成 goal。
+**Blocked on:** 无；等待只读复核返回。保持非阻断 warnings 与真实关卡数据 NOT ASSESSED。
+**Files in progress:** design/gdd/systems-index.md, design/gdd/gdd-cross-review-2026-12-21.md, production/session-state/active.md
+**Open questions:** 无阻断问题。W1/W4/W7/W8 是试玩/范围 warning；真实关卡 JSON 尚未生成。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- 阶段仍 Systems Design（PASS 后写 Technical Setup）；Godot 4.7 / GDScript；`review_mode: lean`（主代理自查 + 只读代理；**非专家签核**），workflow standard，qa.level standard，automation guided。无新 git 提交。
+- 13/13 MVP GDD 当前版本为 **Approved**。这是按用户当前 active goal（m08694）的明确指令完成；此前两次可选批准控件 120s 超时，未收到回答，**不得说成新的手工批准回答**。
+- `systems-index.md` 的 13 个 MVP row 均 Approved，7 非 MVP 仍 Draft；索引头 Status 与 Progress Tracker approved count 已同步。索引尾注明确旧批准失效/回退历史，最终依据是当前哈希 APPROVED receipt。
+- 每个 MVP review log 有最终 `Verdict: APPROVED` 条目（blocking 0 / recommended 0，lean/no expert）；先前 PASS 条目保留历史。`review-receipts.mjs check` 对 10 本本轮状态改动的 GDD + entities.yaml 均 exit 0 UNCHANGED；#2/#3/#7 的已审 receipt 仍有效。
+- 检查：`gdd-structure-check.mjs` exit 0（23 docs；仅 #1 advisory Player Fantasy/Tuning Knobs ABSENT）；`git diff --check -- design/gdd design/registry` exit 0；`artifact-check --phase systems-design` exit 0：review-all-gdds PRESENT，其余 NO_CHECK。
+- 跨文评审：gdd-cross-review-2026-12-21.md 当前版本为 CONCERNS、0 未解决 blocking；W1 过载贴月立即胜的平衡张力、W4/W7/W8 的 MVP 反馈/注意力/病猴范围 warning；真实 `data/levels/**/*.json` 为空 → 数值难度曲线 NOT ASSESSED（非 gate FAIL）。报告已改 13/13 Approved 状态。
+- `/review-all-gdds` 与 gate 面板通过已有只读代理复核（cross-consistency / cross-theory / technical-director / producer）；均不改文件。等它们对本轮最终状态返回。
+
+### 最终 canonical hashes（review-receipts.mjs 的 40 位 git blob SHA-1）
+- #1 scene-and-level-structure 69f6b82fc21da8bd2e3f1d57085cb515ff707167
+- #2 monkey-data-model 7b96d1fef376e03c05dfada278302b57ed549fb9（Approved 未改）
+- #3 load-solver c39e30e33d7108f97af8680f3c988c5759149b8a（Approved 未改）
+- #4 drag-and-snap 6ede5315f315219b5781250d72095607c3882d19
+- #5 mounting-state-machine 4d4c26de5a277ee502a9a3f5ab0e7636da8bfe1f
+- #6 level-data-and-validation 9e57f1786ea9ae8fef94e214f1f3970db342bf43
+- #7 monkey-pool 674e2ff0d0fe90abdaa04f0287639b910e4e46fa（Approved 未改）
+- #8 chain-break-and-fall fc13956bf9941ee2ddd2f2cd54da507d11f5277f
+- #9 moon-reach 02b4b9eaf5f9022de0228a8f199372e76b71ab85
+- #10 fail-and-restore c13cfdb6654a2e5006fa1ffb61f2601717be082b
+- #11 stars-and-results 6be775963f588aca337a8e3f43e8dbc5a8254997
+- #12 save-and-data-safety 19eb22db6ace6c615945c8648ab60847d3e99e49
+- #13 hud-and-results a3f14aaf65a62fd66395311a4ac925e148a61779
+- #19 daily-challenge d64756858702e0db93eaab71da6461e9d3212df2（Draft，仅非 MVP 边界接口）
+- entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4；teaches.yaml 989633a603e8c32a7699bcfd39f67519ed3c6543。systems-index 在本轮 header/count 修改后需重新计算，不要沿用旧 b449…。
+
+### 已收口的设计要点（若后续改稿须重审）
+- #1 F5 真 bbox（pos 与 anchor 分量 min/max ±0.1）；LVL_BRANCH_PILE 撤回；UILayer/UI；Port.id 共享函数；SL12 六键含 id；schema_version 归 #6 D1 专有。
+- #6 D1 独有 schema_version 存在且==1；D2 顶层不含它；六键 id/pos/angle/length/grip/anchor 必填无默认、缺只报 LVL_MISSING。
+- #5 sole writer/is_supporter/R11a+b、R6b detach_tip、R13 仅 #5 在非 frozen 时调 #9；R14 reset_attempt 由 #10/#19 调；set_input_locked 唯一通道 #10 R8/R8b/R1b；#4 任一 1→0 解锁且仍按住→整段手势丢弃到全指抬起。
+- #8 触水帧先 #10.start_restore(evt) 再同帧发 FallFinishedEvent；#10 timeout_closed 优先拒迟到 start_restore；受理冻结 level_id/source；同步派发 RestoreFinished #7→#5→#13；is_daily_run 隔离主线 FailRecord；同 tick #5 R13→#19 判定→#10 推进；#11 R13 首个主线 WinSettlement 在 #12.accept_win 前清 FailRecord 一次；#12 F4 best 按 stars↑, used↑, won_at↑。
+- #10 R1c/#13 R9 退出闸门：break_pending 或 RestoreState!=IDLE 或 timeout_closed 时退出本关禁用零写入；安全时（含每日胜利回主菜单）允许 #19.is_daily_run 置 false；超时 #19 R11 接管不产生 RestoreFinished。
+- 历史旧 02/03 段为 Superseded；任何改稿都会改 hash，旧批准仅覆盖旧哈希。
+
+---
+
+## Archived Session State: 20261221_153502
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: MVP GDD final review & gate rerun — DONE
+subagent: technical-director, producer, cross-consistency, cross-theory (read-only, completed)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** **DONE — gate-check rerun CONCERNS（0 BLOCKER）**；2026-12-21 用户看到六项 concerns 后，经 `ask_user_question` id `accept-gate-concerns-2026-12-21` 明确选择“接受这些 concerns，推进到 Technical Setup”。已按 gate-check §6 记录 Accepted Risks 并双写 stage。
+**Next step:** `/create-architecture` → 生成并验证真实 12 关 data → Vertical Slice 试玩处理已接受 warnings；继续完成 goal 并汇报。
+**Blocked on:** 无。
+**Files in progress:** production/gate-checks/2026-12-21-systems-design-rerun-2.md、design/gdd/gdd-cross-review-2026-12-21.md、production/session-state/active.md
+**Open questions:** Accepted risks 仍未验证/未解决：W1、W4/W8/A1-12、W7、W9、真实关卡数据 NOT ASSESSED、制作/Technical Setup 起步风险。不得将它们声称为已通过验证。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- 阶段 **Technical Setup**（2026-12-21 用户明确接受 CONCERNS 后，`project.yaml` 与 `production/stage.txt` 均已双写，已验证）；Godot 4.7 / GDScript；`review_mode: lean`（主代理自查 + 只读代理；**非专家签核**），workflow standard，qa.level standard，automation guided。无新 git 提交。
+- 13/13 MVP GDD 当前版本为 **Approved**。这是按用户当前 active goal（m08694）的明确指令完成；此前两次可选批准控件 120s 超时，未收到回答，**不得说成新的手工批准回答**。
+- `systems-index.md` 的 13 个 MVP row 均 Approved，7 非 MVP 仍 Draft；索引头 Status 与 Progress Tracker approved count 已同步。索引尾注明确旧批准失效/回退历史，最终依据是当前哈希 APPROVED receipt。
+- 每个 MVP review log 有最终 `Verdict: APPROVED` 条目（blocking 0 / recommended 0，lean/no expert）；先前 PASS 条目保留历史。`review-receipts.mjs check` 对 10 本本轮状态改动的 GDD + entities.yaml 均 exit 0 UNCHANGED；#2/#3/#7 的已审 receipt 仍有效。
+- 检查：`gdd-structure-check.mjs` exit 0（23 docs；仅 #1 advisory Player Fantasy/Tuning Knobs ABSENT）；`git diff --check -- design/gdd design/registry` exit 0；`artifact-check --phase systems-design` exit 0：review-all-gdds PRESENT，其余 NO_CHECK。
+- 跨文评审 gdd-cross-review-2026-12-21.md（blob 6fb6832addac19183926e963670432f777fdea8d）Verdict **CONCERNS**，0 blocking，8/8 场景 PASS；W1、W4/W7/W8、W9；真实关卡数据 → 数值难度曲线 NOT ASSESSED。cross-consistency PASS 0B0W；cross-theory CONCERNS 0B；两者及 TD 都已复核 W9 addendum。
+- 最终 gate 报告 `production/gate-checks/2026-12-21-systems-design-rerun-2.md`（blob 8c081cfd42925436a3b908d39140c3b6105dfac3）**Verdict: CONCERNS（0 BLOCKER）**。required artifacts 3/3；13/13 receipt UNCHANGED；TD READY，Producer CONCERNS → 最低 CONCERNS。用户在看过六项 concerns 后明确接受（ask_user_question id accept-gate-concerns-2026-12-21）；报告 Accepted Risks 已记录并双写 Technical Setup。
+
+### 最终 canonical hashes（review-receipts.mjs 的 40 位 git blob SHA-1）
+- #1 scene-and-level-structure 69f6b82fc21da8bd2e3f1d57085cb515ff707167
+- #2 monkey-data-model 7b96d1fef376e03c05dfada278302b57ed549fb9（Approved 未改）
+- #3 load-solver c39e30e33d7108f97af8680f3c988c5759149b8a（Approved 未改）
+- #4 drag-and-snap 6ede5315f315219b5781250d72095607c3882d19
+- #5 mounting-state-machine 4d4c26de5a277ee502a9a3f5ab0e7636da8bfe1f
+- #6 level-data-and-validation 9e57f1786ea9ae8fef94e214f1f3970db342bf43
+- #7 monkey-pool 674e2ff0d0fe90abdaa04f0287639b910e4e46fa（Approved 未改）
+- #8 chain-break-and-fall fc13956bf9941ee2ddd2f2cd54da507d11f5277f
+- #9 moon-reach 02b4b9eaf5f9022de0228a8f199372e76b71ab85
+- #10 fail-and-restore c13cfdb6654a2e5006fa1ffb61f2601717be082b
+- #11 stars-and-results 6be775963f588aca337a8e3f43e8dbc5a8254997
+- #12 save-and-data-safety 19eb22db6ace6c615945c8648ab60847d3e99e49
+- #13 hud-and-results a3f14aaf65a62fd66395311a4ac925e148a61779
+- #19 daily-challenge d64756858702e0db93eaab71da6461e9d3212df2（Draft，仅非 MVP 边界接口）
+- entities.yaml cb9c77c8d5fb33eda8ddfd84479d203c471a2fe4；teaches.yaml 989633a603e8c32a7699bcfd39f67519ed3c6543。systems-index 当前 66873de5a50c8aa3495618f21d7f8fa3a27835a8（已改 header/count）；cross-review 6fb6832addac19183926e963670432f777fdea8d；gate report 8c081cfd42925436a3b908d39140c3b6105dfac3。不要沿用旧 b449… / 402… / 7d0… / 9e4…。
+
+### 已收口的设计要点（若后续改稿须重审）
+- #1 F5 真 bbox（pos 与 anchor 分量 min/max ±0.1）；LVL_BRANCH_PILE 撤回；UILayer/UI；Port.id 共享函数；SL12 六键含 id；schema_version 归 #6 D1 专有。
+- #6 D1 独有 schema_version 存在且==1；D2 顶层不含它；六键 id/pos/angle/length/grip/anchor 必填无默认、缺只报 LVL_MISSING。
+- #5 sole writer/is_supporter/R11a+b、R6b detach_tip、R13 仅 #5 在非 frozen 时调 #9；R14 reset_attempt 由 #10/#19 调；set_input_locked 唯一通道 #10 R8/R8b/R1b；#4 任一 1→0 解锁且仍按住→整段手势丢弃到全指抬起。
+- #8 触水帧先 #10.start_restore(evt) 再同帧发 FallFinishedEvent；#10 timeout_closed 优先拒迟到 start_restore；受理冻结 level_id/source；同步派发 RestoreFinished #7→#5→#13；is_daily_run 隔离主线 FailRecord；同 tick #5 R13→#19 判定→#10 推进；#11 R13 首个主线 WinSettlement 在 #12.accept_win 前清 FailRecord 一次；#12 F4 best 按 stars↑, used↑, won_at↑。
+- #10 R1c/#13 R9 退出闸门：break_pending 或 RestoreState!=IDLE 或 timeout_closed 时退出本关禁用零写入；安全时（含每日胜利回主菜单）允许 #19.is_daily_run 置 false；超时 #19 R11 接管不产生 RestoreFinished。
+- 历史旧 02/03 段为 Superseded；任何改稿都会改 hash，旧批准仅覆盖旧哈希。
+
+---
+
+## Session End: 20261221_153502
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/drag-and-snap-review-log.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+design/registry/teaches.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+production/stage.txt
+project.yaml
+---
+
+## Archived Session State: 20261221_160103
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: Architecture baseline — v1 ready for ADR decisions
+subagent: architecture read-only auditors (goal-id, interaction, outcome, existing-tech) completed; not an expert signoff
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** DONE — `/create-architecture` 的 v1 已按用户回答 `arch-write-v1`（写入 v1）落盘到 `docs/architecture/architecture.md`；用户选择在标明 HIGH/MEDIUM 风险的前提下继续（`arch-engine-gaps`）。文档为 **Draft for Review**，不是 Accepted ADR，也没有声称专家签核。
+**Next step:** 按文档 `Run These ADRs Next` 用 `/architecture-decision` 先写 ADR-0001、ADR-0002、ADR-0003；之后 `/architecture-review` 和 `/create-control-manifest`。同时推进真实 12 关 data、`/test-setup`、`/ux-design` 与 Vertical Slice。
+**Blocked on:** 没有流程阻塞。实现前必须接受 Must ADR，尤其 ADR-0008 的 Godot 4.7.1 关键 API 探针（目前未验证）。
+**Files in progress:** `docs/architecture/architecture.md`（新建，untracked）、`production/session-state/active.md`。
+**Open questions:** 架构文档 Q1–Q11：未测的 4.7.1 API、真实关卡数据空白、Godot 工程根 `godot/` 的路径对齐、测试 runner 未定、Android/Web 文件原子性、固定 tick 边界、双焦点、调参单源、原型迁移、性能预算、VS 体验验证。均为待 ADR/VS 关闭，不是已通过。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- 阶段 **Technical Setup**；Godot 4.7.1 / GDScript；`review_mode: lean`（主代理自查 + 只读检查，**非专家签核**）；workflow standard，qa.level standard，automation guided。无新 git 提交。
+- 上一阶段：13/13 MVP GDD Approved，`/review-all-gdds` CONCERNS 0 BLOCKER；最终 gate report `production/gate-checks/2026-12-21-systems-design-rerun-2.md` Verdict CONCERNS（0 BLOCKER）。用户经 `accept-gate-concerns-2026-12-21` 明确接受六项 concerns，已双写 `project.yaml` 与 `production/stage.txt` 为 Technical Setup。不能把旧风险声称为已验证。
+- 本轮 `/create-architecture`（goal-cdcf8d91-87f3-488c-a115-05e31ea143f9）：先读引擎版本/参考、项目配置、游戏概念、systems-index、13 本 Approved GDD 的契约，并扫描 ADR；4 个只读基线核查提供 #1–#13 的 307 条 provisional TR。所有产物合并为一份正式架构文档。
+
+### 架构产物（canonical）
+- `docs/architecture/architecture.md`：v1.0，2026-12-21，**408 行；review-receipts blob hash `15aa51ab5aa08a65b84f567407fa57553884801a`**。旧 hash `7ea08d…` 是首稿，已被文字校正替代。
+- 必需章节齐全且按序：Document Status / Engine Knowledge Gap Summary / System Layer Map / Module Ownership / Data Flow / API Boundaries / ADR Audit / Required ADRs / Architecture Principles / Open Questions。
+- 文档状态：**Draft for Review**；**0 Accepted ADR / 0 Proposed ADR**；307 条 provisional TR 全为 GAP（它们只是 local baseline，未写进 registry）。
+- lean 记录：`TD-ARCHITECTURE: 2026-12-21 — skipped — lean mode`；`LP-FEASIBILITY: 2026-12-21 — skipped — lean mode`。
+- 设计主线：Presentation/UI → Application → Core → Foundation，外加 Persistence 与 Offline；单写者 owner（#5/#7/#9/#10/#11/#12 等）；纯核心 DTO 不持有 Node；固定 60 Hz 逻辑 tick、120 Hz host、#5 R13 A/B → #19 时间槽 → #10 的固定顺序；#10 ⑤ 固定 #7→#5→#13→FX；所有状态拒绝零写入，快照冻结；SaveStore 是唯一持久化写者；场景优先。
+- 本轮没有创建 ADR、没有填写 `docs/architecture/tr-registry.yaml` / `docs/registry/architecture.yaml`、没有修改任何 GDD 或 registry。
+
+### 下一步所需 ADR
+- 前三条（Must，按序）：ADR-0001 Fixed-Tick Attempt Runtime and Ordered Dispatch；ADR-0002 Authoritative State Ownership and Immutable Snapshots；ADR-0003 Coordinate, Port and Geometry Authority。
+- 其余 Must：0004 Level Content Pipeline、Strict Parsing and Offline Validation；0005 SaveStore Atomic Persistence, Recovery and Schema Migration；0006 Attempt Lifecycle Gates, Win Settlement and Failure-Data Clear；0007 Scene Composition, Input Routing and Presentation Boundary；0008 Godot 4.7.1 Physics/Canvas Capability Verification。
+- Should：0009 Headless Regression & Golden Numerics；0010 Tuning Constants；0011 Pause/UI Dual Focus/Pointer Arbitration；0012 Soft-Body Adapter & Performance Budget；0013 Android/Web Storage Semantics。Defer：0014 non-MVP activation boundary。
+
+### 验证与待办
+- 已跑：`review-receipts.mjs hash` → 上述 15aa…；`gdd-structure-check.mjs` exit 0（23 docs；仅 #1 advisory Player Fantasy/Tuning Knobs ABSENT）；`git diff --check -- design/gdd design/registry docs/architecture` exit 0；`git status --short docs/architecture` 显示仅 `?? docs/architecture/architecture.md`。
+- 架构 hash 写入本检查点后，active.md hash 会更新；不要在未重新 hash 的 review receipt 中引用它。GDD approve receipts 与旧 gate 证据仍有效，不需要重写。
+- 待做：先写/接受 Must ADR，再做 `architecture-review`（目前尚未做；本轮只完成 create 与自查）和 `create-control-manifest`；数据、测试、UX 按 gate 的下一步补齐。当前 architecture 没有 Approved/Reviewed 的状态，别宣称已通过 architecture review。
+
+---
+
+## Archived Session State: 20261221_171117
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: First-playable thin slice — built and headless verified; human playtest NOT ASSESSED
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** DONE（就实现与可重复验证而言）— 首个可玩薄切片：3 关 touch→drag→snap→load/window→break/fall→restore→win/stars→result/save 闭环已落盘，主场景已切到 `godot/scenes/first_playable.tscn`，215 项 headless 断言全过。**没有做人工试玩。**
+**Next step:** 用 `project.yaml` 的 `commands.run` 做第一次人工试玩（三关、无引导；记录卡点和是否看懂超载/归位）。继续 Technical Setup：`/architecture-review`（尚没跑）、其余 ADR、`/ux-design`、`/test-setup`，再扩真实 12 关数据。
+**Blocked on:** 无人阻止继续；人工试玩需要用户做，**NOT ASSESSED**，不能写成 PROCEED。Technical Setup 门禁仍未过，已接受的六项 concerns 仍成立。
+**Files in progress:** `godot/scripts/{foundation,core,application,persistence,presentation,ui}/`、`godot/scenes/first_playable.tscn`、`godot/data/levels/slice/`、`godot/tests/slice/`、`godot/project.godot`、`project.yaml`、`production/reports/first-playable-slice-2026-12-21.md`、本文件。无 git 提交。
+**Open questions:** 真实鼠标/触摸的端到端感受、进度是否可读；当前切片未做货架/重挂/LIFT/PBD/完整验证器/完整存档/全 12 关；`optimal` 人工设定。架构 review、其余 Must ADR、测试体系与 UX 设计仍待做。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- Stage **Technical Setup**；Godot 4.7.1 / GDScript；`review_mode: lean`（主代理自查 + 只读检查，非专家签核），automation guided。上一阶段 13/13 MVP GDD Approved；最终门禁 `CONCERNS` 0 BLOCKER，用户已明确接受六项 concerns 并推进到 Technical Setup。
+- 上一项 `/create-architecture` 的 v1 文档仍 **Draft for Review**；ADR-0001、0002、0003、0008 已写并 **Accepted**（用户通过 ask_user_question `accept-adrs-0001-0002-0003-0008` 明确接受）。本会话在 architecture.md 的 Document Status/ADR Audit/Required ADRs 加上 post-draft 说明：表格是 v1 起草时基线，`/architecture-review` 仍未跑，`tr-registry.yaml` 与 architecture registry 仍是原占位；不声称 307 条 provisional TR 已闭合。
+- Godot 4.7.1 探针在 `docs/engine-reference/godot/probes/4.7.1/`：11/11 场景 exit 0，`RESULTS.md`/`results.txt` 可复现；只有 macOS headless 结果，不含真实输入/渲染/性能/Android/Web。
+
+### Accepted ADR（review-receipts blob hash，写于接受后）
+- ADR-0001 `0414fe728d4c9476d20e6d61174e9c9ec1eded02`
+- ADR-0002 `dd08fa834d06df406d5827e7423f84de14eb4793`
+- ADR-0003 `b41571d0818f3e7fefa24026116f4a5a15e26544`
+- ADR-0008 `24853f00a7928bb7678333088c2e47bb4b69dcca`
+
+### 薄切片（新代码 header 均标 VERTICAL SLICE - NOT FOR PRODUCTION）
+- `godot/tests/slice/run_all.sh`（`project.yaml commands.test`）：隔离 HOME/XDG → import → core 70/70、scene UI 130/130、Viewport touch routing 15/15 → 主场景 5 headless 帧 exit0。合计 **215/215 PASS**。旧 `godot/src/game/test_board.gd` 回归仍 exit 0；旧 board 场景保留未删。
+- 三关：`01-first-grip`（一只普通猴）、`02-whole-team`（胖猴再普通猴）、`03-featherweight`（胖猴+三普通猴会 5.0>4.0，3.0s 断链归位；三普通猴轻路径三星、省 1 只）。
+- 节点/接口：`AttemptRuntime` 是切片薄编排器（不是最终架构控制器集合），`LoadEvaluator`（为避免与旧 prototype `LoadSolver` class_name 冲突改名）、`LevelGeometry`、`LevelJson`（只是子集，不是完整 #6）、`SaveStore`（仅最佳记录最小落盘，非完整 #12）、`SliceBoardView`、`slice_main.gd`；数据与场景在 .tscn/.json 中。
+- `godot/project.godot run/main_scene` 已从旧 `res://src/game/board.tscn` 切到 `res://scenes/first_playable.tscn`，`window/mode` 等其余设置未变。
+- 未做且未验证：人工试玩（**NOT ASSESSED**）、鼠标真实窗口/触摸设备/浏览器/Android/帧耗时、货架/重挂/LIFT/PBD/完整验证器/完整存档/每日/音频/全 12 关。报告与复现说明：`production/reports/first-playable-slice-2026-12-21.md`、`godot/tests/slice/README.md`。
+
+---
+
+## Session End: 20261221_171117
+### Uncommitted Changes
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/drag-and-snap-review-log.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+design/registry/teaches.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+godot/project.godot
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+production/stage.txt
+project.yaml
+---
+
+## Archived Session State: 20261221_180642
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: Architecture review — ADR-0015 reconciliation awaiting explicit acceptance
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-21
+**Branch:** `main`
+**Current task:** `/architecture-review` 的只读审计发现已接受 ADR 间的接口/时序合同冲突；起草了 ADR-0015（Proposed，2026-12-21），已由 technical-director 与 cross-consistency 只读复核 PASS（0 blocker / 0 warning；lean，未经专家签核）。它统一 handle/on_pointer、#4 实时手势与锁上升沿、#5 对象/DTO 与同一 CommitResult、整数 tick、BOM、FrameRef。尚未接受，architecture review 报告/RTM/registry 尚未写。
+**Next step:** 等待用户明确选择是否接受 ADR-0015；若接受，改 Status Accepted、给旧 ADR 加局部取代交叉引用并同步 architecture.md，按 Phase8 征得写盘同意后写 report+requirements-traceability+tr-registry，更新本检查点。然后重跑覆盖判定、评估 307 TR 的 partial/gap。
+**Blocked on:** 需用户在 ask_user_question 中明确接受 ADR-0015（本轮 18:02 起询问 180 秒超时，无回复；超时不是同意）。后续 review 落盘也需 Phase8 的 A/B/C 选择。
+**Files in progress:** `docs/architecture/adr-0015-attempt-input-ordering-and-interface-reconciliation.md`（Proposed）、`docs/architecture/architecture.md`、旧 Accepted ADR 的待加交叉引用、待写的 `docs/architecture/architecture-review-2026-12-21.md` / `requirements-traceability.md` / `tr-registry.yaml`、本文件。无 git 提交。
+**Open questions:** 接受 ADR-0015 后 307 条 provisional TR 的最终 covered/partial/gap 分配；真实设备/性能/人工试玩仍未验证；其余 Must ADR backlog 仍未写。
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### 当前状态（2026-12-21）
+- Stage **Technical Setup**；Godot 4.7.1 / GDScript；`review_mode: lean`，automation guided。13/13 MVP GDD Approved（同一天的用户 goal 指令签收）；系统门禁 CONCERNS 0 blocker，用户已明确接受 concerns 并推进。未提交任何 git commit。
+- `/create-architecture` 的 v1 `docs/architecture/architecture.md` 仍 **Draft for Review**。13 GDDs 的 307 条 provisional TR 是评审基线（不是已覆盖）；此前覆盖审计（只针对 ADR-0001–0008）为 179 covered / 101 partial / 27 gap，ADR-0015 接受后须重判受影响行。
+- 已经显式接受 ADR-0001–0008（0004–0007 通过 ask_user_question `accept-adr-0004-0007-2026-12-21`，之前四项另有用户选择）。`docs/architecture/tr-registry.yaml` 与 `docs/registry/architecture.yaml` 仍是原占位，未写；`docs/consistency-failures.md` 不存在。
+
+### ADR-0015 待用户接受
+- 文件 `docs/architecture/adr-0015-attempt-input-ordering-and-interface-reconciliation.md`，Status Proposed，当前 blob hash `2e2fb7a8d9b753c28d019538dfd53a7299d80ced`；17 个必需 H2、5 个 alternatives。两个只读 reviewer 对最终 hash 均 PASS 0/0。
+- 它只裁决 ADR/architecture 合同冲突：唯一 `AttemptCoordinator.handle(intent)` / `on_pointer(event)`；指针实时进入 #4；#4 `observe_input_lock()` 在每个可改锁的 tick step 后同步采样，锁上升沿同 tick 取消，锁期点按只由 #4 转发 #10.on_restore_tap；重载 `on_attempt_reset` 清尝试级手势但保留原始触点直到全指抬起；重挂传 joint_of(dragged)；commit 的 checked 只免第二次提交判定，仍强制 version→evaluate_all→R13 A；ADR-0006 中所有把入口 A 限定 tick 的规范句只在这一实时 A 范围局部取代；整数 tick、BOM 去一个、FrameRef frame=record.t_win、#7 回调只带 node_id 等。
+- 旧 Accepted ADR 与 architecture 的勘误/同步只能在用户明确接受后进行；不得把超时当接受。Phase8 写入需另问 A（report+RTM+registry）/B（report）/C（none）。
+
+### 已接受 ADR 的 canonical review-receipts hash
+- ADR-0001 `0414fe728d4c9476d20e6d61174e9c9ec1eded02`；0002 `dd08fa834d06df406d5827e7423f84de14eb4793`；0003 `b41571d0818f3e7fefa24026116f4a5a15e26544`。
+- ADR-0004 `ba0b356a16f4a25727033e4334f6d0e80e695b12`；0005 `816d040eb9cb851ebe5c46e1d6fd0ee9eceadb21`；0006 `9d76c8a546b801cdce724154f435e50c88056d04`；0007 `8fed6bd73409de1193466589fabf17bd755c7a24`；0008 `24853f00a7928bb7678333088c2e47bb4b69dcca`。
+- architecture.md 当前 hash `ca8ce0f402f8cce439124261b4db6b6fbafb1369`（仍 Stale Draft）。要拿 canonical 值请用 `node .dsh/scripts/review-receipts.mjs hash <file>`，不是 raw sha1/sha256。
+
+### 薄切片与遗留
+- 薄切片已完成 3 关、215/215 headless 断言（core 70、scene UI 130、touch 15）、旧 board 回归/主场景 smoke 通过；主场景 `godot/scenes/first_playable.tscn`，代码 `godot/scripts/{foundation,core,application,persistence,presentation,ui}/`，测试 `godot/tests/slice/run_all.sh`；报告 `production/reports/first-playable-slice-2026-12-21.md`。
+- 真实人工试玩仍 NOT ASSESSED；只证明 macOS headless。切片省略货架/重挂/LIFT/PBD/完整 validator/完整存档/每日/12 关；`LoadEvaluator` 为避免旧 prototype 类冲突命名、`SaveStore` 仅最小记录，不是生产合同。
+- 下一步除 ADR-0015 和 architecture review 外：/ux-design、/test-setup、剩余 Must ADR backlog（0009–0014 中按 review 结果）。
+
+---
+
+## Archived Session State: 20261222_094451
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /test-setup landed — gdUnit4 example green; slice regression preserved
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** `/test-setup` complete for the nested `godot/` project: gdUnit4 6.2.3 is vendored/enabled, `commands.test` runs the standard CLI, unit example passes 3/3, and the 215-check slice regression still exits 0. Scaffold, README, manual smoke checklist, workflow YAML and evidence report are on disk. No git commit.
+**Next step:** run `/ux-design` and complete the remaining required pre-gate items (create-control-manifest plus accessibility/interaction docs), then continue the architect-review gap-policy ADRs. Do not offer `/gate-check` while those remain absent or the architecture review remains CONCERNS. Re-run architecture review after new Accepted ADRs.
+**Blocked on:** Nothing for `/ux-design`. CI has not run on GitHub; real-device persistence/input/perf and human playtest remain NOT ASSESSED; gap ADRs remain Proposed ideas and require explicit user acceptance.
+**Files in progress:** `tests/README.md`, `tests/smoke/critical-paths.md`, `godot/tests/unit/foundation/foundation_units_test.gd`, `.github/workflows/tests.yml`, `godot/project.godot`, `project.yaml`, `.gitignore`, `godot/addons/gdUnit4/`, `production/qa/evidence/test-setup-2026-12-22.md`; architecture review outputs/state unchanged. Uncommitted.
+**Open questions:** GitHub-hosted CI has not been exercised; generic `.dsh/scripts/test-run.sh` assumes root-level Godot project and is not directly usable with nested `godot/`; real-device evidence and 12-level content absent.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Test setup (2026-12-22)
+- Explicit user approval was given in `ask_user_question` id `approve-test-setup-godot-2026-12-22` for the nested-test-root plan. gdUnit4 6.2.3 committed upstream ref `f2e4f8679ebd28e27ef523a4fb7b09e8337bfce9` is copied to `godot/addons/gdUnit4/` (uncommitted).
+- `godot/project.godot` enables `res://addons/gdUnit4/plugin.cfg`. `commands.test` uses Godot `--headless --path godot --import`, then `GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode`; keep the stdio remote-debug port and treat its port ERROR lines as expected.
+- Green evidence: 3/3 gdUnit4 cases pass (report_3 XML; 0 failures/orphans); slice 70+130+15 = 215 assertions still pass. CI workflow not run on GitHub. Evidence in `production/qa/evidence/test-setup-2026-12-22.md`.
+- Tool gap: `.dsh/scripts/test-run.sh` expects `addons/gdUnit4` at the repo root and imports with `--path .`; use configured `commands.test` or a compatible `--root godot --cmd` until framework support handles nested projects. Recorded in tests README.
+### Architecture review outputs (2026-12-22)
+- Report: `docs/architecture/architecture-review-2026-12-22.md` (~374 lines) — full scope; lean main + read-only agent-team audits, not expert signoff. CONCERNS is not PASS: 99 partial + 27 gaps and platform/perf evidence outstanding. Not FAIL: all systems have accepted ownership/API boundaries; no unresolved blocking conflict or missing critical layer.
+- RTM: `docs/architecture/requirements-traceability.md` — 307 full matrix rows plus 27 known-gap rows. `docs/architecture/tr-registry.yaml` — version 2, last_updated 2026-12-22, 307 unique active rows (created 2026-12-21, revised empty). First registration, no renumber/supersede. `docs/registry/architecture.yaml` remains the untouched placeholder.
+- All 307 TRs come from 13 Approved MVP GDDs. #14–#20 Drafts are hashed/outside baseline; #19 only boundary contract. 101 distinct domain strings occur in registry metadata; that is optional descriptive data.
+- Engine: Godot 4.7.1, probes 11/11 exit0 macOS headless only. High still unverified: Android/Web storage W1–W3, real input/focus/feel, PBD FX/perf budgets, export. Native JSON needs strict pre-gate; InputEvent.device is not sentinel. Architecture Canvas API attribution corrected (use Viewport.get_canvas_transform + CanvasLayer.get_final_transform + CanvasItem.get_global_transform_with_canvas, never get_screen_transform).
+- GDD revision flag: only #6 R7 path example assumes `--path .` from project root; actual Godot project root is `godot/`, wrapper passes `--path godot`; semantics/schema unchanged, GDD not edited. BOM conflict resolved by ADR-0015.
+- Test setup now present: executable roots `godot/tests/unit/` and `godot/tests/integration/` (unit example green; integration placeholder only), `.github/workflows/tests.yml` (unrun remotely), evidence `production/qa/evidence/test-setup-2026-12-22.md`. Still absent: `docs/architecture/control-manifest.md`, `design/accessibility-requirements.md`, `design/ux/interaction-patterns.md`; therefore next `/ux-design` and control manifest, never offer `/gate-check` yet. Existing first-playable evidence: 215/215 headless assertions, main scene `godot/scenes/first_playable.tscn`, `godot/tests/slice/run_all.sh`, report `production/reports/first-playable-slice-2026-12-21.md`; human playtest remains NOT ASSESSED.
+
+### Final Accepted ADR hashes (canonical review-receipts)
+- 0001 `c7f19f895d535b54e64b2b1e88990d77dc3c0fed`; 0002 `5806d2ab26e2d84883fa5c2d87837411ccde5b34`; 0003 `db0a7c6fb86d099e4c8fe38889663532933dea55`.
+- 0004 `59ebe506e6b0907c1c28b20da2900ebd9a74e19d`; 0005 `816d040eb9cb851ebe5c46e1d6fd0ee9eceadb21`; 0006 `cb2429d10b2ce2c14f23d9dbebcdcdf177d70375`.
+- 0007 `50fee783096f3a540437fefb0876e181c03e3263`; 0008 `bdd8eaccb0fa5b2b5874d94202e66e8976369893`; 0015 `5da0d71a30fd2566a3c0adb5dbd7176e8a5b87f8`.
+- architecture.md `bc8bfea939d490d873d41d8449195ce2e4f09e4f`. Recompute with `node .dsh/scripts/review-receipts.mjs hash <file>`; do not hand-hash.
+- ADR dependency graph: 9 ADRs, 17 edges, no cycles; order 0001 → 0003 → 0008 → 0002 → 0004 → 0005 → 0006 → 0007 → 0015. Prior false 0001↔0002 cycle was Depends-On prose; fixed.
+- ADR-0015 supersedes ADR-0001 pointer FIFO and ADR-0006 entry-A-in-tick clauses locally: pointer gesture/release and successful commit’s #9 A check are real-time; durable ticks, B/timeout/restore/⑤ and fixed dispatch stay ordered. All nine ADRs Accepted after explicit user choice; Phase 8 write scope A explicitly chosen (report + RTM + registry).
+
+### History pointers
+- Prior checkpoint archived at `production/session-logs/active-state-2026-12-21-pre-systems-design.md`; prior status files killed? No. The first-playable Godot window job ended after user closed it. Do not touch user’s editor process.
+- 13 MVP GDDs Approved; prior Systems Design gate CONCERNS accepted by user and stage promoted to Technical Setup. No git commits.
+
+## Session Extract — /architecture-review 2026-12-22
+- Verdict: CONCERNS
+- Requirements: 307 total — 181 covered, 99 partial, 27 gaps
+- New TR-IDs registered: 307
+- GDD revision flags: level-data-and-validation
+- Top ADR gaps: Core Load, Window, Supporter and Capacity Policy; Mounting Predicate and Detach Semantics; Pool Stack, Shelf Transaction and Decoy Tell Policy
+- Report: docs/architecture/architecture-review-2026-12-22.md
+
+---
+
+## Session End: 20261222_094451
+### Uncommitted Changes
+.gitignore
+design/gdd/acts-and-progress.md
+design/gdd/audio-system.md
+design/gdd/chain-break-and-fall.md
+design/gdd/daily-challenge.md
+design/gdd/drag-and-snap.md
+design/gdd/expression-and-posture.md
+design/gdd/fail-and-restore.md
+design/gdd/game-concept.md
+design/gdd/hud-and-results.md
+design/gdd/level-data-and-validation.md
+design/gdd/load-solver.md
+design/gdd/monetization-and-ads.md
+design/gdd/monkey-data-model.md
+design/gdd/monkey-pool.md
+design/gdd/moon-reach.md
+design/gdd/mounting-state-machine.md
+design/gdd/pre-snap-preview.md
+design/gdd/reviews/drag-and-snap-review-log.md
+design/gdd/reviews/load-solver-review-log.md
+design/gdd/reviews/monkey-data-model-review-log.md
+design/gdd/save-and-data-safety.md
+design/gdd/scene-and-level-structure.md
+design/gdd/stars-and-results.md
+design/gdd/systems-index.md
+design/registry/entities.yaml
+design/registry/teaches.yaml
+docs/architecture/tr-registry.yaml
+"docs/game-design/02-\350\256\276\350\256\241\346\226\271\346\241\210.md"
+"docs/game-design/03-Godot\346\212\200\346\234\257\346\226\271\346\241\210.md"
+docs/game-design/data/levels.sample.jsonc
+godot/project.godot
+production/session-logs/.active-state.hash
+production/session-logs/.session-end.hash
+production/session-logs/session-cost.md
+production/session-logs/session-log.md
+production/session-state/active.md
+production/stage.txt
+project.yaml
+---
+
+## Archived Session State: 20261222_115822
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /ux-design — accessibility requirements (Basic) and interaction pattern library delivered for review
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /ux-design authoring is complete: design/accessibility-requirements.md is Status Committed at Basic tier, and design/ux/interaction-patterns.md is Status Draft. Both are uncommitted and await /ux-review.
+**Next step:** run /ux-review on both UX documents, resolve its findings, and then continue Technical Setup: /create-control-manifest and the architecture-review gaps. Do not offer /gate-check yet.
+**Blocked on:** No blocking question for the two UX docs. /ux-review, accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED.
+**Files in progress:** design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** non-colour disabled-port ring shape; no approved MVP load-severity cue (Draft #14/#15 are not MVP); settings screen missing, including the approved #8 screen-shake off; hidden-pause discoverability; Back inside a modal; soft-hint dwell. Full list Q-01..Q-10 in the pattern library.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft; H2 sections per skill: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 16 patterns IP-01..IP-16 across standard controls, game-specific and navigation/system groups; H3 Animation Standards and Sound Standards; 15 gaps G-01..G-15 and 10 open questions. Canonical hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2.
+- Accessibility doc linked to pattern library (removed its prior “planned” marker). Normalized headings/tables; no missing table columns; no raw code backticks. No accessibility conformance or device test claim.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- Still absent: docs/architecture/control-manifest.md; no /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_132408
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /ux-design — accessibility requirements (Basic) and interaction pattern library delivered for review
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /ux-review (2026-12-22) returned NEEDS REVISION for design/ux/interaction-patterns.md — 7 BLOCKING / 4 ADVISORY, checklist 3C. User agreed to fixes; pattern library is now v0.2 Draft addressing those findings and has not been re-reviewed. design/accessibility-requirements.md remains Basic-tier Committed.
+**Next step:** re-run /ux-review on the v0.2 pattern library. After that continue Technical Setup: /create-control-manifest and the architecture-review gaps. Do not offer /gate-check yet.
+**Blocked on:** No blocking question. An independent re-review of v0.2 has not run; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.2 (548 lines, 82,327 bytes; canonical hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 is historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Validation after revision: H2 count/order correct, all 17 pattern H4s match catalog, 0 malformed tables, 0 raw code backticks, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.2 has not been re-reviewed.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- Still absent: docs/architecture/control-manifest.md; no /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_144754
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /ux-design — accessibility requirements (Basic) and interaction pattern library delivered for review
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /ux-review of design/ux/interaction-patterns.md — the v0.2 review returned NEEDS REVISION (2 BLOCKING / 2 ADVISORY). User said to fix without another approval question. v0.3 Draft fixes all four and re-review returns NOT ASSESSED: 0 BLOCKING / 0 ADVISORY, 6/7 3C items fully met, one dimension unassessable. design/accessibility-requirements.md remains Basic-tier Committed.
+**Next step:** Do not rerun /ux-review on the same missing inputs. Continue Technical Setup: /create-control-manifest and the architecture-review gaps; create screen-level UX specs when scoped so the remaining 3C item can be assessed. Do not offer /gate-check yet.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- Still absent: docs/architecture/control-manifest.md; no /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_151440
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-control-manifest — Control Manifest written (2026-12-22) from all 9 Accepted ADRs
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /create-control-manifest completed — wrote docs/architecture/control-manifest.md (Manifest Version 2026-12-22) from all 9 Accepted ADRs (0001–0008, 0015), 9/9 covered, 0 excluded. Lean mode skipped TD-MANIFEST; user approved the preview ("完整，同意写入"). Rule counts: Foundation 32/12/6/5, Core 29/11/5/8, Feature none (no Accepted ADR), Presentation 13/6/5/3, Global 6 naming rows + 21 Forbidden APIs + 9 cross-cutting; Performance Budgets all NOT CONFIGURED.
+**Next step:** /create-epics layer: foundation, then /create-stories; continue the architecture-review gaps. Create screen-level UX specs when scoped so the remaining 3C item can be assessed. Do not offer /gate-check yet.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** docs/architecture/control-manifest.md (new), design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_153307
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-epics layer: foundation — 2 Foundation epics written (monkey-data-model, scene-and-level-structure)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /create-epics layer: foundation completed — wrote production/epics/monkey-data-model/EPIC.md (20 TR: 6 covered / 10 partial / 4 gap) and production/epics/scene-and-level-structure/EPIC.md (20 TR: 10 covered / 9 partial / 1 gap) plus production/epics/index.md (2 rows, both Status Ready, Stories Not yet created). Each epic was presented and user-approved one at a time. review_mode lean → PR-EPIC skipped; standard tier gaps informational. No stories created.
+**Next step:** /create-stories monkey-data-model (then scene-and-level-structure); continue the architecture-review gaps; create screen-level UX specs when scoped. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** production/epics/index.md, production/epics/monkey-data-model/EPIC.md, production/epics/scene-and-level-structure/EPIC.md (all new), docs/architecture/control-manifest.md (new), design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_155927
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /story-readiness story-001 — READY (3 AC after adding 1 TR-002 derived AC)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /create-stories monkey-data-model completed — 11 stories written to production/epics/monkey-data-model/story-001…story-011 (7 Logic, 4 Integration), all Status Ready, 22 GDD AC + 3 derived AC, all 20 TR covered. EPIC.md Stories table (11 rows) and production/epics/index.md Stories column (11 stories) updated. User approved the full set; review_mode lean → QL-STORY-READY skipped (QA Test Cases section N/A), automation guided → one batch approval ask. No implementation started, no story written for scene-and-level-structure yet. Then /story-readiness story-001: first pass NEEDS WORK (Logic story had 2 ACs, min 3); user approved adding one TR-monkey-data-002 derived AC (2→3, file 86 lines); re-check → READY (21/21, all checks pass). Other stories untouched.
+**Next step:** /dev-story production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md (READY), or /story-readiness story-002…story-011 (note: 6 of them currently have <3 ACs), or /create-stories scene-and-level-structure for the other Foundation epic; continue architecture-review gaps; create screen-level UX specs when scoped. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** production/epics/monkey-data-model/story-001…story-011 (new), production/epics/monkey-data-model/EPIC.md (Stories table added, Next Step updated), production/epics/index.md (Stories column 11 stories), production/epics/scene-and-level-structure/EPIC.md (new), docs/architecture/control-manifest.md (new), design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_161319
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /dev-story story-001 — Implementation Complete (Status In Progress; 10 tests pass; specialist review PASS)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** main
+**Current task:** /dev-story — production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md (MonkeyKind 资源与六种只读图鉴) — Implementation Complete. Added MonkeyKind Resource + 6 .tres under godot/data/monkeys/, rewrote MonkeyCatalog to load/cache resources, updated load_solver.gd / level_geometry.gd call sites, added godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions). Story Status still In Progress (dev-story does not set Complete). review_mode lean → QL-STORY-READY skipped; automation guided. Engine specialist (godot-gdscript-specialist) read-only review: PASS, advisories only; lead applied A1 (only cache catalog after all 6 resources loaded) and re-ran tests.
+**Next step:** /story-done production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md (review_mode lean; /code-review optional first), then /dev-story production/epics/monkey-data-model/story-002-*.md or /create-stories scene-and-level-structure; continue architecture-review gaps; create screen-level UX specs when scoped. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** godot/scripts/core/monkey_kind.gd (new), godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (new 6), godot/scripts/core/monkey_catalog.gd (rewritten), godot/scripts/core/load_solver.gd, godot/scripts/core/level_geometry.gd, godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (new), *.uid sidecars (new), production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md (In Progress), production/epics/monkey-data-model/story-002…011 (new), production/epics/monkey-data-model/EPIC.md, production/epics/index.md, production/epics/scene-and-level-structure/EPIC.md (new), docs/architecture/control-manifest.md (new), design/accessibility-requirements.md (new), design/ux/interaction-patterns.md (new), production/session-state/active.md. Prior architecture-review and test-setup files also remain uncommitted.
+**Run result:** N/A — Logic story, no player-visible surface (headless import + parse check + gdUnit4 unit 13/13 + slice regression all pass).
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_162014
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /story-done story-001 — Complete (3/3 AC covered; unit test present; lean code review skipped)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /story-done — production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md closed: COMPLETE
+**Next step:** /story-readiness production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md (Ready) → /dev-story production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md; continue architecture-review gaps; create screen-level UX specs when scoped. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+---
+
+## Archived Session State: 20261222_163122
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /dev-story story-002 — implemented (In Progress; 3/3 AC covered; 11 unit tests pass; awaiting /story-done)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story — production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md (病态有效值与取整纪律)
+**Next step:** /story-done production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md (at standard/full: /code-review [files] first); then story-003; continue architecture-review gaps; create screen-level UX specs when scoped. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** godot/scripts/core/monkey_constants.gd (+ .uid), godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (+ .uid), production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md (In Progress)
+**Run result:** N/A — Logic story, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+---
+
+## Archived Session State: 20261222_163538
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /story-done story-002 — Complete (3/3 AC covered; 11 unit tests; lean code review skipped)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /story-done — production/epics/monkey-data-model/story-002-sick-effective-values-rounding.md closed: COMPLETE
+**Next step:** /dev-story production/epics/monkey-data-model/story-003-anchors-and-max-children.md (parallel wave: 003 / 004 / 008); then 005, 006, 007, 009, 010, 011. Do not offer /gate-check yet (only after Foundation+Core epics complete).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none
+**Run result:** N/A — Logic story, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+---
+
+## Archived Session State: 20261222_164241
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-stories monkey-data-model — dev-story wave: 001–004, 008 Complete; 003 running; 005/009/010 running
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story story-003/005/009/010 in flight (engine-programmer subagents); story-001/002/004/008 closed COMPLETE (story-done)
+**Next step:** verify + close 003 → 006; verify + close 005 → 007; verify + close 009; verify + close 010 → 011. Then EPIC/index + final report.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** godot/scripts/core/level_geometry.gd (003), load_solver.gd + monkey_constants.gd (005), level_validator.gd (009), level_json.gd + lint (010); stories 003/005/009/010 In Progress
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+---
+
+## Archived Session State: 20261222_164735
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-stories monkey-data-model — dev-story: 001–005, 008, 010 Complete; 006/009 running
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story story-006 + story-009 in flight; 001–005, 008, 010 closed COMPLETE (story-done)
+**Next step:** verify + close 006 → 007; verify + close 009 → 011. Then EPIC/index + final report.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** load_solver.gd + monkey_constants.gd (006), level_validator.gd (009)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+---
+
+## Archived Session State: 20261222_165034
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-stories monkey-data-model — dev-story: 001–006, 008, 010 Complete; 007/009 running
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story story-007 + story-009 in flight; 001–006, 008, 010 closed COMPLETE (story-done)
+**Next step:** verify + close 007; verify + close 009 → 011. Then EPIC/index + final report.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** monkey_constants.gd + units.gd (007), level_validator.gd (009)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+---
+
+## Archived Session State: 20261222_165310
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-stories monkey-data-model — dev-story: 001–010 Complete; 011 (last) running
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story story-011 in flight; 001–010 closed COMPLETE (story-done)
+**Next step:** verify + close 011 → EPIC/index final check → final report; then /story-readiness story-001 is superseded (all done).
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** data-driven retest fixture + monkey number lint (011)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+---
+
+## Archived Session State: 20261222_170025
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: /create-stories monkey-data-model — all 11 stories Complete (001–011)
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story monkey-data-model epic closed — 001–011 all Complete (story-011 closed COMPLETE); full gdUnit4 126/126, slice regression PASS
+**Next step:** /create-stories scene-and-level-structure (second Foundation epic); then architecture-review gaps; do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+---
+
+## Archived Session State: 20261222_172307
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure stories created (15 Ready); monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /create-stories scene-and-level-structure done — wrote 15 story files (story-001..015), updated EPIC.md (15 stories table) and index.md (15 stories); monkey-data-model epic still 11/11 Complete
+**Next step:** /story-readiness then /dev-story for scene-and-level-structure story-001 (independent: 002, 006, 015); per user directive (m01049) continue serially without per-step confirmation, parallelise where files do not conflict; then architecture-review gaps; do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+---
+
+## Archived Session State: 20261222_172458
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure story-001 + story-015 Complete (2/15); monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-001 (坐标/相机/可玩带) and story-015 (够月判据归属) implemented, verified, closed Complete. 2/15 Complete.
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_172731
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 3/15 Complete (001, 002, 015); 006 in flight; 008 in flight; monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-002 closed Complete (level_geometry branch_bbox/pile_rect/shelf_rect/approx_eq/rect_hits_circle; 170/170). story-006 (port contract) and story-008 (Level scene + Camera2D) in flight via engine-programmer-016 / -015.
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_173055
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 4/15 Complete (001, 002, 008, 015); 006 & 010 in flight; monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-008 closed Complete (level.tscn + level_view.gd; 179/179). story-006 (port contract, engine-programmer-016) and story-010 (viewport ratios + DeviceMask, engine-programmer-017) in flight.
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_173235
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 5/15 Complete (001, 002, 006, 008, 015); 007 & 010 in flight; monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-006 closed Complete (port_id/PortType/accepts; 196/196). story-007 (ports_at offline projection, engine-programmer-018) and story-010 (viewport ratios + DeviceMask, engine-programmer-017) in flight.
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_173548
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 6/15 Complete (001, 002, 006, 007, 008, 015); 003 & 010 in flight; monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-007 closed Complete (ports_at tests; 207/207 at close). story-003 (validate_geometry entry + branch codes, engine-programmer-019) and story-010 (viewport ratios + DeviceMask, engine-programmer-017; its in-progress integration test had 1 failure at 17:35, owned by that subagent) in flight.
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_173842
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 7/15 Complete (001, 002, 006, 007, 008, 010, 015); 003 in flight; monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-010 closed Complete (viewport ratios + DeviceMask, 2 screenshots; full suite 233/233 after fixing story-002 source-check to scope to branch_bbox). story-003 (validate_geometry, engine-programmer-019) in flight; its new test suite already appears (233 total).
+**Next step:** story-002 (level_geometry.gd) and story-008 (level_view.gd + level.tscn) next, in parallel; then continue scene epic serially per dependency graph (001→002→003→004→005 / 006→007 / 008→009→010→011→013→014→012). Per user directive (m01049) continue without per-step confirmation. Do not run /gate-check production until Foundation + Core epics are complete.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration stories, no player-visible surface
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+---
+
+## Archived Session State: 20261222_175841
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 14/15 Complete (001–013, 015); 014 in flight (engine-programmer-027); monkey-data-model 11/11 Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: 14 of 15 stories closed Complete (001–013, 015); story-014 (加载期三态 + 水/月呈现接线, engine-programmer-027) in flight. Full suite last green at 298/298 (26 suites) after story-012; all subagent work verified by lead before closing. Per user directive (m01049) continue autonomously without per-step confirmation.
+**Next step:** when story-014 is verified & closed → scene epic 15/15 Complete; then /story-done not needed further; next recommended /create-stories for a Core epic (e.g. mounting-state-machine / drag-and-snap / load-solver) or /gate-check only once Foundation + Core epics are complete. Do not run /gate-check production yet.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** production/epics/scene-and-level-structure/ (15 stories + EPIC.md), production/epics/index.md, production/qa/evidence/ (story-011 screenshots + evidence, viewport PNGs), godot/scripts/{core,foundation,presentation,application}/, godot/tests/{unit,integration}/scene-and-level-structure + monkey-data-model/, godot/data/levels/fixtures/, godot/data/monkeys/, godot/assets/backgrounds/, godot/shaders/ (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration/Visual stories; no full player-visible loop yet (screenshots exist for story-010/011)
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+### Scene epic batch — autonomous /dev-story run (2026-12-22)
+- Per user directive (m01049) ran the remaining scene stories without per-step confirmation, in parallel batches (disjoint files) with lead verification + closure after each subagent report.
+- Closed Complete: 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 015. 014 in flight (engine-programmer-027). Full suite last green 298/298 (26 suites).
+- story-011 (Visual/Feel): 3-layer static background + water/moon reflection shader + reskin; evidence production/qa/evidence/background-water-reskin{,-alt}.png + -evidence.md; lead sign-off Approved 2026-12-22. Wiring gap (bind_water/bind_moon not called by bind_level) moved into story-014 AC4 + Implementation Notes.
+- story-014 was given an added derived AC4 (presentation binding on LOADED: WaterSurfaceView.bind_water; MoonView.bind_moon when moon_type/moon_pos/moon_radius present; missing moon fields tolerated).
+- Deviations recorded per story: story-012 has no production ChainNode (MonkeyView Node2D owner + lazy BranchRoot_<id> placeholder Node2D; injected can_support predicate); story-004 kept legacy LevelJson.parse gates; story-005 geometry negative fixtures validated via validate_geometry directly (11 rejected early by legacy parse gates; UNDER_WATER also emits BRANCH_Y).
+- Still uncommitted (no commit requested).
+
+---
+
+## Archived Session State: 20261222_175912
+# Active Session State — MonkeyMoon / main
+
+<!-- STATUS -->
+Epic: Technical Setup
+Feature: scene-and-level-structure 15/15 Complete; monkey-data-model 11/11 Complete — Foundation epics 26/26 stories Complete
+<!-- /STATUS -->
+
+<!-- CHECKPOINT -->
+**Updated:** 2026-12-22
+**Branch:** `main`
+**Current task:** /dev-story scene-and-level-structure: story-014 closed Complete (load states PENDING/LOADED/REJECTED + water/moon presentation wiring). Scene epic 15/15 Complete; Foundation epics 26/26 stories Complete; full suite 307/307 (26 suites) green. Per user directive (m01049) ran autonomously without per-step confirmation.
+**Next step:** Foundation epics complete → next recommended /create-epics layer: core (or /create-stories for a Core epic: mounting-state-machine, drag-and-snap, load-solver, …). Do NOT run /gate-check production until Foundation + Core epics are complete (gate-check is for phase advance; Core not yet built). Uncommitted work remains — ask user before committing.
+**Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
+**Files in progress:** none (all uncommitted; no commit requested)
+**Run result:** N/A — Logic/Integration/Visual stories; no full player-visible loop yet (screenshots exist for story-010/011)
+**Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
+<!-- /CHECKPOINT -->
+
+---
+
+## Notes
+
+### Scene and level structure stories (2026-12-22)
+
+- /create-stories scene-and-level-structure: 15 stories written to production/epics/scene-and-level-structure/ (7 Logic, 6 Integration, 1 UI, 1 Visual/Feel), all 20 TR-scene-level-* covered, 12 GDD ACs mapped; EPIC.md Stories table + index.md "15 stories".
+- Independent stories (no unmet deps): 001, 002, 006, 015. Dependency chain: 001/002 → 003 → 004 → 005; 001 → 008 → 009/010/011/013/014/012; 006 → 007 → 012; 003 → 014.
+- story-001/002/006 all edit godot/scripts/core/level_geometry.gd — must run serially; 015 touches level_validator/moon_reach (independent).
+
+### Control manifest (2026-12-22)
+- User invoked /create-control-manifest. Config: review_mode lean (TD-MANIFEST skipped), automation guided (new-file write asked and approved). No existing manifest, no epics; this is a fresh generation, not update mode.
+- Source: all 9 Accepted ADRs (0001–0008, 0015; none excluded) plus project.yaml naming, technical-preferences, docs/engine-reference/godot (4.7.1). Output docs/architecture/control-manifest.md, 270 lines, Manifest Version 2026-12-22, ADRs Covered lists the nine.
+- Rule counts: Foundation 32 Required / 12 Forbidden / 6 Performance / 5 Engine API; Core 29/11/5/8; Feature none (no Accepted ADR covers a Feature-layer system — section holds a placeholder note only); Presentation 13/6/5/3; Global naming 6 rows, Forbidden APIs 21 entries (filtered to 2D/project-relevant), Cross-Cutting 9, Approved Libraries 3 (gdUnit4 6.2.3 only; others unapproved).
+- Global Performance Budgets table is all NOT CONFIGURED (project.yaml has no performance.* keys); ADR-derived guardrails are listed per layer and are NOT measured. No PASS/measured claim for performance, accessibility, real-window input or cross-platform storage.
+- Uncommitted. No /gate-check. Suggested next per skill Phase 6: /create-epics layer: foundation, then /create-stories.
+
+### Foundation epics (2026-12-22)
+- User invoked /create-epics layer: foundation. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. No existing epics — fresh generation.
+- Scope: Foundation layer = #2 猴子数据模型与图鉴 (design/gdd/monkey-data-model.md) and #1 场景与关卡结构 (design/gdd/scene-and-level-structure.md), both Approved/MVP/no upstream. Order follows systems-index Recommended Design Order: monkey-data-model first, then scene-and-level-structure. Two epics, no stories created.
+- Governing ADRs: #2 — 0002, 0003, 0004, 0006; #1 — 0002, 0003, 0004, 0007, 0008. Engine risk HIGH for both (Canvas/strict JSON/real-window assumptions; ADR-0008 only headless probes).
+- Traceability (informational at standard tier): #2 6 covered / 10 partial / 4 gap (TR-monkey-data-002, 013, 014, 015); #1 10 covered / 9 partial / 1 gap (TR-scene-level-004). /create-stories will write ADR: N/A for gap items.
+- Output: production/epics/monkey-data-model/EPIC.md (11,598 bytes), production/epics/scene-and-level-structure/EPIC.md (13,061 bytes), production/epics/index.md (2 rows). All Status Ready; Stories Not yet created. Uncommitted. Verdict COMPLETE.
+
+### Monkey data model stories (2026-12-22)
+- User invoked /create-stories monkey-data-model. Config: review_mode lean (QL-STORY-READY skipped, QA Test Cases N/A), automation guided (one batch approval ask), workflow standard, docs.density balanced, story_granularity balanced (target 5–10 stories; 11 delivered), qa.level standard.
+- Decomposition: 001 MonkeyKind 资源与六种只读图鉴 (Logic, AC N1+R1, TR-001/002, ADR-0002); 002 病态有效值与取整纪律 (Logic, N2–N4, TR-004/006, ADR-0003); 003 静态锚点几何 F9 与下家上限 F7 (Logic, R2+R3+TR-007 派生, TR-007/009/015); 004 F1 有效负载、β_eff 与超载判定 (Logic, F1a/F1b/F11, TR-010/011/012); 005 F5 临界窗口 (Logic, TR-013); 006 F6 托举分担 (Logic, TR-008/014); 007 负载档位阈值与位置态值域 (Logic, TR-016/017, ADR-0006); 008 关卡 kind 与 sick 白名单校验 D10/D11 (Integration, R4/R5, TR-004/019, ADR-0004); 009 诱饵与病猴的关卡规则 (Integration, R6–R9, TR-005, ADR-0004); 010 缺键边界 D2 与 .tres CI lint (Integration, R10/R11, TR-018, ADR-0004); 011 数据驱动重测与数值白名单 lint (Integration, D1/D2, TR-003/020, ADR-0002). All 22 GDD AC bullets used once + 3 derived AC; all 20 TR covered.
+- Traceability gaps TR-002/013/014/015 recorded as Traceability note in stories 001/005/006/003 and still implemented against ADR-0002/0003 rounding rules. Test paths godot/tests/unit/monkey-data-model/<slug>_test.gd (7) and godot/tests/integration/monkey-data-model/<slug>_test.gd (4).
+- Output: 11 story files (47,233 bytes total), EPIC.md 77 lines with `## Stories` table, index.md Stories = 11 stories. Files uncommitted. Verdict COMPLETE; implementation NOT started.
+
+### Story readiness — story-001 (2026-12-22)
+- User invoked /story-readiness production/epics/monkey-data-model/story-001-monkey-kind-resource-catalog.md. Config: review_mode lean (QL-STORY-READY skipped — Lean mode), automation guided, workflow standard, qa.level standard.
+- First pass: NEEDS WORK 20/21. Only gap: Definition of Done — Logic story had 2 ACs, minimum 3. Other checks passed (GDD refs, ADR-0002/0003 Accepted, TR-001/002 active, Manifest Version 2026-12-22 matches, Estimate M, no unresolved markers, no missing prerequisite asset; the 6 .tres paths are this story's own deliverables).
+- User approved (m00645) adding one derived AC from TR-monkey-data-002 to story-001 only. Added as third checkbox in Acceptance Criteria: field whitelist id/display_name/weight/capacity/length/hand_anchors/tail_anchors/shear_factor + optional color/scene, no max_children or name field, id only the six kinds, display_name not Node.name. File now 86 lines, 3 ACs.
+- Re-check: READY (21/21). No story files other than story-001 touched. Still uncommitted.
+- Known for later: stories 005/006 have 1 AC, 007/008/010/011 have 2 ACs (all below the ≥3 Logic/Integration threshold) — will need same fix when /story-readiness is run on them. 002/003/004/009 have 3–4. production/sprints/ does not exist → no next-story handoff yet.
+
+### Story 001 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-001. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Story Status set In Progress (Last Updated 2026-12-22); production/sprint-status.yaml absent → sprint status not updated.
+- Primary programmer engine-programmer (subagent) implemented: godot/scripts/core/monkey_kind.gd (new `class_name MonkeyKind extends Resource`, 8 required @export fields + optional color/scene, no max_children/name); godot/data/monkeys/{normal,longtail,fat,baby,twintail,spring}.tres (GDD table values, spring shear 0.6, baby display_name 幼崽); monkey_catalog.gd rewritten (ResourceLoader.load of six .tres + static cache; get_kind returns MonkeyKind or null + structured push_error; all_ids fresh array; max_children derived); load_solver.gd + level_geometry.gd call sites follow (no formula change); tests godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test functions, 181 lines) + .uid sidecars. No Out of Scope work; no git commit.
+- Lead verification: Godot 4.7.1 headless import exit 0; godot-parse-check over 5 scripts all ok exit 0; gdUnit4 res://tests/unit → 2 suites / 13 cases / 0 failures (10 new + 3 foundation); godot/tests/slice/run_all.sh → import PASS, core_resolution 70/70, ui_scene 130/130, touch_routing 15/15, main_scene 5-frame boot PASS.
+- Secondary godot-gdscript-specialist read-only review: PASS. Advisories: (A1) _loaded was set before the load loop so a failed/missing .tres was cached forever → lead moved `_loaded = true` after the loop (only when all 6 loaded) and re-ran parse+unit (13/13 pass); (A2) lazy load is triggered on first use but main scene _ready→_load_level(0)→LevelJson.parse→has_kind fires at startup (acceptable); (A3) export-package inclusion of unreferenced res://data/monkeys/*.tres not verified (no export_presets.cfg; pick "Export all resources" when creating preset); (A4) MonkeyKind is a frozen-input exception to "public reads return copies" (no Resource freeze API in 4.7.1; read-only by convention + grep, no assignments found). NITs not applied.
+- Run result: N/A — Logic story, no player-visible surface. Next: /story-done story-001 (lean; /code-review optional first).
+
+### Story 001 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-001. Config: review_mode lean (QL-TEST-COVERAGE + LP-CODE-REVIEW skipped), automation guided, workflow standard, qa.level standard, testing.strict unset (Logic default BLOCKING).
+- Verification: 3/3 ACs COVERED — AC-1 via test_six_kinds_expose_authoritative_table_values + test_spring_shear_factor_is_0_6_and_others_are_1_0 + test_max_children_is_derived_from_anchor_counts; AC-2 via test_anchor_counts_match_gdd_table; AC-3 via test_kind_fields_match_the_whitelist_only + test_catalog_lists_exactly_the_six_kind_ids. Test evidence present at godot/tests/unit/monkey-data-model/monkey-kind-resource-catalog_test.gd (10 test_* functions). Phase 3 verifies existence/coverage only; pass record comes from /dev-story (13/13 unit cases, slice regression pass).
+- Phase 4: no deviations. Manifest Version 2026-12-22 matches current. TR-monkey-data-001/002 current text matches implementation. ADR-0002/0003 constraints: grep shows no assignments to MonkeyKind fields, no duplicate(true) in new code. Hardcoded values: only @export defaults in monkey_kind.gd; values live in .tres. Scope: only the story's files changed (plus *.uid sidecars and gitignored godot/reports/).
+- Lean code-review question answered "No — 本 story 跳过代码审查" → Completion Notes Code Review: Skipped. User chose "Close the story" in Phase 7.
+- Story file updated: Status Complete, AC checkboxes [x], Test Evidence status present, ## Completion Notes added. production/sprint-status.yaml and production/sprints/ do not exist → no sprint status update.
+- Next (story-status.mjs): COMPLETE 1 of 11; first TODO is story-002-sick-effective-values-rounding.md (Ready).
+
+### UX design (2026-12-22)
+- User invoked /ux-design; chose accessibility-first lane and touch phone/H5 (m10977), Basic tier and allowed the accessibility skeleton (m10995), then approved creating the pattern library (m11130). Not an expert review or audit.
+- design/accessibility-requirements.md — Committed; Basic tier; 12 required H2 sections; conditional independent audio volumes, color-as-only audit, 15-row per-feature matrix, 15-row test plan with no tests run yet. Canonical hash 77315eb68ac3be5a3423df391438ef485edfad4b.
+- design/ux/interaction-patterns.md — Draft v0.3 (551 lines, 84,390 bytes; canonical hash 524ef6247e12e36fddfec5fea54e6c875e28582b). H2 sections: Overview, Pattern Catalog, Patterns, Gaps & Patterns Needed, Open Questions. 17 patterns IP-01..IP-17; H3 Animation Standards and Sound Standards are tables; 15 gaps G-01..G-15 (resolved-in-Draft markers retained) and 10 questions. v0.2 hash 10a7e39e7067fb12d4b37bc7315bb659329fb0e8 and v0.1 hash 64a2cfa821c226dac3e9d2efe4cc98665c2b9aa2 are historical.
+- 2026-12-22 /ux-review verdict NEEDS REVISION, checklist 3C: 7 BLOCKING / 4 ADVISORY. v0.2 responds to the 7 blockers plus sound-table advisory: standard-control coverage register, Back/Escape contract, #4 R10 gesture ownership + layout budget, non-colour cues for disabled port and overload, ≥132px effective hit regions, IP-17 screen-shake setting toggle, Draft v0.2 load cue and hint dwell, snap-pose correction. These are Draft policies needing GDD adoption, not Approved GDD edits. Accessibility doc hash 77315eb68ac3be5a3423df391438ef485edfad4b remains Committed.
+- Second 2026-12-22 /ux-review of v0.2: NEEDS REVISION — 2 BLOCKING (IP-06 missing TAP_VIEW and wrong early-move cancellation; IP-14 no latch though reload clears FailRecord) / 2 ADVISORY (IP-02 extra release requirement; SNAP_TAU wrong name). User said 有修复就修，不要再询问我.
+- v0.3 fixes: IP-06 Pressed matches #4 F1 and adds explicit TAP_VIEW (1.08× zoom, 0.4 s return); IP-14 declares #13-owned session-scoped `hint_shown[level_id]` latch (not persisted, survives retry/reload); IP-02 confirms at the 2.0 s threshold without extra release; FOLLOW_TAU_SNAP name corrected and catalog IP-06 text updated. Re-review of final hash: NOT ASSESSED — 0 BLOCKING / 0 ADVISORY; previous four findings closed; one 3C item still not assessable (no screen-level UX specs).
+- Validation after v0.3: H2 count/order correct, all 17 pattern H4s match catalog, all required pattern fields present, 0 malformed tables, diff --check clean. No accessibility conformance, contrast measurement, real-device test or human playtest claim; v0.3 not independently reviewed; do not rerun same inputs expecting a different verdict.
+- Slice remains thin and partial: no shelf, true pause, full result reveal, hint, read-only banner/toast, device mask, audio, or screen-shake setting. Prototype gold top marker conflicts with #7 R6. Suggested next: re-run /ux-review.
+
+### Technical Setup context (prior outputs still in working tree)
+- 13 MVP GDDs Approved; stage Technical Setup after user accepted Systems Design gate CONCERNS. All nine ADRs Accepted: 0001–0008 plus 0015; architecture.md and architecture-review-2026-12-22.md present. Review verdict CONCERNS, not PASS: 307 TRs = 181 covered / 99 partial / 27 gaps. Traceability: docs/architecture/requirements-traceability.md and docs/architecture/tr-registry.yaml (version 2, 307 active rows).
+- Test setup present: godot/addons/gdUnit4 6.2.3; unit tests 3/3 green via configured commands.test; slice regression 215 assertions green; tests/README.md, .github/workflows/tests.yml (not run remotely), evidence production/qa/evidence/test-setup-2026-12-22.md.
+- docs/architecture/control-manifest.md present since 2026-12-22 (see Notes). No /gate-check yet. Artifact check now sees accessibility-doc and interaction-patterns PRESENT.
+- First-playable slice remains a prototype: main scene godot/scenes/first_playable.tscn, 3 slice levels under godot/data/levels/slice; report production/reports/first-playable-slice-2026-12-21.md. No commits. Do not touch the user's Godot editor process.
+- History pointers: earlier checkpoint archived at production/session-logs/active-state-2026-12-21-pre-systems-design.md. Review receipts/hashes must use node .dsh/scripts/review-receipts.mjs hash, never raw SHA.
+
+### Story 002 implementation — /dev-story (2026-12-22)
+- User invoked /dev-story on story-002. Config: automation guided, workflow standard, review_mode lean, qa.level standard (Logic → BLOCKING test), testing.strict unset. Manifest Version 2026-12-22 matches; ADR-0003/0002 Accepted, Last Verified 2026-12-21 = story ADR Version → trusted story summary (ADR not re-read); TR-004/006 active text matches; Story 001 Complete; production/sprint-status.yaml + production/sprints absent → sprint status not updated. Story set In Progress (Last Updated 2026-12-22).
+- Brief omissions: none. Brief carried story path + TR text inline + ADR summary inline + Foundation manifest rules + naming + test path + test requirement (qa.level standard).
+- Primary engine-programmer-002 (subagent) implemented: NEW godot/scripts/core/monkey_constants.gd (class_name MonkeyConstants extends RefCounted; const SICK_C=0.67, SICK_W=0.6, BETA=0.25, WIND_MULT=1.5; static effective_capacity(kind: MonkeyKind, sick: bool)->float = Units.round1(kind.capacity * (SICK_C if sick else 1.0)); static effective_weight(kind, sick)->float = kind.weight * SICK_W if sick else kind.weight; no round1 copy; Chinese ## docs incl. non-null precondition). NEW godot/tests/unit/monkey-data-model/sick-effective-values-rounding_test.gd (11 test functions) + two .uid sidecars. No change to units.gd / load_solver.gd / monkey_kind.gd / monkey_catalog.gd / .tres / scenes.
+- Secondary godot-gdscript-specialist-002 read-only review: PASS; advisories applied: null precondition + usage example in docs; removed tautological test_sick_boolean_modifier_does_not_stack; renamed test_sick_helper_does_not_gate_non_normal (dropped duplicate normal assertion); comment that production F1 guard comes in Story 004. Residual notes: load_solver.gd still hardcodes 1.5/0.25/0.67 (slice, Story 004 migration); Story 011 lint must whitelist tests or exclude tests dir; ADR-0003 API doc says to_tenths vs units.gd tenths (doc drift, not this story); TR-load-solver-016 lists constant-table owner as load-solver vs #2 MonkeyConstants (traceability tension, 004 to confirm); export inclusion of .tres not verified.
+- Lead verification (after polish): Godot 4.7.1 headless import exit 0; godot-parse-check over monkey_constants.gd + test → 2 ok, exit 0; gdUnit4 new test file → 11/11 pass; full res://tests → 3 suites / 24 cases / 0 failures / exit 0 (sick 11 + monkey-kind 10 + foundation 3). Subagent also ran godot/tests/slice/run_all.sh exit 0 (before polish; no slice code touched).
+- Run result: N/A — Logic story, no player-visible surface. Deviations: none. Next: /story-done story-002 (lean; /code-review optional).
+
+### Story 002 closed — /story-done (2026-12-22)
+- User invoked /story-done on story-002. review_mode lean → QL-TEST-COVERAGE + LP-CODE-REVIEW skipped; /code-review not run.
+- Verification: 3/3 ACs COVERED — AC-1 via test_normal_sick_effective_values_match_f2_f3 + test_healthy_kinds_keep_base_values + test_sick_capacity_rounds_once_per_kind + test_sick_weight_is_not_rounded_per_kind; AC-2 via test_round1_tie_2_25_rounds_up_to_2_3 + test_round1_tie_1_15_rounds_up_to_1_2 + test_round1_other_half_ties_round_up; AC-3 via test_three_sick_babies_sum_to_0_72_then_round_once_to_0_7. Test evidence present: 11 test_* functions; /dev-story recorded gdUnit4 24/24 passing.
+- Manifest Version 2026-12-22 matches; TR-monkey-data-004/006 active text matches implementation; ADR-0002/0003 constraints: no duplicate round1 (constants only call Units.round1), helpers pure/static, test asserts resources not mutated. No deviations.
+- Story file updated: Status Complete, AC [x], Test Evidence present, Completion Notes. EPIC Stories table 001/002 → Complete. No sprint status (production/sprints absent).
+- Next (story-status.mjs): COMPLETE 2 of 11; first TODO story-003-anchors-and-max-children.md. User (m01049) authorized running the rest of the epic autonomously without per-step confirmation, parallel where possible.
+
+### Story 011 closed — /dev-story + story-done (2026-12-22)
+- story-011 data-driven retest + whitelist lint: added godot/scripts/core/monkey_numbers_lint.gd, godot/tools/lint_monkey_numbers.gd, fixture godot/tests/fixtures/monkey-data-model/fat-capacity-retest.json, test godot/tests/integration/monkey-data-model/data-driven-retest-whitelist-lint_test.gd (4 test_*), CI step in .github/workflows/tests.yml. AC1: fat capacity 4.0→5.0 in-memory → fixture breakpoint J_a→J_b (level_id fixture-fat-capacity-retest). AC2: whitelist lint (res://data/monkeys/*.tres + res://scripts/core/monkey_constants.gd only; semantic-context criteria, 54 files 0 failures).
+- Lead verification: gdUnit4 4/4 new; full res://tests 126/126 (12 suites); lint CLI exit 0; slice run_all.sh all PASS (core 70, ui 130, touch 15, main_scene boot). story-011 → Complete with Completion Notes; EPIC Status Complete, 011 row Complete; index.md monkey row Status Complete. story-status.mjs: COMPLETE 11 of 11.
+- Prior stories 003–010 all closed with the same verification pattern; each story file carries Completion Notes; EPIC Stories table all Complete. No commits made.
+
+### Scene story-001 and 015 closed (2026-12-22)
+- Parallel subagents: engine-programmer-012 (story-001) + engine-programmer-013 (story-015). Both verified by lead: scene unit suite 25/25; full res://tests 151/151 (14 suites), exit 0; parse-check ok.
+- story-001: level_geometry.gd gained to_world_px/to_grid (legacy aliases kept), camera_center_y, camera_pose, usable_band; constants WATER_FROM_BOTTOM 3.6, HUD_TOP_CELLS 1.5, PLAY_BAND_BOTTOM_OFFSET 0.6, BAND_BOTTOM_UI 3.0. Test coordinate-camera-and-play-band_test.gd (14 test_*). Fixed wrong worked examples in story text: water_y=−16 → cam_y=−10.0, water_y=−1 → cam_y=5.0 (h_v=19.2).
+- story-015: moon_reach.gd gained can_reach_any(level, nodes, free_ports) + docs; level_validator._can_reach_any now calls MoonReach.can_reach_any; stale comment removed; test moon-reach-ownership_test.gd (11 test_*).
+- Both story files: Status Complete, AC [x], Test Evidence Present, Completion Notes; EPIC Stories rows 001/015 → Complete. No commit.
+- Open objective: scene-and-level-structure 15 stories — 001, 015 done; 002, 006, 008, 003, 004, 005, 007, 009, 010, 011, 012, 013, 014 remaining.
+
+### Scene epic batch — autonomous /dev-story run (2026-12-22)
+- Per user directive (m01049) ran the remaining scene stories without per-step confirmation, in parallel batches (disjoint files) with lead verification + closure after each subagent report.
+- Closed Complete: 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 015. 014 in flight (engine-programmer-027). Full suite last green 298/298 (26 suites).
+- story-011 (Visual/Feel): 3-layer static background + water/moon reflection shader + reskin; evidence production/qa/evidence/background-water-reskin{,-alt}.png + -evidence.md; lead sign-off Approved 2026-12-22. Wiring gap (bind_water/bind_moon not called by bind_level) moved into story-014 AC4 + Implementation Notes.
+- story-014 was given an added derived AC4 (presentation binding on LOADED: WaterSurfaceView.bind_water; MoonView.bind_moon when moon_type/moon_pos/moon_radius present; missing moon fields tolerated).
+- Deviations recorded per story: story-012 has no production ChainNode (MonkeyView Node2D owner + lazy BranchRoot_<id> placeholder Node2D; injected can_support predicate); story-004 kept legacy LevelJson.parse gates; story-005 geometry negative fixtures validated via validate_geometry directly (11 rejected early by legacy parse gates; UNDER_WATER also emits BRANCH_Y).
+- Still uncommitted (no commit requested).
+
+### Story 014 closed — scene epic complete (2026-12-22)
+- story-014: LevelView gained enum LoadState { PENDING, LOADED, REJECTED }, read-only load_state, begin_load(), load_level(level, layout) (validate_geometry errors → REJECTED without binding; warning-only not rejected), reload() (REJECTED only), load_error_codes(); bind_level unchanged as low-level entry (does not drive state) and now applies presentation wiring: WaterSurfaceView.bind_water(water_y) always, MoonView.bind_moon only when moon_type/moon_pos/moon_radius present.
+- Test godot/tests/integration/scene-and-level-structure/level-load-states_test.gd 9/9; full suite 307/307 (26 suites); story-014 + EPIC 014 row Complete; scene EPIC Status Complete; index.md scene row Complete. story-status: COMPLETE 26 of 26.
+- story-011 sign-off: lead Approved 2026-12-22 after reviewing background-water-reskin.png and -alt.png; evidence sign-off row updated.
+
+---
+

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://probe_08_softbody_api.gd" id="1_script"]
+
+[node name="Probe08SoftbodyApi" type="Node"]
+script = ExtResource("1_script")

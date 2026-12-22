@@ -1,9 +1,11 @@
 # 《猴子捞月》Godot 技术方案
 
-> 版本：v1.1 · 2026-12-10（补充 §17 导出与发行）
+> 版本：v1.2 · 2026-12-21（§4.1 / §5.1–5.3 的 MonkeyKind、取整与托举记账对齐 #2/#3；旧版 v1.1 · 2026-12-10 补充 §17 导出与发行）
 > 引擎：**Godot 4.4+**（stable）
 > 目标：iOS / Android，竖屏 1080×1920，60 FPS
 > 上游：[02-设计方案](./02-设计方案.md)
+
+> **口径优先级（2026-12-21）**：本文件是技术方案总览。凡与当前 `design/gdd/` 的单系统 GDD 冲突（端口/拾取、判胜与冻结、归位交接、界面文案），以对应 GDD 为准；此处的旧伪代码标 `superseded`，只作历史参考，不得照抄实现。
 
 ---
 
@@ -26,7 +28,7 @@
 | 语言 | GDScript（不用 C#，减少导出复杂度） |
 | 竖屏 | `display/window/handheld/orientation = portrait` |
 | Stretch | `canvas_items` + `expand`，基准 1080×1920 |
-| 物理 | 仅用于“猴山”和“断裂坠落的碎片”，**不用于链条受力** |
+| 物理 | Godot Physics 2D 用于真软体猴子框架（受力变形节点 + 随动碰撞体）与坠落；**承重判定仍是 #3 的纯公式，不读取物理求解结果**（2026-12-21 同步） |
 
 ---
 
@@ -120,9 +122,10 @@ extends Resource
 @export var weight: float = 1.0          # w
 @export var capacity: float = 3.0        # C
 @export var length: float = 2.0          # L（格）
-@export var max_children: int = 1        # 双尾 = 2
-@export var has_tail_port: bool = false
-@export var shear_mult: float = 1.0      # 弹簧猴 = 0.6
+@export var hand_anchors: int = 1        # 手下家接口数（6 种均为 1）
+@export var tail_anchors: int = 0        # 尾下家接口数（longtail 1 / twintail 2）
+@export var shear_factor: float = 1.0    # 弹簧猴 = 0.6，只进 β_eff
+# max_children = hand_anchors + tail_anchors（派生值，不落字段）
 @export var color: Color = Color(0.55, 0.38, 0.24)
 @export var scene: PackedScene           # 视觉（可选，表现层用）
 ```
@@ -202,24 +205,27 @@ class Joint:
     var parent_node: ChainNode = null      # 承重的那只；枝根为 null
     var parent_branch: Branch = null       # 枝根时非空（C 取 branch.grip）
     var child: ChainNode                   # 挂在上面的那只
-    var parent_anchor: StringName = &"hand"  # hand / tail；lift 只用于托举，永不作为链连接（#1 Port）
+    var parent_anchor: Vector2 = Vector2.ZERO  # 锚点世界坐标（格）；Δx 取 .x（#2 F1）
+    var child_anchor: Vector2 = Vector2.ZERO   # 下家锚点世界坐标（格）
     var state: int = JointState.PRE        # 状态归 #5 维护，solver 不写
     var window_left: float = 0.0           # 只由 #5 递减
     var supporter: ChainNode = null        # 托举猴（侧向，不形成父边）
 
     func anchor_x() -> float:
-        return parent_node.position.x if parent_node != null else parent_branch.anchor_pos.x
+        return parent_anchor.x
 
     # C 属于承重方（上家）；枝根取 branch.grip。旧版写 child.kind.capacity 是反的。
     func capacity() -> float:
         if parent_node == null:
-            return parent_branch.grip
-        return parent_node.kind.capacity * (0.67 if parent_node.sick else 1.0)
+            return INF if parent_branch.grip <= 0.0 else parent_branch.grip
+        return round1(parent_node.kind.capacity * (0.67 if parent_node.sick else 1.0))
 ```
 
 > **挂载结构是单父树，不是 DAG**（2026-12-10 裁决）：双尾猴 = 往下开三个挂点（两只尾 + 一个托举），**不是**同时挂两个父节点。双枝关在开局把每根枝作为独立根挂点入树，仍是一棵树。
 
-### 5.2 受力求解（唯一算法，纯函数）
+### 5.2 受力求解（参考实现；权威口径 #3）
+
+> 2026-12-21 对齐 `design/gdd/load-solver.md`：`evaluate_all(chain)` 只有一个入参，风从 `chain.wind_active` 读；`Δx` 重心用 `x_i = n.position.x`、`x(joint) = joint.parent_anchor.x`；`C_eff` 属于承重方，`shear_factor` 取 child；判定只用十分位整数。字段和返回字典以 #3 为准。
 
 ```gdscript
 # res://scripts/model/load_solver.gd
@@ -231,62 +237,75 @@ const SICK_W := 0.6
 const SICK_C := 0.67
 const WIND_MULT := 1.5
 const SUPPORT_HALF := 0.5
-const EPS := 1e-9
 
-# 纯计算：不写 state、不递减 window_left（窗口与 BROKEN 归 #5）
-static func evaluate_all(chain: ChainModel, wind_active: bool) -> Array[JointEval]:
-    var subs := _subtree_sums(chain)            # 后缀和，O(n)
+static func tenths(x: float) -> int:
+    return floori(x * 10.0 + 0.5 + 1e-6)
+
+static func round1(x: float) -> float:
+    return float(tenths(x)) / 10.0
+
+# 全部关节：先算 L_base（F1，未取整），再按托举依赖解 L_eff（F6）。
+static func evaluate_all(chain: ChainModel) -> Array[JointEval]:
+    var subs := _subtree_sums(chain)             # 后缀和 O(n)，不逐关节 subtree()
+    var wind_mult := WIND_MULT if chain.wind_active else 1.0
+    var base := {}
+    for joint in chain.joints:
+        var s: Array = subs[joint.child]
+        var w: float = s[0]                       # Σ_below w_eff(n)
+        var cx: float = s[1] / maxf(w, 0.001)     # x_sub(j)，x_i = n.position.x
+        var dx := absf(cx - joint.anchor_x())     # joint.parent_anchor.x
+        var beta := BETA * joint.child.kind.shear_factor * wind_mult
+        base[joint.id] = w + beta * dx           # L_base，未取整
+    var l_eff := _effective_loads(chain, base)   # F6：托举 A → S，先低后高，L_eff 已 round1
     var out: Array[JointEval] = []
     for joint in chain.joints:
-        var s: Array = subs.get(joint.child, [0.0, 0.0])
-        var w: float = s[0]
-        var cx: float = s[1] / maxf(w, 0.001)
+        var w: float = subs[joint.child][0]
+        var cx: float = subs[joint.child][1] / maxf(w, 0.001)
         var dx := absf(cx - joint.anchor_x())
-
-        var beta := BETA * joint.child.kind.shear_mult
-        if wind_active:
-            beta *= WIND_MULT
-
-        var l_eff := w + beta * dx
-        if joint.supporter != null:
-            l_eff *= SUPPORT_HALF
-
-        var c_eff := joint.capacity()
-        out.append(JointEval.new(joint.id, w, beta, dx, l_eff, c_eff,
-                                 l_eff / maxf(c_eff, 0.001), joint.supporter != null))
+        var beta := BETA * joint.child.kind.shear_factor * wind_mult
+        var c_eff := joint.capacity()            # 已 round1；枝根 grip≤0 → INF
+        var l_t := tenths(l_eff[joint.id])
+        var c_t: int = 0x7fffffff if is_inf(c_eff) else tenths(c_eff)
+        var ratio := float(l_t) / float(c_t)     # 十分位整数相除，无 float 容差
+        out.append(JointEval.new(joint.id, w, beta, dx, l_eff[joint.id], c_eff,
+                                 ratio, band_of(l_t, c_t), l_t, c_t, l_t > c_t,
+                                 joint.supporter != null))
     out.sort_custom(func(a, b): return String(a.joint_id) < String(b.joint_id))
     return out
 
-# 预挂预告：只算目标关节，不建关节、不改链、不计 used（#4 R6 调用）
-static func preview_ratio(chain: ChainModel, parent_node: ChainNode,
-                          ghost_pos: Vector2, kind: MonkeyKind, sick: bool) -> float:
-    var s: Array = _subtree_sums(chain).get(parent_node, [0.0, 0.0])
-    var w_new := kind.weight * (SICK_W if sick else 1.0)
-    var w: float = s[0] + w_new
-    var cx: float = (s[1] + w_new * ghost_pos.x) / maxf(w, 0.001)
-    var dx := absf(cx - parent_node.position.x)
-    var beta := BETA * kind.shear_mult * (WIND_MULT if chain.wind_active else 1.0)
-    # 预告中的新关节尚不存在，不可能被托举 → 不做 0.5 折算（托举是提交后的动作）
-    var l_eff := w + beta * dx
-    var c_eff := parent_node.kind.capacity * (SICK_C if parent_node.sick else 1.0)
-    return l_eff / maxf(c_eff, 0.001)
+# F6（唯一负载核之一，与 #2 F6 / #3 F4 相同）：
+#   T.supporter=s → S=joint_of(s)；A(S)=L_eff(T)；否则 A(S)=0
+#   L_in(j)=L_base(j)+A(j); L_eff(j)=round1(L_in(j)*0.5) if j.supporter != null else round1(L_in(j))
+#   A 只加标量，不重算 Δx 或 β_eff；T→S 指向更高 y（#5 R7），无环，从低到高解析。
+#   每关节最多 1 个 supporter、每只托举者同一时刻只服务 1 个关节；链式救 S 时 S 的整体 L_in 再折半，T 不变。
+static func _effective_loads(chain: ChainModel, base: Dictionary) -> Dictionary:
+    # 依 #3 R2 的 A/L_in/L_eff 三式解析（代码从略；不可在 #5 另写一份负载核）。
+    pass
+
+# 预挂预告：调用同一个 _joint_load(joint, extra_child)，不建真实关节、不改链、不计 used。
+# 只算目标关节与 parent_node 的已有 parent 关节（phantom 加入后）；新关节不能是 supporter。
+# 返回 #3 R4 的 Dictionary：target_tenths / parent_tenths / target_c_tenths /
+# parent_c_tenths / worst / joint_id。worst=max(target, parent_j)，避免祖先忘了报。
+# *_tenths = tenths(L_eff)，与 #5 R11 的 commit_check 用同一组整数（不能再算 float）。
 
 # 后缀和：父先于子的拓扑序里逆序累加（禁止逐关节 subtree() 分配）
 static func _subtree_sums(chain: ChainModel) -> Dictionary:
-    var order := chain.topological_order()      # 父先于子
+    var order := chain.topological_order()
     var subs := {}
     for i in range(order.size() - 1, -1, -1):
         var n: ChainNode = order[i]
         var own := n.kind.weight * (SICK_W if n.sick else 1.0)
         var w := own
         var mx := own * n.position.x
-        for child in n.children():
-            var c: Array = subs.get(child, [0.0, 0.0])
+        for child_joint in n.child_joints:
+            var child: ChainNode = child_joint.child_node
+            var c: Array = subs[child]
             w += c[0]
             mx += c[1]
         subs[n] = [w, mx]
     return subs
 ```
+
 
 ### 5.3 状态机（窗口与 BROKEN 只在这里，不在 solver）
 
@@ -302,7 +321,7 @@ var state: State = State.PRE
 
 # 由 solver 的 JointEval 驱动；solver 自己不碰这些字段
 func update_state(e: JointEval) -> void:
-    var overloaded := e.ratio > 1.0 + 1e-9
+    var overloaded := e.l_tenths > e.c_tenths   # 十分位整数，#3 R6；不用 ratio 浮点容差
     match state:
         State.PRE:
             state = State.STRAINING if overloaded else State.STABLE
@@ -331,7 +350,7 @@ func _window(e: JointEval) -> float:
 - `evaluate_all()` 是纯函数，输入相同 → 输出相同（不写 state、不改 window_left）
 - `tick()` 用**固定步长**累加（见 §5.4），不用 `delta` 直接算
 - 不调用 `randf()`；猴山布局由数据给定
-- 浮点误差：比较用 `> allowed_load + 1e-4`，避免临界抖动
+- 比较纪律：只用 `e.l_tenths > e.c_tenths`（#3 R6）；`ratio` 仅用于显示/窗口时长，不用于超载边界
 
 ### 5.4 固定步长
 
@@ -354,6 +373,8 @@ func _process(delta: float) -> void:
 ## 6. 表现层
 
 ### 6.1 猴子链的视觉
+
+> **superseded（2026-12-21）**：下面是旧的「沿链轴缩放 / 相位延迟」假软体方案，已作废。当前实现为真软体：受力节点与块碰撞体一起形变，挂点焊在节点上（`godot/src/game/piece.gd`，提交 62f0d3c）。软体表现不改变 #3 的承重判定。
 
 **不用骨骼物理，不用软体。** 用两件事做出“橡皮人”：
 
@@ -390,6 +411,8 @@ func _on_joint_broken(joint: Joint) -> void:
 **坠落用真物理是可以的**——它发生在判定之后，只影响观感，不影响结果。
 
 ### 6.3 表情驱动
+
+> **superseded（2026-12-21）**：五档表情、连续 `R` + 迟滞与惊恐覆盖归 `design/gdd/expression-and-posture.md`；吸附预测归 `#4/#15`。下面的旧阈值及 `preview_load` 伪代码仅存档，不得据此实现。
 
 ```gdscript
 # res://scripts/view/expression_driver.gd
@@ -527,6 +550,8 @@ class PileSnapshot:
 
 ### 7.1 统一触摸与鼠标
 
+> **superseded（2026-12-21）**：拾取形状与 RID→节点契约以 `#1` R7/AC12 与 `#4 R4` 为准（`MonkeyPickArea` Area2D、`LAYER_MONKEY`、`chain_node_for_rid`）；下面的 `intersect_shape` 直查与 `_pick_anchor` 仅存档。
+
 ```gdscript
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventScreenTouch or event is InputEventMouseButton:
@@ -550,7 +575,7 @@ input_devices/pointing/emulate_touch_from_mouse = true   # 仅调试用；发布
 
 ### 7.2 拾取
 
-- 用 `Area2D` 的 `input_pickable` 太重；推荐**唯一入口 `#4 DragController._pick_anchor(viewport_pos)`**：`PhysicsDirectSpaceState2D.intersect_shape(PhysicsShapeQueryParameters2D{ shape=CircleShape2D(SNAP_ENTER·PPU), collision_mask = 1 << LAYER_MONKEY, collide_with_areas = true })` 一次查询，RID → `ChainNode` 映射由 `#4` 维护。`intersect_point` **不用**（它只返回包含该点的 body，锚点半径吸附它做不到）。
+- 用 `Area2D` 的 `input_pickable` 太重；推荐**唯一入口 `#4 DragController._pick_anchor(viewport_pos)`**：`PhysicsDirectSpaceState2D.intersect_shape(PhysicsShapeQueryParameters2D{ shape=CircleShape2D(SNAP_ENTER·PPU), collision_mask = 1 << LAYER_MONKEY, collide_with_areas = true })` 一次查询，RID → `ChainNode` 映射由 `#1` 的 `LevelView.chain_node_for_rid(rid)` 维护（2026-12-21 归属修订）；#4 只消费。`intersect_point` **不用**（它只返回包含该点的 body，锚点半径吸附它做不到）。
 - 拖拽阈值 0.15s（按住 150ms 才判定为拖拽，避免误触）
 - 拖拽中关闭 UI 的 `mouse_filter`，避免 UI 抢事件
 
@@ -622,6 +647,8 @@ Level (Node2D)
 
 ### 9.3 算法
 
+> **superseded（2026-12-21）**：状态/动作/去重键/几何与剪枝以 `#6 R5` 和 `#4 layout_chain` 为准。下面 `all_joints_ok()`、`used_count`、`occupied_anchors`、无端口搜索为旧稿，仅存档；当前 `#6` 以整数 `evaluate_all` 超载剪枝、`used_bitset+edges`、端口序号与安全界执行。
+
 ```gdscript
 # res://scripts/tools/level_validator.gd
 static func find_min_used(level: LevelDef) -> int:
@@ -659,7 +686,7 @@ static func find_min_used(level: LevelDef) -> int:
 godot --headless --path . --script res://scripts/tools/validate_all.gd
 ```
 
-输出：
+输出（下面是早期文档的 stdout 形状示例；A1-05 的旧数值已作废，正式值只以最终关卡 JSON 校验结果为准）：
 
 ```
 [A1-05] pool=4 par=3 optimal=3   OK

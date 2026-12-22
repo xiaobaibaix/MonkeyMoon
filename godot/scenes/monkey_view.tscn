@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/monkey_view.gd" id="1_monkey_view"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
+radius = 45.0
+
+[node name="MonkeyView" type="Node2D"]
+script = ExtResource("1_monkey_view")
+
+[node name="MonkeyPickArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitorable = true
+input_pickable = false
+
+[node name="PickShape" type="CollisionShape2D" parent="MonkeyPickArea"]
+shape = SubResource("CircleShape2D_pick")

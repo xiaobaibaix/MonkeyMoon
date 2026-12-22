@@ -1,0 +1,146 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/level_view.gd" id="1_level_view"]
+[ext_resource type="Script" path="res://scripts/presentation/background_reskin.gd" id="2_background_reskin"]
+[ext_resource type="Script" path="res://scripts/presentation/water_surface_view.gd" id="3_water_surface_view"]
+[ext_resource type="Script" path="res://scripts/presentation/moon_view.gd" id="4_moon_view"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sky.png" id="5_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/far_hills.png" id="6_far_hills"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/reeds.png" id="7_reeds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tree.png" id="8_tree"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/water.png" id="9_water"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/moon.png" id="10_moon"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sky_alt.png" id="11_sky_alt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/far_hills_alt.png" id="12_far_hills_alt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/reeds_alt.png" id="13_reeds_alt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tree_alt.png" id="14_tree_alt"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/water_alt.png" id="15_water_alt"]
+[ext_resource type="Shader" path="res://shaders/canvas_moon_reflection.gdshader" id="16_moon_reflection_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_moon_reflection"]
+shader = ExtResource("16_moon_reflection_shader")
+shader_parameter/sink_px = 5.0
+shader_parameter/wave_amplitude_px = 4.0
+shader_parameter/wave_length_px = 120.0
+shader_parameter/wave_speed = 1.8
+shader_parameter/ripple_ratio = 0.35
+shader_parameter/opacity = 0.62
+shader_parameter/tint = Color(0.78, 0.88, 1, 1)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level_view")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1, 1)
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -20
+script = ExtResource("2_background_reskin")
+"换皮星空" = ExtResource("11_sky_alt")
+"换皮远山" = ExtResource("12_far_hills_alt")
+"换皮芦苇" = ExtResource("13_reeds_alt")
+"换皮树干" = ExtResource("14_tree_alt")
+"换皮水面" = ExtResource("15_water_alt")
+"星空节点" = NodePath("Sky/Sprite")
+"远山节点" = NodePath("FarHills/Sprite")
+"芦苇节点" = NodePath("Reeds/Sprite")
+"树干节点" = NodePath("../Tree/TrunkSprite")
+"水面节点" = NodePath("../Pond/WaterSurface/Water")
+
+[node name="Sky" type="Node2D" parent="Background"]
+
+[node name="Sprite" type="Sprite2D" parent="Background/Sky"]
+position = Vector2(-540, -1160)
+texture = ExtResource("5_sky")
+centered = false
+
+[node name="FarHills" type="Node2D" parent="Background"]
+
+[node name="Sprite" type="Sprite2D" parent="Background/FarHills"]
+position = Vector2(-540, -1160)
+texture = ExtResource("6_far_hills")
+centered = false
+
+[node name="Reeds" type="Node2D" parent="Background"]
+
+[node name="Sprite" type="Sprite2D" parent="Background/Reeds"]
+position = Vector2(-540, -1160)
+texture = ExtResource("7_reeds")
+centered = false
+
+[node name="Tree" type="Node2D" parent="."]
+
+[node name="TrunkSprite" type="Sprite2D" parent="Tree"]
+position = Vector2(-150, -1400)
+texture = ExtResource("8_tree")
+centered = false
+
+[node name="Pond" type="Node2D" parent="."]
+z_index = -10
+
+[node name="WaterSurface" type="Node2D" parent="Pond"]
+z_index = -10
+z_as_relative = false
+position = Vector2(0, 880)
+script = ExtResource("3_water_surface_view")
+
+[node name="Water" type="Sprite2D" parent="Pond/WaterSurface"]
+position = Vector2(-540, 0)
+texture = ExtResource("9_water")
+centered = false
+
+[node name="Moon" type="Node2D" parent="."]
+z_index = -9
+position = Vector2(0, 900)
+script = ExtResource("4_moon_view")
+
+[node name="Body" type="Sprite2D" parent="Moon"]
+texture = ExtResource("10_moon")
+
+[node name="Reflection" type="Sprite2D" parent="Moon"]
+visible = false
+texture = ExtResource("10_moon")
+material = SubResource("ShaderMaterial_moon_reflection")
+
+[node name="ChainLayer" type="Node2D" parent="."]
+z_index = 10
+
+[node name="MonkeyLayer" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Pile" type="Node2D" parent="."]
+z_index = 30
+
+[node name="Shelf" type="Node2D" parent="."]
+z_index = 30
+
+[node name="FX" type="Node2D" parent="."]
+z_index = 40
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="UI" type="Control" parent="UILayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DeviceMask" type="ColorRect" parent="UILayer/UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 1)
+
+[node name="DragLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="DragBody" type="Node2D" parent="DragLayer"]

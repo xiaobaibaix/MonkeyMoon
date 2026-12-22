@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "slice-02-whole-team",
+  "act": 1,
+  "index": 2,
+  "title": "一起承重",
+  "teaches": [],
+  "branches": [
+    {
+      "id": "br1",
+      "pos": [
+        2.5,
+        9
+      ],
+      "angle": -90,
+      "length": 2,
+      "grip": 0,
+      "anchor": "hand"
+    }
+  ],
+  "pool": [
+    {
+      "id": "n_low",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    },
+    {
+      "id": "fat_top",
+      "kind": "fat",
+      "sick": false,
+      "decoy": false
+    }
+  ],
+  "moon_type": "water",
+  "moon_pos": [
+    2.5,
+    2.3
+  ],
+  "moon_radius": 0.45,
+  "water_y": 1.2,
+  "wind": 0,
+  "env": {},
+  "tutorial": null,
+  "par": 2,
+  "optimal": 2
+}

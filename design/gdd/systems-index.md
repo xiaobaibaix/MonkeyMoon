@@ -1,8 +1,8 @@
 # Systems Index: 猴子捞月 (MonkeyMoon)
 
-> **Status**: Draft
+> **Status**: Approved
 > **Created**: 2026-12-10
-> **Last Updated**: 2026-12-10
+> **Last Updated**: 2026-12-21
 > **Source Concept**: design/gdd/game-concept.md
 
 ---
@@ -44,31 +44,33 @@
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | 场景与关卡结构 | Core | MVP | Designed | design/gdd/scene-and-level-structure.md | — |
-| 2 | 猴子数据模型与图鉴 | Core | MVP | In Review | design/gdd/monkey-data-model.md | — |
-| 3 | 承重求解器 | Core | MVP | In Review | design/gdd/load-solver.md | 猴子数据模型与图鉴, 场景与关卡结构 |
-| 4 | 拖拽与吸附 | Core | MVP | In Review | design/gdd/drag-and-snap.md | 场景与关卡结构, 猴子数据模型与图鉴, 挂载状态机 |
-| 5 | 挂载状态机 | Core | MVP | In Review | design/gdd/mounting-state-machine.md | 场景与关卡结构, 猴子数据模型与图鉴 |
-| 6 | 关卡数据与校验 | Core | MVP | In Review | design/gdd/level-data-and-validation.md | 场景与关卡结构, 猴子数据模型与图鉴, 承重求解器 |
-| 7 | 猴池与翻找 | Gameplay | MVP | In Review | design/gdd/monkey-pool.md | 猴子数据模型与图鉴, 场景与关卡结构 |
-| 8 | 断链与坠落 | Gameplay | MVP | In Review | design/gdd/chain-break-and-fall.md | 承重求解器, 挂载状态机 |
-| 9 | 够月判定 | Gameplay | MVP | In Review | design/gdd/moon-reach.md | 承重求解器 |
-| 10 | 失败与归位 | Gameplay | MVP | In Review | design/gdd/fail-and-restore.md | 挂载状态机, 猴池与翻找, 断链与坠落, 关卡数据与校验, HUD 与结算界面 |
-| 11 | 星级与结算 | Gameplay | MVP | In Review | design/gdd/stars-and-results.md | 够月判定, 关卡数据与校验, 存档, 音频系统 |
-| 12 | 存档 | Persistence | MVP | In Review | design/gdd/save-and-data-safety.md | 关卡数据与校验（schema） |
-| 13 | HUD 与结算界面 | UI | MVP | In Review | design/gdd/hud-and-results.md | 猴池与翻找, 星级与结算, 存档, 失败与归位, 够月判定, 场景与关卡结构 |
-| 14 | 表情与体态 | UI | Vertical Slice | In Review | design/gdd/expression-and-posture.md | 承重求解器, 断链与坠落, 失败与归位, 挂载状态机 |
-| 15 | 预挂预告与时序契约 | UI | Vertical Slice | In Review | design/gdd/pre-snap-preview.md | 拖拽与吸附, 承重求解器, 挂载状态机, 场景与关卡结构 |
-| 16 | 音频系统 | Audio | Vertical Slice | In Review | design/gdd/audio-system.md | 挂载状态机, 断链与坠落, 够月判定, 失败与归位, 星级与结算, 存档, HUD 与结算界面 |
-| 17 | 新手引导 | Meta | Vertical Slice | In Review | design/gdd/onboarding.md | 拖拽与吸附, 挂载状态机, 够月判定, HUD 与结算界面, 存档, 关卡数据与校验 |
-| 18 | 章节解锁与进度 | Progression | Alpha | In Review | design/gdd/acts-and-progress.md | 星级与结算, 存档, 够月判定 |
-| 19 | 每日挑战 | Meta | Full Vision | In Review | design/gdd/daily-challenge.md | 存档, 星级与结算, 够月判定, 章节解锁与进度, 关卡数据与校验, 挂载状态机, 猴池与翻找 |
-| 20 | 商业化与广告 | Economy | Full Vision | In Review | design/gdd/monetization-and-ads.md | 存档, HUD 与结算界面, 每日挑战, 场景与关卡结构 |
+| 1 | 场景与关卡结构 | Core | MVP | Approved | design/gdd/scene-and-level-structure.md | — |
+| 2 | 猴子数据模型与图鉴 | Core | MVP | Approved | design/gdd/monkey-data-model.md | — |
+| 3 | 承重求解器 | Core | MVP | Approved | design/gdd/load-solver.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴 |
+| 4 | 拖拽与吸附 | Core | MVP | Approved | design/gdd/drag-and-snap.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴、#3 承重求解器、#5 挂载状态机、#6 关卡数据与校验、#7 猴池与翻找、#10 失败与归位、#13 HUD 与结算界面、#16 音频系统 |
+| 5 | 挂载状态机 | Core | MVP | Approved | design/gdd/mounting-state-machine.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴、#3 承重求解器、#4 拖拽与吸附、#6 关卡数据与校验、#7 猴池与翻找、#9 够月判定、#10 失败与归位 |
+| 6 | 关卡数据与校验 | Core | MVP | Approved | design/gdd/level-data-and-validation.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴、#3 承重求解器、#4 拖拽与吸附、#5 挂载状态机、#9 够月判定 |
+| 7 | 猴池与翻找 | Gameplay | MVP | Approved | design/gdd/monkey-pool.md | #1 场景与关卡结构、#4 拖拽与吸附、#5 挂载状态机、#6 关卡数据与校验、#10 失败与归位 |
+| 8 | 断链与坠落 | Gameplay | MVP | Approved | design/gdd/chain-break-and-fall.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴、#3 承重求解器、#4 拖拽与吸附、#5 挂载状态机 |
+| 9 | 够月判定 | Gameplay | MVP | Approved | design/gdd/moon-reach.md | #1 场景与关卡结构、#2 猴子数据模型与图鉴、#3 承重求解器、#5 挂载状态机、#10 失败与归位 |
+| 10 | 失败与归位 | Gameplay | MVP | Approved | design/gdd/fail-and-restore.md | #4 拖拽与吸附、#5 挂载状态机、#6 关卡数据与校验、#7 猴池与翻找、#8 断链与坠落、#11 星级与结算、#13 HUD 与结算界面、#14 表情与体态、#19 每日挑战 |
+| 11 | 星级与结算 | Gameplay | MVP | Approved | design/gdd/stars-and-results.md | #5 挂载状态机、#6 关卡数据与校验、#9 够月判定、#10 失败与归位、#12 存档、#16 音频系统、#19 每日挑战 |
+| 12 | 存档 | Persistence | MVP | Approved | design/gdd/save-and-data-safety.md | #6 关卡数据与校验、#11 星级与结算 |
+| 13 | HUD 与结算界面 | UI | MVP | Approved | design/gdd/hud-and-results.md | #1 场景与关卡结构、#5 挂载状态机、#6 关卡数据与校验、#10 失败与归位、#11 星级与结算、#12 存档、#18 章节解锁与进度、#19 每日挑战 |
+| 14 | 表情与体态 | UI | Vertical Slice | Draft | design/gdd/expression-and-posture.md | 承重求解器, 断链与坠落, 失败与归位, 挂载状态机 |
+| 15 | 预挂预告与时序契约 | UI | Vertical Slice | Draft | design/gdd/pre-snap-preview.md | 拖拽与吸附, 承重求解器, 挂载状态机, 断链与坠落, 够月判定, 场景与关卡结构 |
+| 16 | 音频系统 | Audio | Vertical Slice | Draft | design/gdd/audio-system.md | 挂载状态机, 断链与坠落, 够月判定, 失败与归位, 星级与结算, 存档, HUD 与结算界面 |
+| 17 | 新手引导 | Meta | Vertical Slice | Draft | design/gdd/onboarding.md | 拖拽与吸附, 挂载状态机, 够月判定, HUD 与结算界面, 存档, 关卡数据与校验 |
+| 18 | 章节解锁与进度 | Progression | Alpha | Draft | design/gdd/acts-and-progress.md | 星级与结算, 存档, 够月判定 |
+| 19 | 每日挑战 | Meta | Full Vision | Draft | design/gdd/daily-challenge.md | 存档, 星级与结算, 够月判定, 章节解锁与进度, 关卡数据与校验, 挂载状态机, 猴池与翻找, 失败与归位 |
+| 20 | 商业化与广告 | Economy | Full Vision | Draft | design/gdd/monetization-and-ads.md | 存档, HUD 与结算界面, 每日挑战, 场景与关卡结构 |
 
-> 用户决策（2026-12-10）：设计范围先锁定 MVP 13 个系统；14–20 保留在清单里作为已识别范围。
-> 2026-12-10 更新：#1–#20 全部 20 篇 GDD 已写出并完成一次独立代理评审（见 `design/gdd/reviews/`），
-> 状态统一为 `In Review`，等待人工定稿。
-
+> 2026-12-10：#1–#20 共 20 篇 GDD 已写出并各完成过一次评审（见 `design/gdd/reviews/`）。
+> 2026-12-21 评审轨迹（上表 Status 与各 GDD 的 `Status` 头一致）：用户曾批准旧 #2–#6，后因多轮复审修订回退；#9–#10 fresh review 与 #1 fresh review 后，本轮 #1/#4/#5/#6/#8–#13 的当前版本全部完成 lean design-review PASS（0 BLOCKER / 0 WARNING），并已按用户当前 goal 的明确指令更新为 Approved。#2/#3/#7 的既有批准仍有效；#14–#20 仍为 Draft，其中 #19 仅为非 MVP 边界接口提供评审证据。至此 13/13 本 MVP GDD 为 Approved。旧结论 NEEDS REVISION/CONCERNS 仅为历史，不代表当前状态。
+> 2026-12-21 批准依据：用户当前 goal 明确要求逐篇做 /design-review、更新评审记录与 systems-index 状态/依赖直至阶段门可重检。各本状态以 `review-receipts.mjs check` 验证的最新 `APPROVED` 条目与 canonical SHA-1 receipt 为准；review_mode=lean，主代理 + 只读代理复核，未经专家签核。
+> 2026-12-21 依赖列同步：`Depends On` 按各 MVP GDD 当前硬依赖/硬接口回填（软依赖与纯下游消费者不混入；#1/#2 为数据与坐标基座）。双向接口回链仍以各 GDD 的 Dependencies 表为准。
+>
+> **MVP 交付边界（2026-12-21，评审 W4/W8）**：MVP 13 个系统只交付可玩的力学/数据闭环；玩家可见的受力表现（#14 表情与体态 R1–R4、#15 预挂预告、#16 音频）属 Vertical Slice，不属 MVP；#13 HUD 按 R1/R2 也不显示负载数字。因此 **MVP 不宣称验证 Pillar 1 的“可预测、可解释/可视化受力”**（game-concept:167 的缓解到 VS 才落地）；若要在 MVP 验证，需提前 #14 R1–R4（本轮不增 MVP 数量）。同理 #14 `SickRevealed` 在 MVP 不运行：`sick_revealed` 恒空、`sick_permanent` 恒为 `{}`，A1-12 的病猴现形/标记/永久虚弱与 #13 R14 的病猴分支随 #14 延后；#18（Alpha）的关卡编号/下一关/关卡选择与 #19（Full Vision）的每日计时/省猴数/每日结算亦不进 MVP 验收，详见 #13 的 MVP 边界注。#4→#16、#11→#16 为可缺省音频依赖；#10/#12→#14、#13→#18/#19 的已定义分支在 MVP 关闭，不产生恒真断言。
 ---
 
 ## Categories
@@ -105,6 +107,8 @@ MVP 13 个的依据：概念稿"MVP 必须有"六条（6 头型数值、挂点�
 ---
 
 ## Dependency Map
+
+> **历史快照（2026-12-10 初始规划，仅供追溯）**：以下分层是当时的排序草案，不是当前依赖清单。当前硬依赖只看上方 `Depends On` 列与各 GDD 的 `Dependencies` 表（2026-12-21 已按硬接口回填）；不要把本节的缺项当作依赖缺失。
 
 ### Foundation Layer (no dependencies)
 
@@ -174,13 +178,14 @@ MVP 13 个的依据：概念稿"MVP 必须有"六条（6 头型数值、挂点�
 
 ## Circular Dependencies
 
-- **星级与结算（#11）↔ 存档（#12）**
+- **星级与结算（#11）↔ 存档（#12）**（2026-12-10 初始记录）
   结算需要把星级写入存档，存档需要向结算提供已有星级。
   **破解**：存档只暴露 `save_progress()` / `load_progress()` / `save_stars()` 单向接口，
   由结算调用；存档不读结算状态，结算的"历史星级"来自关卡加载时由存档注入的只读快照。
   两者同时设计（顺序表第 11、12 位相邻）。
 
-其余依赖无环。
+> **2026-12-21 更正**：下面这条已不再成立——当前上表 `Depends On` 按各 GDD 的硬依赖/硬接口回填，存在多条设计层的双向接口（例如 #5↔#10、#10↔#11、#11↔#12、#10↔#19）；它们是接口/调用点依赖，不是要求同时执行的运行期时序环。当前清单以上表与各 GDD 的 `Dependencies` 表为准；不要再引用“其余依赖无环”作为当前图结构。
+> ~~其余依赖无环。~~
 
 ---
 
@@ -203,7 +208,7 @@ MVP 13 个的依据：概念稿"MVP 必须有"六条（6 头型数值、挂点�
 | Total systems identified | 20 |
 | Design docs started | 20 |
 | Design docs reviewed | 20 |
-| Design docs approved | 0 |
+| Design docs approved | 13 |
 | MVP systems designed | 13/13 |
 | Vertical Slice systems designed | 7/7 |
 

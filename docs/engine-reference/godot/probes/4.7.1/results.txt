@@ -1,0 +1,378 @@
+=== Godot 4.7.1 API probes ===
+utc: 2026-12-21T08:20:09Z
+probe dir: /Volumes/KingstonXS1000Media/workspace/github/MonkeyMoon/docs/engine-reference/godot/probes/4.7.1
+godot binary: /Volumes/KingstonXS1000Media/app/Godot.app/Contents/MacOS/Godot
+isolated HOME: /tmp/monkeymoon-godot-probe/home
+--- version ---
+4.7.1.stable.official.a13da4feb
+VERSION_EXIT:0
+--- import (one-shot; generates .uid sidecars) ---
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 项目初始化 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在扫描文件结构……[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在加载全局类名……[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在校验 GDExtension……[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在创建自动加载脚本……[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 正在初始化插件……[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 正在启动文件扫描……[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started 正在加载编辑器 (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | 正在加载编辑器布局……[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | 正在加载停靠面板……[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+IMPORT_EXIT:0
+=== probe_01_clock_pause.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[01] Engine version: 4.7.1-stable (official)
+[01] DisplayServer: headless
+[01] ProjectSettings physics/common/physics_ticks_per_second = 120
+[01] Engine.physics_ticks_per_second = 120
+[01] Engine.max_physics_steps_per_frame = 8
+[01] Engine.physics_jitter_fix = 0.5
+[01] Engine.max_fps = 0
+[01] root.process_mode = 0 (Node.PROCESS_MODE_INHERIT=0, PAUSABLE=1, ALWAYS=3)
+[01] measured_physics_frames = 24
+[01] delta_min = 0.008333333 delta_max = 0.008333333 delta_avg = 0.008333333
+[01] delta_expected_1_over_120 = 0.008333333
+[01] wall_elapsed_usec_first_to_last = 146501
+[01] effective_hz_first_to_last = 156.996
+[01] idle_process_calls_in_window = 23 (157.00 per second)
+[01] set paused=true; before: pausable=23 always=23
+[01] while_paused: awaited_physics_frames=16 wall_usec=137071 pausable_delta=0 always_delta=16
+[01] after_unpause: awaited_physics_frames=8 pausable_delta=8 always_delta=8
+[01] paused_flag_now = false
+[01] RESULT clock: delta_min/max/avg above; expected 1/120 at 120 physics ticks per second
+[01] RESULT pause: pausable freezes while PROCESS_MODE_ALWAYS advances; see deltas above
+[01] DONE
+EXIT:0
+=== probe_02_picking.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[02] setup: area radius=45 layer=1 shape=():<CircleShape2D#-9223372010212555314> radius=45.0
+[02] setup: body radius=45 layer=1 freeze=true pos=(400.0, 0.0)
+[02] world_2d = ():<World2D#-9223372010917198403> space_state = <GodotPhysicsDirectSpaceState2D#26608666057>
+[02] query called inside _physics_process at physics frame 3
+[02] baseline count=1 colliders=PickArea first={ "rid": RID(94489280512), "collider_id": 26591888845, "collider": PickArea:<Area2D#26591888845>, "shape": 0 }
+[02] exclude(area_rid) count=0 colliders=
+[02] mask_mismatch(2) count=0 colliders=
+[02] at_body_only_areas count=0 colliders=
+[02] at_body_only_bodies count=1 colliders=BodyAt400
+[02] far_away count=0 colliders=
+[02] touching_boundary_90px count=1 colliders=PickArea
+[02] hit dict keys=["rid", "collider_id", "collider", "shape"]
+[02] RESULT baseline_hit=1 exclude_hit=0 mask_mismatch_hit=0
+[02] DONE
+EXIT:0
+=== probe_02b_ready_query.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[02b] space_state valid=true
+[02b] ready_immediately_after_add_child => count=0
+[02b] after_await_physics_frame => count=1
+[02b]   collider=PickArea
+[02b] after_await_process_frame => count=1
+[02b]   collider=PickArea
+[02b] after_second_physics_frame => count=1
+[02b]   collider=PickArea
+[02b] DONE
+EXIT:0
+=== probe_02c_query_timing.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[02c] first _physics_process _idle_calls=0
+[02c] from_physics_frame_1 => count=1 idle_calls=0 phys_calls=1
+[02c] from_process_frame_2 => count=1 idle_calls=2 phys_calls=7
+[02c] from_process_frame_4 => count=1 idle_calls=4 phys_calls=7
+[02c] DONE
+EXIT:0
+=== probe_03_pin_joint.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[03] engine 2d physics setting = DEFAULT
+[03] PinJoint2D property names = ["softness", "Angular Limit", "angular_limit_enabled", "angular_limit_lower", "angular_limit_upper", "Motor", "motor_enabled", "motor_target_velocity", "node_a", "node_b", "bias", "disable_collision", "Transform", "position", "rotation", "rotation_degrees", "scale", "skew", "transform", "global_position", "global_rotation", "global_rotation_degrees", "global_scale", "global_skew", "global_transform", "Visibility", "visible", "modulate", "self_modulate", "show_behind_parent", "top_level", "clip_children", "oversampling_with_scale", "light_mask", "visibility_layer", "Ordering", "z_index", "z_as_relative", "y_sort_enabled", "Texture", "texture_filter", "texture_repeat", "Material", "material", "use_parent_material", "name", "unique_name_in_owner", "scene_file_path", "owner", "multiplayer", "Process", "process_mode", "process_priority", "process_physics_priority", "Thread Group", "process_thread_group", "process_thread_group_order", "process_thread_messages", "Physics Interpolation", "physics_interpolation_mode", "Auto Translate", "auto_translate_mode", "Editor Description", "editor_description"]
+[03] bodies reset: a=(-50.0, 0.0) b=(50.0, 0.0) a.mass=1.0 a.gravity_scale=0.0 can_sleep=false
+[03] joint properties before link: softness=0.0 motor_enabled=false angular_limit_enabled=false
+[03] node_a=../BodyA (BodyA) node_b=../BodyB get_path_to(a)=../BodyA
+[03] local anchors: a=(50.0, 0.0) b=(-50.0, 0.0) joint.global=(0.0, 0.0)
+[03] initial gap=0.0 dist a-center to joint=50.0 dist b-center to joint=50.0
+[03] after 30 frames at rest: gap=0.0 max_rest_gap=0.0 a=(-50.0, 0.0) b=(50.0, 0.0)
+[03] after impulse (120 frames): gap=0.37492924928665 pre_impulse_gap=0.0 max_gap=0.49111160635948 at_frame=17
+[03] center-to-anchor distance range over impulse run: min=49.9999847412109 max=50.0000114440918 (expected 50 each)
+[03] final positions a=(-17.52776, 332.387) b=(17.52776, 238.3392) a_vel=(-220.5211, 194.0188) b_vel=(220.5211, 348.8615) b_angvel=4.65710592269897
+[03] gap after impulse is <= 1px (threshold 1px, informational)
+[03] after second impulse (60 frames): max_gap=0.51540303230286
+[03] after queue_free + process/physics frame: joint still in tree=false is_queued_for_deletion=n/a
+[03] after release: is_instance_valid(joint)=false
+[03] after release + impulse: gap=145.687408447266 gap_at_release=0.63629698753357
+[03] release separates bodies: true
+[03] PinJoint2D children remaining in world = 0
+[03] RESULT: joint setup ok=true max_gap=0.49111160635948 after_release_gap=145.687408447266
+[03] DONE
+EXIT:0
+=== probe_04_rigidbody.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[04] physics_engine setting descriptor: name=physics/2d/physics_engine type=4 hint=2 hint_string=DEFAULT,GodotPhysics2D,Dummy
+[04] physics_engine setting = DEFAULT revert=DEFAULT
+[04] default_linear_damp=0.1 default_angular_damp=1.0
+[04] ProjectSettings physics/2d/physics_engine = DEFAULT
+[04] PhysicsServer2D.get_class() = PhysicsServer2D
+[04] ProjectSettings physics/2d/default_gravity = 980.0
+[04] setting physics/2d/sleep_threshold_linear = 2.0
+[04] setting physics/2d/sleep_threshold_angular = 0.13962634015955
+[04] setting physics/2d/time_before_sleep = 0.5
+[04] gravity_scale=0 -> pos=(0.0, 0.0) vel=(0.0, 0.0)
+[04] gravity_scale=1 -> pos=(200.0, 29.37521) vel=(0.0, 234.0909)
+[04] gravity_scale=2 -> pos=(400.0, 58.75042) vel=(0.0, 468.1819)
+[04] gravity_scale runtime set visible: y0<y1<y2 = true
+[04] before impulse: mass1.mass=1.0 mass4.mass=4.0 v1=(0.0, 0.0) v4=(0.0, 0.0)
+[04] right after apply_central_impulse(600,0): v1=(0.0, 0.0) v4=(0.0, 0.0)
+[04] 2 physics frames later: v1=(599.0004, 0.0) v4=(149.7501, 0.0)
+[04] sleep body defaults: sleeping=false can_sleep=true
+[04] set sleeping=true; sleeping now=true y=0.20410996675491
+[04] after 30 frames while sleeping=true: sleeping=true y=0.20410996675491 moved=0.0
+[04] after sleeping=false + 10 frames: sleeping=false y=3.93782424926758 moved_since_wake=3.73371428251266
+[04] auto-sleep observed for can_sleep=true at physics frame 61
+[04] after up-to-240 frames: auto_a.sleeping=true auto_b.sleeping=false saw_auto_sleep=true
+[04] can_sleep set at runtime: auto_a.can_sleep=true auto_b.can_sleep=false
+[04] auto_a after wake + impulse: sleeping=false pos=(1704.156, 0.0) vel=(99.58403, 0.0)
+[04] RESULT: physics_engine_setting=DEFAULT server_class=PhysicsServer2D
+[04] DONE
+EXIT:0
+=== probe_05_canvas.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[05] DisplayServer=headless window.size=(64, 64) window.content_scale_size=(1080, 1920) content_scale_mode=1 content_scale_factor=1.0
+[05] viewport.get_visible_rect()=[P: (0.0, 0.0), S: (1080.0, 1920.0)] get_visible_rect().size=(1080.0, 1920.0)
+[05] project settings: viewport=1080x1920 override=540x960 stretch/mode=canvas_items
+[05] camera current=true pos=(200.0, -100.0) zoom=(1.0, 1.0) screen_center=(200.0, -100.0)
+[05] canvas_transform=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (340.0, 1060.0)]
+[05] canvas_transform.inverse()=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-340.0, -1060.0)]
+[05] CanvasLayer: offset=(50.0, 30.0) transform=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (50.0, 30.0)] layer=20 follow_viewport_enabled=false
+[05] layer.get_final_transform()=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (50.0, 30.0)]
+[05] DragBody.position=(130.0, 100.0)
+[05] layer_ft * DragBody.position (visual) = (180.0, 130.0)
+[05] DragBody.get_global_transform_with_canvas().origin = (180.0, 130.0)
+[05] DragBody.get_screen_transform().origin = (180.0, 130.0)
+[05] viewport.get_final_transform()=[X: (0.033333, 0.0), Y: (0.0, 0.033333), O: (14.0, 0.0)]
+[05] viewport.get_screen_transform()=[X: (0.033333, 0.0), Y: (0.0, 0.033333), O: (14.0, 0.0)]
+[05] world from formula = (-160.0, -930.0)
+[05] center=(540.0, 960.0) analytic camera-inverse world=(-160.0, -930.0) matches_formula=true
+[05] WorldMarker at computed world: with_canvas.origin=(180.0, 130.0) equals_visual=true canvas_transform*pos=(180.0, 130.0)
+[05] DragBody.global_position (drag space)=(130.0, 100.0) DragBody.global_transform=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (130.0, 100.0)]
+[05] viewport size from window: (64, 64) content_scale_size=(1080, 1920)
+[05] screen_pos vs visual*0.5: (180.0, 130.0) == (90.0, 65.0) ? false
+[05] --- set win.size = (540, 960) at runtime (headless) ---
+[05] after set: window.size=(540, 960) viewport visible=(1080.0, 1920.0) final_transform=[X: (0.5, 0.0), Y: (0.0, 0.5), O: (0.0, 0.0)]
+[05] after set: canvas_transform=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (340.0, 1060.0)] layer_final=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (50.0, 30.0)] world_from_formula=(-160.0, -930.0)
+[05] after set: DragBody.get_screen_transform().origin=(180.0, 130.0) screen_scale=(0.5, 0.5)
+[05] after set: DragBody.get_global_transform_with_canvas().origin=(180.0, 130.0)
+[05] after set: screen == visual*0.5 ? false
+[05] RESULT world_from_formula=(-160.0, -930.0) anchor!=0=true
+[05] DONE
+EXIT:0
+=== probe_06_json.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[06] method stringify args=[{ "name": "data", "class_name": &"", "type": 0, "hint": 0, "hint_string": "", "usage": 131078 }, { "name": "indent", "class_name": &"", "type": 4, "hint": 0, "hint_string": "", "usage": 6 }, { "name": "sort_keys", "class_name": &"", "type": 1, "hint": 0, "hint_string": "", "usage": 6 }, { "name": "full_precision", "class_name": &"", "type": 1, "hint": 0, "hint_string": "", "usage": 6 }] default_args=["", true, false]
+[06] method parse_string args=[{ "name": "json_string", "class_name": &"", "type": 4, "hint": 0, "hint_string": "", "usage": 6 }] default_args=[]
+[06] PARSE duplicate_top err=0 (OK) msg= data_type=27 data={ "a": 2.0 }
+[06]   key=a value=2.0 value_type=3
+[06] PARSE duplicate_top_three err=0 (OK) msg= data_type=27 data={ "a": 3.0 }
+[06]   key=a value=3.0 value_type=3
+[06] PARSE duplicate_nested err=0 (OK) msg= data_type=27 data={ "o": { "x": 2.0 }, "b": 1.0 }
+[06]   key=o value={ "x": 2.0 } value_type=27
+[06]   key=b value=1.0 value_type=3
+[06] PARSE numbers_types err=0 (OK) msg= data_type=28 data=[3.0, 3.0, 1000.0, 0.01, 0.0, 150.0, 9007199254740992.0]
+[06]   [0] value=3.0 type=3 type_name=float
+[06]   [1] value=3.0 type=3 type_name=float
+[06]   [2] value=1000.0 type=3 type_name=float
+[06]   [3] value=0.01 type=3 type_name=float
+[06]   [4] value=0.0 type=3 type_name=float
+[06]   [5] value=150.0 type=3 type_name=float
+[06]   [6] value=9007199254740992.0 type=3 type_name=float
+[06] PARSE overflow_1e400 err=0 (OK) msg= data_type=3 data=inf
+[06] PARSE overflow_neg_1e400 err=0 (OK) msg= data_type=3 data=-inf
+[06] PARSE tiny_1e-400 err=0 (OK) msg= data_type=3 data=0.0
+[06] PARSE leading_zero err=0 (OK) msg= data_type=3 data=1.0
+[06] PARSE plus_prefix err=43 (Parse error) msg=Unexpected character data_type=3 data=1.0
+[06] PARSE leading_dot err=43 (Parse error) msg=Unexpected character data_type=3 data=1.0
+[06] PARSE nan_literal err=43 (Parse error) msg=Expected \'true\', \'false\', or \'null\', got \'NaN\' data_type=3 data=1.0
+[06] PARSE infinity_literal err=43 (Parse error) msg=Expected \'true\', \'false\', or \'null\', got \'Infinity\' data_type=3 data=1.0
+[06] PARSE negative_infinity_literal err=43 (Parse error) msg=Expected \'EOF\' data_type=0 data=<null>
+[06] PARSE null err=0 (OK) msg=Expected \'EOF\' data_type=0 data=<null>
+[06] PARSE true err=0 (OK) msg=Expected \'EOF\' data_type=1 data=true
+[06] PARSE string_top err=0 (OK) msg=Expected \'EOF\' data_type=4 data=hello
+[06] PARSE number_top err=0 (OK) msg=Expected \'EOF\' data_type=3 data=123.0
+[06] PARSE array_top err=0 (OK) msg=Expected \'EOF\' data_type=28 data=[1.0, 2.0]
+[06]   [0] value=1.0 type=3 type_name=float
+[06]   [1] value=2.0 type=3 type_name=float
+[06] PARSE line_comment err=43 (Parse error) msg=Unexpected character data_type=28 data=[1.0, 2.0]
+[06] PARSE block_comment err=43 (Parse error) msg=Unexpected character data_type=28 data=[1.0, 2.0]
+[06] PARSE trailing_comma_object err=0 (OK) msg=Unexpected character data_type=27 data={ "a": 1.0 }
+[06]   key=a value=1.0 value_type=3
+[06] PARSE trailing_comma_array err=0 (OK) msg=Unexpected character data_type=28 data=[1.0, 2.0]
+[06]   [0] value=1.0 type=3 type_name=float
+[06]   [1] value=2.0 type=3 type_name=float
+[06] PARSE single_quotes err=43 (Parse error) msg=Unexpected character data_type=28 data=[1.0, 2.0]
+[06] PARSE unquoted_key err=43 (Parse error) msg=Expected key data_type=28 data=[1.0, 2.0]
+[06] PARSE trailing_garbage err=43 (Parse error) msg=Expected \'EOF\' data_type=0 data=<null>
+[06] PARSE two_values err=43 (Parse error) msg=Expected \'EOF\' data_type=0 data=<null>
+[06] PARSE raw_newline_in_string err=0 (OK) msg=Expected \'EOF\' data_type=27 data={ "a": "line\nbreak" }
+[06]   key=a value=line
+break value_type=4
+[06] PARSE missing_colon err=43 (Parse error) msg=Expected \':\' data_type=27 data={ "a": "line\nbreak" }
+[06] PARSE bom_then_object err=43 (Parse error) msg=Unexpected character data_type=27 data={ "a": "line\nbreak" }
+[06] PARSE empty_string_input err=43 (Parse error) msg=Unknown error getting token data_type=27 data={ "a": "line\nbreak" }
+[06] PARSE unicode_escape err=0 (OK) msg=Unknown error getting token data_type=27 data={ "s": "中" }
+[06]   key=s value=中 value_type=4
+[06] PARSE surrogate_pair err=0 (OK) msg=Unknown error getting token data_type=27 data={ "s": "😀" }
+[06]   key=s value=😀 value_type=4
+[06] PARSE unescaped_slash err=0 (OK) msg=Unknown error getting token data_type=27 data={ "p": "a/b" }
+[06]   key=p value=a/b value_type=4
+[06] STRINGIFY sorted_top bytes=13 chars=13 repr="{\"a\":1,\"b\":2}" raw=<{"a":1,"b":2}>
+[06] STRINGIFY unsorted_flag bytes=13 chars=13 repr="{\"b\":2,\"a\":1}" raw=<{"b":2,"a":1}>
+[06] STRINGIFY nested_sort bytes=41 chars=41 repr="{\"a\":[3,{\"x\":1,\"y\":0}],\"b\":{\"a\":2,\"z\":1}}" raw=<{"a":[3,{"x":1,"y":0}],"b":{"a":2,"z":1}}>
+[06] STRINGIFY array_order bytes=7 chars=7 repr="[3,1,2]" raw=<[3,1,2]>
+[06] STRINGIFY unicode_key_sort bytes=56 chars=50 repr="{\"A\":8,\"Z\":3,\"a\":2,\"aa\":7,\"b\":1,\"é\":4,\"中\":5,\"😀\":6}" raw=<{"A":8,"Z":3,"a":2,"aa":7,"b":1,"é":4,"中":5,"😀":6}>
+[06] STRINGIFY float_3 bytes=3 chars=3 repr="3.0" raw=<3.0>
+[06] STRINGIFY float_3_5 bytes=3 chars=3 repr="3.5" raw=<3.5>
+[06] STRINGIFY float_1e3 bytes=6 chars=6 repr="1000.0" raw=<1000.0>
+[06] STRINGIFY float_1e-5 bytes=7 chars=7 repr="0.00001" raw=<0.00001>
+[06] STRINGIFY point_1_plus_2 bytes=3 chars=3 repr="0.3" raw=<0.3>
+[06] STRINGIFY point_1_plus_2_full bytes=19 chars=19 repr="0.30000000000000004" raw=<0.30000000000000004>
+[06] STRINGIFY third bytes=17 chars=17 repr="0.333333333333333" raw=<0.333333333333333>
+[06] STRINGIFY third_full bytes=18 chars=18 repr="0.3333333333333333" raw=<0.3333333333333333>
+[06] STRINGIFY negative_zero bytes=3 chars=3 repr="0.0" raw=<0.0>
+[06] STRINGIFY big_float bytes=18 chars=18 repr="9007199254740994.0" raw=<9007199254740994.0>
+[06] STRINGIFY int_typed_3 bytes=1 chars=1 repr="3" raw=<3>
+[06] STRINGIFY bool_null bytes=29 chars=29 repr="{\"f\":false,\"n\":null,\"t\":true}" raw=<{"f":false,"n":null,"t":true}>
+WARNING: `NaN` ("Not a Number") found in argument passed to JSON.stringify(). `NaN` cannot be represented in JSON, so the value has been replaced with `null`. This warning will not be printed for any later NaN occurrences.
+     at: _stringify (core/io/json.cpp:86)
+     GDScript backtrace (most recent call first):
+         [0] _stringify (res://probe_06_json.gd:18)
+         [1] _ready (res://probe_06_json.gd:92)
+[06] STRINGIFY nan_infinity bytes=23 chars=23 repr="[1e99999,null,-1e99999]" raw=<[1e99999,null,-1e99999]>
+[06] STRINGIFY nan_infinity_full bytes=23 chars=23 repr="[1e99999,null,-1e99999]" raw=<[1e99999,null,-1e99999]>
+[06] STRINGIFY escaping bytes=127 chars=120 repr="{\"backslash\":\"a\\\\b\",\"control\":\"\",\"emoji\":\"😀\",\"newline\":\"a\\nb\",\"quote\":\"a\\\"b\",\"slash\":\"a/b\",\"tab\":\"a\\tb\",\"unicode\":\"中文\"}" raw=<{"backslash":"a\\b","control":"","emoji":"😀","newline":"a\nb","quote":"a\"b","slash":"a/b","tab":"a\tb","unicode":"中文"}>
+[06] STRINGIFY indent_2 bytes=39 chars=39 repr="{\n  \"a\": 1,\n  \"b\": [\n    1,\n    2\n  ]\n}" raw=<{
+  "a": 1,
+  "b": [
+    1,
+    2
+  ]
+}>
+[06] STRINGIFY indent_tab bytes=11 chars=11 repr="{\n\t\"a\": 1\n}" raw=<{
+	"a": 1
+}>
+[06] STRINGIFY empty_object bytes=2 chars=2 repr="{}" raw=<{}>
+[06] STRINGIFY empty_array bytes=2 chars=2 repr="[]" raw=<[]>
+[06] STRINGIFY roundtrip_numbers bytes=35 chars=35 repr="{\"f\":1.5,\"n\":3.0,\"neg\":0.0,\"z\":0.0}" raw=<{"f":1.5,"n":3.0,"neg":0.0,"z":0.0}>
+[06] whitespace-insensitive parse equality=true stringify_equal=true
+[06] stringify_stable_twice=true
+[06] default_sorted_stringify="{\"a\":1.0,\"b\":2.0}" ends_with_newline=false has_bom=false first_bytes=[123, 34, 97, 34, 58, 49, 46, 48]
+[06] STRINGIFY after_duplicate_parse bytes=9 chars=9 repr="{\"a\":2.0}" raw=<{"a":2.0}>
+[06] DONE
+EXIT:0
+=== probe_06b_json_edges.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[06b] stringify control U+0001 chars=3 utf8_hex=220122 repr="\"\""
+[06b] stringify control U+0008 chars=4 utf8_hex=225c6222 repr="\"\\b\""
+[06b] stringify control U+000C chars=4 utf8_hex=225c6622 repr="\"\\f\""
+[06b] stringify control U+000A chars=4 utf8_hex=225c6e22 repr="\"\\n\""
+[06b] stringify control U+000D chars=4 utf8_hex=225c7222 repr="\"\\r\""
+[06b] stringify control U+0009 chars=4 utf8_hex=225c7422 repr="\"\\t\""
+[06b] stringify control U+001F chars=3 utf8_hex=221f22 repr="\"\""
+[06b] stringify control U+007F chars=3 utf8_hex=227f22 repr="\"\""
+[06b] stringify object with U+0001 utf8_hex=7b2263223a2201227d
+[06b] reparse control output: type=27 value={ "c": "" }
+[06b] grammar sample="[\"\"]" err=0 data=[""]
+[06b] grammar sample="{\"a\":\"\t\"}" err=0 data={ "a": "\t" }
+[06b] grammar sample="{\"a\":\"\r\"}" err=0 data={ "a": "\r" }
+[06b] grammar sample="00" err=0 data=0.0
+[06b] grammar sample="-01" err=0 data=-1.0
+[06b] grammar sample="00.5" err=0 data=0.5
+[06b] grammar sample="1." err=0 data=1.0
+[06b] grammar sample="-" err=43 data=<null>
+[06b] grammar sample="1e" err=43 data=<null>
+[06b] grammar sample="1e+" err=43 data=<null>
+[06b] grammar sample="tru" err=43 data=<null>
+[06b] grammar sample="\"unterminated" err=43 data=<null>
+ERROR: Parse JSON failed. Error at line 0: Expected '}'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://probe_06b_json_edges.gd:25)
+[06b] JSON.parse_string("null")=<null> JSON.parse_string("{")=<null>
+[06b] float v=9007199254740992.0 stringify=9007199254740992.0 full=9.007199254740992e+15 parse(stringify)=9007199254740992.0
+[06b] float v=9007199254740994.0 stringify=9007199254740994.0 full=9.007199254740994e+15 parse(stringify)=9007199254740994.0
+[06b] float v=100000000000000000000.0 stringify=100000000000000000000.0 full=1e+20 parse(stringify)=100000000000000000000.0
+[06b] float v=1000000000000000000000.0 stringify=1000000000000000000000.0 full=1e+21 parse(stringify)=1000000000000000000000.0
+[06b] float v=0.0000001 stringify=0.0000001 full=1e-07 parse(stringify)=0.0000001
+[06b] parse 9007199254740992 -> 9007199254740992.0 type=3 stringify=9007199254740992.0
+[06b] parse 9007199254740993 -> 9007199254740992.0 type=3 stringify=9007199254740992.0
+[06b] parse 3 -> 3.0 type=3 stringify=3.0
+[06b] parse 3.0 -> 3.0 type=3 stringify=3.0
+[06b] pretty hex=7b0a20202261223a20312c0a20202262223a205b0a20202020312c0a20202020320a20205d0a7d
+[06b] pretty ends_with_newline=false starts_with_brace=true
+[06b] R11 top order sample roundtrip={"act":1,"id":"x","schema_version":1,"title":"t"}
+[06b] default sort_keys sorts top level: schema_version should be first but alphabetical would put act before id
+[06b] DONE
+EXIT:0
+=== probe_07_input_device.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[07] ProjectSettings input_devices/pointing/emulate_touch_from_mouse = true
+[07] InputEvent.DEVICE_ID_EMULATION = -1
+[07] InputEvent.DEVICE_ID_EMULATION = -1
+[07] InputEvent.DEVICE_ID_KEYBOARD = 16
+[07] InputEvent.DEVICE_ID_MOUSE = 32
+[07] InputEvent integer constants = ["NOTIFICATION_POSTINITIALIZE", "NOTIFICATION_PREDELETE", "NOTIFICATION_EXTENSION_RELOADED", "CONNECT_DEFERRED", "CONNECT_PERSIST", "CONNECT_ONE_SHOT", "CONNECT_REFERENCE_COUNTED", "CONNECT_APPEND_SOURCE_OBJECT", "DEEP_DUPLICATE_NONE", "DEEP_DUPLICATE_INTERNAL", "DEEP_DUPLICATE_ALL", "DEVICE_ID_EMULATION", "DEVICE_ID_KEYBOARD", "DEVICE_ID_MOUSE"]
+ERROR: Class 'InputEvent' or its base class cannot be instantiated.
+   at: _instantiate_internal (core/object/class_db.cpp:598)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://probe_07_input_device.gd:23)
+[07] InputEvent: cannot instantiate
+[07] InputEventScreenTouch default device=0 type=2 has_property=true
+[07]   ScreenTouch: index=0 position=(0.0, 0.0) pressed=false as_text=Screen released at ((0.0, 0.0)) with 0 touch points
+[07] InputEventScreenDrag default device=0 type=2 has_property=true
+[07]   ScreenDrag: index=0 position=(0.0, 0.0) relative=(0.0, 0.0) as_text=Screen dragged with 0 touch points at position ((0.0, 0.0)) with velocity of ((0.0, 0.0))
+[07] InputEventMouseButton default device=32 type=2 has_property=true
+[07]   MouseButton: button_index=0 pressed=false position=(0.0, 0.0) as_text=Button #0
+[07] InputEventMouseMotion default device=32 type=2 has_property=true
+[07] InputEventKey default device=16 type=2 has_property=true
+[07] InputEventAction default device=0 type=2 has_property=true
+[07]   Action: action= pressed=false as_text=
+[07] InputEventJoypadButton default device=0 type=2 has_property=true
+[07] fresh ScreenTouch device=0 as_text=Screen touched at ((10.0, 20.0)) with 0 touch points
+[07] after setting device=0 (legal first device) device=0 as_text=Screen touched at ((10.0, 20.0)) with 0 touch points
+[07] after setting device=7 device=7 as_text=Screen touched at ((10.0, 20.0)) with 0 touch points
+[07] after setting device=-1 device=-1 as_text=Screen touched at ((10.0, 20.0)) with 0 touch points
+[07] ScreenDrag device=0 accepted: Screen dragged with 0 touch points at position ((1.0, 2.0)) with velocity of ((0.0, 0.0))
+[07] InputEvent.DEVICE_ID_EMULATION as int: -1
+[07] DONE
+EXIT:0
+=== probe_08_softbody_api.tscn ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[08] Engine.version = 4.7.1-stable (official)
+[08] ClassDB class count = 1054
+[08] classes containing soft = ["SoftBody3D"]
+[08] classes containing pbd = []
+[08] classes containing spring = ["DampedSpringJoint2D", "SpringArm3D", "SpringBoneCollision3D", "SpringBoneCollisionCapsule3D", "SpringBoneCollisionPlane3D", "SpringBoneCollisionSphere3D", "SpringBoneSimulator3D"]
+[08] ClassDB.class_exists(SoftBody2D) = false
+[08] ClassDB.class_exists(SoftBody3D) = true
+[08] ClassDB.class_exists(SpringBoneSimulator2D) = false
+[08] ClassDB.class_exists(SpringBoneSimulator3D) = true
+[08] PhysicsServer2D methods containing soft = []
+[08] PhysicsServer3D methods containing soft = ["soft_body_create", "soft_body_update_rendering_server", "soft_body_set_space", "soft_body_get_space", "soft_body_set_mesh", "soft_body_get_bounds", "soft_body_set_collision_layer", "soft_body_get_collision_layer", "soft_body_set_collision_mask", "soft_body_get_collision_mask", "soft_body_add_collision_exception", "soft_body_remove_collision_exception", "soft_body_set_state", "soft_body_get_state", "soft_body_set_transform", "soft_body_set_ray_pickable", "soft_body_set_simulation_precision", "soft_body_get_simulation_precision", "soft_body_set_total_mass", "soft_body_get_total_mass", "soft_body_set_linear_stiffness", "soft_body_get_linear_stiffness", "soft_body_set_shrinking_factor", "soft_body_get_shrinking_factor", "soft_body_set_pressure_coefficient", "soft_body_get_pressure_coefficient", "soft_body_set_damping_coefficient", "soft_body_get_damping_coefficient", "soft_body_set_drag_coefficient", "soft_body_get_drag_coefficient", "soft_body_move_point", "soft_body_get_point_global_position", "soft_body_remove_all_pinned_points", "soft_body_pin_point", "soft_body_is_point_pinned", "soft_body_apply_point_impulse", "soft_body_apply_point_force", "soft_body_apply_central_impulse", "soft_body_apply_central_force"]
+[08] PhysicsServer2D.class_exists(method) = false
+[08] PhysicsServer3D.class_exists(method) = true
+[08] PhysicsServer2D own method count = 181
+[08] NOTE: class list is from the running engine build; a custom pure-GDScript PBD layer is user code (NOT implemented or benchmarked here).
+[08] DONE
+EXIT:0

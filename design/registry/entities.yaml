@@ -5,7 +5,7 @@
 # 规则：不修改已有 value；数值变更必须先改源 GDD，再回写这里。
 
 registry_version: 1
-updated: 2026-12-10
+updated: 2026-12-21
 owner_gdd: design/gdd/monkey-data-model.md
 
 entities:
@@ -56,8 +56,8 @@ entities:
 
 formulas:
   - name: F1_L_eff
-    expression: "L_eff(joint) = Σ_below w_eff + β_eff × |Δx|"
-    output_range: "0.0–12.0"
+    expression: "L_base = Σ_below w_eff + β_eff × |Δx|; L_eff = round1(L_base)，托举时走 F6"
+    output_range: "0.0–21.8（现有关卡设计上限约 12.0）"
     source: design/gdd/monkey-data-model.md
     referenced_by: [承重求解器, 断链与坠落, 关卡数据与校验]
   - name: F2_C_eff
@@ -67,11 +67,11 @@ formulas:
     referenced_by: [承重求解器, 关卡数据与校验]
   - name: F3_w_eff
     expression: "w_eff = w × (sick ? 0.6 : 1.0)"
-    output_range: "0.2–2.0"
+    output_range: "0.24–2.0（以精确值参与求和，不取整）"
     source: design/gdd/monkey-data-model.md
     referenced_by: [承重求解器, 猴池与翻找]
   - name: F4_overload
-    expression: "overloaded = L_eff > C_eff（严格大于）"
+    expression: "overloaded = tenths(L_eff) > tenths(C_eff)（十分位整数严格大于）"
     output_range: "bool"
     source: design/gdd/monkey-data-model.md
     referenced_by: [承重求解器, 断链与坠落]
@@ -81,8 +81,8 @@ formulas:
     source: design/gdd/monkey-data-model.md
     referenced_by: [断链与坠落, 表情与体态]
   - name: F6_lift
-    expression: "L_eff' = L_eff × 0.5（托举，不递归）"
-    output_range: "0.5×–1.0×"
+    expression: "A(j)=L_eff(T) 仅当 j.child_node 是 T 的 supporter；L_in(j)=L_base(j)+A(j)；L_eff(j)=round1(L_in(j)×0.5) 若 supporter!=null，否则 round1(L_in(j))；不重算 Δx/β_eff"
+    output_range: "L_base 0.0–21.8；L_in 0.0–43.6；L_eff 0.0–21.8"
     source: design/gdd/monkey-data-model.md
     referenced_by: [承重求解器, 挂载状态机]
   - name: F7_max_children
@@ -91,7 +91,7 @@ formulas:
     source: design/gdd/monkey-data-model.md
     referenced_by: [挂载状态机, 拖拽与吸附, 关卡数据与校验]
   - name: F8_round1
-    expression: "round1(x) = floor(x × 10 + 0.5) / 10"
+    expression: "round1(x)=floori(x × 10 + 0.5 + 1e-6)/10；tenths(x)=floori(x × 10 + 0.5 + 1e-6)（x≥0）"
     output_range: "n/a"
     source: design/gdd/monkey-data-model.md
     referenced_by: [承重求解器, 关卡数据与校验]

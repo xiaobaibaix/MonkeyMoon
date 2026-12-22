@@ -1,0 +1,72 @@
+name: Automated Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Run GdUnit4 Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # The repo has a nested Godot project; paths are relative to project_dir.
+      # godot-version must be a full release; version: installed uses committed addons/.
+      - name: Run GdUnit4 Tests
+        uses: godot-gdunit-labs/gdUnit4-action@v1
+        with:
+          godot-version: '4.7.1'
+          version: 'installed'
+          project_dir: ./godot/
+          paths: |
+            tests/unit
+            tests/integration
+          report-name: test-results
+
+      # TR-monkey-data-018 / story-010 R11: @export defaults hide a missing
+      # .tres key at runtime, so the required keys are linted from the text.
+      - name: Lint MonkeyKind .tres required keys
+        run: |
+          set -euo pipefail
+          GODOT_BIN="/home/runner/godot-linux/godot"
+          if [ ! -x "$GODOT_BIN" ]; then
+            GODOT_BIN="$(command -v godot || command -v godot4 || true)"
+          fi
+          if [ -z "$GODOT_BIN" ] || [ ! -x "$GODOT_BIN" ]; then
+            echo "::error::Godot binary not found for the .tres key lint"
+            exit 1
+          fi
+          "$GODOT_BIN" --headless --path "$GITHUB_WORKSPACE/godot" -s "$GITHUB_WORKSPACE/godot/tools/lint_monkey_tres.gd"
+
+      # TR-monkey-data-003/020 / story-011: balance numbers live only in
+      # data/monkeys/*.tres and monkey_constants.gd; any other production file
+      # hardcoding a monkey-semantic number fails with file:line:token.
+      - name: Lint hardcoded monkey numbers (whitelist)
+        run: |
+          set -euo pipefail
+          GODOT_BIN="/home/runner/godot-linux/godot"
+          if [ ! -x "$GODOT_BIN" ]; then
+            GODOT_BIN="$(command -v godot || command -v godot4 || true)"
+          fi
+          if [ -z "$GODOT_BIN" ] || [ ! -x "$GODOT_BIN" ]; then
+            echo "::error::Godot binary not found for the monkey-number lint"
+            exit 1
+          fi
+          "$GODOT_BIN" --headless --path "$GITHUB_WORKSPACE/godot" -s "$GITHUB_WORKSPACE/godot/tools/lint_monkey_numbers.gd"
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: godot/reports/

@@ -1,0 +1,28 @@
+; Godot 4.7.1 API probe project for ADR-0008.
+; Copied display/physics settings from godot/project.godot (MonkeyMoon) so
+; measurements happen under the project's 1080x1920 base, 540x960 override,
+; canvas_items stretch, 120 Hz physics. Nothing here is game code.
+
+config_version=5
+
+[application]
+
+config/name="MonkeyMoon Godot 4.7.1 API Probes"
+run/main_scene="res://probe_01_clock_pause.tscn"
+config/features=PackedStringArray("4.7")
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+common/physics_ticks_per_second=120

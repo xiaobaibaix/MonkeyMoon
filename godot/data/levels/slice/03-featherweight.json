@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "slice-03-featherweight",
+  "act": 1,
+  "index": 3,
+  "title": "别贪重",
+  "teaches": [],
+  "branches": [
+    {
+      "id": "br1",
+      "pos": [
+        0,
+        11.5
+      ],
+      "angle": -90,
+      "length": 2.5,
+      "grip": 0,
+      "anchor": "hand"
+    }
+  ],
+  "pool": [
+    {
+      "id": "n1",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    },
+    {
+      "id": "n2",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    },
+    {
+      "id": "n3",
+      "kind": "normal",
+      "sick": false,
+      "decoy": false
+    },
+    {
+      "id": "fat",
+      "kind": "fat",
+      "sick": false,
+      "decoy": false
+    }
+  ],
+  "moon_type": "water",
+  "moon_pos": [
+    0.3,
+    2.5
+  ],
+  "moon_radius": 0.3,
+  "water_y": 1.2,
+  "wind": 0,
+  "env": {},
+  "tutorial": null,
+  "par": 3,
+  "optimal": 3
+}
