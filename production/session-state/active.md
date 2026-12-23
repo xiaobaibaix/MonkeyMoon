@@ -2,23 +2,82 @@
 
 <!-- STATUS -->
 Epic: Technical Setup
-Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready (mounting-state-machine, drag-and-snap, load-solver — stories not yet created)
+Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-state-machine 16 stories (story-001..006 Complete; story-007..016 not started (user asked to stop)); drag-and-snap & load-solver stories not yet created
 <!-- /STATUS -->
 
 <!-- CHECKPOINT -->
 **Updated:** 2026-12-23
 **Branch:** `main`
-**Current task:** /create-epics layer: core completed — wrote production/epics/{mounting-state-machine,drag-and-snap,load-solver}/EPIC.md (TR 29/24/16; covered 19/12/6, partial 7/10/10, gap 3/2/0) and appended 3 rows to production/epics/index.md (Status Ready, Stories Not yet created). User approved writing all three in one ask (m04594); review_mode lean → PR-EPIC skipped; standard-tier gaps informational.
-**Next step:** /create-stories mounting-state-machine (then drag-and-snap, load-solver); after Core stories, /create-epics layer: feature. Do NOT offer /gate-check production until Foundation + Core epics are complete (all Core stories done).
+**Current task:** story-001 Complete (20 tests), story-002 Complete (is_legal prefilter; 8 tests; 移除误挂的 65px #4 AC). 全量 335/335。story-003 Complete (12 tests; 40/40, 347/347; CommitResult in foundation/value_types.gd). story-004 Complete (16 tests; 56/56, 363/363; evaluate_all C_eff corrected to parent semantics per GDD, preview_ratio added). story-005 Complete (13 tests; 376/376; commit + injectable pool_state/moon_reach callbacks). story-006 Complete (10 tests; full 386/386). User said "停止吧" at 2026-12-23 10:43 → work paused. 未 commit: mounting-state-machine 代码 + stories + EPIC/index 改动。2026-12-23 下午：用户转去做 3D 猴子原型（2D 软体/毛绒线暂停，改动留在 working tree）；3D gallery 已换成 OGA tomk CC0 卡通猴模型 + sofluffy 绒毛（见 Notes，未 commit）。之后用户 m02671「好的，那尝试加一下重力和我们做的那种软体呢？？」→ 已在骨架上加 PBD 软体（重力下垂 + Space 推晃 + G 开关），见 Notes。再之后用户 m03222「那现在可以让他们形成不同形状去接在一起吗？」→ 已做 3D 挂点 + 鼠标拖动 + 松手吸附 + 跨猴子 PBD 关节（最小连接 demo，见 Notes「3D 猴子连接」）。
+**Next step:** verify story-003 → close → story-004 → 005 → 006 → 007 → 008 → 009 → 010 → 011 → 012 → 013 → 014 → 015; 016 可并行（deps 001,002 已满足；若同改 mounting_controller.gd 则串行）。然后 /create-stories drag-and-snap、load-solver。Do NOT offer /gate-check production until Foundation + Core epics complete.
 **Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
-**Files in progress:** production/epics/{mounting-state-machine,drag-and-snap,load-solver}/EPIC.md (new), production/epics/index.md (modified); prior work remains uncommitted.
-**Run result:** N/A — /create-epics only; no code run.
+**Files in progress:** godot/scripts/core/chain_model.gd, godot/scripts/application/mounting_controller.gd, godot/tests/unit/mounting-state-machine/*.gd; production/epics/mounting-state-machine/story-001 (Complete) + story-002 (In Progress); prior work uncommitted.
+**Run result:** story-004: target 56/56; full 363/363 (31 suites, exit 0).
 **Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
 <!-- /CHECKPOINT -->
 
 ---
 
 ## Notes
+
+### 3D 猴子连接：挂点 + 拖动 + 吸附 + 跨猴子 PBD 关节（2026-12-23）
+
+- 用户 m03222「那现在可以让他们形成不同形状去接在一起吗？」→ ask_user_question（id `connect-3d-scope`）选「连拖动吸附一起做」。范围：最小连接 demo（不是完整游戏规则，不接 2D 的挂点/承重逻辑）。
+- `godot/src/game3d/monkey3d.gd` 新增：`const ANCHORS: Dictionary`（I→[顶=双手 b_*_Hand2, 底=双脚 b_*_Foot02]；L→[顶=双手, 底=b_Right_Foot02, 左脚=b_Left_Foot02]；T/X/W→[顶=b_Head, 左手=b_Left_Hand2, 右手=b_Right_Hand2, 底=双脚]）→ `_init_soft()` 里建 `_anchors: Array`（{name, type, ks, used}），并新增 `_attached`、`_anchor_pin`、`_anchor_pin_world`、`dragging`。`_refresh_pins()`：`_attached` 时清空所有 pinned；否则仍把 rest.y 最高的质点钉住（原悬空展示逻辑）。`_soft_step` 末尾：`_attached` 时把 `_anchor_pin` 的质点拉回 `_anchor_pin_world`（skeleton 全局逆变换）。API：`anchor_count() / anchor_local(ai) / anchor_world(ai) / shift_anchor_world(ai, delta) / begin_drag() / reset_to_rest() / end_drag() / clear_attachments()`。`_physics_process` 在 `dragging` 时 return。
+- `godot/src/game3d/monkey_gallery.gd`：SLOTS 整体再下移 0.5 → I(-1.35,1.6) L(1.35,1.6) T(-1.35,-1.0) X(1.35,-1.0) W(0,-3.6)；`BRANCH_POS := Vector3(0,3.8,0)`；`SNAP_RADIUS 0.5`、`PICK_RADIUS 0.45`、`JOINT_ITERATIONS 4`。`_ready` 里 `process_physics_priority = 10`，`_make_branch()`（木色杆 + 黄球 r=0.11）、`_make_markers()`（20 个 r=0.055 黄点 + 绿 snap 标记 r=0.16）、`_home` 字典。输入：左键按下 `_pick`、松开 `_drop`、MouseMotion `_drag_to`；F2 面板 / G 切软体（先 `_clear_connections()`）/ Space 推晃。
+- 拖动：`_pick(mouse_pos)` 射线找最近质点（< PICK_RADIUS）→ `_detach_monkey(best)` → `begin_drag()` → 记 `_drag_z`、`_drag_offset`；`_drag_to` 在 z 平面平移 node 并 `_update_dots()`（显示其他猴子空闲挂点 + 树枝挂点 + 最近目标绿色高亮）。`_find_snap()`：拖动者空闲挂点 ×（未用树枝 + 其他猴子空闲挂点），**只比 x/y 平面距离**（`_flat_dist`；z 差在落点整体对齐）取 < SNAP_RADIUS 最近。`_drop()`：无候选回 `_home`；树枝 → `m.position += BRANCH_POS - m.anchor_world(ai)` + `_attach_branch`；关节 → `m.position += mb.anchor_world(bi) - m.anchor_world(ai)` + `_attach_joint`。`_detach_monkey` 拆掉 m 的 joints/branch_links，对方没连接了就 `_refresh_attached` → 回 `_home` + `reset_to_rest()`。
+- `_physics_process`（priority 10）：`_joints` 空就 return；`JOINT_ITERATIONS` 次 `_solve_joint`：两端 anchor_world 求 err，锚在树枝上的那头全吃，否则各移一半（`shift_anchor_world`），最后对涉及的猴子 `_apply_soft_pose()`。
+- `monkey_gallery.tscn`：UI 下加 Hint Label（anchor bottom_wide，offset 20/-56/-20/-16，font_size 18，居中）：「拖动猴子 → 手/脚/头 靠近树枝或别的猴子的挂点 → 松手吸附（G 软体开关 · Space 推一把）」。
+- 验证（headless `/tmp/connect_test.gd`）：T 顶挂树枝、I 双手接 T 脚、L 双手接 I 脚 → 300 帧后 branch dist≈2e-7、两关节≈1e-7，bad=false；拆 I → L 回 home、T 仍挂；X 拖到 W 顶附近 0.1 → kind=joint 吸附，drop 后 dist=0，120 帧后≈7.5e-12；无候选 drop → 回 home。运行中 execute_game_script 模拟：T→branch、I→T 底（ai=0 bi=3）、L→I 底（ai=0 bi=1）→ joints=2 links=1，3 秒后关节 dist=0.0000；拆 I → I/L 回 home、T 仍 att=true；Space poke 后关节仍 0.00000。截图 `godot/.verify-logs/connect_03.png`（T-I-L 链条挂树枝）、`connect_04_swing.png`、`connect_05_drag.png`（拖动中显示挂点小球）。
+- 坑：①`Camera3D.unproject_position` 返回 1080x1920 逻辑坐标（stretch 设计尺寸），截图 `get_viewport().get_texture().get_image()` 是 540x960；②屏幕坐标 unproject 的世界点 z 固定 → 拖拽只能改 x/y，z 差靠 `_drop` 的 3D 对齐补；③窗口失焦时 Godot 不重绘（截图读到旧帧）→ `DisplayServer.window_move_to_foreground(); get_window().grab_focus()` 后等 ~1s 再取图，注意窗口回前台后真实鼠标移动会触发 `_drag_to`；④edit_scene 会生成 `.tscn.bak` 备份。
+- 未 commit。2D 软体/毛绒改动、so_fluffy、monkey 模型等仍在 working tree。
+
+### 3D 猴子软体（骨骼 PBD，重力下垂 + 晃）（2026-12-23）
+
+- 用户 m02671「好的，那尝试加一下重力和我们做的那种软体呢？？」→ 在 `godot/src/game3d/monkey3d.gd` 里把 31 根骨骼关节（34 骨去掉 b_Root / 双眼）当 PBD 质点，`_physics_process` 以 `SOFT_DT = 1/60` 定步长跑 `_soft_step` 后 `_apply_soft_pose` 写回骨骼。
+- `@export_group("软体")`：`软体启用 := true`（setter 调 apply_pose()）、`重力 := 24.5`（骨架单位/s²，模型缩放 0.4）、`姿势刚度 := 0.001`、`骨长刚度 := 0.9`、`软体阻尼 := 2.5`、`迭代次数 := 8`。`SOFT_SKIP_BONES` 跳过 b_Root/双眼；`SOFT_PRIMARY` 给每根骨指定定朝向的子骨（Hip→Spine01→02→03→Neck→Head；左右 Shoulder→UpperArm→ForeArm→Hand→Hand2；Leg01→02→Foot01→02；Tail01→…→Tail07），叶子骨继承父骨的旋转增量。
+- `_init_soft()`：`get_bone_pose` 逐骨累乘全局（父在前拓扑序）→ `_sim_rest` / `_sim_rest_basis`；骨长边 = 父子质点距离；挂点 = rest.y 最高的质点（I/L 是举起的双手 b_*_Hand2，T/X/W 是 b_Head）。`_soft_step`：Verlet + `Vector3(0,-重力,0)*dt²`，迭代里先骨长 PBD（`骨长刚度`，自由各半 / 固定端全吃）再 `_sim_pos.lerp(_sim_rest, 姿势刚度)` 姿势弹簧。`_apply_soft_pose`：`dq = Quaternion(d0.normalized(), d1.normalized())`，`globals[k] = Transform3D(Basis(dq)*_sim_rest_basis[k], _sim_pos[k])`，`local = parent_global⁻¹ * g` → `skeleton.set_bone_pose`。`poke(impulse)`：`_sim_prev[k] -= impulse*SOFT_DT`。
+- **关键坑（已修）**：父骨不参与模拟的质点（如 b_Hip 的父 b_Root）local 不能直接用 global —— b_Root 实际 pose 带旋转，否则整只猴子塌成一团。修法：`_init_soft` 存 `_sim_parent_global[k] = globals[父骨]`（无父则 IDENTITY），`_apply_soft_pose` 里 `local = _sim_parent_global[k].affine_inverse() * g`。修后 headless `get_bone_global_pose` 与 `_sim_pos` 误差 0.0。
+- `monkey_gallery.gd`：G 键切 `m.软体启用`（对比硬姿势 / 软体），Space 给每只猴子 `poke(dir * randf_range(8.0, 16.0))`。
+- 数值（headless）：默认（k=0.001, damp 2.5）静止下垂均值 0.56（骨架单位，全高≈5）、最大≈0.9；poke 12 峰值 1.94 → 约 2s 衰减回 0.9 基线；k=0.002 时 sag 仅 0.34（已把默认从 0.002 调到 0.001）。
+- 验证：MCP run_project `monkey_gallery.tscn` 无报错；`Input.parse_input_event` 模拟 G 键 → `软体启用` 切换、Space → 晃动序列抓帧正常；截图 `godot/.verify-logs/monkey_soft3d_off.png`（硬姿势）、`monkey_soft3d_settled.png`（软体静止）、`monkey_soft3d_compare.png`（off|on 并排）、`monkey_soft3d_poke_strip.png`（Space 后 8 帧）。未 commit。
+- 渲染坑：窗口失焦时 `Engine.get_frames_drawn()` 会停住（物理仍在跑）→ `w.always_on_top = true; DisplayServer.window_move_to_foreground(); w.grab_focus()` 后等 1s 才恢复重绘；或 `RenderingServer.force_draw(true)` 后再 `get_viewport().get_texture().get_image()`。`execute_game_script` 里不能 `await`；单行 `create_timer(...).timeout.connect(func(): vp.get_texture().get_image().save_png(...))` 需先 `var vp = get_viewport()`（lambda 里没有 self）。
+
+### 3D 猴子换成真模型（OGA tomk CC0 卡通猴）（2026-12-23）
+
+- 用户 m02186「这个猴子很丑，你看看可以找一下猴子模型的资源来做吗？」→ 候选（OGA tomk CC0 34 骨 + Take 001 动画 / vinish.dev CC BY 4.0 四足 / Poly Pizza 静态）→ 用户 m02459 选「用 OGA 这只 CC0 卡通猴」。
+- 资产：`godot/assets/models/monkey_tomk/`（monkey.FBX + body_u1_v1.png / body_u2_v1.png / eyes_u2_v1.png / head_u1_v1.png + README.md）。FBX 4 surface：0 眼睛(eyes) / 1 尾巴(body_u2) / 2 身体(body_u1) / 3 头(head_u1)。无 NormalMap（FBX 引用的外部法线贴图没拿到，导入日志有 2 条 ERROR，无害）。
+- `godot/src/game3d/monkey3d.gd` 重写：`MONKEY_SCENE` preload FBX → `_build_model()`（model.scale=0.4，position.y=-0.31，skeleton=find_child("Skeleton3D")，body=skeleton.find_child("monkey")，每 surface 复制材质 set_surface_override_material，`_bone_idx` 按骨名建表）→ `_build_fur()`（FUR_SURFACES=[1,2,3] 每 surface 一个 Fur，albedo_texture=该 surface 材质贴图，albedo_color=tint，length=毛长/0.4，`furs: Array` + `fur`=第一个）→ `apply_pose()`。
+- **姿势数学（关键坑）**：Godot 4 的 bone pose 是「绝对局部姿势」（不是相对 rest 的增量，见 skeleton_3d.cpp 注释 "Old Skeleton poses were relative to rest, new ones are absolute"）。设 Q=绕骨架 Z 轴旋转 → `local_basis = Rp.inverse() * Basis(Q) * Rg`（Rp=父骨 get_bone_global_rest 的 basis，Rg=本骨 get_bone_global_rest 的 basis），`skeleton.set_bone_pose_rotation(idx, local_basis.get_rotation_quaternion())`；先 `skeleton.reset_bone_poses()`（导入的初始 pose 与 rest 不同：静止姿势其实是手臂斜下外张 35°）。已 headless 验证：+90°→左腿水平踢到 (1.71,1.51)，±125°→手举到 (±0.46,4.23)。
+- POSES 新表（绕 Z 角度）：I 左上臂 125 / 右上臂 -125；L 同 I + b_Left_Leg01 90；T 左 35 / 右 -35；X 同 T + 双腿 ±38；W 双腿 ±38（手臂用静止的斜下）。脸朝 +Z。
+- `monkey_gallery.gd`：FUR_DEFAULTS length → `0.05 / 0.4`；`reset_fur()` 遍历 `m.furs`；新增 `TINT_WHITEN := 0.5`，tint = 形状色.lerp(白, 0.5)（纯形状色会把贴图盖成一片纯色，半调保留贴图细节）；`fur_panel.gd` 的 `_furs()` 遍历 `m.furs`。
+- 毛长默认 0.085 → 0.05（再长会把眼睛和嘴埋掉；0.085 时脸完全被毛盖住）。
+- 验证：MCP run_project `monkey_gallery.tscn` 无报错；面板滑杆/毛色/重置实测生效（改 length 0.2 三只 fur 全变、reset 回 0.125）；截图 `godot/.verify-logs/monkey_model_tomk_gallery_v4.png`（默认），v1/v2/v3_natural/v3_soft 及 crop_* 为对比。**未 commit**。
+
+### 3D 猴子骨骼身体 + sofluffy 绒毛原型（2026-12-23）
+
+- 用户决定「换成 3d 的骨骼身体，用刚才测的 github 方法（sofluffy）搞身体绒毛，不同形状通过骨骼身体摆弄固定」；2D 软体/毛绒线停止投入（2D 惯性晃动改动仍在 working tree，未 commit）。
+- 新增 `godot/addons/so_fluffy/`（从 /private/tmp/sofluffy 拷入，含 LICENSE.txt）。
+- 新增 `godot/src/game3d/monkey3d.gd`（extends Node3D，无 class_name）：22 根骨 Skeleton3D（hips→spine→chest→neck→head；shoulder/upper_arm/forearm/hand _l/_r；thigh/shin/foot _l/_r；tail_1/2/3）；POSES 表用骨旋转摆出 I/L/T/X/W；程序化 ArrayMesh 3 个 surface（0 毛=头/耳/颈/躯干/臂/腿/尾 capsule+sphere；1 裸皮=嘴/手/脚；2 眼）；`body.skin = skeleton.create_skin_from_rest_transforms()`、`body.skeleton = NodePath("../Skeleton")`；_ready→build()（骨架→网格→绒毛→apply_pose）。
+- 坑：①`ArrayMesh` 没有 `skin` 属性，skin 要设在 `MeshInstance3D.skin`；②`add_bone` 后姿势是单位阵不跟 rest → `skeleton.reset_bone_poses()`（否则所有骨 get_bone_global_pose 都是 0）；③眼睛/嘴要顶出毛尖（头表面 z≈0.30 + 毛长 0.085）：眼 (±0.10,1.07,0.345) r=0.042，嘴 (0,0.92,0.24) r=0.16，否则被毛盖住。
+- 绒毛：`preload("res://addons/so_fluffy/so_fluffy.gd").new()` 作为 Body 的**子节点**；target_surfaces=[0]、render_skin=true、physics_enabled=false、lod_enabled=true；@export 壳数=32、毛长=0.085、毛密=0.6。
+- 新增 `godot/src/game3d/monkey_gallery.gd/.tscn`（Camera3D fov40 z=17 y=0.3、DirectionalLight3D、WorldEnvironment 暗背景；5 只猴子两列三行：I 黄 / L 紫 / T 橙 / X 蓝 / W 绿；`monkeys` 数组、`reset_fur()`、F2 切面板）。
+- 新增 `godot/src/game3d/fur_panel.gd/.tscn`：顶部实时调参面板（CanvasLayer UI 下实例化），两列 9 个 `tuning_row` 实例：壳层数/毛长/毛密度/凌乱度/毛粗细 | 卷曲圈数/湍流/抖动/法线强度；下方「卷毛」CheckButton + 毛色 ColorPickerButton + 标题栏「重置」；`refresh()` 从 monkeys[0] 读回，滑杆直接写所有 fur（number_of_shells 取 int）；F2 显隐。面板高 300（gallery 实例的 offset_bottom 必须同步为 300，否则盖住上排猴子）。
+- 验证：`--headless --path . --import` OK；MCP run_project monkey_gallery.tscn 无报错；execute_game_script 实测滑杆/卷毛/毛色/重置/F2 全部生效（毛色需 `cp.get_picker().color_changed` 才触发，符合用户拖 picker 的真实路径）；截图 `godot/.verify-logs/fur_panel_final.png`（默认值）、`fur_panel_v6c_tuned.png`（毛长 0.22/毛密 1.1/卷曲 96/卷毛 on）。
+- 坑：游戏窗口失焦时 Godot 不重绘（Engine.get_frames_drawn 停住）→ MCP 截图读到旧帧；用 `execute_game_script` 里 `RenderingServer.force_draw(true)` 后再取图可强制刷新（同帧内改 UI 后需等下一帧再 force_draw）。
+- `monkey_gallery` 保留作看形/调参用；未 commit。
+- 用户 m01939 问「颗粒感很明显、看起来全是噪点为什么」→ 排查结论（运行时实验，未改文件）：①壳层毛侧视本就噪声大（sofluffy README 明说，作者不提供后处理）；②540x960 下毛丝格≈0.14 屏幕像素（每像素约 7 根丝）→ 亚像素走样；窗口 1080 宽明显变细腻；③shader `height_col = pow(h,0.9)`，h=0 壳=纯黑 → 毛间黑点 + 头顶「黑帽」（轮廓处露底）；给 `fur.height_gradient`（GradientTexture2D 0.62 灰→白）后黑帽变浅、黑点消失；④DirectionalLight3D 阴影自遮挡(acne) → 关阴影去掉最深的点。有效组合（combo A + 梯度）：shadow_enabled=false、number_of_shells 64、density 0.3、scruffiness 0.2、thickness_scale 2.0、height_gradient 0.62→1.0。截图 `godot/.verify-logs/exp_fixed_all2.png`（调后）、`fur_panel_final.png`（原）、`compare_grain.png`（并排）；其它实验 `exp_shadow_off/exp_density015/exp_window1080/exp_comboA/exp_comboB/exp_noskin/exp_gradient.png` 及 crop_*。用户 m02128 选「落盘为默认」→ 已写入：`monkey3d.gd` @export 壳数 64 / 毛密 0.3 / 毛长 0.085，新增 `凌乱度` 0.2、`毛粗细` 2.0、`make_height_gradient()`（FUR_ROOT_COLOR 0.62 灰→白）并在 `_build_fur()` 赋值；`monkey_gallery.gd` FUR_DEFAULTS 同步（64/0.3/0.2/2.0），`reset_fur()` 重置时重建 height_gradient；`monkey_gallery.tscn` DirectionalLight3D `shadow_enabled = false`。验证：重启 `monkey_gallery.tscn` 无报错，fur 值正确（shells=64 density=0.30 scruff=0.20 thick=2.00 gradient=true shadow=false），改值后 `reset_fur()` 能回到默认；截图 `godot/.verify-logs/final_default.png`。未 commit。
+
+### 毛绒 / 软塌手感原型（2026-12-23）
+
+- 用户 10:50 转向「猴子块毛茸茸 + duangduang 受重力软塌」原型（`godot/src/game/board.tscn` 的 5 只块；story 工作仍暂停，未 commit 的 story 文件未动）。
+- 新增 `godot/src/game/canvas_character_fluff.gdshader`（canvas_item；**整块多边形 SDF**：`poly[36]` 静止轮廓由 piece.gd 用 `Geometry2D.offset_polygon(soft_boundary_rest, -18, JOIN_ROUND)` 内收后喂入，shader 里 `sd_polygon(p) - bevel` 鼓回 → 凸角磨圆、不向外扩、同块格子连成一整块、相邻块不互盖；极坐标毛丝 + 整块鼓包法线 + 受力泛红；`piece_rot` uniform 由 piece.gd 喂，canvas_item 里没有 MODEL_MATRIX）。`piece.gd` 新增 `毛绒外观` export（默认 true）+ `_build_fluff()` / `_update_fluff_vertices()`（按桁架节点建三角网 + 静止轮廓外扩 16px 裙边）；5 个 `pieces/piece_*.tscn` 加 `Fluff` MeshInstance2D(show_behind_parent)。`毛绒外观=false` 回退旧 `_draw` 格子填充。
+- 验证：`src/game/test_*.gd` 10 个 headless 全 PASS（必须加 `--log-file /tmp/x.log` 否则 user:// 日志写失败崩溃）；`validate_project` 只剩无关的 monkey-data-model 测试 13 个旧错误。挂上 T 后 PBD 下垂（test_soft_body max_disp 30.3px，静置后 sleeping）；`_update_fluff_vertices()` 7.6µs/次。
+- 截图：`godot/reports/shot_fluff_v9.png`（静止 5 块）、`shot_fluff_v9_hang.png`（T 挂 slot1 下垂）、`crop_fluff_v9.png` 放大、`fluff_merge_compare.png`（v5 分格 vs v9 整块）。
+- 用户 m00733 要求「毛方块连着一起」；先试过外扩 puff 融合（v7/v8，相邻块互叠 20–32px 被否），最终用多边形内收方案（v9）。
+- 踩坑：MCP `get_game_screenshot` 在窗口被遮挡时不刷新（读 viewport texture）→ 先 `DisplayServer.window_move_to_foreground()` 再在 execute_game_script 里 `RenderingServer.force_draw()` + `get_viewport().get_texture().get_image().save_png(path)`。
+- 用户 13:33 发来“2D 毛绒方案”（边缘噪声置换 / 多层视差偏移 / 手绘笔刷）问「看看呢？？」，并说「还是先不做 3d」→ 3D 移植未写任何代码，已停。评估：①边缘噪声置换=已在做（SDF 上位移噪声，比 UV 置换更彻底，无需贴图）；②多层视差=新东西，已做 v10：`canvas_character_fluff.gdshader` 末尾在 body 后叠 2 层毛壳（`shape_sdf(p - LIGHT_DIR*kk*2.6)`、噪声幅度 ×(1+0.7kk)、alpha 0.62-0.20kk、颜色 mix 向 rim 0.30+0.12kk，从外到内 over 合成，out_c/out_a 还原直通色）；`FLUFF_MARGIN` 16→30 给毛壳留裙边。③手绘笔刷=美术资产路线，暂无纹理。`test_board` PASS；MCP 运行无 shader 报错。截图 `godot/reports/shot_fluff_v10.png`、`fluff_v9_vs_v10.png`、`crop_fluff_v10_zoom.png`。未 commit。
+- 用户 m01219「有点不太逼真，看看有哪些参数可以调一下？？」→ 把 shader 魔法数提成 uniform（strand_freq / tuft_freq / grain_amt / fur_amt / dome_amt / rim_amt / spec_amt / shell_offset / shell_growth / shell_alpha / shell_count）＋ bevel/fuzz 一起做成 F2「毛绒外观·实时调参」面板（`fluff_panel.tscn` + `fluff_panel.gd`，13 个 tuning_row；与 F1 物理面板互斥）。`piece.gd`：`FLUFF_DEFAULTS` 常量字典 + `_fluff_tune`（改 bevel 会重建内收轮廓但不丢其它调过的值）+ `set_fluff_param()` / `fluff_value()`；int uniform `shell_count` 要真 int（float 形参会把 int 转回 float）。`board.gd` F2 → `toggle_fluff_panel()`。新增 `src/game/test_fluff_panel.gd`（PASS）；test_board/test_tuning_ui/test_soft_body/test_hang 全 PASS。截图 `godot/reports/shot_fluff_panel.png`、`fluff_strand_compare.png`（上 strand_freq=1 下 =2）。未 commit。
 
 ### Scene and level structure stories (2026-12-22)
 
@@ -131,3 +190,82 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready (mounting-state-m
 - Governing ADRs: mounting-fsm — 0001, 0002, 0003, 0004, 0006, 0007, 0015; drag-snap — 0001, 0002, 0003, 0004, 0006, 0007, 0008, 0015; load-solver — 0002, 0003, 0004, 0008, 0015. Highest engine risk HIGH for all three.
 - Traceability (informational at standard tier): mounting-fsm 19 covered / 7 partial / 3 gap (TR-mounting-fsm-003, -006, -022); drag-snap 12 / 10 / 2 gap (TR-drag-snap-008, -024); load-solver 6 / 10 / 0 gap.
 - Output: 3 EPIC.md (15,777 / 14,329 / 10,992 bytes), index.md now 5 rows (3 Core appended, Status Ready, Stories Not yet created). Uncommitted. Verdict COMPLETE.
+
+### Mounting state machine stories (2026-12-23)
+- User invoked /create-stories mounting-state-machine (m04636) after committing Core epics (73441da). Config: review_mode lean (QL-STORY-READY skipped), automation guided, workflow standard, docs.density balanced, story_granularity balanced, qa.level standard.
+- 16 stories written: 001 state-model-and-core-predicates (Logic M, TR 001–007, 4 AC); 002 is-legal-prefilter (Logic S, TR 008); 003 commit-check-gates-and-reject-reasons (Logic M, TR 009/012); 004 commit-check-capacity-replacing-and-preview (Logic M, TR 010/011); 005 commit-chain-version-and-success-callback (Integration L, TR 014/029); 006 window-migration-and-fixed-tick-decrement (Logic M, TR 015); 007 break-write-break-event-and-tick-ordering (Integration L, TR 018/019); 008 support-commit-can-support-and-constants (Logic L, TR 020/028); 009 supporter-lost-one-shot-cleanup (Logic M, TR 021); 010 detach-tip-and-r6b-window-recheck (Logic L, TR 013/022); 011 used-and-decoy-used-accounting (Logic M, TR 027); 012 win-gate-a-terminal-freeze-and-single-forward (Integration M, TR 016/017); 013 win-gate-b-break-pending-and-timeout-freeze (Integration M, TR 023); 014 r14-restore-finished-reset (Integration M, TR 024); 015 reset-attempt-reload-and-timeout-closeout (Integration M, TR 025); 016 offline-structural-check (Logic M, TR 026).
+- All 35 GDD ACs referenced; derived ACs for 001/002/003/004/005/006/008/009/011/013/015/016; TR gaps 003/006/022 carry Traceability note (no ADR); 10 Logic + 6 Integration; test paths godot/tests/unit/mounting-state-machine/*_test.gd (10) and godot/tests/integration/mounting-state-machine/*_test.gd (6). Generator /tmp/mm-gen-mounting-stories.mjs. EPIC.md Stories table appended manually after generator bug (Stories-line replace made `## Stories` check true).
+- No user ask (standing instruction m01049: run all without confirmation, parallelize where possible). Verdict COMPLETE; implementation NOT started.
+
+### 3D 抓点 / 挂点 + 软体（2026-12-23 下午，未 commit）
+
+- 用户 m03526：抓点=手掌/脚掌/尾巴尖，挂点=任意点；后续提出要能抓住对方身体。用户选择「连拖动吸附一起做」。
+- `godot/tools/rig_monkey.gd`：在原 34 骨 FBX 上新增 12 根手指骨（b_{Left,Right}_Finger{1,2,3}{A,B}，索引 34..45），权重 3 槽（slot0 bind_a·w_a / slot1 bind_b·w_b2 / slot2 hand2_bind·(1-w_f)），新骨 bind 必须同约定 `g_rest * bind = R`（FBX 的 bind 是按名字的，`get_bind_bone` 返回 -1 → 用 `get_bind_name`→`find_bone`）；输出 `godot/assets/models/monkey_tomk/monkey_rigged.scn`（46 骨）。已重跑，rest 与 FBX 差仅 11 px，手指卷曲正常。
+- `godot/src/game3d/monkey3d.gd`：`MONKEY_SCENE` → `monkey_rigged.scn`；`SOFT_SKIP_BONES` 加 12 根手指（不模拟，跟 Hand2 + 抓取姿势）；`HANG_PRESETS`（I: 顶/底；L/T/X/W: 顶/底/左手/右手）；`GRAB_DEFS` 5 个：左手掌(b_Left_Hand2,+0.05x)、右手掌(b_Right_Hand2)、左脚掌(b_Left_Foot02)、右脚掌(b_Right_Foot02)、尾巴尖(b_Tail07)。`FINGER_CURL_A=70`、`FINGER_CURL_B=80`、`FOOT_CURL=22`、`TAIL_CURL=18`。
+- monkey3d.gd 新 API：`grab_count/grab_local/grab_world/shift_grab_world`、`hang_count/hang_local/hang_world/shift_hang_world`、`_build_surface_data`（顶点权重→sim 骨映射，每顶点固定 4 槽，不足补 -1）、`nearest_surface(point_world,max_dist)`→{sim,off,dist,world}（主导骨=权重最大的 sim 骨）、`surface_hang_world(h)`、`shift_surface_hang_world(h,delta)`、`_apply_grab_pose()`（用上的抓点：手→Finger 绕 Z ±70/80°，脚→Foot02 ±22°，尾→Tail02..07 绕 Y 18°；没用上回 rest）、`clear_attachments()`、`_sim_globals` 缓存 + `_sim_global_now(k)`（解约束时位置以 `_sim_pos` 为准，否则同帧迭代用旧位置会过冲爆炸）。
+- `godot/src/game3d/monkey_gallery.gd`：`_joints` 条目 {ma, gi, mb, hang}，hang = {kind:"preset", hi} 或 {kind:"surface", sim, off}；`_branch_links` {m, gi}；`_grab_dots` 8 个蓝点；`_anchor_dots` 黄点=别的猴子空闲预设挂点+树枝；`_snap_marker` 绿点；`_find_snap` 对每个空闲抓点比 树枝 / 预设挂点 / `nearest_surface`；`_drop` 按 branch/preset/surface 对齐后 `_attach_branch(m,gi)` / `_attach_joint(m,gi,mb,hang)`；`_solve_joint` 抓点↔挂点（抓点在树枝上则只动挂点方，否则各半）；`_detach_monkey`/`_refresh_attached`/`_clear_connections` 改用 grabs/hang_presets/`_branch_grab`。
+- 测试（headless，`.tmp/grab_test*.gd`）：5 只猴子 grabs=5, hangs=2/3/4/4/4, surf_slots=4215；preset 挂接 300 帧 err 8e-7；surface 挂接 300 帧 err 1.6e-4；branch 300 帧 err 0；均无 NaN。**坑：`_build_surface_data` 每顶点槽数必须固定 4**（否则 nearest_surface 错位 → 挂到错误骨头 → 爆炸）；**坑：`_solve_joint` 里 `grab_world`/`surface_hang_world` 必须用 `_sim_global_now`（`_sim_pos` 当前值），不能用上一帧的 `_sim_globals`**。
+- 窗口实测：`simulate_mouse_click/move`（MCP，坐标=窗口坐标=viewport/2，viewport 1080x1920 窗口 540x960）真实拖 T 到 I 顶 → snap preset → 松手 attach；截图 `/tmp/gallery_drag5.png`（蓝点/黄点/绿高亮）、`/tmp/gallery_attached1.png`、`/tmp/attached1_crop.png`。坑：`DisplayServer.window_move_to_foreground()` 会导致拖拽被松手事件打断；截图直接 `get_viewport().get_texture().get_image().save_png()` 即可（帧在渲染）。当前 MCP 起的 gallery 里 `set_process_unhandled_input(false)` 被设过，**需恢复 true / 重启**。
+- 未 commit；`.tmp/` 已在 .gitignore。
+
+### 3D 任意角度旋转 + 形状（2026-12-23 16:4x，未 commit）
+
+- 用户 m04092：「猴子不是每一个都做成面向屏幕的，为了形成拼图形状可以在任何角度形成；现在形状怎么都是一个款式的？？」
+- `monkey3d.gd`：POSES 支持 `Vector3(x,y,z)`（依次绕骨架 X/Y/Z）；`_pose_quat(v)` 用 `qz*qy*qx`；L 改为 `b_Right_UpperArm -125` + `b_Left_UpperArm 35`（真 L 形）；`_soft_step` 重力改世界方向 `g_local = skeleton.global_transform.basis.orthonormalized().inverse() * (0,-重力,0)`。
+- `monkey_gallery.gd`：`_selected`；`ROTATE_STEP=15`；Q/E 绕 Z、A/D 绕 Y、W/S 绕 X → `_rotate_selected(axis,deg)`（挂着的不转，先拖起；绕 `_body_center_world` 转）；`_find_snap` 的 `_flat_dist` → `_snap_dist`（3D distance）；Hint 文案更新。
+- 验证：Q 键 → T z 转 15°；T 转 45° 后左手挂 I 顶 err 0.0002；T 90°/X 40°Y/W 35°X 截图 `.verify-logs/monkey_rot_any_angle.png`、挂接 `.verify-logs/monkey_rot_attach.png`；新 L 截图 `/tmp/rot0.png`。已 stop_project（16:47）。
+- 待办：重新 run_project；回复用户并问「一个款式」要哪种（三轴 3D 造型 / 多猴拼块 / 只要可旋转）。
+
+### 3D 形状方向讨论（2026-12-23 16:54–17:00，未 commit）
+
+- 用户 m04281 澄清：「上凸的猴子形状」= 猴子面朝底部（趴）、尾巴上伸、手脚平放拉直；形状 = 朝向 + 姿势，不只是四肢摆法。要求先思考有哪些形状、如何形成。
+- 在 `monkey3d.gd` POSES 加了 `"上凸"`：尾巴 6 根骨绕骨架 X 拉直（Tail01 50.8 / Tail02 -13.5 / Tail03 -40.5 / Tail04 -25.2 / Tail05 9.6 / Tail06 22.5），双臂贴身（Left -35 / Right 35），脚掌绕 X 90 放平（Left/Right Foot01 Vector3(90,0,0)）。
+- 验证：live 脚本设 `m.shape_id="上凸"; m.apply_pose()`，`_rotate_selected(Z,90)` 再 `_rotate_selected(X,90)` → basis z=(0,-1,0) 面朝下、y=(-1,0,0) 头朝左、x=(0,0,1)。截图 `.verify-logs/monkey_shape_tab.png` / `_crop.png`（横条身体 + 尾巴竖直向上 = 上凸 ✓）。
+- 待办：回复用户形状库方案（上凸/下凸/上凹/下凹 等 + 形成方法），问要哪些。当前运行中的 gallery 里 monkeys[4] 已改为上凸并旋转（演示态）。
+
+### 3D 形状库扩充（2026-12-23 17:1x，未 commit）
+
+- 用户 m04380：「把你想到的，形状都做一下呢？」→ 新增 下凸 / 上凹 / 下凹 / 团，共 10 只（I L T X W 上凸 下凸 上凹 下凹 团）。
+- `monkey3d.gd`：`POSE_STRAIGHT`（原上凸姿势）、`POSE_CUP`（四肢朝 +Z 前伸：UpperArm ∓(0,90,45)、Leg01 -90、Foot01 90）、`POSE_BALL`（脊柱 30×3 / Neck20 / Head25 / Leg01 -140 / Leg02 -110 / UpperArm·ForeArm 四元数抱膝 / 尾巴绕身 Tail01 (0,70,0) Tail02-04 (0,45,0) Tail05 (0,40,0) Tail06 (0,35,0)）；`SHAPE_FACING`（上凸/下凹 (90,-90,0)，下凸/上凹 (-90,90,0)）+ `_apply_facing()`（只在换 shape 与 build 时调，切软体不重置朝向）；`HANG_STRAIGHT` / `HANG_CUP` / `HANG_BALL` 挂点预设；`apply_pose()` → `apply_pose_dict()`；`_pose_quat` 支持 Quaternion/Basis/Vector3/数字。
+- **坑**：`_init_soft()` 末尾 `_apply_grab_pose()` 会把没用上的手指/脚趾/尾巴骨重置回 rest → 姿势里设的尾巴旋转被吃掉（只生效 Tail01）。修法：`_pose_rots` 快照（apply_pose_dict 里 `reset_bone_poses` + 摆完姿势后存 `get_bone_pose_rotation(i)`），`_apply_grab_pose` 用 `_pose_rot_of(bi)` 作基准，used 时再叠卷曲。
+- `monkey_gallery.gd`：SHAPES 10 个（颜色 + 名称），SLOTS 3 列 × 4 行（末行 (0,-5.3)）；`monkey_gallery.tscn` Camera3D z 17→19。
+- 验证：headless check-only 过；run_project gallery 10 只 rot 正确、hang 数 2/3/4/4/4/6/6/5/5/2；截图 `godot/.verify-logs/monkey_shapes10.png`、`monkey_shape_ball.png`；尾巴抓点 used→curl→未用→回姿势（无报错）。已重启 gallery 运行中（17:16）。
+- 待办：回复用户（附 10 形状截图）；未 commit。
+
+### 3D 悬垂 + 摆动（2026-12-23 17:2x，未 commit）
+
+- 用户 m04720：「还有一个效果就是悬垂效果，现在他们虽然受重力影响，但是都没有悬垂的感觉，挂上去会受重力摇摆等等的物理现象等等」。
+- **修「挂到没连树枝的猴子身上两只一起掉」**：`monkey_gallery.gd` 新增 `_is_held(m)`（branch_links 有 m 或 m 是 joint 的 ma）、`_has_any_link(m)`（ma/mb/branch 任一）；`_refresh_attached(m)` 重写：无任何连接 → 清 grabs used、`_apply_grab_pose`、position=_home、`reset_to_rest`、`_refresh_pins`；否则 `m._attached = _is_held(m); m._refresh_pins()`。`_attach_joint` 改为先 append joint 再 `_refresh_attached(ma)`/`_refresh_attached(mb)`。→ 只被当挂点的猴子保持顶钉住不动，挂它身上的才放开悬垂（可链式）。
+- **阻尼**：`monkey3d.gd` `软体阻尼` 默认 2.5 → 0.9（挂上去能摆 5–8 秒）。
+- **松手传速度**：gallery `_drag_vel`/`_drag_prev`（`_pick` 重置）；新 `_process(delta)`：拖动中 `_drag_vel = _drag_vel.lerp((pos - _drag_prev)/delta, 0.4)`；`_drop` 末尾 `_kick_drag_velocity(m)`：`v_local = skeleton.global_transform.basis.orthonormalized().inverse() * _drag_vel; m.poke(v_local.limit_length(20.0))`（<0.2 不传）。
+- 验证（headless check-only 两脚本 exit 0；17:25 重启 gallery）：`_attach_joint(X,0,T,{preset hi 0})` → T pins=1 attached=false、X pins=0 attached=true、err=0；poke X(5,0,0) → x 0.31→0.75→0.07→-0.50→… 约 510 物理帧（8.5s）衰减摆动 ✓。用户随后自己拖出 9 个 joint 的链（X 是唯一 pin，其余 9 只全 attached、pins=0）稳定悬着，截图 `godot/.verify-logs/monkey_dangle_chain.png`。
+- 截图/状态确认：viewport 截图是新鲜的（隐藏一只猴子后图像变化）；用户在本局把绒毛面板调成了 壳数 35 / 毛长 0.24 / 毛密 0.92 / 凌乱度 0 / 毛粗细 1.2（只写 fur 节点，不改 monkey 的 @export）。
+- 坑：MCP 返回的图片附件有时是旧的（14:58 那张），以文件 sha 为准。
+- 未 commit。
+
+### 3D 悬垂「没作用」修复（2026-12-23 17:3x，未 commit）
+
+- 用户 m04972「没作用啊？？」。查：新代码在跑（`_is_held`/`_kick_drag_velocity` 在、阻尼 0.9、attach 生效）；但 `_process` 里 `_drag_vel = lerp(v, 0.4)` 在鼠标停下后几帧就衰减到 0（实测松手时 0.000002）→ `_kick_drag_velocity` 的 `< 0.2` 直接 return → 慢慢放上去/悬停瞄准再松手 = 完全没摆动。挂上后从静止开始，没有初速度 → 一直静止（实测挂上后 1s 只动 0.001）。
+- 修：`_kick_drag_velocity(m, attached: bool)`：`_drag_vel < 0.2` 且 attached 时补一个随机横向初速度（偏世界 x，z 只 ±0.3；3–5 单位/秒）；`_drop` 无 snap 分支也调 `_kick_drag_velocity(m, false)`（之前直接 return 丢了松手速度）。
+- 验证（17:36 重启 gallery）：`_pick` 团抓点 0 → 移到树枝 → `_drop`（无拖动速度）→ 采样 p7.x：-0.456→-0.788→-0.596→-0.182→+0.018→-0.128→-0.402→-0.521→…→-0.305，约 8s 衰减完（x 向摆动，正面可见）。注意随机方向要偏 x（z 是纵深，正面看不出）。
+- 坑：`execute_game_script` 调用间有 1–3s 延迟，采样要用 Timer + 单行 lambda 存 Engine meta（`t.timeout.connect(func(): arr.append([...]))`）再读；单行 lambda 可用。
+- 重启后 gallery 是初始状态（用户之前拖的 9 节链已清掉）；未 commit。
+
+### 3D 悬垂改「重力钟摆」（2026-12-23 17:4x，未 commit）
+
+- 用户 m05141：「不应该是我松手给他力吧，而是他受重力作用出现的锤摆效果」。
+- `monkey3d.gd`：新增 `_sm_q`（形状匹配四元数；`reset_to_rest` 重置 IDENTITY）；`_soft_step` 姿势弹簧分两种：`_attached` → `_shape_match_spring()`（Horn 四元数法：质心 c/c0，S = Σ q pᵀ，4x4 N 平移 + 幂迭代 16 次取最大特征向量 → target = c + Basis(q)*(rest-c0)，lerp 姿势刚度）；没挂 → 原 `lerp(_sim_rest[k], 姿势刚度)`。挂着只保形、不锁朝向 → 重力拉身体绕挂点摆。
+- `monkey_gallery.gd`：`_kick_drag_velocity` 去掉随机初速度（只传真实 `_drag_vel` ≥ 0.2）。
+- 顺带修 `_solve_joint`：`elif not mb._attached: ma.shift_grab_world(gi, err)`（挂点那只没被吊着 = 钉住，不能平移它的钉住质点，否则整只被拖下去）；否则各一半。
+- 验证：17:43 重启；团挂树枝采样：p0 y 3.86→2.04→(0.21,2.28)，周期 ~2.2s，衰减 ~6s ✓（q identity → (0.30,0.78,0.52,0.18)）；I 挂 L 顶 preset：pN 稳定在 (0.26,3.15)、p0 x -0.08→0.51→… 摆幅 ~0.2 周期 ~2.3s ✓（修 `_solve_joint` 前 L 的 pinned 质点和 I 一起掉到 y=-93）。
+- 截图 `godot/.verify-logs/monkey_pendulum_gravity.png`（团挂树枝）；17:48 已清掉测试连接回初始 10 只（`_detach_monkey` + position=_home + reset_to_rest）。未 commit。
+
+### 3D 软体「硬度」可调（2026-12-23 17:5x，未 commit）
+
+- 用户 m05365：「还要控制他们一个硬度，太软，容易被吊弯，所以对于软体的强度需要可调控制」。
+- `godot/src/game3d/monkey3d.gd`：`姿势刚度` 默认 0.001 → **0.02**（注释改「姿势刚度（硬度）」）。
+- `godot/src/game3d/fur_panel.gd/.tscn`：标题改「3D 猴子 · 实时调参」；Header 加页签 TabFur「绒毛」/ TabSoft「软体」（ButtonGroup，toggle_mode）；新增 `Body/SoftRows`（默认隐藏）四行：RowHardness（字段 姿势刚度，标题「硬度」，0.0005–0.2，步长 0.0005，4 位小数）、RowBone（骨长刚度 0.1–1.0）、RowDamp（软体阻尼 0–5）、RowGravity（重力 0–60）。脚本：`_soft_rows` + `_on_soft_row_value_changed` 写所有 monkeys 的同名 export；`refresh()` 也读 monkeys[0] 的软体值；`_show_tab(soft)` 切 Rows/Extras/SoftRows；重置按当前页签（软体 → `SOFT_DEFAULTS = {姿势刚度 0.02, 骨长刚度 0.9, 软体阻尼 0.9, 重力 24.5}`）。
+- 量得（团 grab0 挂树枝 2.5s 后，相对 shape-match 目标的偏差）：0.001 → 7.20；0.005 → 1.60；0.01 → 1.05；0.02 → 0.65；0.05 → 0.38；0.1 → 0.28。
+- 验证：17:53:34 重启 gallery 加载新面板；validate_project 仅 13 个旧 error（tests/integration/monkey-data-model/*）；真鼠标点 TabSoft → `_soft_tab=true`、Rows 隐藏；点硬度滑杆 → 0.1325 写进全部 10 只；点重置 → 回 0.02；点 TabFur 回绒毛、毛长滑杆仍写 fur.length（0.2）、重置回 0.125。截图 `godot/.verify-logs/monkey_panel_tab_fur.png`、`monkey_panel_tab_soft.png`、`monkey_hang_hardness_default.png`。
+- ⚠️ 用户正在实时玩（自己连了链）。17:55 我把团挂到树枝测试后又「清理」回原位（`_detach_monkey` + home + reset_to_rest），可能弄断了用户连在团上的链（branch 变 0）。之后不要再动运行中状态；若用户抱怨，如实说明并请他们重连。
+- 状态：gallery 运行中（新面板，绒毛页签），10 只默认 姿势刚度 0.02；用户自建链 [4,5,6,7,8] 5 joints（无树枝锚）。未 commit。

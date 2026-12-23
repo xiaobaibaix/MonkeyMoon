@@ -1,13 +1,13 @@
 # Session Subagent Cost
 
-**Session:** `mnemon-review-v1-85ca07ef-7643-46a2-a2fc-bfbcb712a738`  
-**Updated:** 20261222_180003
+**Session:** `fcd6b86d-fe14-42af-ac77-2763f1d4cbf7`  
+**Updated:** 20261223_104315
 
-Subagent spawns this session: **1**
+Subagent spawns this session: **8**
 
 | Agent | Spawns |
 |-------|--------|
-| general-purpose | 1 |
+| general-purpose | 8 |
 
 Each spawn is a fresh context window that re-reads its own inputs.
 To reduce this: lower `modes.review_mode` (`/settings modes.review_mode=solo`)
