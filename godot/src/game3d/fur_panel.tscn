@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/game3d/fur_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://src/game/tuning_row.tscn" id="2_row"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fur"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.085, 0.1, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.55, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="FurPanel" type="PanelContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 300.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fur")
+script = ExtResource("1_panel")
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Body/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.97, 0.96, 0.93, 1)
+text = "3D 猴子 · 实时调参"
+
+[node name="TabFur" type="Button" parent="Body/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "绒毛"
+
+[node name="TabSoft" type="Button" parent="Body/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "软体"
+
+[node name="Spacer" type="Control" parent="Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Reset" type="Button" parent="Body/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "重置"
+
+[node name="Hint" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.72, 0.74, 0.78, 1)
+text = "拖滑杆即时生效 · F2 收起面板"
+
+[node name="Rows" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Left" type="VBoxContainer" parent="Body/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RowShells" parent="Body/Rows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "number_of_shells"
+"标题" = "壳层数"
+"最小值" = 8.0
+"最大值" = 64.0
+"步长" = 1.0
+"小数位" = 0
+
+[node name="RowLength" parent="Body/Rows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "length"
+"标题" = "毛长"
+"最小值" = 0.01
+"最大值" = 0.3
+"步长" = 0.005
+"小数位" = 3
+
+[node name="RowDensity" parent="Body/Rows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "density"
+"标题" = "毛密度"
+"最小值" = 0.1
+"最大值" = 2.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowScruff" parent="Body/Rows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "scruffiness"
+"标题" = "凌乱度"
+"最小值" = 0.0
+"最大值" = 2.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowThickness" parent="Body/Rows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "thickness_scale"
+"标题" = "毛粗细"
+"最小值" = 0.2
+"最大值" = 4.0
+"步长" = 0.05
+"小数位" = 2
+
+[node name="Right" type="VBoxContainer" parent="Body/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RowCurls" parent="Body/Rows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "curls_twist"
+"标题" = "卷曲圈数"
+"最小值" = 0.0
+"最大值" = 128.0
+"步长" = 1.0
+"小数位" = 0
+
+[node name="RowTurbulence" parent="Body/Rows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "turbulence_strength"
+"标题" = "湍流"
+"最小值" = 0.0
+"最大值" = 1.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowJitter" parent="Body/Rows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "jitter_strength"
+"标题" = "抖动"
+"最小值" = 0.0
+"最大值" = 1.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowNormal" parent="Body/Rows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "normal_strength"
+"标题" = "法线强度"
+"最小值" = 0.0
+"最大值" = 1.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="Extras" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Curls" type="CheckButton" parent="Body/Extras"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "卷毛"
+
+[node name="ColorLabel" type="Label" parent="Body/Extras"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.85, 0.86, 0.9, 1)
+text = "毛色"
+
+[node name="ColorPicker" type="ColorPickerButton" parent="Body/Extras"]
+custom_minimum_size = Vector2(140, 30)
+layout_mode = 2
+
+[node name="SoftRows" type="HBoxContainer" parent="Body"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Left" type="VBoxContainer" parent="Body/SoftRows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RowHardness" parent="Body/SoftRows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "姿势刚度"
+"标题" = "硬度"
+"最小值" = 0.0005
+"最大值" = 0.2
+"步长" = 0.0005
+"小数位" = 4
+
+[node name="RowBone" parent="Body/SoftRows/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "骨长刚度"
+"标题" = "骨长刚度"
+"最小值" = 0.1
+"最大值" = 1.0
+"步长" = 0.01
+"小数位" = 2
+
+[node name="Right" type="VBoxContainer" parent="Body/SoftRows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RowDamp" parent="Body/SoftRows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "软体阻尼"
+"标题" = "阻尼"
+"最小值" = 0.0
+"最大值" = 5.0
+"步长" = 0.05
+"小数位" = 2
+
+[node name="RowGravity" parent="Body/SoftRows/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+"字段" = "重力"
+"标题" = "重力"
+"最小值" = 0.0
+"最大值" = 60.0
+"步长" = 0.5
+"小数位" = 1
