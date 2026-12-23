@@ -2,17 +2,17 @@
 
 <!-- STATUS -->
 Epic: Technical Setup
-Feature: scene-and-level-structure 15/15 Complete; monkey-data-model 11/11 Complete — Foundation epics 26/26 stories Complete
+Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready (mounting-state-machine, drag-and-snap, load-solver — stories not yet created)
 <!-- /STATUS -->
 
 <!-- CHECKPOINT -->
-**Updated:** 2026-12-22
+**Updated:** 2026-12-23
 **Branch:** `main`
-**Current task:** /dev-story scene-and-level-structure: story-014 closed Complete (load states PENDING/LOADED/REJECTED + water/moon presentation wiring). Scene epic 15/15 Complete; Foundation epics 26/26 stories Complete; full suite 307/307 (26 suites) green. Per user directive (m01049) ran autonomously without per-step confirmation.
-**Next step:** Foundation epics complete → next recommended /create-epics layer: core (or /create-stories for a Core epic: mounting-state-machine, drag-and-snap, load-solver, …). Do NOT run /gate-check production until Foundation + Core epics are complete (gate-check is for phase advance; Core not yet built). Uncommitted work remains — ask user before committing.
+**Current task:** /create-epics layer: core completed — wrote production/epics/{mounting-state-machine,drag-and-snap,load-solver}/EPIC.md (TR 29/24/16; covered 19/12/6, partial 7/10/10, gap 3/2/0) and appended 3 rows to production/epics/index.md (Status Ready, Stories Not yet created). User approved writing all three in one ask (m04594); review_mode lean → PR-EPIC skipped; standard-tier gaps informational.
+**Next step:** /create-stories mounting-state-machine (then drag-and-snap, load-solver); after Core stories, /create-epics layer: feature. Do NOT offer /gate-check production until Foundation + Core epics are complete (all Core stories done).
 **Blocked on:** No blocking question and no open review findings. Approval is blocked only by missing screen-level UX specs needed to assess whether every game-specific pattern is present; accessibility audit, contrast measurements and real-device target tests have not run; Basic is a commitment, not Audited or Certified. Human playtest remains NOT ASSESSED. New Draft policies (IP-17, Back contract, soft-hint latch/dwell, load cue) still need owning-GDD adoption.
-**Files in progress:** none (all uncommitted; no commit requested)
-**Run result:** N/A — Logic/Integration/Visual stories; no full player-visible loop yet (screenshots exist for story-010/011)
+**Files in progress:** production/epics/{mounting-state-machine,drag-and-snap,load-solver}/EPIC.md (new), production/epics/index.md (modified); prior work remains uncommitted.
+**Run result:** N/A — /create-epics only; no code run.
 **Open questions:** screen wireframes/art (G-03), slice coverage (G-05), hidden-pause discoverability (G-07), modal tween (G-11), daily-only patterns (G-13), validation evidence (G-14), slice gold top marker conflict (G-15). Open Q-06..Q-10 remain in the library. Screen-shake setting, Back, hint dwell and MVP load cue now have Draft v0.2 policies.
 <!-- /CHECKPOINT -->
 
@@ -124,3 +124,10 @@ Feature: scene-and-level-structure 15/15 Complete; monkey-data-model 11/11 Compl
 - story-014: LevelView gained enum LoadState { PENDING, LOADED, REJECTED }, read-only load_state, begin_load(), load_level(level, layout) (validate_geometry errors → REJECTED without binding; warning-only not rejected), reload() (REJECTED only), load_error_codes(); bind_level unchanged as low-level entry (does not drive state) and now applies presentation wiring: WaterSurfaceView.bind_water(water_y) always, MoonView.bind_moon only when moon_type/moon_pos/moon_radius present.
 - Test godot/tests/integration/scene-and-level-structure/level-load-states_test.gd 9/9; full suite 307/307 (26 suites); story-014 + EPIC 014 row Complete; scene EPIC Status Complete; index.md scene row Complete. story-status: COMPLETE 26 of 26.
 - story-011 sign-off: lead Approved 2026-12-22 after reviewing background-water-reskin.png and -alt.png; evidence sign-off row updated.
+
+### Core epics (2026-12-23)
+- User invoked /create-epics layer: core. Config: review_mode lean (PR-EPIC skipped), automation guided, docs.density balanced, story_granularity balanced, workflow standard. Existing Foundation epics (both Complete) left untouched.
+- Scope (systems-index Recommended Design Order): #5 挂载状态机 (mounting-state-machine, order 3), #4 拖拽与吸附 (drag-and-snap, order 4), #3 承重求解器 (load-solver, order 5). All Approved/MVP.
+- Governing ADRs: mounting-fsm — 0001, 0002, 0003, 0004, 0006, 0007, 0015; drag-snap — 0001, 0002, 0003, 0004, 0006, 0007, 0008, 0015; load-solver — 0002, 0003, 0004, 0008, 0015. Highest engine risk HIGH for all three.
+- Traceability (informational at standard tier): mounting-fsm 19 covered / 7 partial / 3 gap (TR-mounting-fsm-003, -006, -022); drag-snap 12 / 10 / 2 gap (TR-drag-snap-008, -024); load-solver 6 / 10 / 0 gap.
+- Output: 3 EPIC.md (15,777 / 14,329 / 10,992 bytes), index.md now 5 rows (3 Core appended, Status Ready, Stories Not yet created). Uncommitted. Verdict COMPLETE.
