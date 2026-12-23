@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://src/game/pieces/piece_x.tscn" id="3_piece_x"]
 [ext_resource type="Texture2D" uid="uid://dcjstf7sb2ec2" path="res://assets/ui/moon.svg" id="4_moon"]
 [ext_resource type="PackedScene" path="res://src/game/tuning_panel.tscn" id="5_tuning"]
+[ext_resource type="PackedScene" path="res://src/game/fluff_panel.tscn" id="6_fluff"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1400, 40)
@@ -74,23 +75,23 @@ position = Vector2(56, 1580)
 "线性阻尼" = 1.26
 "角阻尼" = 3.7
 "摩擦" = 1.24
-"显示杆网" = true
+"显示杆网" = false
 
 [node name="PieceL" parent="Pieces" unique_id=884272888 instance=ExtResource("3_piece_l")]
 position = Vector2(184, 1580)
-"显示杆网" = true
+"显示杆网" = false
 
 [node name="PieceT" parent="Pieces" unique_id=1150311800 instance=ExtResource("3_piece_t")]
 position = Vector2(392, 1580)
-"显示杆网" = true
+"显示杆网" = false
 
 [node name="PieceX" parent="Pieces" unique_id=1187507392 instance=ExtResource("3_piece_x")]
 position = Vector2(640, 1580)
-"显示杆网" = true
+"显示杆网" = false
 
 [node name="PieceW" parent="Pieces" unique_id=523574492 instance=ExtResource("3_piece_w")]
 position = Vector2(888, 1580)
-"显示杆网" = true
+"显示杆网" = false
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=319721880]
 
@@ -109,7 +110,7 @@ offset_right = 1040.0
 offset_bottom = 92.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_font_sizes/font_size = 18
-text = "每只猴由 80px 单位方格组成；拖块松手吸附 · F1 实时调参"
+text = "每只猴由 80px 单位方格组成；拖块松手吸附 · F1 物理调参 · F2 毛绒调参"
 
 [node name="Status" type="Label" parent="UI" unique_id=281583226]
 offset_left = 40.0
@@ -139,3 +140,6 @@ theme_override_font_sizes/font_size = 17
 text = "收起调参 (F1)"
 
 [node name="TuningPanel" parent="UI" instance=ExtResource("5_tuning")]
+
+[node name="FluffPanel" parent="UI" instance=ExtResource("6_fluff")]
+visible = false

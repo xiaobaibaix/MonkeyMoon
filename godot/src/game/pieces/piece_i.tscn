@@ -1,11 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/game/piece.gd" id="1_piece"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_piece"]
-friction = 1.0
 
-[node name="PieceI" type="RigidBody2D"]
+[node name="PieceI" type="RigidBody2D" unique_id=1119169881]
 physics_material_override = SubResource("PhysicsMaterial_piece")
 script = ExtResource("1_piece")
 shape_id = "I"
@@ -13,5 +12,8 @@ shape_name = "长条"
 tint = Color(0.941176, 0.74902, 0.352941, 1)
 cells = Array[Vector2i]([Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)])
 
-[node name="Collision" type="CollisionPolygon2D" parent="."]
+[node name="Collision" type="CollisionPolygon2D" parent="." unique_id=974533318]
 polygon = PackedVector2Array(-40, -200, 40, -200, 40, 120, -40, 120)
+
+[node name="Fluff" type="MeshInstance2D" parent="." unique_id=2098474628]
+show_behind_parent = true

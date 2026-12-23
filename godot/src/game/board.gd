@@ -98,6 +98,16 @@ func _update_status() -> void:
 func toggle_tuning_panel() -> void:
 	var panel: Control = $UI/TuningPanel
 	panel.visible = not panel.visible
+	if panel.visible:
+		$UI/FluffPanel.visible = false
+	_update_tune_button()
+
+
+func toggle_fluff_panel() -> void:
+	var panel: Control = $UI/FluffPanel
+	panel.visible = not panel.visible
+	if panel.visible:
+		$UI/TuningPanel.visible = false
 	_update_tune_button()
 
 
@@ -133,6 +143,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed:
 		if event.keycode == KEY_F1 and not event.echo:
 			toggle_tuning_panel()
+		elif event.keycode == KEY_F2 and not event.echo:
+			toggle_fluff_panel()
 		elif event.keycode == KEY_R:
 			get_tree().reload_current_scene()
 		elif dragging != null and (event.keycode == KEY_Q or event.keycode == KEY_E):

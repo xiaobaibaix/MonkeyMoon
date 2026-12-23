@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://c4wq1vfluff01"]
+
+[ext_resource type="Script" path="res://src/game/fluff_panel.gd" id="1_fluff"]
+[ext_resource type="PackedScene" path="res://src/game/tuning_row.tscn" id="2_row"]
+[ext_resource type="Script" path="res://src/game/tuning_row.gd" id="3_rows"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fluff"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.08, 0.085, 0.1, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.82, 0.55, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="FluffPanel" type="PanelContainer"]
+offset_left = 28.0
+offset_top = 128.0
+offset_right = 1052.0
+offset_bottom = 470.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fluff")
+script = ExtResource("1_fluff")
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Body/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.97, 0.96, 0.93, 1)
+text = "毛绒外观 · 实时调参"
+
+[node name="Spacer" type="Control" parent="Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Hint" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.72, 0.74, 0.78, 1)
+text = "滑杆即时写进每只块的毛绒材质 · F2 收起 · 改“软枕倒角”会重建内收轮廓"
+
+[node name="Columns" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 28
+
+[node name="Left" type="VBoxContainer" parent="Body/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="RowFuzz" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "fuzz"
+"标题" = "绒边长度"
+"最大值" = 24.0
+"步长" = 0.5
+"小数位" = 2
+
+[node name="RowBevel" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "bevel"
+"标题" = "软枕倒角"
+"最小值" = 6.0
+"最大值" = 40.0
+"步长" = 1.0
+"小数位" = 2
+
+[node name="RowStrand" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "strand_freq"
+"标题" = "毛丝密度"
+"最小值" = 0.3
+"最大值" = 3.0
+"步长" = 0.05
+"小数位" = 2
+
+[node name="RowTuft" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "tuft_freq"
+"标题" = "绒团大小"
+"最小值" = 0.3
+"最大值" = 3.0
+"步长" = 0.05
+"小数位" = 2
+
+[node name="RowGrain" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "grain_amt"
+"标题" = "绒面颗粒"
+"最大值" = 0.3
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowFur" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "fur_amt"
+"标题" = "毛向刷纹"
+"最大值" = 2.5
+"步长" = 0.05
+"小数位" = 2
+
+[node name="RowDome" type="HBoxContainer" parent="Body/Columns/Left" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "dome_amt"
+"标题" = "整块鼓包"
+"最大值" = 1.2
+"步长" = 0.05
+"小数位" = 2
+
+[node name="Right" type="VBoxContainer" parent="Body/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="RowRim" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "rim_amt"
+"标题" = "边缘高光"
+"最大值" = 0.5
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowSpec" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "spec_amt"
+"标题" = "柔光"
+"最大值" = 0.3
+"步长" = 0.01
+"小数位" = 2
+
+[node name="RowShellOffset" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "shell_offset"
+"标题" = "毛壳错位"
+"最大值" = 10.0
+"步长" = 0.2
+"小数位" = 2
+
+[node name="RowShellGrowth" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "shell_growth"
+"标题" = "毛壳变长"
+"最大值" = 1.5
+"步长" = 0.05
+"小数位" = 2
+
+[node name="RowShellAlpha" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "shell_alpha"
+"标题" = "毛壳浓度"
+"最大值" = 1.0
+"步长" = 0.02
+"小数位" = 2
+
+[node name="RowShellCount" type="HBoxContainer" parent="Body/Columns/Right" instance=ExtResource("2_row")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("3_rows")
+"字段" = "shell_count"
+"标题" = "毛壳层数"
+"最大值" = 2.0
+"步长" = 1.0
+"小数位" = 0
+
+[node name="Footer" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.72, 0.74, 0.78, 1)
+text = "逼真度相关：毛丝密度↑更细碎 · 毛向刷纹↓更少“年轮” · 毛壳层数/错位/浓度控制边缘厚度 · 软枕倒角越大越扁"
