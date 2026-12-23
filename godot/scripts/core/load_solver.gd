@@ -8,6 +8,11 @@
 ## Story 005 — F5 临界窗口：结果附带 `window_s`（仅超载时 >0，未超载 0.0；TR-monkey-data-013）。
 ## Story 006 — F6 托举分担（TR-monkey-data-008/014）：`A/L_in/L_eff` 只在 `evaluate_all`
 ## 里求值一次，结果附带 `l_in`，`supported` 表示该关节有已挂 supporter 而被折半一次。
+## Story 004（mounting-state-machine）— GDD `load-solver` R4/F5 预挂预告 `preview_ratio`：
+## 与 `evaluate_all` 共用 `_evaluate_chain` 同一负载核，只算目标关节与 parent_node 的现有父关节，
+## 纯函数、不写缓存/链/used。同时按 GDD `load-solver` R2/F2（TR-load-solver-003/004）修正
+## `C_eff` 的归属：取承重方 `parent_node` 的 capacity/sick，枝根关节取 `parent_branch.grip`
+## （本切片 ChainModel 不带 grip，按 grip≤0 的语义取 INF；branch-grip 由 load-solver epic 接入）。
 
 class_name LoadEvaluator
 extends RefCounted
@@ -51,6 +56,15 @@ static func _supporter_id(joint: Dictionary) -> String:
 func evaluate_all(chain: Dictionary, chain_version: int, wind_active: bool) -> Dictionary:
 	if _cache_version == chain_version and _cache_wind == wind_active:
 		return _cache
+	var result := _evaluate_chain(chain, wind_active)
+	_cache_version = chain_version
+	_cache_wind = wind_active
+	_cache = result
+	return _cache
+
+
+## 单次求值核（不读写缓存）：`evaluate_all` 与 `preview_ratio` 共用同一负载核（GDD R4）。
+func _evaluate_chain(chain: Dictionary, wind_active: bool) -> Dictionary:
 	var nodes: Dictionary = chain.get("nodes", {})
 	var joints: Dictionary = chain.get("joints", {})
 	var children_by_parent: Dictionary = {}
@@ -90,15 +104,30 @@ func evaluate_all(chain: Dictionary, chain_version: int, wind_active: bool) -> D
 		# F1: Δx = |CoM_x(下方整段) − parent_anchor.x|；L 不参与 Δx。
 		var dx: float = absf(float(agg.com_x) - parent_anchor.x)
 		var l_base: float = float(agg.weight) + beta_eff * dx
-		var is_sick := bool(nodes[child_id].get("sick", false))
+		# GDD R2/F2（TR-load-solver-003/004）：C_eff 属于承重方 parent_node，不是 child。
+		# 枝根关节（parent_owner 以 "br:" 开头）取 parent_branch.grip；本切片 ChainModel 不带
+		# grip，按 GDD "grip≤0 → 不限" 取 INF。load-solver epic 接入 grip 时只改这里。
+		var parent_owner := String(joint.get("parent_owner", ""))
 		var c_eff: float
 		var c_tenths: int
-		if is_inf(child_kind.capacity):
+		if parent_owner.begins_with("br:"):
 			c_eff = INF
 			c_tenths = INF_TENTHS
 		else:
-			c_eff = MonkeyConstants.effective_capacity(child_kind, is_sick)
-			c_tenths = Units.tenths(c_eff)
+			var parent_key := parent_owner.substr(3) if parent_owner.begins_with("mn:") else parent_owner
+			var parent_node: Variant = nodes.get(parent_key, null)
+			var parent_kind: MonkeyKind = null
+			if parent_node is Dictionary:
+				parent_kind = MonkeyCatalog.get_kind(String(parent_node.get("kind_id", "")))
+			if parent_kind == null:
+				# 承重方 kind 未知：与 child kind 未知同口径，跳过该关节。
+				continue
+			if is_inf(parent_kind.capacity):
+				c_eff = INF
+				c_tenths = INF_TENTHS
+			else:
+				c_eff = MonkeyConstants.effective_capacity(parent_kind, bool(parent_node.get("sick", false)))
+				c_tenths = Units.tenths(c_eff)
 		var supporter := _supporter_id(joint)
 		base[jid] = {
 			"child_id": child_id,
@@ -153,10 +182,184 @@ func evaluate_all(chain: Dictionary, chain_version: int, wind_active: bool) -> D
 			"window_s": window_s,
 			"supported": bool(entry["supported"]),
 		}
-	_cache_version = chain_version
-	_cache_wind = wind_active
-	_cache = result
-	return _cache
+	return result
+
+
+## 幽灵关节/节点的保留 id（不与链上已有 id 冲突；只存在于预览的临时图中）。
+const PREVIEW_JOINT_ID := "__preview__"
+const PREVIEW_NODE_ID := "__ghost__"
+
+
+## GDD `load-solver` R4/F5（TR-mounting-fsm-010、ADR-0015）：预挂预告。
+## `parent_node`：ChainModel 节点记录（Dictionary）或节点 id（`"P"`/`"mn:P"`）；枝根 parent 可传
+## `{"id": "br:root", "parent_joint": null}`。`ghost_pos`：幽灵子节点猴体中心（数据格，
+## `#4 F7 snap_pose(port, child_kind)`）；`child_kind`：MonkeyKind 或 kind id；`child_sick`：sick。
+## 返回 8 键（整数十分位 / 档位字符串）：
+##   target_tenths, target_c_tenths, target_band,
+##   parent_tenths, parent_c_tenths, parent_band, worst_band, worst_joint_id
+## - target = 临时关节（parent_node → 幽灵子节点）的 JointEval；
+## - parent_j = parent_node 现有父关节纳入幽灵后的 JointEval（根/无父关节 → parent_* 缺省 0 / "正常"）；
+## - worst 只比较 target 与 parent_j；`worst_band = max`，同档取 target；指向 target 时
+##   `worst_joint_id == PREVIEW_JOINT_ID`。
+## 纯函数：不写本实例缓存、不改链/`chain_version`/`used`、不建真关节、不检查占用/容量/成环。
+## 与 `evaluate_all` 共用 `_evaluate_chain` 同一负载核（GDD R4 "禁止各写一份公式"）。
+##
+## 字典模型的适配：本项目的 ChainNode/Joint 记录只存 id 引用（不是对象引用），无法从
+## parent_node 遍历已有子树；第 5 参 `chain`（`{nodes, joints, wind_active?}`，可选）提供整条链
+## 上下文——`commit_check` 等调用方必须传。只传 4 参时仅 parent_node 自身及其内嵌
+## parent_joint 参与（父节点已有子节点时会被漏算，仅适用于无子节点场景）。
+func preview_ratio(
+	parent_node: Variant,
+	ghost_pos: Vector2,
+	child_kind: Variant,
+	child_sick: bool,
+	chain: Dictionary = {}
+) -> Dictionary:
+	var empty := _empty_preview()
+	var kind: MonkeyKind = null
+	if child_kind is MonkeyKind:
+		kind = child_kind
+	elif child_kind is String or child_kind is StringName:
+		kind = MonkeyCatalog.get_kind(String(child_kind))
+	if kind == null:
+		return empty
+	var parent_key := ChainModel.node_id_of(parent_node)
+	if parent_key.begins_with("mn:"):
+		parent_key = parent_key.substr(3)
+	if parent_key == "":
+		return empty
+	var parent_owner := parent_key if parent_key.begins_with("br:") else "mn:" + parent_key
+
+	var nodes: Dictionary = chain.get("nodes", {}) if chain is Dictionary else {}
+	var joints: Dictionary = chain.get("joints", {}) if chain is Dictionary else {}
+	var wind_active := bool(chain.get("wind_active", false)) if chain is Dictionary else false
+	var temp_nodes: Dictionary = nodes.duplicate()
+	var temp_joints: Dictionary = joints.duplicate()
+	if not temp_nodes.has(parent_key):
+		# 4 参调用（无链上下文）：仅以 parent_node 自身与其内嵌 parent_joint 组链。
+		if parent_node is Dictionary:
+			var only_parent: Dictionary = (parent_node as Dictionary).duplicate()
+			temp_nodes[parent_key] = only_parent
+			var embedded: Variant = only_parent.get("parent_joint", null)
+			if embedded is Dictionary:
+				var embedded_id := String((embedded as Dictionary).get("id", ""))
+				if embedded_id != "" and not temp_joints.has(embedded_id):
+					temp_joints[embedded_id] = embedded
+		else:
+			return empty
+
+	var ghost_id := PREVIEW_NODE_ID
+	while temp_nodes.has(ghost_id):
+		ghost_id += "_"
+	var target_jid := PREVIEW_JOINT_ID
+	while temp_joints.has(target_jid):
+		target_jid += "_"
+	# 幽灵上端接触点 P = ghost_pos + (0, kind.length/2)；两锚都写 P（GDD F9 / 4 F7）。
+	var anchor := Vector2(ghost_pos.x, ghost_pos.y + kind.length * 0.5)
+	var ghost_joint := {
+		"id": target_jid,
+		"state": "PRE",
+		"window_left": 0,
+		"window_total": 0,
+		"parent_owner": parent_owner,
+		"child_node": ghost_id,
+		"parent_port_id": "",
+		"parent_anchor": anchor,
+		"child_anchor": anchor,
+		"supporter": "",
+	}
+	var ghost_node := {
+		"id": ghost_id,
+		"kind_id": String(kind.id),
+		"sick": child_sick,
+		"decoy": false,
+		"state": "PRE_PLACED",
+		"position": ghost_pos,
+		"parent_joint": ghost_joint,
+		"child_joints": [],
+	}
+	temp_joints[target_jid] = ghost_joint
+	temp_nodes[ghost_id] = ghost_node
+	if temp_nodes.has(parent_key) and temp_nodes[parent_key] is Dictionary:
+		# 写时复制 parent_node（不触碰调用方/真实链的节点记录）。
+		var parent_copy: Dictionary = (temp_nodes[parent_key] as Dictionary).duplicate()
+		var children: Variant = parent_copy.get("child_joints", [])
+		var new_children: Array = (children as Array).duplicate() if children is Array else []
+		new_children.append(ghost_joint)
+		parent_copy["child_joints"] = new_children
+		temp_nodes[parent_key] = parent_copy
+
+	var evals := _evaluate_chain({"nodes": temp_nodes, "joints": temp_joints}, wind_active)
+	var target: Dictionary = evals.get(target_jid, {})
+	if target.is_empty():
+		return empty
+
+	# parent_j：parent_node 的现有父关节（纳入幽灵后的 JointEval）；根/无父关节 → 缺省。
+	var parent_eval: Dictionary = {}
+	var parent_joint_id := ""
+	if temp_nodes.has(parent_key) and temp_nodes[parent_key] is Dictionary:
+		var pj: Variant = (temp_nodes[parent_key] as Dictionary).get("parent_joint", null)
+		if pj is Dictionary:
+			parent_joint_id = String((pj as Dictionary).get("id", ""))
+		elif pj is String or pj is StringName:
+			parent_joint_id = String(pj)
+	if parent_joint_id != "" and evals.has(parent_joint_id):
+		parent_eval = evals[parent_joint_id]
+
+	var target_tenths := int(target.get("l_tenths", 0))
+	var target_c_tenths := int(target.get("c_tenths", 0))
+	var target_band := String(target.get("band", "正常"))
+	var parent_tenths := 0
+	var parent_c_tenths := 0
+	var parent_band := "正常"
+	if not parent_eval.is_empty():
+		parent_tenths = int(parent_eval.get("l_tenths", 0))
+		parent_c_tenths = int(parent_eval.get("c_tenths", 0))
+		parent_band = String(parent_eval.get("band", "正常"))
+	# worst 只比较 target 与 parent_j（同档取 target）。
+	var worst_band := target_band
+	var worst_joint_id := target_jid
+	if not parent_eval.is_empty() and _band_rank(parent_band) > _band_rank(target_band):
+		worst_band = parent_band
+		worst_joint_id = parent_joint_id
+	return {
+		"target_tenths": target_tenths,
+		"target_c_tenths": target_c_tenths,
+		"target_band": target_band,
+		"parent_tenths": parent_tenths,
+		"parent_c_tenths": parent_c_tenths,
+		"parent_band": parent_band,
+		"worst_band": worst_band,
+		"worst_joint_id": worst_joint_id,
+	}
+
+
+## 空预告（kind/parent 未知时）：8 键齐全、全 0 / "正常"、worst_joint_id 为空。
+static func _empty_preview() -> Dictionary:
+	return {
+		"target_tenths": 0,
+		"target_c_tenths": 0,
+		"target_band": "正常",
+		"parent_tenths": 0,
+		"parent_c_tenths": 0,
+		"parent_band": "正常",
+		"worst_band": "正常",
+		"worst_joint_id": "",
+	}
+
+
+## 档位字符串 → 可比较的序号（正常 < 吃力 < 咬牙 < 冷汗）；未知档按最低。
+static func _band_rank(band: String) -> int:
+	match band:
+		"正常":
+			return 0
+		"吃力":
+			return 1
+		"咬牙":
+			return 2
+		"冷汗":
+			return 3
+	return -1
 
 
 ## F6 递归解析一个关节的 `L_in` / `L_eff`（按托举依赖 T → S 从低到高）。

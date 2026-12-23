@@ -5,9 +5,9 @@ extends GdUnitTestSuite
 ##
 ## 夹具几何（数据格，全部 x 偏移为 0，故 Δx=0）：
 ##   T 关节 jT：parent_owner=mn:r，child=t(longtail 0.8)，下方 n1(1.0) → n2(1.0) → l2(0.8)
-##              → L_base(T)=3.6，C_eff(T)=longtail.capacity=2.0。
+##              → L_base(T)=3.6；C_eff 归承重方 r(normal, 生病)=round1(3.0×0.67)=2.0。
 ##   T.supporter=s：s(fat 2.0) 是 S 关节 jS 的下家；jS 下方还有 ls(longtail 0.8)
-##              → L_base(S)=2.8，C_eff(S)=fat.capacity=4.0。
+##              → L_base(S)=2.8；C_eff 归承重方 r2(fat)=4.0。
 ##   第三只猴 u(normal 1.0) 有自己的上方关节 jU（parent_owner=mn:r3）；jS.supporter=u
 ##              时构成链式救援。
 
@@ -44,8 +44,8 @@ func _eval(chain: Dictionary, wind_active: bool = false, chain_version: int = 1)
 ## F6 AC 夹具：jT 的 supporter 恒为 s；s_supporter 为空或 "u"（第三只猴托举 S）。
 func _ac_chain(s_supporter: String = "") -> Dictionary:
 	var nodes := {
-		"r": _node("normal", 0.0),
-		"r2": _node("normal", 0.0),
+		"r": _node("normal", 0.0, true),
+		"r2": _node("fat", 0.0),
 		"r3": _node("normal", 0.0),
 		"t": _node("longtail", 0.0),
 		"n1": _node("normal", 0.0),
@@ -68,7 +68,7 @@ func _ac_chain(s_supporter: String = "") -> Dictionary:
 
 
 # ---------------------------------------------------------------------------
-# AC1 — T：L_base=3.6、C_eff=2.0、有 supporter → L_eff=1.8 且 ≤2.0（不超载）
+# AC1 — T：L_base=3.6、C_eff=2.0（承重方 r=normal 生病）、有 supporter → L_eff=1.8 且 ≤2.0（不超载）
 # ---------------------------------------------------------------------------
 
 func test_f6_target_t_is_halved_to_1_8_and_stays_within_capacity() -> void:
@@ -91,7 +91,7 @@ func test_f6_target_t_is_halved_to_1_8_and_stays_within_capacity() -> void:
 
 
 # ---------------------------------------------------------------------------
-# AC2 — S：L_base=2.8 + A=1.8 → L_in=4.6；C_eff=4.0 → 超载进窗口
+# AC2 — S：L_base=2.8 + A=1.8 → L_in=4.6；C_eff=4.0（承重方 r2=fat）→ 超载进窗口
 # ---------------------------------------------------------------------------
 
 func test_f6_supporter_carrier_s_gets_a_1_8_so_l_in_is_4_6_and_overloads() -> void:

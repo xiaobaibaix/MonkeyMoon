@@ -56,6 +56,7 @@ run_script() {
 run_script core_resolution "res://tests/slice/test_first_playable.gd"
 run_script ui_scene         "res://tests/slice/test_slice_ui.gd"
 run_script touch_routing    "res://tests/slice/test_input_events.gd"
+run_script chain_reattach   "res://tests/slice/test_reattach.gd"
 
 smoke_log="$TMP/main_scene_smoke.log"
 smoke_code=0

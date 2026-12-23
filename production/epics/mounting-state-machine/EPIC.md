@@ -4,7 +4,7 @@
 > **GDD**: design/gdd/mounting-state-machine.md
 > **Architecture Module**: application/mounting_controller.gd（#5）— 全部尝试状态的唯一写者；core/chain_model.gd（#2/#3/#5 共享的运行时图记录容器，仅 MountingController 可调用写入口）
 > **Status**: Ready
-> **Stories**: Not yet created — run `/create-stories mounting-state-machine`
+> **Stories**: 16 stories (see `## Stories` below)
 
 ## Overview
 
@@ -68,4 +68,25 @@ This epic is complete when:
 
 ## Next Step
 
-Run `/create-stories mounting-state-machine` to break this epic into implementable stories.
+Run `/story-readiness production/epics/mounting-state-machine/story-001-state-model-and-core-predicates.md` to check the first story.
+
+## Stories
+
+| # | Story | Type | Status | ADR |
+|---|-------|------|--------|-----|
+| 001 | 状态模型、单父树与核心谓词 | Logic | Complete | ADR-0002 |
+| 002 | is_legal 纯结构预筛 | Logic | Complete | ADR-0003 |
+| 003 | commit_check 判序、PROTECTED 与 TERMINAL | Logic | Complete | ADR-0006 |
+| 004 | commit_check 的容量、占用、成环与 replacing_joint | Logic | Complete | ADR-0006 |
+| 005 | commit 提交、chain_version 与成功回调 | Integration | Complete | ADR-0002 |
+| 006 | 窗口迁移、固定 tick 递减与补帧上限 | Logic | Complete | ADR-0001 |
+| 007 | 断链写入、BreakEvent 与同帧多断全序 | Integration | Ready | ADR-0006 |
+| 008 | 托举提交、can_support 与 SUPPORT_MIN_DY 常量 | Logic | Ready | ADR-0006 |
+| 009 | 断链导致的托举者失效一次性清理 | Logic | Ready | ADR-0006 |
+| 010 | detach_tip 链尖取下与 R6b 窗口重读 | Logic | Ready | ADR-0002 |
+| 011 | used / decoy_used 记账与断链帧快照 | Logic | Ready | ADR-0002 |
+| 012 | 判胜入口 A、terminal_won 冻结与单次转发 | Integration | Ready | ADR-0006 |
+| 013 | 入口 B 判胜、break_pending 与 timeout_closed 冻结 | Integration | Ready | ADR-0006 |
+| 014 | R14 RestoreFinished 复位与 #9.reset_attempt | Integration | Ready | ADR-0006 |
+| 015 | reset_attempt：重载 / 超时离场复位 | Integration | Ready | ADR-0006 |
+| 016 | offline_structural_check 离线结构检查 | Logic | Ready | ADR-0004 |

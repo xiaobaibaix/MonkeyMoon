@@ -188,7 +188,7 @@ func _state_and_hint() -> Dictionary:
 	return {
 		"status": "稳稳挂住",
 		"status_color": COLOR_CREAM,
-		"hint": "挂稳了。把手伸向月亮，再试一只。",
+		"hint": "挂稳了。链尖还能再拿起来换位置；拖回猴山就是取下。",
 		"hint_color": COLOR_CREAM,
 	}
 
@@ -196,6 +196,13 @@ func _state_and_hint() -> Dictionary:
 func _drag_hint() -> Dictionary:
 	var hover: Dictionary = _runtime.hover
 	if hover.is_empty():
+		if _runtime.drag_origin == "MOUNTED":
+			return {
+				"status": "换个位置",
+				"status_color": COLOR_CREAM,
+				"hint": "拖到圆环是换位置；拖回猴山是取下；松在别处会回原位。",
+				"hint_color": COLOR_CREAM,
+			}
 		return {
 			"status": "正在比划",
 			"status_color": COLOR_CREAM,
@@ -261,6 +268,8 @@ func _set_transient(message: String, seconds: float) -> void:
 
 func _on_drop_resolved(result: Dictionary) -> void:
 	if bool(result.get("ok", false)):
+		if String(result.get("reason", "")) == "DETACHED":
+			_set_transient("取下放回猴山了，这只不算数。", 2.2)
 		return
 	_set_transient(_invalid_hint(String(result.get("reason", ""))), 2.2)
 

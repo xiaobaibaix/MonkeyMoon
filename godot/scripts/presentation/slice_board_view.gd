@@ -117,7 +117,27 @@ func pool_grid_center(index: int) -> Vector2:
 func pointer_press(pointer_index: int, screen_pos: Vector2) -> bool:
 	if runtime == null or _active_pointer != -1:
 		return false
-	if runtime.dragging_id != "" or runtime.pile_stack.is_empty():
+	if runtime.dragging_id != "":
+		return false
+	# 1) 已挂的链尖可以再拿起来：换端口或拖回猴山取下（R6 / R6b）。
+	for nid in runtime.nodes:
+		var mounted_id := String(nid)
+		if not runtime.can_pick(mounted_id):
+			continue
+		var mounted: Dictionary = runtime.nodes[mounted_id]
+		if String(mounted.position_state) != "Mounted":
+			continue
+		var mounted_center := grid_to_screen(mounted.position)
+		if screen_pos.distance_to(mounted_center) > _body_radius(String(mounted.kind_id)) + 18.0:
+			continue
+		_grab_offset = mounted.position - screen_to_grid(screen_pos)
+		if not runtime.begin_drag(mounted_id, mounted.position):
+			_grab_offset = Vector2.ZERO
+			return false
+		_active_pointer = pointer_index
+		return true
+	# 2) 猴山堆顶。
+	if runtime.pile_stack.is_empty():
 		return false
 	var top_index := runtime.pile_stack.size() - 1
 	var top_id := String(runtime.pile_stack[top_index])

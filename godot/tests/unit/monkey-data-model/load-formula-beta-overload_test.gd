@@ -305,6 +305,8 @@ func test_f4_overloaded_is_strictly_greater_and_equality_is_safe() -> void:
 
 func test_f1_sick_child_uses_effective_weight_and_capacity() -> void:
 	# Arrange — 病普通猴 a（w_eff=0.6，C_eff=2.0）下方再挂一只健康普通猴 b（1.0）。
+	# GDD load-solver R2/F2（TR-load-solver-003/004）：C_eff 属于承重方 parent_node——
+	# j1(p→a) 取健康 p 的 3.0；j2(a→b) 才取病 a 的 round1(3.0×0.67)=2.0。
 	var chain := _chain(
 		{
 			"p": _node("normal", 0.0),
@@ -320,16 +322,18 @@ func test_f1_sick_child_uses_effective_weight_and_capacity() -> void:
 	# Act
 	var evals := _eval(chain)
 
-	# Assert — w_sub = 0.6 + 1.0 = 1.6（不逐项取整），C_eff = round1(3.0×0.67) = 2.0。
+	# Assert — w_sub = 0.6 + 1.0 = 1.6（不逐项取整）；j1 承重方 p 健康 → C_eff = 3.0。
 	var j1: Dictionary = evals["j1"]
 	assert_float(float(j1["w_sub"])).is_equal_approx(1.6, EPSILON)
 	assert_float(float(j1["l_eff"])).is_equal_approx(1.6, EPSILON)
-	assert_float(float(j1["c_eff"])).is_equal_approx(2.0, EPSILON)
-	assert_int(int(j1["c_tenths"])).is_equal(20)
+	assert_float(float(j1["c_eff"])).is_equal_approx(3.0, EPSILON)
+	assert_int(int(j1["c_tenths"])).is_equal(30)
 	assert_bool(bool(j1["overloaded"])).is_false()
+	# j2 的承重方 a 病 → C_eff = round1(3.0×0.67) = 2.0。
 	var j2: Dictionary = evals["j2"]
 	assert_float(float(j2["w_sub"])).is_equal_approx(1.0, EPSILON)
-	assert_float(float(j2["c_eff"])).is_equal_approx(3.0, EPSILON)
+	assert_float(float(j2["c_eff"])).is_equal_approx(2.0, EPSILON)
+	assert_int(int(j2["c_tenths"])).is_equal(20)
 
 
 # ---------------------------------------------------------------------------

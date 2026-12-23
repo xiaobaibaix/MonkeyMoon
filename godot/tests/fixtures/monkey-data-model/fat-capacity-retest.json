@@ -1,6 +1,6 @@
 {
   "level_id": "fixture-fat-capacity-retest",
-  "description": "Story 011 AC1: changing fat capacity 4.0 -> 5.0 moves the first breaking joint from J_a to J_b. All x are 0, so the shear term is 0 and L_eff is the pure subtree weight. J_a's child is fat (C=4.0/5.0), J_b's child is normal (C=3.0).",
+  "description": "Story 011 AC1 (parent-capacity kernel, GDD load-solver R2/F2): changing fat capacity 4.0 -> 5.0 moves the first breaking joint from J_a to J_b. All x are 0, so the shear term is 0 and L_eff is the pure subtree weight. C_eff belongs to the parent node: J_a's parent is f (fat, C=4.0/5.0) with W_sub=4.6 -> overloaded at 4.0 (window 3.2) and safe at 5.0; J_b's parent is n (normal, C=3.0) with W_sub=3.2 -> always overloaded (window 3.4). J_r is the branch-root joint (grip unlimited -> INF, never overloads); J_c/J_d/J_e stay safe.",
   "wind_active": false,
   "capacity_override": {
     "kind_id": "fat",
@@ -10,26 +10,27 @@
   "expected_break_at_capacity_4": "J_a",
   "expected_break_at_capacity_5": "J_b",
   "expected_windows_at_capacity_4": {
-    "J_a": 2.7,
-    "J_b": 3.1
+    "J_a": 3.2,
+    "J_b": 3.4
   },
   "expected_windows_at_capacity_5": {
-    "J_a": 3.3,
-    "J_b": 3.1
+    "J_a": 0.0,
+    "J_b": 3.4
   },
   "nodes": {
-    "p": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": ""},
-    "f": {"kind_id": "fat", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_a"},
-    "n": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_b"},
-    "c1": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_c"},
-    "c2": {"kind_id": "twintail", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_d"},
-    "c3": {"kind_id": "baby", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_e"}
+    "f": {"kind_id": "fat", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_r"},
+    "n": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_a"},
+    "h": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_b"},
+    "b": {"kind_id": "baby", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_c"},
+    "t": {"kind_id": "twintail", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_d"},
+    "y": {"kind_id": "normal", "position": [0.0, 0.0], "sick": false, "state": "MOUNTED", "parent_joint": "J_e"}
   },
   "joints": {
-    "J_a": {"state": "STABLE", "parent_owner": "mn:p", "child_node": "f", "parent_anchor": [0.0, 0.0]},
-    "J_b": {"state": "STABLE", "parent_owner": "mn:f", "child_node": "n", "parent_anchor": [0.0, 0.0]},
-    "J_c": {"state": "STABLE", "parent_owner": "mn:n", "child_node": "c1", "parent_anchor": [0.0, 0.0]},
-    "J_d": {"state": "STABLE", "parent_owner": "mn:c1", "child_node": "c2", "parent_anchor": [0.0, 0.0]},
-    "J_e": {"state": "STABLE", "parent_owner": "mn:c2", "child_node": "c3", "parent_anchor": [0.0, 0.0]}
+    "J_r": {"state": "STABLE", "parent_owner": "br:root", "child_node": "f", "parent_anchor": [0.0, 0.0]},
+    "J_a": {"state": "STABLE", "parent_owner": "mn:f", "child_node": "n", "parent_anchor": [0.0, 0.0]},
+    "J_b": {"state": "STABLE", "parent_owner": "mn:n", "child_node": "h", "parent_anchor": [0.0, 0.0]},
+    "J_c": {"state": "STABLE", "parent_owner": "mn:n", "child_node": "b", "parent_anchor": [0.0, 0.0]},
+    "J_d": {"state": "STABLE", "parent_owner": "mn:h", "child_node": "t", "parent_anchor": [0.0, 0.0]},
+    "J_e": {"state": "STABLE", "parent_owner": "mn:h", "child_node": "y", "parent_anchor": [0.0, 0.0]}
   }
 }

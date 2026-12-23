@@ -52,6 +52,9 @@ var fall_joint_id: String = ""
 var dragging_id: String = ""
 var drag_center: Vector2 = Vector2.ZERO
 var hover: Dictionary = {}
+var drag_origin: String = ""
+var drag_origin_joint: String = ""
+var drag_origin_center: Vector2 = Vector2.ZERO
 
 var tick_accum: float = 0.0
 var monotonic_t: int = 0
@@ -113,6 +116,9 @@ func _restart_state() -> void:
 	dragging_id = ""
 	drag_center = Vector2.ZERO
 	hover = {}
+	drag_origin = ""
+	drag_origin_joint = ""
+	drag_origin_center = Vector2.ZERO
 	tick_accum = 0.0
 	last_result = {}
 	last_reason = ""
@@ -221,9 +227,27 @@ func can_pick(node_id: String) -> bool:
 	if dragging_id != "" or not nodes.has(node_id):
 		return false
 	var n: Dictionary = nodes[node_id]
-	if String(n.state) != "UNPLACED" or String(n.position_state) != "Available":
+	if String(n.position_state) == "Available":
+		if String(n.state) != "UNPLACED":
+			return false
+		return pile_stack.size() > 0 and String(pile_stack[-1]) == node_id
+	if String(n.position_state) != "Mounted":
 		return false
-	return pile_stack.size() > 0 and String(pile_stack[-1]) == node_id
+	# R6/R6b: a mounted chain tip can be picked up again to change port or to be
+	# taken back. Anything with a child, a decoy, or a lifted tip is locked.
+	if String(n.state) != "PRE_PLACED":
+		return false
+	if bool(n.get("decoy", false)):
+		return false
+	if _child_count(node_id) > 0:
+		return false
+	var jid := String(n.parent_joint)
+	if jid == "" or not joints.has(jid):
+		return false
+	var j: Dictionary = joints[jid]
+	if String(j.state) == "BROKEN" or String(j.get("supporter", "")) != "":
+		return false
+	return true
 
 
 func snap_center_for(port_id: String, piece_id: String) -> Vector2:
@@ -251,8 +275,16 @@ func _ensure_evals() -> void:
 func begin_drag(node_id: String, start_center: Vector2 = Vector2.ZERO) -> bool:
 	if not can_pick(node_id):
 		return false
-	pile_stack.pop_back()
 	var n: Dictionary = nodes[node_id]
+	if String(n.position_state) == "Mounted":
+		drag_origin = "MOUNTED"
+		drag_origin_joint = String(n.parent_joint)
+		drag_origin_center = n.position
+	else:
+		drag_origin = "POOL"
+		drag_origin_joint = ""
+		drag_origin_center = Vector2.ZERO
+		pile_stack.pop_back()
 	n.position_state = "Dragging"
 	n.position = start_center
 	dragging_id = node_id
@@ -273,13 +305,21 @@ func cancel_drag() -> bool:
 		return false
 	var nid := dragging_id
 	var n: Dictionary = nodes[nid]
-	n.position_state = "Available"
-	n.state = "UNPLACED"
-	n.position = Vector2.ZERO
-	pile_stack.append(nid)
+	if drag_origin == "MOUNTED":
+		# 回起点：链尖回到原来的关节与位置（结构未动）。
+		n.position_state = "Mounted"
+		n.position = drag_origin_center
+	else:
+		n.position_state = "Available"
+		n.state = "UNPLACED"
+		n.position = Vector2.ZERO
+		pile_stack.append(nid)
 	dragging_id = ""
 	drag_center = Vector2.ZERO
 	hover = {}
+	drag_origin = ""
+	drag_origin_joint = ""
+	drag_origin_center = Vector2.ZERO
 	return true
 
 
@@ -295,6 +335,7 @@ func _hover_at(center: Vector2) -> Dictionary:
 	var piece: Dictionary = nodes[dragging_id]
 	var best_ok: Dictionary = {}
 	var best_bad: Dictionary = {}
+	var replacing := drag_origin_joint if drag_origin == "MOUNTED" else ""
 	for port in all_ports():
 		if not LevelGeometry.is_legal(port, String(piece.kind_id)):
 			continue
@@ -302,7 +343,7 @@ func _hover_at(center: Vector2) -> Dictionary:
 		var distance := center.distance_to(target_center)
 		if distance > SNAP_ENTER + 1e-9:
 			continue
-		var check: Dictionary = commit_check(String(port.owner_id), dragging_id, String(port.id))
+		var check: Dictionary = commit_check(String(port.owner_id), dragging_id, String(port.id), replacing)
 		var entry := {
 			"port": port,
 			"target_center": target_center,
@@ -325,10 +366,16 @@ func _result(ok: bool, reason: String, allowed_load: int = 0, load_after: int = 
 	return {"ok": ok, "reason": reason, "allowed_load": allowed_load, "load_after": load_after}
 
 
-func _preview_load(port: Dictionary, piece_id: String) -> Dictionary:
+func _preview_load(port: Dictionary, piece_id: String, replacing_joint: String = "") -> Dictionary:
 	# Snapshot/copy for a read-only structural preview. No live state is touched.
 	var temp_nodes: Dictionary = nodes.duplicate(true)
 	var temp_joints: Dictionary = joints.duplicate(true)
+	if replacing_joint != "" and temp_joints.has(replacing_joint):
+		var old: Dictionary = temp_joints[replacing_joint]
+		var old_owner := String(old.parent_owner)
+		if old_owner.begins_with("mn:") and temp_nodes.has(old_owner.substr(3)):
+			temp_nodes[old_owner.substr(3)].child_joints.erase(replacing_joint)
+		temp_joints.erase(replacing_joint)
 	var p: Dictionary = temp_nodes[piece_id]
 	var center := LevelGeometry.snap_center(port, String(p.kind_id))
 	p.position = center
@@ -351,33 +398,49 @@ func _preview_load(port: Dictionary, piece_id: String) -> Dictionary:
 
 
 func commit_check(parent_owner: String, piece_id: String, port_id: String, replacing_joint: String = "") -> Dictionary:
-	# Slice subset: formal signature and named reasons, no reattach/replacing yet.
+	# Slice subset: named reasons, pool mount + chain-tip reattach (replacing_joint).
 	if terminal_won or break_pending or input_locked or restore_state != "IDLE":
 		return _result(false, "TERMINAL")
-	if replacing_joint != "":
-		return _result(false, "PROTECTED")
 	if not nodes.has(piece_id):
 		return _result(false, "NO_PORT")
+	var piece: Dictionary = nodes[piece_id]
+	if bool(piece.get("decoy", false)):
+		return _result(false, "PROTECTED")
+	var old_jid := String(piece.parent_joint)
+	if replacing_joint != "":
+		if replacing_joint != old_jid or old_jid == "" or not joints.has(old_jid):
+			return _result(false, "PROTECTED")
+		var old_j: Dictionary = joints[old_jid]
+		if String(old_j.state) == "BROKEN" or String(old_j.get("supporter", "")) != "":
+			return _result(false, "PROTECTED")
+		if _child_count(piece_id) > 0 or String(piece.state) != "PRE_PLACED":
+			return _result(false, "PROTECTED")
+	elif String(piece.state) != "UNPLACED":
+		return _result(false, "CYCLE")
 	if not _parent_is_attached(parent_owner):
 		return _result(false, "NOT_MOUNTED")
-	var piece: Dictionary = nodes[piece_id]
-	if String(piece.state) != "UNPLACED":
-		return _result(false, "CYCLE")
 	var port := _find_port(port_id)
 	if port.is_empty() or String(port.owner_id) != parent_owner:
 		return _result(false, "NO_PORT")
 	if not LevelGeometry.is_legal(port, String(piece.kind_id)):
 		return _result(false, "NO_PORT")
-	if _occupied_port_ids().has(port_id):
+	var occupied := _occupied_port_ids()
+	if replacing_joint != "":
+		# The old joint is excluded from the occupancy/cycle/capacity checks.
+		occupied.erase(String(joints[replacing_joint].parent_port_id))
+	if occupied.has(port_id):
 		return _result(false, "PORT_TAKEN")
 	if parent_owner.begins_with("mn:"):
 		var parent_id := parent_owner.substr(3)
-		if _is_in_subtree(piece_id, parent_id):
+		if parent_id == piece_id or _is_in_subtree(piece_id, parent_id):
 			return _result(false, "CYCLE")
 		var pkind := String(nodes[parent_id].kind_id)
-		if _child_count(parent_id) >= MonkeyCatalog.max_children(pkind):
+		var child_total := _child_count(parent_id)
+		if replacing_joint != "" and String(joints[replacing_joint].parent_owner) == parent_owner:
+			child_total -= 1
+		if child_total >= MonkeyCatalog.max_children(pkind):
 			return _result(false, "PORT_TAKEN")
-	var evals := _preview_load(port, piece_id)
+	var evals := _preview_load(port, piece_id, replacing_joint)
 	var new_eval: Dictionary = evals.get("__preview__", {})
 	var would_warn := false
 	for jid in evals:
@@ -386,10 +449,71 @@ func commit_check(parent_owner: String, piece_id: String, port_id: String, repla
 	return _result(true, "OVERLOAD_WARN" if would_warn else "NONE", int(new_eval.get("c_tenths", 0)), int(new_eval.get("l_tenths", 0)))
 
 
+func _in_pile_rect(grid_point: Vector2) -> bool:
+	return LevelGeometry.pile_rect(float(level.water_y)).has_point(grid_point)
+
+
+func _detach_joint(jid: String) -> void:
+	# 删除一个关节，并把父节点在失去最后一个下家时回退到 PRE_PLACED。
+	if not joints.has(jid):
+		return
+	var j: Dictionary = joints[jid]
+	var parent_owner := String(j.parent_owner)
+	joints.erase(jid)
+	if parent_owner.begins_with("mn:"):
+		var pid := parent_owner.substr(3)
+		if nodes.has(pid):
+			var parent: Dictionary = nodes[pid]
+			parent.child_joints.erase(jid)
+			if parent.child_joints.is_empty() and String(parent.parent_joint) != "" and String(parent.state) == "MOUNTED":
+				parent.state = "PRE_PLACED"
+
+
+func detach_tip(node_id: String) -> bool:
+	# R6b: the only structural way to take a mounted chain tip back off the tree.
+	if terminal_won or break_pending or input_locked or restore_state != "IDLE":
+		return false
+	if not nodes.has(node_id):
+		return false
+	var n: Dictionary = nodes[node_id]
+	if String(n.state) != "PRE_PLACED" or bool(n.get("decoy", false)):
+		return false
+	if _child_count(node_id) > 0:
+		return false
+	var jid := String(n.parent_joint)
+	if jid == "" or not joints.has(jid):
+		return false
+	var j: Dictionary = joints[jid]
+	if String(j.state) == "BROKEN" or String(j.get("supporter", "")) != "":
+		return false
+	_detach_joint(jid)
+	n.state = "UNPLACED"
+	n.position_state = "Available"
+	n.position = Vector2.ZERO
+	n.parent_joint = ""
+	used -= 1
+	chain_version += 1
+	_refresh_load_state()
+	pile_stack.append(node_id)
+	if dragging_id == node_id:
+		dragging_id = ""
+		drag_center = Vector2.ZERO
+		hover = {}
+		drag_origin = ""
+		drag_origin_joint = ""
+		drag_origin_center = Vector2.ZERO
+	return true
+
+
 func drag_release(center: Vector2) -> Dictionary:
 	if dragging_id == "":
 		return _result(false, "NOT_DRAGGING")
 	drag_center = center
+	if drag_origin == "MOUNTED" and _in_pile_rect(center):
+		if detach_tip(dragging_id):
+			return {"ok": true, "reason": "DETACHED", "joint_id": "", "won": false}
+		cancel_drag()
+		return _result(false, "PROTECTED")
 	hover = _hover_at(center)
 	if hover.is_empty():
 		cancel_drag()
@@ -399,17 +523,21 @@ func drag_release(center: Vector2) -> Dictionary:
 		cancel_drag()
 		return _result(false, why)
 	var port: Dictionary = hover.port
-	var check := commit_check(String(port.owner_id), dragging_id, String(port.id))
+	var replacing := drag_origin_joint if drag_origin == "MOUNTED" else ""
+	var check := commit_check(String(port.owner_id), dragging_id, String(port.id), replacing)
 	if not bool(check.ok):
 		cancel_drag()
 		return check
 	var piece_id := dragging_id
-	var result := _commit_mount(piece_id, port)
+	var result := _commit_mount(piece_id, port, replacing)
 	return result
 
 
-func _commit_mount(piece_id: String, port: Dictionary) -> Dictionary:
+func _commit_mount(piece_id: String, port: Dictionary, replacing_joint: String = "") -> Dictionary:
 	var piece: Dictionary = nodes[piece_id]
+	if replacing_joint != "":
+		# R6 换位重挂：旧关节被替换，used 不增不减。
+		_detach_joint(replacing_joint)
 	var center := LevelGeometry.snap_center(port, String(piece.kind_id))
 	piece.position = center
 	var jid := "j%03d_%s" % [_joint_serial, piece_id]
@@ -434,13 +562,17 @@ func _commit_mount(piece_id: String, port: Dictionary) -> Dictionary:
 		var parent: Dictionary = nodes[parent_id]
 		parent.child_joints.append(jid)
 		parent.state = "MOUNTED"
-	used += 1
-	if bool(piece.decoy):
-		decoy_used += 1
+	if replacing_joint == "":
+		used += 1
+		if bool(piece.decoy):
+			decoy_used += 1
 	if dragging_id == piece_id:
 		dragging_id = ""
 		drag_center = Vector2.ZERO
 		hover = {}
+		drag_origin = ""
+		drag_origin_joint = ""
+		drag_origin_center = Vector2.ZERO
 	chain_version += 1
 	_refresh_load_state()
 	var candidate := _find_win_candidate()
@@ -739,6 +871,9 @@ func _finish_restore() -> void:
 	dragging_id = ""
 	drag_center = Vector2.ZERO
 	hover = {}
+	drag_origin = ""
+	drag_origin_joint = ""
+	drag_origin_center = Vector2.ZERO
 	restore_state = "IDLE"
 	restore_source = ""
 	restore_phase = 0

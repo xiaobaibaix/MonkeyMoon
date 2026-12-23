@@ -77,12 +77,12 @@ func test_ac1_fat_capacity_4_to_5_moves_fixture_break_from_j_a_to_j_b() -> void:
 	assert_str(first_at_4).is_equal(expected_at_4)
 	assert_bool(bool(evals_at_4[expected_at_4]["overloaded"])).is_true()
 	assert_bool(bool(evals_at_4[expected_at_5]["overloaded"])).is_true()
-	assert_float(float(evals_at_4[expected_at_4]["window_s"])).is_equal_approx(2.7, EPSILON)
-	assert_float(float(evals_at_4[expected_at_5]["window_s"])).is_equal_approx(3.1, EPSILON)
+	assert_float(float(evals_at_4[expected_at_4]["window_s"])).is_equal_approx(3.2, EPSILON)
+	assert_float(float(evals_at_4[expected_at_5]["window_s"])).is_equal_approx(3.4, EPSILON)
 	_assert_fixture_windows(evals_at_4, fixture.get("expected_windows_at_capacity_4", {}))
-	assert_float(float(evals_at_4[expected_at_4]["l_eff"])).is_equal_approx(5.6, EPSILON)
+	assert_float(float(evals_at_4[expected_at_4]["l_eff"])).is_equal_approx(4.6, EPSILON)
 	assert_float(float(evals_at_4[expected_at_4]["c_eff"])).is_equal_approx(4.0, EPSILON)
-	assert_float(float(evals_at_4[expected_at_5]["l_eff"])).is_equal_approx(3.6, EPSILON)
+	assert_float(float(evals_at_4[expected_at_5]["l_eff"])).is_equal_approx(3.2, EPSILON)
 	assert_float(float(evals_at_4[expected_at_5]["c_eff"])).is_equal_approx(3.0, EPSILON)
 
 	# Act (C = 5.0) — data-only change: in-memory override on the cached fat kind,
@@ -95,17 +95,20 @@ func test_ac1_fat_capacity_4_to_5_moves_fixture_break_from_j_a_to_j_b() -> void:
 	assert_str(first_at_5).is_equal(expected_at_5)
 	assert_str(first_at_5).is_not_equal(expected_at_4)
 	assert_bool(bool(evals_at_5[expected_at_5]["overloaded"])).is_true()
-	assert_bool(bool(evals_at_5[expected_at_4]["overloaded"])).is_true()
+	# Parent-capacity kernel (GDD load-solver R2/F2): J_a's parent is fat, so raising
+	# fat C 4.0 -> 5.0 makes J_a safe (4.6 <= 5.0) and J_b becomes the first break.
+	assert_bool(bool(evals_at_5[expected_at_4]["overloaded"])).is_false()
 	assert_float(float(evals_at_5[expected_at_4]["c_eff"])).is_equal_approx(5.0, EPSILON)
-	assert_float(float(evals_at_5[expected_at_4]["window_s"])).is_equal_approx(3.3, EPSILON)
-	assert_float(float(evals_at_5[expected_at_5]["window_s"])).is_equal_approx(3.1, EPSILON)
+	assert_float(float(evals_at_5[expected_at_4]["window_s"])).is_equal_approx(0.0, EPSILON)
+	assert_float(float(evals_at_5[expected_at_5]["window_s"])).is_equal_approx(3.4, EPSILON)
 	_assert_fixture_windows(evals_at_5, fixture.get("expected_windows_at_capacity_5", {}))
-	# Only the two joints whose child is fat / normal overload; the lower joints
-	# stay safe in both runs (so the break change is an ordering change).
+	# Under the parent-capacity kernel J_a (parent fat) and J_b (parent normal) are the
+	# only joints that ever overload; J_c/J_d/J_e and the branch-root J_r (INF) stay safe.
 	assert_bool(bool(evals_at_5["J_c"]["overloaded"])).is_false()
 	assert_bool(bool(evals_at_5["J_d"]["overloaded"])).is_false()
 	assert_bool(bool(evals_at_5["J_e"]["overloaded"])).is_false()
-	assert_int(evals_at_5.size()).is_equal(5)
+	assert_bool(bool(evals_at_5["J_r"]["overloaded"])).is_false()
+	assert_int(evals_at_5.size()).is_equal(6)
 
 	# The repo .tres was never rewritten: the change was data in memory only.
 	var fat_tres_after := _read_text(FAT_TRES_PATH)
