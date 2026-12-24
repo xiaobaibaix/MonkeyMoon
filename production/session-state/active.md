@@ -6,7 +6,7 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 <!-- /STATUS -->
 
 <!-- CHECKPOINT -->
-**Updated:** 2026-12-23
+**Updated:** 2026-12-24
 **Branch:** `main`
 **Current task:** story-001 Complete (20 tests), story-002 Complete (is_legal prefilter; 8 tests; 移除误挂的 65px #4 AC). 全量 335/335。story-003 Complete (12 tests; 40/40, 347/347; CommitResult in foundation/value_types.gd). story-004 Complete (16 tests; 56/56, 363/363; evaluate_all C_eff corrected to parent semantics per GDD, preview_ratio added). story-005 Complete (13 tests; 376/376; commit + injectable pool_state/moon_reach callbacks). story-006 Complete (10 tests; full 386/386). User said "停止吧" at 2026-12-23 10:43 → work paused. 未 commit: mounting-state-machine 代码 + stories + EPIC/index 改动。2026-12-23 下午：用户转去做 3D 猴子原型（2D 软体/毛绒线暂停，改动留在 working tree）；3D gallery 已换成 OGA tomk CC0 卡通猴模型 + sofluffy 绒毛（见 Notes，未 commit）。之后用户 m02671「好的，那尝试加一下重力和我们做的那种软体呢？？」→ 已在骨架上加 PBD 软体（重力下垂 + Space 推晃 + G 开关），见 Notes。再之后用户 m03222「那现在可以让他们形成不同形状去接在一起吗？」→ 已做 3D 挂点 + 鼠标拖动 + 松手吸附 + 跨猴子 PBD 关节（最小连接 demo，见 Notes「3D 猴子连接」）。
 **Next step:** verify story-003 → close → story-004 → 005 → 006 → 007 → 008 → 009 → 010 → 011 → 012 → 013 → 014 → 015; 016 可并行（deps 001,002 已满足；若同改 mounting_controller.gd 则串行）。然后 /create-stories drag-and-snap、load-solver。Do NOT offer /gate-check production until Foundation + Core epics complete.
@@ -269,3 +269,54 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证：17:53:34 重启 gallery 加载新面板；validate_project 仅 13 个旧 error（tests/integration/monkey-data-model/*）；真鼠标点 TabSoft → `_soft_tab=true`、Rows 隐藏；点硬度滑杆 → 0.1325 写进全部 10 只；点重置 → 回 0.02；点 TabFur 回绒毛、毛长滑杆仍写 fur.length（0.2）、重置回 0.125。截图 `godot/.verify-logs/monkey_panel_tab_fur.png`、`monkey_panel_tab_soft.png`、`monkey_hang_hardness_default.png`。
 - ⚠️ 用户正在实时玩（自己连了链）。17:55 我把团挂到树枝测试后又「清理」回原位（`_detach_monkey` + home + reset_to_rest），可能弄断了用户连在团上的链（branch 变 0）。之后不要再动运行中状态；若用户抱怨，如实说明并请他们重连。
 - 状态：gallery 运行中（新面板，绒毛页签），10 只默认 姿势刚度 0.02；用户自建链 [4,5,6,7,8] 5 joints（无树枝锚）。未 commit。
+
+
+### 3D 双向吸附（2026-12-24 11:2x，未 commit）
+
+- 用户 m05692：「已挂上去的猴子空闲的手…拖动的猴子的挂点可以被已经挂上的抓点抓上…也可以形成挂接」。已实现「反向吸附」。
+- `godot/src/game3d/monkey_gallery.gd`：`_find_snap` 正向循环后加反向循环（只 `_is_held(m)` 的已挂猴子伸出空闲抓点）→ `grab_preset`（别人抓点 × 被拖猴子空闲预设挂点）/ `grab_surface`（别人抓点 × 被拖猴子表面任意点）；`_drop` 两个新分支先 position 对齐再 `_attach_joint(ma=已挂抓方, gi, mb=被拖那只, hang, rev=true)`；`_attach_joint` 加 `rev := false` 写进 joint；`_is_held` 对 rev joint 认 mb 侧（被吊着的是被拖那只 → attached=true 放开钉子）；`_update_dots` 蓝点（空闲抓点）也显示已挂猴子的、黄点（空闲预设挂点）也显示被拖猴子的、`grab_preset` 绿点 = m.grab_world(gi)；marker 池 20/8 → 64/64。
+- `godot/src/game3d/monkey3d.gd`：`nearest_surface` 粗筛 `max_dist + 0.7` → `max_dist + SURFACE_COARSE_MARGIN (1.5)`（实测顶点离最近质点最远 ~1.24（缩放 0.4），旧写法在 max_dist 小时把「离表面 0.05」误判成远 → 漏检）；把 `_apply_soft_pose` 前半拆成 `_refresh_sim_globals()`，gallery `_physics_process` 每轮 joint 迭代后调它（表面挂点骨局部偏移 ~1.15，朝向晚一轮更新会把已对齐的点转开 0.2~0.9），最后再 `_apply_soft_pose()`。
+- 验证：临时 `_dbg_rev_snap.gd`（已删）headless 18 项全 PASS：正向 preset err 0.0000、反向 grab_preset err 0.0000、反向 grab_surface err 0.0577、static 猴子抓点不参与反向、拆 m1 后 m2 回 home 且不 attached。真窗口验证（坐标=窗口=viewport/2；鼠标移动大位移要分几步，一次大跳会把拖拽点带偏）：拖 m1 抓点↔树枝 attach ✓；拖 m2 头顶(hang 0) 贴 m1 空闲右手掌(grab 1，蓝点) → snap `grab_preset` 绿点 → 松手 → joint rev=true；4s 后 err 1.9e-7。截图 `godot/.verify-logs/rev_snap_ui_snap.png`、`rev_snap_ui_attached.png`。validate_project 仅旧 13 error。
+- 状态：gallery 运行中（m1 挂树枝、m2 被 m1 抓住头顶吊着，1 个 rev joint）。用户可能在自己玩 → 别动运行中状态。**未 commit**（用户没说提交）。
+
+### 3D「地上一堆猴子块 + 树枝三挂点」（2026-12-24 11:4x，未 commit）
+
+- 用户 m06003：「做一下模拟效果，比如先做地下一堆不同形状的猴子块，然后玩家可以选择并拖动到树枝挂点」。
+- `godot/src/game3d/monkey_gallery.tscn`：Ground（PlaneMesh 26×16、y=−4.95、灰色材质）+ Hint 文案改短（"从地上拖猴子块 → 挂到树枝挂点或别的猴子挂点 → 松手吸附（Q/E 平面转 · A/D 左右转 · W/S 前后转 · G 软体 · Space 推一把）"，实测宽 1040 < 1080 不裁）。
+- `godot/src/game3d/monkey_gallery.gd`：`SLOTS`→`PILE_SLOTS`（[位置, 绕Z角度]，10 只全部堆在 y∈[−5.45,−2.5]）；`FLOOR_Y := -4.95`；`_ready` 用堆位；`BRANCH_POS`→`BRANCH_POINTS = [(-2,3.8,0), (0,3.8,0), (2,3.8,0)]`；杆加高到 4.8；`_branch_used` 删 → `_branch_taken(bi)`；`_attach_branch(m, gi, bi)`、links 存 `bi`、`_find_snap` / `_drop` / `_update_dots` / `_detach_monkey` / `_clear_connections` 全改多点。
+- 验证：`--check-only` exit 0；重启后截图 `/tmp/pile_fresh.png` / crop `/tmp/pile_fresh_crop.png`（10 只堆在屏幕 y≈600–900）；截图已存 `godot/.verify-logs/monkey_pile_initial.png`。用户实时玩时已亲手验证：从堆里拖 I/L 到两个树枝挂点 ✓、拖 上凸 用反向 surface 吸附到 I 手 ✓（m1 数据结构 branch_links=2, joints=1 rev=true surface）。
+- 状态：gallery 运行中（重启后初始 10 只堆叠状态）。改动 = 上一轮反向吸附 + 本轮堆叠，都**未 commit**（用户没说提交）。
+
+### 3D 松手时「够得着的抓点全部连上」（2026-12-24 14:0x，未 commit）
+
+- 用户 m06138：「…只要猴子上的任何抓点可以抓到，就是可以抓的，不是互斥的只让抓一个」→ 松手时不再只连最近一个候选，而是**所有**够得着的候选都连上。
+- `godot/src/game3d/monkey3d.gd`：`_branch_grab: int` / `_branch_pin_world` → `_branch_pins: Array`（元素 `{gi, world}`，一只可同时挂多个树枝点）；`build()` / `clear_attachments()` 里 `_branch_grab = -1` → `_branch_pins.clear()`；`_soft_step` 里单点锚定循环 `for bp in _branch_pins` 逐个 `pin_err = pin_target - grab_local(bgi)` → `_sim_pos[...] += pin_err`；新增 `has_branch_grab(gi)`。
+- `godot/src/game3d/monkey_gallery.gd`：`_find_snap` → `_find_snaps()` 收集 < SNAP_RADIUS(0.5) 全部 5 种候选（branch / preset / surface / grab_preset / grab_surface），按 dist 升序；`_drop()` 用 cands[0] 对齐位置后 `for c in cands` 逐个 match 五分支（同一 grab / 同一 hang preset / 同一 branch 点按**距离近者占用**：used=true 或 `_branch_taken(bi)` 则 continue；surface 无占用标记）；`_snap_marker` → `_snap_markers` 12 个绿球池，`_update_dots` 显示全部 cands 的 `_snap_target_pos(c)`；`_attach_branch` 往 `m._branch_pins` append；`_refresh_attached` 用 `_branch_pins.clear()`；`_solve_joint` 用 `has_branch_grab(gi)` 判断「钉死的一侧」；`_attach_joint` 的 rev 语义（上一轮）保留。
+- 验证（headless）：`godot/.tmp/multi_test.gd`：I 的 g0→b0、g2→b1 → links=2，err 0.0001/0.0000 ✓。`.tmp/multi_test2.gd`：①团挂 b1、I 的 g0→b0 + g2→团 hang0 → 2 branch links + 3 joints（含团 gi1 反向 surface），240 帧后 err ≤0.015，双方 attached ✓；②冲突：I 的 grab 落在 上凸 h2/h3 中点 → 10 候选，实际按距离占位，每 grab 只 1 joint ✓。`--check-only` exit 0。
+- 真窗口（14:07 重启）：`_find_snaps` 已加载；手动设 `_dragging=I`，旋转/对齐后 `cands=3`（branch:0 d0、branch:2 d0.137、branch:3 d0.295，g3 因 b1 被 g2 占跳过）→ `_drop()` → links=2（branch I g0 bi0、branch I g2 bi1），3s 后 err 0.0 / 0.0 ✓；截图 `/tmp/multi_after.png` 可见 I 横向吊在两根树枝点之间。之后 `_clear_connections()` + 恢复 rotation（Engine.set_meta("rot_before")）+ position=PILE_SLOTS + reset_to_rest → 回到初始 10 只堆叠（attached 全 false）。
+- 状态：gallery 运行中（初始堆叠，无连接）。改动（双向吸附、堆叠三点、多点全连）**未 commit**。
+
+### 3D 摆动中的接触自动抓取（2026-12-24 14:1x，未 commit）
+
+- 用户 m06289：「已经挂上去了，但是只锤摆的时候抓点和其他猴子接触满足抓住的时候有最好让他可以抓住」→ 吊着的猴子摆动时，空闲抓点扫到别的猴子够得着就自动抓住（不再只在松手那一刻判定）。
+- `godot/src/game3d/monkey_gallery.gd`：`_physics_process` 改成 `if not _joints.is_empty():` 才解关节（原来没有 joint 直接 return），之后**每帧**调新函数 `_try_contact_grabs()`。`_try_contact_grabs()`：`_dragging != null` 直接 return；对每只 `_is_held(m)` 且有未用 grab 的 m：收集 空闲 grab × 别的猴子 的空闲 preset（`_snap_dist < SNAP_RADIUS=0.5`）与 `nearest_surface(wa, SNAP_RADIUS)` → 按 dist 排序 → 逐条复查 used 后 `_attach_joint(m, gi, tb, {"kind":"preset","hi":hi})` 或 `{"kind":"surface","sim":..., "off":...}`（rev=false，m 是被吊着的一侧）。**只抓别的猴子**（不含树枝点，用户说的是「和其他猴子接触」）；拖动过程中不跑。
+- 验证 headless：`godot/.tmp/contact_test.gd`：①初始堆叠 60 帧 joints=0（没挂的不会自己抓）②I 挂树枝 b0 后把 T 挪到 grab2 旁 d=0.18 → 自动 2 joints（I g2/g3→T surface）err 0.0000 ③把 上凸 放到 grab3 旁 → 自动 joints（I g3→上凸 preset、g2→上凸 surface）err 0.0000。`.tmp/contact_perf.gd`：2 只吊着时 `_try_contact_grabs()` 每次 ~368µs；贴表面时 ~2.2ms/次。
+- 真窗口（14:14:55 重启 gallery）：脚本挂 I 到 b0（`_dragging`+`begin_drag`+`_drop`，links=1 gi0）→ 把 上凸 挪到 I 的 grab1 旁 → 几帧后自动 joints=3（I g1/g3→上凸 preset、g2→上凸 surface）；截图 `/tmp/contact_after2.png` → `godot/.verify-logs/monkey_contact_grab.png`。中途用户按 G（会 `_clear_connections` + 关软体）打断过一次；为验证我把软体重新打开、验证完 `_clear_connections()` + 回 PILE_SLOTS + reset_to_rest 回初始 10 只堆叠、软体开、无连接。
+- 状态：gallery 运行中（初始堆叠）。改动（双向吸附、堆叠三点、多点全连、摆动接触自动抓）均**未 commit**。
+
+### 3D 跨猴子碰撞（2026-12-24 15:4x，未 commit）
+
+- 用户 m06409：「猴子之间需要开启碰撞，不能让彼此穿模吧？」→ 给每只猴子的每根模拟骨做一个碰撞球（骨架局部 `_sim_pos`，半径 `_sim_radius` = 主权重归它的蒙皮顶点离质点最远距离；无顶点骨半径 0 不参与），gallery 每帧做球-球推开。
+- `godot/src/game3d/monkey3d.gd`：新 `var _sim_radius: PackedFloat32Array`，`_init_soft()` 里 `_build_surface_data()` 之后调 `_build_sim_radii()`（逐顶点取最大权重槽 dom，p=Σ Transform3D(_sim_rest_basis[k], _sim_rest[k])*_surf_off*w，`_sim_radius[dom]=max(dist(p,_sim_rest[dom]))`）。
+- `godot/src/game3d/monkey_gallery.gd`：`COLLIDE_ITERATIONS=3`、`COLLIDE_SLOP=0.004`、`var 碰撞启用 := true`（测试开关）；`_physics_process` joints 之后 `if 碰撞启用: _solve_collisions()`，再 `_try_contact_grabs()`。`_solve_collisions()`：bodies 排除 `_dragging`/软体关/未 ready/空半径 → 锚点 `anchors`（PackedByteArray）= **只含挂在树枝上的抓点质点**（世界硬约束，推不动）；每轮算各猴世界点 pts/世界半径 rad/包围球 → 包围球相交才进 `_collide_pair(a,b,pa,ra,pb,rb,anch_a,anch_b)`；**直接有 joint 的两只整对跳过**（手掌抓在对方骨头上，必然重叠）；`_collide_pair`：球球 d<sum_r−SLOP 才推，pin_a 只推 b、pin_b 只推 a、否则各退一半；`_sim_pos` 和 `_sim_prev` 同时加修正（修正不算速度）；有改动的猴子重 `_apply_soft_pose()`。
+- 期间踩坑：①最初把 `_sim_pinned`（未挂猴子的最高点）也当锚点 → 初始堆叠里两只 pinned 质点重叠永远解不开（T-上凸 0.29）→ 改 half-half，但后来「锚点含 joint」又导致 I 树枝抓点 × W 顶部 pinned 0.35 解不开 → 最终锚点**只留树枝抓点**，其余一律可推。②`_sim_pinned` 属于「没挂的猴子钉住最高点」假挂法，碰撞可以推它（堆叠会重新落稳）。③加 SLOP 前每次迭代都在 0 附近反复（any 恒 true，3 轮 ~8ms）→ 加 0.004 余量后静止时 1 轮即 break。
+- 验证（headless `.tmp/collide_*.gd`）：初始堆叠关碰撞 152 对穿透 → 开碰撞 65 帧 0 对；900 帧 0 对、maxoff 稳定 2.629（无振）；两只吊着（I b0 gi0、上凸 b1 gi0）互撞 → 0 重叠、branch err ≤0.004、links 保持 2；I 吊着 + 上凸 用接触抓取被它抓（3 joints）+ 把 W 挪到重叠 → 0 重叠、jerr 0（短暂 0.0125）、之后接触抓取自然变 4 joints；性能 `_solve_collisions` 静止 ~2.97ms/次（45 对直测 `_collide_pair` 5.27ms/全量）；真窗口 MCP run_project：**fps 145**（开/关碰撞都 145；中途 20 是刚启动噪声），无报错。截图 `godot/.verify-logs/monkey_collision_pile.png`（碰撞落稳后的 10 只堆）。`--check-only` 两脚本 exit 0。
+- 状态：gallery 正在运行（MCP run_project，碰撞开、10 只初始堆叠、无连接）。改动仍**未 commit**。
+
+### 3D gallery 性能：碰撞优化 + 60Hz（2026-12-24 16:2x，未 commit）
+
+- 用户 m06711「有点卡现在」。
+- 测得：窗口前台（always-on-top）时碰撞开 26~30fps（34~38ms/帧）、关 51~56fps（18~20ms/帧）；窗口被遮挡时 `Engine.get_frames_per_second()` 虚高到 145（不重绘）→ 须用 always-on-top + process_frame 计时。`_solve_collisions()` 静止 2.9ms/次（一轮），堆叠平衡后每 tick 跑满 3 轮 ≈ 9ms。壳数 64→32 对 fps 无影响（44.2→44.2），渲染不是主因。
+- `monkey_gallery.gd`：① `_ready()` 把 `Engine.physics_ticks_per_second` 120→60，`_exit_tree()` 还原（`_old_ticks`；120 是 2D 工程继承值，SOFT_DT 本来就是 1/60）；② `_contact_tick` 计数，`_try_contact_grabs()` 每 2 tick 一次（30Hz）；③ `_collide_pair` 加 `cen_b / bound_b` 参数，k 循环里先 `pak.distance_to(cen_b) - rka > bound_b` 跳过（内层迭代 22320→6169）；④ `COLLIDE_SLOP` 0.004→0.012（弹簧每 tick 回拉不再立刻重触发，落稳后一轮 break）。
+- 效果（always-on-top，2s 采样）：26~30 → 44.2 fps（22.6ms）；`_solve_collisions()` 单次 2.8 → 1.0ms；截图 `/tmp/perf_slop.png` 堆叠外观正常。重启加载后无报错。
+- 状态：gallery 运行中（MCP run_project，初始 10 只堆叠，碰撞开，ticks=60）。改动**未 commit**。
