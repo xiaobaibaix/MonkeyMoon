@@ -320,3 +320,13 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - `monkey_gallery.gd`：① `_ready()` 把 `Engine.physics_ticks_per_second` 120→60，`_exit_tree()` 还原（`_old_ticks`；120 是 2D 工程继承值，SOFT_DT 本来就是 1/60）；② `_contact_tick` 计数，`_try_contact_grabs()` 每 2 tick 一次（30Hz）；③ `_collide_pair` 加 `cen_b / bound_b` 参数，k 循环里先 `pak.distance_to(cen_b) - rka > bound_b` 跳过（内层迭代 22320→6169）；④ `COLLIDE_SLOP` 0.004→0.012（弹簧每 tick 回拉不再立刻重触发，落稳后一轮 break）。
 - 效果（always-on-top，2s 采样）：26~30 → 44.2 fps（22.6ms）；`_solve_collisions()` 单次 2.8 → 1.0ms；截图 `/tmp/perf_slop.png` 堆叠外观正常。重启加载后无报错。
 - 状态：gallery 运行中（MCP run_project，初始 10 只堆叠，碰撞开，ticks=60）。改动**未 commit**。
+
+### 3D 挂钩点头乱晃修复（2026-12-24 17:5x，未 commit）
+
+- 用户 m07084「猴子挂上去，头在乱晃是为什么」。运行实例（用户自己连的 39 joints）：I 头骨（sim20）每帧转 44.7°/平均、最大 178°；两条手/脚→I 头表面点（off 1.15 / 0.82 骨局部）的关节误差长期 0.26~0.71（解不到 0）。
+- 原因①：`shift_surface_hang_world` 只平移宿主骨那一个质点 → 骨头朝向（neck→head 方向，长 0.25）被带着转，4.6 倍杠杆把表面点甩出去 → 求解来回抽。
+  改：表层挂点这边**整只猴子一起平移**（`for k in _sim_pos.size(): _sim_pos[k] += dl`），刚体平移、朝向不变。
+- 原因②：关节修正（`shift_grab_world` / `shift_hang_world` / `shift_surface_hang_world`）与树枝 pin 修正只改 `_sim_pos` 不改 `_sim_prev` → 下一步 `vel = (pos - prev)` 把约束修正当成速度，每 tick 注入动能（碰撞修正早就双加了）。改：这些修正一律 `_sim_prev` 同步加相同 delta。
+- 附带修：`nearest_surface` 若主骨不在模拟表（bk<0，如眼睛顶点）返回 {}（以前返回 sim=-1 → `_sim_pos[-1]` 落尾骨）。
+- 复现 test `/tmp/headwobble_test.gd`（headless gallery：I 用 gi1 挂 b1，W 的 g0/g2 抓 I 头 surface off 1.15/0.82）：修前 240 帧头 avg 45°/帧 max 178.8、jerr 0.29~0.71；修后（含 whole-body+prev）600 帧 avg 16、末段 ~1.4°/帧、jerr ≤0.22，1200 帧末 0.5°/帧；关接触自动抓（NOCONTACT=1 测试开关，已删）600 帧末 0.2°/帧 jerr 0.012。中途试过「整只平移但不改 prev」有 NaN（shape match 后），加 pin prev 后消除；试过「跳过 pinned 质点」会 NaN → 弃。
+- 状态：改动在 `godot/src/game3d/monkey3d.gd`（未 commit）。运行中的游戏还是旧脚本，需重启场景才生效（会清空当前连接）→ 已问用户。
