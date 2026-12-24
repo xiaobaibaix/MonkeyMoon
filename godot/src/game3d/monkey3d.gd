@@ -643,6 +643,7 @@ func _soft_step(dt: float) -> void:
 			var pin_target: Vector3 = skeleton.global_transform.affine_inverse() * (bp["world"] as Vector3)
 			var pin_err: Vector3 = pin_target - grab_local(bgi)
 			_sim_pos[_grabs[bgi]["sim"]] += pin_err
+			_sim_prev[_grabs[bgi]["sim"]] += pin_err
 
 
 ## 形状匹配姿势弹簧（Horn 四元数法）：求出把静止形状转到当前形状的最优旋转 R，
@@ -805,9 +806,13 @@ func grab_world(gi: int) -> Vector3:
 
 
 ## 把抓点所在骨整体平移（世界坐标增量）
+## 修正要连 _sim_prev 一起挪：不然下一步 vel = pos - prev 会把约束修正当成速度，
+## 每 tick 往系统里注入动能 → 挂着的时候一直抖（碰撞修正早就这么做了）。
 func shift_grab_world(gi: int, delta_world: Vector3) -> void:
 	var dl: Vector3 = skeleton.global_transform.basis.inverse() * delta_world
-	_sim_pos[_grabs[gi]["sim"]] += dl
+	var k: int = _grabs[gi]["sim"]
+	_sim_pos[k] += dl
+	_sim_prev[k] += dl
 
 
 ## 用上的抓点 → 把手 / 脚 / 尾巴卷起来（抓取姿势）；没用上的回静止姿势
@@ -879,6 +884,7 @@ func shift_hang_world(hi: int, delta_world: Vector3) -> void:
 	var dl: Vector3 = skeleton.global_transform.basis.inverse() * delta_world
 	for k in _hang_presets[hi]["ks"]:
 		_sim_pos[k] += dl
+		_sim_prev[k] += dl
 
 
 ## 表面任意挂点：顶点数据预计算（只做一次）
@@ -944,8 +950,15 @@ func surface_hang_world(h: Dictionary) -> Vector3:
 	return skeleton.global_transform * (_sim_global_now(h["sim"]) * (h["off"] as Vector3))
 
 
+## 表面挂点的偏移通常很长（骨局部 0.8~1.15，而宿主骨本身才 ~0.25 长）：
+## 只平移宿主骨那一个质点，骨头朝向会被带着转 → 挂点被放大甩出去（头顶/背部尤其明显），
+## 求解器两三轮就来回抽、头乱晃。所以这里整只猴子一起平移：纯刚体平移，
+## 挂点正好走 delta、朝向不变，误差直接减到 0。
 func shift_surface_hang_world(h: Dictionary, delta_world: Vector3) -> void:
-	_sim_pos[h["sim"]] += skeleton.global_transform.basis.inverse() * delta_world
+	var dl: Vector3 = skeleton.global_transform.basis.inverse() * delta_world
+	for k in range(_sim_pos.size()):
+		_sim_pos[k] += dl
+		_sim_prev[k] += dl
 
 
 ## 在表面找离 point_world 最近的顶点（< max_dist 才算）
@@ -991,6 +1004,10 @@ func nearest_surface(point_world: Vector3, max_dist: float) -> Dictionary:
 			bw = _surf_w[best_v * 4 + s]
 			bk = k3
 			boff = _surf_off[best_v * 4 + s]
+	if bk < 0:
+		# 这个顶点的主骨不在模拟列表里（眼睛等）：没有可移动的质点，别当成挂点
+		# （以前会返回 sim=-1，之后 _sim_pos[-1] 落到尾巴最后一个质点，挂到莫名其妙的骨上）
+		return {}
 	return {"sim": bk, "off": boff, "dist": best, "world": skeleton.global_transform * best_p}
 
 
