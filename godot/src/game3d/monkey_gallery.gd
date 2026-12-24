@@ -5,6 +5,8 @@ extends Node3D
 ##   抓点 = 被拖猴子身上的 5 个固定抓取点（左右手掌 / 左右脚掌 / 尾巴尖），用上就把手/脚/尾巴卷起来；
 ##   挂点 = 别的猴子身上能被抓的地方：预设挂点（头顶/手/脚…）+ 表面任意一点（最近顶点），树枝也算一个固定挂点。
 ##   拖一只猴子 → 它的抓点靠近挂点就吸附。
+##   反向也成立：别的已挂着猴子的空闲抓点，也能抓住被拖猴子的空闲挂点（双向吸附）。
+##   松手时**够得着的抓点全部连上**（不互斥）：手、脚同时对准两个挂点 → 两个都抓住。
 
 const MonkeyBody3D := preload("res://src/game3d/monkey3d.gd")
 
@@ -25,27 +27,41 @@ const SHAPES: Array = [
 const TINT_WHITEN := 0.5
 
 ## 三列四行：I/L/T ｜ X/W/上凸 ｜ 下凸/上凹/下凹 ｜ 团 居中（给顶部树枝和调参面板留空）
-const SLOTS: Array = [
-	Vector3(-2.1, 2.2, 0.0),
-	Vector3(0.0, 2.2, 0.0),
-	Vector3(2.1, 2.2, 0.0),
-	Vector3(-2.1, -0.3, 0.0),
-	Vector3(0.0, -0.3, 0.0),
-	Vector3(2.1, -0.3, 0.0),
-	Vector3(-2.1, -2.8, 0.0),
-	Vector3(0.0, -2.8, 0.0),
-	Vector3(2.1, -2.8, 0.0),
-	Vector3(0.0, -5.3, 0.0),
+## 地面（Ground 节点）高度：猴子堆在这上面
+const FLOOR_Y := -4.95
+## 地上那一堆猴子块：与 SHAPES 一一对应，每项 = [位置, 绕 Z 的倾角(度)]。
+## 位置 y 按各形状最低点算好，刚好落在 FLOOR_Y 上（上排的落在下排头顶），堆成一个小垛。
+const PILE_SLOTS: Array = [
+	[Vector3(1.95, -3.624, 0.0), 8.0],     # I
+	[Vector3(0.75, -3.624, 0.05), -5.0],   # L
+	[Vector3(-2.0, -4.974, -0.30), 0.0],   # T
+	[Vector3(0.30, -5.106, -0.35), 0.0],   # X
+	[Vector3(2.25, -5.106, -0.30), 0.0],   # W
+	[Vector3(-0.55, -3.416, -0.05), 0.0],  # 上凸
+	[Vector3(-1.85, -3.416, 0.0), 0.0],    # 下凸
+	[Vector3(-0.85, -5.45, 0.25), 0.0],    # 上凹
+	[Vector3(1.30, -5.45, 0.25), 0.0],     # 下凹
+	[Vector3(-1.2, -2.5, 0.15), 0.0],      # 团
 ]
 
-## 树枝（固定挂点）世界坐标：顶部中间的空档（调参面板下面）
-const BRANCH_POS := Vector3(0.0, 3.8, 0.0)
+## 树枝上的一排挂点（固定挂点）：横杆在顶部中间，玩家把猴子的抓点拖到任意一个空挂点上。
+const BRANCH_POINTS: Array = [
+	Vector3(-2.0, 3.8, 0.0),
+	Vector3(0.0, 3.8, 0.0),
+	Vector3(2.0, 3.8, 0.0),
+]
 ## 松手吸附半径（世界单位；猴子约 2 单位高）
 const SNAP_RADIUS := 0.5
 ## 鼠标拾取半径：射线离骨骼质点多近算点到（世界单位）
 const PICK_RADIUS := 0.45
 ## 连接约束每帧迭代次数
 const JOINT_ITERATIONS := 4
+## 跨猴子碰撞每帧迭代次数
+const COLLIDE_ITERATIONS := 3
+## 碰撞允许的穿透余量（世界单位）：小于它就算「已经分开」，避免在 0 附近来回抖、白跑迭代
+## （0.004 时形状弹簧每 tick 把堆叠的猴子又拉进对方一点 → 每次都要跑满 3 轮；0.012 世界单位≈1% 猴高，
+##  肉眼看不出来，但落稳后一轮就 break，省掉大半开销）
+const COLLIDE_SLOP := 0.012
 
 ## 绒毛默认参数（重置用，与 monkey3d.gd / sofluffy 的默认值一致）
 const FUR_DEFAULTS := {
@@ -67,7 +83,6 @@ var monkeys: Array = []
 var _joints: Array = []
 ## 挂在树枝上的连接 [{m, ai}]
 var _branch_links: Array = []
-var _branch_used := false
 var _dragging = null
 ## 当前选中的猴子（最后一次点到的；没在拖时 Q/E/A/D/W/S 转它）
 var _selected = null
@@ -83,10 +98,24 @@ var _home: Dictionary = {}
 ## 拖动时显示的空闲挂点小球 / 被拖猴子的空闲抓点小球 / 吸附目标高亮
 var _anchor_dots: Array = []
 var _grab_dots: Array = []
-var _snap_marker: MeshInstance3D
+## 吸附目标高亮（每帧所有够得着的候选各一个；池子大小 = 最多同时画几个）
+var _snap_markers: Array = []
+## 跨猴子碰撞开关（测试用；关掉 = 旧行为）
+var 碰撞启用 := true
+## 性能：本场景把物理 tick 降到 60（项目默认 120）。软体步长本来就是 1/60，
+## 关节 / 碰撞 / 接触抓取每个 tick 都跑一遍 → 120Hz 是白白两倍开销。
+var _old_ticks := 0
+var _contact_tick := 0
+
+
+func _exit_tree() -> void:
+	if _old_ticks > 0:
+		Engine.physics_ticks_per_second = _old_ticks
 
 
 func _ready() -> void:
+	_old_ticks = Engine.physics_ticks_per_second
+	Engine.physics_ticks_per_second = 60
 	# 数值越大越晚：要在所有猴子的 _physics_process 之后解连接约束
 	process_physics_priority = 10
 	$DirectionalLight3D.rotation_degrees = Vector3(-38.0, 28.0, 0.0)
@@ -96,10 +125,11 @@ func _ready() -> void:
 		var m = MonkeyBody3D.new()
 		m.shape_id = SHAPES[i][0]
 		m.tint = SHAPES[i][1].lerp(Color(1, 1, 1), TINT_WHITEN)
-		m.position = SLOTS[i]
+		m.position = PILE_SLOTS[i][0]
+		m.rotation_degrees = Vector3(0.0, 0.0, PILE_SLOTS[i][1])
 		add_child(m)
 		monkeys.append(m)
-		_home[m] = SLOTS[i]
+		_home[m] = PILE_SLOTS[i][0]
 	$UI/FurPanel.refresh()
 
 
@@ -141,39 +171,42 @@ func _make_sphere(radius: float, color: Color, emissive: float, through := false
 
 
 func _make_branch() -> void:
-	# 横杆
+	# 横杆（横跨三个挂点的长杆）
 	var bar := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.05
 	cyl.bottom_radius = 0.05
-	cyl.height = 1.3
+	cyl.height = 4.8
 	bar.mesh = cyl
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color("#8a6a45")
 	bar.material_override = wood
 	bar.rotation_degrees = Vector3(0.0, 0.0, 90.0)
-	bar.position = BRANCH_POS + Vector3(0.0, 0.22, 0.0)
+	bar.position = Vector3(0.0, 3.8 + 0.22, 0.0)
 	add_child(bar)
 	# 树枝上的挂点小球
-	var ball := _make_sphere(0.11, Color("#ffcf5a"), 1.2)
-	ball.position = BRANCH_POS
-	add_child(ball)
+	for p in BRANCH_POINTS:
+		var ball := _make_sphere(0.11, Color("#ffcf5a"), 1.2)
+		ball.position = p
+		add_child(ball)
 
 
 func _make_markers() -> void:
-	for i in range(20):
+	for i in range(64):
 		var dot := _make_sphere(0.055, Color("#ffe08a"), 1.0, true)
 		dot.visible = false
 		add_child(dot)
 		_anchor_dots.append(dot)
-	for i in range(8):
+	for i in range(64):
 		var dot2 := _make_sphere(0.06, Color("#8ad8ff"), 1.2, true)
 		dot2.visible = false
 		add_child(dot2)
 		_grab_dots.append(dot2)
-	_snap_marker = _make_sphere(0.16, Color("#7dff9a"), 1.6, true)
-	_snap_marker.visible = false
-	add_child(_snap_marker)
+	for i in range(12):
+		var mk := _make_sphere(0.16, Color("#7dff9a"), 1.6, true)
+		mk.visible = false
+		add_child(mk)
+		_snap_markers.append(mk)
 
 
 # ---------------------------------------------------------------- 输入
@@ -295,21 +328,17 @@ func _process(delta: float) -> void:
 	_drag_prev = _dragging.position
 
 
-## 被拖猴子的空闲抓点 + 别的猴子的空闲预设挂点 + 最近的吸附目标高亮
+## 拖动时显示可用连接点（蓝 = 空闲抓点，黄 = 空闲预设挂点）+ 每个够得着的吸附目标高亮（绿点）。
+## 正向：被拖猴子的抓点 → 别的猴子挂点 / 树枝；反向：别的已挂着猴子的抓点 → 被拖猴子的挂点。
 func _update_dots() -> void:
-	var snap: Dictionary = _find_snap()
-	if snap.is_empty():
-		_snap_marker.visible = false
-	elif snap["kind"] == "branch":
-		_snap_marker.position = BRANCH_POS
-		_snap_marker.visible = true
-	elif snap["kind"] == "preset":
-		_snap_marker.position = snap["m"].hang_world(snap["hi"])
-		_snap_marker.visible = true
-	else:
-		_snap_marker.position = snap["hang"]["world"]
-		_snap_marker.visible = true
-	# 被拖猴子的空闲抓点（蓝）
+	var cands: Array = _find_snaps()
+	for j in range(_snap_markers.size()):
+		if j < cands.size():
+			_snap_markers[j].position = _snap_target_pos(cands[j])
+			_snap_markers[j].visible = true
+		else:
+			_snap_markers[j].visible = false
+	# 空闲抓点（蓝）：被拖猴子的 + 别的已挂着猴子的
 	var gi := 0
 	if _dragging != null:
 		for k in range(_dragging.grab_count()):
@@ -320,9 +349,20 @@ func _update_dots() -> void:
 			_grab_dots[gi].position = _dragging.grab_world(k)
 			_grab_dots[gi].visible = true
 			gi += 1
+		for m in monkeys:
+			if m == _dragging or not _is_held(m):
+				continue
+			for k in range(m.grab_count()):
+				if m._grabs[k]["used"]:
+					continue
+				if gi >= _grab_dots.size():
+					break
+				_grab_dots[gi].position = m.grab_world(k)
+				_grab_dots[gi].visible = true
+				gi += 1
 	for j in range(gi, _grab_dots.size()):
 		_grab_dots[j].visible = false
-	# 别的猴子的空闲预设挂点（黄）+ 树枝
+	# 空闲预设挂点（黄）：别的猴子的 + 被拖猴子的；再加树枝
 	var i := 0
 	for m in monkeys:
 		if m == _dragging:
@@ -335,8 +375,21 @@ func _update_dots() -> void:
 			_anchor_dots[i].position = m.hang_world(hi)
 			_anchor_dots[i].visible = true
 			i += 1
-	if not _branch_used and i < _anchor_dots.size():
-		_anchor_dots[i].position = BRANCH_POS
+	if _dragging != null:
+		for hi in range(_dragging.hang_count()):
+			if _dragging._hang_presets[hi]["used"]:
+				continue
+			if i >= _anchor_dots.size():
+				break
+			_anchor_dots[i].position = _dragging.hang_world(hi)
+			_anchor_dots[i].visible = true
+			i += 1
+	for bi in range(BRANCH_POINTS.size()):
+		if _branch_taken(bi):
+			continue
+		if i >= _anchor_dots.size():
+			break
+		_anchor_dots[i].position = BRANCH_POINTS[bi]
 		_anchor_dots[i].visible = true
 		i += 1
 	for j in range(i, _anchor_dots.size()):
@@ -348,27 +401,31 @@ func _hide_dots() -> void:
 		dot.visible = false
 	for dot in _grab_dots:
 		dot.visible = false
-	_snap_marker.visible = false
+	for mk in _snap_markers:
+		mk.visible = false
 
 
 # ---------------------------------------------------------------- 吸附 & 连接
 
-## 被拖猴子的空闲抓点 × （树枝 + 其他猴子的空闲预设挂点 + 其他猴子的表面任意点）→ 最近的一对
-func _find_snap() -> Dictionary:
-	var best := {}
-	var best_d: float = SNAP_RADIUS
+## 所有够得着的可连接点（距离 < SNAP_RADIUS，按距离从近到远，双向）：
+##   正向：被拖猴子的空闲抓点 × （树枝 + 其他猴子的空闲预设挂点 + 其他猴子的表面任意点）；
+##   反向：其他已挂着猴子的空闲抓点 × （被拖猴子的空闲预设挂点 + 被拖猴子的表面任意点）。
+## 这里不互斥——松手时列表里的候选全部连上（同一抓点 / 挂点 / 树枝点还是只能被占一次，见 _drop）。
+func _find_snaps() -> Array:
+	var out: Array = []
 	if _dragging == null:
-		return best
+		return out
 	var dm = _dragging
 	for gi in range(dm.grab_count()):
 		if dm._grabs[gi]["used"]:
 			continue
 		var wa: Vector3 = dm.grab_world(gi)
-		if not _branch_used:
-			var d0: float = _snap_dist(wa, BRANCH_POS)
-			if d0 < best_d:
-				best_d = d0
-				best = {"kind": "branch", "gi": gi}
+		for bi in range(BRANCH_POINTS.size()):
+			if _branch_taken(bi):
+				continue
+			var d0: float = _snap_dist(wa, BRANCH_POINTS[bi])
+			if d0 < SNAP_RADIUS:
+				out.append({"kind": "branch", "gi": gi, "bi": bi, "dist": d0})
 		for m in monkeys:
 			if m == dm:
 				continue
@@ -376,15 +433,42 @@ func _find_snap() -> Dictionary:
 				if m._hang_presets[hi]["used"]:
 					continue
 				var d1: float = _snap_dist(wa, m.hang_world(hi))
-				if d1 < best_d:
-					best_d = d1
-					best = {"kind": "preset", "gi": gi, "m": m, "hi": hi}
+				if d1 < SNAP_RADIUS:
+					out.append({"kind": "preset", "gi": gi, "m": m, "hi": hi, "dist": d1})
 			# 表面任意点：离抓点最近的网格顶点
-			var hs: Dictionary = m.nearest_surface(wa, best_d)
+			var hs: Dictionary = m.nearest_surface(wa, SNAP_RADIUS)
 			if not hs.is_empty():
-				best_d = hs["dist"]
-				best = {"kind": "surface", "gi": gi, "m": m, "hang": hs}
-	return best
+				out.append({"kind": "surface", "gi": gi, "m": m, "hang": hs, "dist": hs["dist"]})
+	# 反向：别人的空闲抓点抓被拖猴子的挂点（只有已经挂着的猴子才伸得出手）
+	for m in monkeys:
+		if m == dm or not _is_held(m):
+			continue
+		for gi in range(m.grab_count()):
+			if m._grabs[gi]["used"]:
+				continue
+			var wg: Vector3 = m.grab_world(gi)
+			for hi in range(dm.hang_count()):
+				if dm._hang_presets[hi]["used"]:
+					continue
+				var d2: float = _snap_dist(wg, dm.hang_world(hi))
+				if d2 < SNAP_RADIUS:
+					out.append({"kind": "grab_preset", "m": m, "gi": gi, "hi": hi, "dist": d2})
+			var hs2: Dictionary = dm.nearest_surface(wg, SNAP_RADIUS)
+			if not hs2.is_empty():
+				out.append({"kind": "grab_surface", "m": m, "gi": gi, "hang": hs2, "dist": hs2["dist"]})
+	out.sort_custom(func(a, b): return a["dist"] < b["dist"])
+	return out
+
+
+## 候选的吸附目标点（绿点画哪）：树枝挂点 / 对方挂点 / 反向时对方的抓点
+func _snap_target_pos(c: Dictionary) -> Vector3:
+	if c["kind"] == "branch":
+		return BRANCH_POINTS[c["bi"]]
+	if c["kind"] == "preset":
+		return c["m"].hang_world(c["hi"])
+	if c["kind"] == "grab_preset" or c["kind"] == "grab_surface":
+		return c["m"].grab_world(c["gi"])
+	return c["hang"]["world"]
 
 
 ## 吸附判定用 3D 距离：猴子能任意角度旋转，抓点 / 挂点的 z 也各不相同
@@ -394,25 +478,52 @@ func _snap_dist(a: Vector3, b: Vector3) -> float:
 
 func _drop() -> void:
 	var m = _dragging
-	var snap: Dictionary = _find_snap()
+	var cands: Array = _find_snaps()
 	_dragging = null
 	_hide_dots()
-	if snap.is_empty():
+	if cands.is_empty():
 		m.position = _home[m]
 		m.end_drag()
 		_kick_drag_velocity(m, false)
 		return
-	if snap["kind"] == "branch":
-		m.position += BRANCH_POS - m.grab_world(snap["gi"])
-		_attach_branch(m, snap["gi"])
-	elif snap["kind"] == "preset":
-		var mb0 = snap["m"]
-		m.position += mb0.hang_world(snap["hi"]) - m.grab_world(snap["gi"])
-		_attach_joint(m, snap["gi"], mb0, {"kind": "preset", "hi": snap["hi"]})
+	# 先用最近那一对把整只挪到位（其它候选跟着一起被带过去）
+	var first: Dictionary = cands[0]
+	var fk: String = first["kind"]
+	if fk == "branch" or fk == "preset" or fk == "surface":
+		m.position += _snap_target_pos(first) - m.grab_world(first["gi"])
+	elif fk == "grab_preset":
+		# 反向：别的猴子的空闲抓点抓住被拖猴子的预设挂点
+		m.position += first["m"].grab_world(first["gi"]) - m.hang_world(first["hi"])
 	else:
-		var mb = snap["m"]
-		m.position += snap["hang"]["world"] - m.grab_world(snap["gi"])
-		_attach_joint(m, snap["gi"], mb, {"kind": "surface", "sim": snap["hang"]["sim"], "off": snap["hang"]["off"]})
+		# 反向：别的猴子的空闲抓点抓住被拖猴子的表面任意点
+		m.position += first["m"].grab_world(first["gi"]) - m.surface_hang_world(first["hang"])
+	# 够得着的抓点全部连上（不互斥）：手、脚同时对准两个挂点 → 两个都抓住。
+	# 候选按距离从近到远；同一抓点 / 同一挂点 / 同一树枝点已被先到的占了就跳过。
+	for c in cands:
+		match c["kind"]:
+			"branch":
+				if _branch_taken(c["bi"]) or m._grabs[c["gi"]]["used"]:
+					continue
+				_attach_branch(m, c["gi"], c["bi"])
+			"preset":
+				var mb0 = c["m"]
+				if m._grabs[c["gi"]]["used"] or mb0._hang_presets[c["hi"]]["used"]:
+					continue
+				_attach_joint(m, c["gi"], mb0, {"kind": "preset", "hi": c["hi"]})
+			"grab_preset":
+				var mg0 = c["m"]
+				if mg0._grabs[c["gi"]]["used"] or m._hang_presets[c["hi"]]["used"]:
+					continue
+				_attach_joint(mg0, c["gi"], m, {"kind": "preset", "hi": c["hi"]}, true)
+			"grab_surface":
+				var mg1 = c["m"]
+				if mg1._grabs[c["gi"]]["used"]:
+					continue
+				_attach_joint(mg1, c["gi"], m, {"kind": "surface", "sim": c["hang"]["sim"], "off": c["hang"]["off"]}, true)
+			_:
+				if m._grabs[c["gi"]]["used"]:
+					continue
+				_attach_joint(m, c["gi"], c["m"], {"kind": "surface", "sim": c["hang"]["sim"], "off": c["hang"]["off"]})
 	m.end_drag()
 	_kick_drag_velocity(m, true)
 
@@ -427,22 +538,30 @@ func _kick_drag_velocity(m, _attached: bool) -> void:
 	m.poke(v_local.limit_length(20.0))
 
 
-func _attach_branch(m, gi: int) -> void:
+## 这个树枝挂点（下标 bi）是否已经被占用
+func _branch_taken(bi: int) -> bool:
+	for l in _branch_links:
+		if l["bi"] == bi:
+			return true
+	return false
+
+
+func _attach_branch(m, gi: int, bi: int) -> void:
 	m._grabs[gi]["used"] = true
 	m._attached = true
-	m._branch_grab = gi
-	m._branch_pin_world = BRANCH_POS
+	m._branch_pins.append({"gi": gi, "world": BRANCH_POINTS[bi]})
 	m._apply_grab_pose()
 	m._refresh_pins()
-	_branch_links.append({"m": m, "gi": gi})
-	_branch_used = true
+	_branch_links.append({"m": m, "gi": gi, "bi": bi})
 
 
-func _attach_joint(ma, gi: int, mb, hang: Dictionary) -> void:
+## rev = false：ma 的抓点抓住 mb 的挂点（ma 被吊着）；
+## rev = true：ma 的空闲抓点抓住 mb（被拖那只）的挂点 → 被吊着的是 mb。
+func _attach_joint(ma, gi: int, mb, hang: Dictionary, rev := false) -> void:
 	ma._grabs[gi]["used"] = true
 	if hang["kind"] == "preset":
 		mb._hang_presets[hang["hi"]]["used"] = true
-	_joints.append({"ma": ma, "gi": gi, "mb": mb, "hang": hang})
+	_joints.append({"ma": ma, "gi": gi, "mb": mb, "hang": hang, "rev": rev})
 	ma._apply_grab_pose()
 	_refresh_attached(ma)
 	_refresh_attached(mb)
@@ -465,9 +584,7 @@ func _detach_monkey(m) -> void:
 	_joints = kept
 	var kept_links: Array = []
 	for l in _branch_links:
-		if l["m"] == m:
-			_branch_used = false
-		else:
+		if l["m"] != m:
 			kept_links.append(l)
 	_branch_links = kept_links
 	m.clear_attachments()
@@ -475,13 +592,17 @@ func _detach_monkey(m) -> void:
 		_refresh_attached(other)
 
 
-## 这个猴子是否「被吊着」：挂了树枝，或它的抓点连在别的猴子身上（joint 的 ma 侧）
+## 这个猴子是否「被吊着」：挂了树枝，或它的抓点连在别的猴子身上（普通 joint 的 ma 侧：
+## 它出的抓点），或它的挂点正被别的猴子的空闲抓点抓住（反向 joint 的 mb 侧）。
 func _is_held(m) -> bool:
 	for l in _branch_links:
 		if l["m"] == m:
 			return true
 	for j in _joints:
-		if j["ma"] == m:
+		if j.get("rev", false):
+			if j["mb"] == m:
+				return true
+		elif j["ma"] == m:
 			return true
 	return false
 
@@ -501,7 +622,7 @@ func _refresh_attached(m) -> void:
 	if not _has_any_link(m):
 		# 没任何连接了：回原位、软体复位成静止姿势
 		m._attached = false
-		m._branch_grab = -1
+		m._branch_pins.clear()
 		for g in m._grabs:
 			g["used"] = false
 		m._apply_grab_pose()
@@ -521,25 +642,244 @@ func _clear_connections() -> void:
 		m.reset_to_rest()
 	_joints.clear()
 	_branch_links.clear()
-	_branch_used = false
 
 
 # ---------------------------------------------------------------- 跨猴子焊接约束
 
 func _physics_process(_delta: float) -> void:
-	if _joints.is_empty():
-		return
-	for _it in range(JOINT_ITERATIONS):
+	if not _joints.is_empty():
+		var touched: Array = []
 		for j in _joints:
-			_solve_joint(j)
-	var touched: Array = []
+			if not touched.has(j["ma"]):
+				touched.append(j["ma"])
+			if not touched.has(j["mb"]):
+				touched.append(j["mb"])
+		for _it in range(JOINT_ITERATIONS):
+			for j in _joints:
+				_solve_joint(j)
+			# 每轮解完立刻重算朝向：表面挂点的偏移很长（骨局部 ~1.15），
+			# 朝向晚一轮更新会把已经对齐的点又转开 0.2~0.9
+			for m in touched:
+				m._refresh_sim_globals()
+		for m in touched:
+			m._apply_soft_pose()
+	# 跨猴子碰撞：球和球重叠 → 推开（关节先解、碰撞后解；有直接关节的两只不碰）
+	if 碰撞启用:
+		_solve_collisions()
+	# 已经挂着的猴子在摆动时，空闲抓点扫到别的猴子够得着就自动抓住
+	# 30Hz 扫一次就够（60Hz tick 下每 2 个 tick 一次）；每次要扫全部表面顶点，没必要每个 tick 都做
+	_contact_tick += 1
+	if _contact_tick % 2 == 0:
+		_try_contact_grabs()
+
+
+## 跨猴子碰撞：每只猴子的每根模拟骨 = 一个球（骨架局部 _sim_pos，半径 _sim_radius）。
+## 两只猴子的球重叠 → 沿球心连线推开；挂在树枝上的抓点（世界硬约束）不动、只推另一颗，
+## 其余情况两边各退一半。
+## 直接通过关节相连的两只整对跳过（手掌抓在对方骨头上，碰了只会打架）。
+## 碰撞修正同时加到 _sim_prev 上 → 不把修正当成速度（不然会凭空弹起来）。
+func _solve_collisions() -> void:
+	var bodies: Array = []
+	for m in monkeys:
+		if m == _dragging or not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
+			continue
+		bodies.append(m)
+	if bodies.size() < 2:
+		return
+	var linked: Array = []
 	for j in _joints:
-		if not touched.has(j["ma"]):
-			touched.append(j["ma"])
-		if not touched.has(j["mb"]):
-			touched.append(j["mb"])
-	for m in touched:
+		linked.append([j["ma"], j["mb"]])
+	# 锚点：只有挂在树枝上的抓点（被硬约束在世界坐标里，推不动）；其余质点都能被推
+	var anchors: Array = []
+	for m in bodies:
+		var anch := PackedByteArray()
+		anch.resize(m._sim_pos.size())
+		for bp in m._branch_pins:
+			var bgi: int = bp["gi"]
+			if bgi >= 0 and bgi < m._grabs.size():
+				anch[m._grabs[bgi]["sim"]] = 1
+		anchors.append(anch)
+	var moved: Array = []
+	for _it in range(COLLIDE_ITERATIONS):
+		var pts: Array = []
+		var rads: Array = []
+		var cents: Array = []
+		var bounds := PackedFloat32Array()
+		bounds.resize(bodies.size())
+		for bi in range(bodies.size()):
+			var m = bodies[bi]
+			var xf: Transform3D = m.skeleton.global_transform
+			var sc: float = xf.basis.get_scale().x
+			var n: int = m._sim_pos.size()
+			var p: Array = []
+			p.resize(n)
+			var r := PackedFloat32Array()
+			r.resize(n)
+			var c := Vector3.ZERO
+			for k in range(n):
+				p[k] = xf * m._sim_pos[k]
+				r[k] = m._sim_radius[k] * sc
+				c += p[k]
+			c /= float(n)
+			var br := 0.0
+			for k in range(n):
+				br = maxf(br, ((p[k] as Vector3).distance_to(c)) + r[k])
+			pts.append(p)
+			rads.append(r)
+			cents.append(c)
+			bounds[bi] = br
+		var any := false
+		for i in range(bodies.size()):
+			for j2 in range(i + 1, bodies.size()):
+				var a = bodies[i]
+				var b = bodies[j2]
+				if (cents[i] as Vector3).distance_to(cents[j2]) > bounds[i] + bounds[j2]:
+					continue
+				var skip := false
+				for lp in linked:
+					if (lp[0] == a and lp[1] == b) or (lp[0] == b and lp[1] == a):
+						skip = true
+						break
+				if skip:
+					continue
+				if _collide_pair(a, b, pts[i], rads[i], cents[j2], bounds[j2], pts[j2], rads[j2], anchors[i], anchors[j2]):
+					any = true
+					if not moved.has(a):
+						moved.append(a)
+					if not moved.has(b):
+						moved.append(b)
+		if not any:
+			break
+	for m in moved:
 		m._apply_soft_pose()
+
+
+## 一对猴子的球-球碰撞（world 坐标），逐个重叠对推开。返回这一对有没有动过。
+## cen_b / bound_b 是 b 的包围球：每只 a 球先跟它比一下，整个球在 b 包围球外面就跳过内层。
+func _collide_pair(a, b, pa: Array, ra: PackedFloat32Array, cen_b: Vector3, bound_b: float, pb: Array, rb: PackedFloat32Array, anch_a: PackedByteArray, anch_b: PackedByteArray) -> bool:
+	var any := false
+	var inv_a: Basis = a.skeleton.global_transform.basis.inverse()
+	var inv_b: Basis = b.skeleton.global_transform.basis.inverse()
+	var na: int = a._sim_pos.size()
+	var nb: int = b._sim_pos.size()
+	for k in range(na):
+		var rka: float = ra[k]
+		if rka <= 0.0:
+			continue
+		var pin_a: bool = anch_a[k] == 1
+		var pak: Vector3 = pa[k]
+		# 粗筛：这颗球离 b 的中心比「半径 + b 的包围半径」还远 → 不可能碰到 b 的任何球
+		if pak.distance_to(cen_b) - rka > bound_b:
+			continue
+		for l in range(nb):
+			var rlb: float = rb[l]
+			if rlb <= 0.0:
+				continue
+			if pin_a and anch_b[l] == 1:
+				continue
+			var pbl: Vector3 = pb[l]
+			var dx: float = pak.x - pbl.x
+			var dy: float = pak.y - pbl.y
+			var dz: float = pak.z - pbl.z
+			var sum_r: float = rka + rlb
+			var d2: float = dx * dx + dy * dy + dz * dz
+			var rr: float = sum_r - COLLIDE_SLOP
+			if d2 >= rr * rr:
+				continue
+			var d: float = sqrt(d2)
+			if d < 1e-6:
+				dx = 0.0
+				dy = 1.0
+				dz = 0.0
+				d = 1.0
+			var invd: float = 1.0 / d
+			var depth: float = sum_r - d
+			var nx: float = dx * invd
+			var ny: float = dy * invd
+			var nz: float = dz * invd
+			var ma_x: float = 0.0
+			var ma_y: float = 0.0
+			var ma_z: float = 0.0
+			var mb_x: float = 0.0
+			var mb_y: float = 0.0
+			var mb_z: float = 0.0
+			if pin_a:
+				mb_x = -nx * depth
+				mb_y = -ny * depth
+				mb_z = -nz * depth
+			elif anch_b[l] == 1:
+				ma_x = nx * depth
+				ma_y = ny * depth
+				ma_z = nz * depth
+			else:
+				ma_x = nx * depth * 0.5
+				ma_y = ny * depth * 0.5
+				ma_z = nz * depth * 0.5
+				mb_x = -ma_x
+				mb_y = -ma_y
+				mb_z = -ma_z
+			if ma_x != 0.0 or ma_y != 0.0 or ma_z != 0.0:
+				var dl: Vector3 = inv_a * Vector3(ma_x, ma_y, ma_z)
+				a._sim_pos[k] += dl
+				a._sim_prev[k] += dl
+				pa[k] = Vector3(pak.x + ma_x, pak.y + ma_y, pak.z + ma_z)
+				pak = pa[k]
+			if mb_x != 0.0 or mb_y != 0.0 or mb_z != 0.0:
+				var dl2: Vector3 = inv_b * Vector3(mb_x, mb_y, mb_z)
+				b._sim_pos[l] += dl2
+				b._sim_prev[l] += dl2
+				pb[l] = Vector3(pbl.x + mb_x, pbl.y + mb_y, pbl.z + mb_z)
+			any = true
+	return any
+
+
+## 摆动中的接触抓取：被吊着的猴子（树枝 / 别的猴子身上）空闲的抓点在摆动中扫到
+## 别的猴子的空闲预设挂点或身体表面（距离 < SNAP_RADIUS）→ 自动连上。
+## 规则同松手吸附：一个抓点 / 一个挂点只能被占一次，不同抓点互不排斥、全部抓住。
+## 拖动过程中不跑（松手时 _drop 会统一处理）。
+func _try_contact_grabs() -> void:
+	if _dragging != null:
+		return
+	for m in monkeys:
+		if not _is_held(m):
+			continue
+		var free := false
+		for gi in range(m.grab_count()):
+			if not m._grabs[gi]["used"]:
+				free = true
+				break
+		if not free:
+			continue
+		var cands: Array = []
+		for gi in range(m.grab_count()):
+			if m._grabs[gi]["used"]:
+				continue
+			var wa: Vector3 = m.grab_world(gi)
+			for t in monkeys:
+				if t == m:
+					continue
+				for hi in range(t.hang_count()):
+					if t._hang_presets[hi]["used"]:
+						continue
+					var d1: float = _snap_dist(wa, t.hang_world(hi))
+					if d1 < SNAP_RADIUS:
+						cands.append({"kind": "preset", "gi": gi, "m": t, "hi": hi, "dist": d1})
+				var hs: Dictionary = t.nearest_surface(wa, SNAP_RADIUS)
+				if not hs.is_empty():
+					cands.append({"kind": "surface", "gi": gi, "m": t, "hang": hs, "dist": hs["dist"]})
+		if cands.is_empty():
+			continue
+		cands.sort_custom(func(a, b): return a["dist"] < b["dist"])
+		for c in cands:
+			if m._grabs[c["gi"]]["used"]:
+				continue
+			if c["kind"] == "preset":
+				var tb = c["m"]
+				if tb._hang_presets[c["hi"]]["used"]:
+					continue
+				_attach_joint(m, c["gi"], tb, {"kind": "preset", "hi": c["hi"]})
+			else:
+				_attach_joint(m, c["gi"], c["m"], {"kind": "surface", "sim": c["hang"]["sim"], "off": c["hang"]["off"]})
 
 
 ## 抓点 ↔ 挂点拉到重合（抓点被钉在树枝上就只动挂点那边；否则两边各让一半）
@@ -557,7 +897,7 @@ func _solve_joint(j: Dictionary) -> void:
 	var err: Vector3 = wb - wa
 	if err.length_squared() < 1e-12:
 		return
-	if ma._branch_grab == gi:
+	if ma.has_branch_grab(gi):
 		_shift_hang(mb, hang, -err)
 	elif not mb._attached:
 		# 挂点那只没被吊着（它自己钉住、摆着当挂点）→ 它不动，抓点那边全让

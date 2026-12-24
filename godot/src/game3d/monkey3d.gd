@@ -160,6 +160,8 @@ const HANG_PRESETS: Dictionary = {
 
 ## 软体固定步长（和 2D 软体一样 1/60）
 const SOFT_DT := 1.0 / 60.0
+## nearest_surface 的粗筛余量：顶点离最近质点的最大距离（缩放 0.4 下实测 ~1.24）+ 余量
+const SURFACE_COARSE_MARGIN := 1.5
 ## 不参与软体模拟的骨骼：b_Root 在脚底原点是假根；眼睛是头的附属
 ## 手指骨也不模拟：它们只跟着 Hand2 走，由「抓取姿势」单独卷起来
 const SOFT_SKIP_BONES: Array[String] = [
@@ -281,6 +283,9 @@ var _sim_edge_rest: PackedFloat32Array = []
 var _sim_pinned: PackedByteArray = []    # 1 = 挂点（不动）
 var _sim_globals: Array = []             # 每根模拟骨当前全局姿势（_apply_soft_pose 算出来后存着）
 var _bone_to_sim: Dictionary = {}        # 骨骼索引 → 模拟质点下标
+## 质点碰撞半径（骨架局部单位）：主权重归这根骨的蒙皮顶点里，离质点最远的距离。
+## 画廊的跨猴子碰撞用（_sim_radius[k] = 0 表示这根骨没有蒙皮顶点，不参与碰撞）。
+var _sim_radius: PackedFloat32Array = []
 var _sim_accum := 0.0
 var _sim_ready := false
 ## 形状匹配（Horn 四元数法）算出的「静止 → 当前」最优旋转；幂迭代从上一帧接着算
@@ -299,9 +304,8 @@ var _surf_off: PackedVector3Array = []
 var _surf_ready := false
 ## 已经接到树枝或别的猴子（= 不再用「最高质点钉死」的展示悬空）
 var _attached := false
-## 挂在树枝上的抓点下标（-1 = 没挂树枝）；该抓点每步拉回树枝
-var _branch_grab := -1
-var _branch_pin_world := Vector3.ZERO
+## 挂在树枝上的抓点：[{gi, world}]。可以同时挂多个（手、脚各抓一个挂点），每个每步拉回对应的树枝点
+var _branch_pins: Array = []
 ## 拖动中：不跑软体，整体刚性地跟鼠标走
 var dragging := false
 
@@ -465,7 +469,7 @@ func _init_soft() -> void:
 	_grabs.clear()
 	_hang_presets.clear()
 	_attached = false
-	_branch_grab = -1
+	_branch_pins.clear()
 	if skeleton == null:
 		return
 	# 自己按父→子累出全局姿势（不依赖 skeleton 的脏标记缓存）
@@ -534,10 +538,41 @@ func _init_soft() -> void:
 			"offset": gd["offset"], "used": false})
 	if not _surf_ready:
 		_build_surface_data()
+	_build_sim_radii()
 	_apply_grab_pose()
 	_refresh_pins()
 	_sim_accum = 0.0
 	_sim_ready = true
+
+
+## 给每个质点算一个碰撞球的半径：把蒙皮顶点按「权重最大的那根骨」分给质点，
+## 半径取该质点离它最远顶点的距离（宁可有缝也不要穿模）。
+## 挂点 / 抓点仍然按质点位置算，和这里的球径无关。
+func _build_sim_radii() -> void:
+	var n: int = _sim_pos.size()
+	_sim_radius.resize(n)
+	_sim_radius.fill(0.0)
+	if _surf_k.is_empty():
+		return
+	var vcount: int = _surf_k.size() / 4
+	for vi in range(vcount):
+		var dom := -1
+		var bw := 0.0
+		var p := Vector3.ZERO
+		for s in range(4):
+			var k: int = _surf_k[vi * 4 + s]
+			if k < 0:
+				continue
+			var w: float = _surf_w[vi * 4 + s]
+			p += (Transform3D(_sim_rest_basis[k], _sim_rest[k]) * _surf_off[vi * 4 + s]) * w
+			if w > bw:
+				bw = w
+				dom = k
+		if dom < 0:
+			continue
+		var d: float = p.distance_to(_sim_rest[dom])
+		if d > _sim_radius[dom]:
+			_sim_radius[dom] = d
 
 
 func _physics_process(delta: float) -> void:
@@ -599,11 +634,15 @@ func _soft_step(dt: float) -> void:
 				if _sim_pinned[k] == 1:
 					continue
 				_sim_pos[k] = _sim_pos[k].lerp(_sim_rest[k], 姿势刚度)
-	# 挂在树枝上的抓点：把抓点所在的那根骨拉回树枝点（硬约束）
-	if _attached and _branch_grab >= 0 and _branch_grab < _grabs.size():
-		var pin_target: Vector3 = skeleton.global_transform.affine_inverse() * _branch_pin_world
-		var pin_err: Vector3 = pin_target - grab_local(_branch_grab)
-		_sim_pos[_grabs[_branch_grab]["sim"]] += pin_err
+	# 挂在树枝上的抓点：每个抓点所在的那根骨拉回对应树枝点（硬约束；可同时挂多个）
+	if _attached:
+		for bp in _branch_pins:
+			var bgi: int = bp["gi"]
+			if bgi < 0 or bgi >= _grabs.size():
+				continue
+			var pin_target: Vector3 = skeleton.global_transform.affine_inverse() * (bp["world"] as Vector3)
+			var pin_err: Vector3 = pin_target - grab_local(bgi)
+			_sim_pos[_grabs[bgi]["sim"]] += pin_err
 
 
 ## 形状匹配姿势弹簧（Horn 四元数法）：求出把静止形状转到当前形状的最优旋转 R，
@@ -678,13 +717,11 @@ func _shape_match_spring() -> void:
 		_sim_pos[k] = _sim_pos[k].lerp(target, 姿势刚度)
 
 
-## 把质点位置/朝向写回骨骼：骨方向 = 静止方向转到当前方向；叶子继承父骨的旋转
-func _apply_soft_pose() -> void:
+## 只按 _sim_pos 重算 _sim_globals（朝向由主骨方向决定），不写骨架姿势。
+## 解连接约束时会反复调用：刚被 shift_* 平移过的质点，其骨朝向要立刻反映到抓点/挂点上，
+## 否则「迭代 4 次 → apply_soft_pose 重算朝向」会把已经对齐的挂点（表面挂点偏移长）又转开。
+func _refresh_sim_globals() -> void:
 	var n: int = _sim_pos.size()
-	if n == 0:
-		return
-	var globals: Array = []
-	globals.resize(n)
 	for k in range(n):
 		var dq: Quaternion = Quaternion.IDENTITY
 		var primary: int = _sim_primary[k]
@@ -698,14 +735,21 @@ func _apply_soft_pose() -> void:
 			if pk >= 0:
 				dq = _sim_delta_q[pk]
 		_sim_delta_q[k] = dq
-		globals[k] = Transform3D(Basis(dq) * _sim_rest_basis[k], _sim_pos[k])
+		_sim_globals[k] = Transform3D(Basis(dq) * _sim_rest_basis[k], _sim_pos[k])
+
+
+## 把质点位置/朝向写回骨骼：骨方向 = 静止方向转到当前方向；叶子继承父骨的旋转
+func _apply_soft_pose() -> void:
+	var n: int = _sim_pos.size()
+	if n == 0:
+		return
+	_refresh_sim_globals()
 	for k in range(n):
-		var g: Transform3D = globals[k]
-		_sim_globals[k] = g
+		var g: Transform3D = _sim_globals[k]
 		var pk2: int = _sim_parent[k]
 		var local: Transform3D = g
 		if pk2 >= 0:
-			local = (globals[pk2] as Transform3D).affine_inverse() * g
+			local = (_sim_globals[pk2] as Transform3D).affine_inverse() * g
 		else:
 			# 父骨不模拟（b_Root / 眼睛）：它的 pose 保持静止，要把它算进去
 			local = (_sim_parent_global[k] as Transform3D).affine_inverse() * g
@@ -910,10 +954,12 @@ func nearest_surface(point_world: Vector3, max_dist: float) -> Dictionary:
 	if _surf_k.is_empty():
 		return {}
 	var local_pt: Vector3 = skeleton.global_transform.affine_inverse() * point_world
-	# 先用骨骼粗筛：抓点离整只猴子都远就不必扫顶点
+	# 先用骨骼粗筛：抓点离整只猴子都远就不必扫顶点。
+	# 余量必须和 max_dist 无关地足够大：实测顶点离最近质点最远 ~1.24（模型缩放 0.4），
+	# 用 max_dist + 0.7 这种写法在 max_dist 很小时会把「离表面 0.05」误判成「远」而漏检。
 	var near := false
 	for k in range(_sim_pos.size()):
-		if _sim_pos[k].distance_to(local_pt) < max_dist + 0.7:
+		if _sim_pos[k].distance_to(local_pt) < max_dist + SURFACE_COARSE_MARGIN:
 			near = true
 			break
 	if not near:
@@ -972,10 +1018,18 @@ func end_drag() -> void:
 ## 清掉自己的连接状态（画廊里同时要把 _joints / _branch_links 删掉）
 func clear_attachments() -> void:
 	_attached = false
-	_branch_grab = -1
+	_branch_pins.clear()
 	for a in _hang_presets:
 		a["used"] = false
 	for g in _grabs:
 		g["used"] = false
 	_apply_grab_pose()
+
+
+## 这个抓点是不是正挂在树枝上（画廊解跨猴子连接约束时用）
+func has_branch_grab(gi: int) -> bool:
+	for bp in _branch_pins:
+		if bp["gi"] == gi:
+			return true
+	return false
 	_refresh_pins()
