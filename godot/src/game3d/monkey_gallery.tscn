@@ -88,32 +88,140 @@ cast_shadow = 0
 [node name="Tree01" parent="Trees" instance=ExtResource("m_arbol_6")]
 transform = Transform3D(1.25, 0, 2.1651, 0, 2.5, 0, -2.1651, 0, 1.25, -1.4, -4.95, -15)
 
+[node name="Sphere_001" parent="Trees/Tree01" index="1"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree01" index="2"]
+visible = false
+
 [node name="Tree02" parent="Trees" instance=ExtResource("m_arbol_3")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, -0, 0, 2.4, 1.8, -4.95, -15.8)
+
+[node name="Sphere_001" parent="Trees/Tree02" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree02" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree02" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree02" index="4"]
+visible = false
 
 [node name="Tree03" parent="Trees" instance=ExtResource("m_arbol_3")]
 transform = Transform3D(2.0284, 0, 0.54352, 0, 2.1, 0, -0.54352, 0, 2.0284, -4.6, -4.95, -13.6)
 
+[node name="Sphere_001" parent="Trees/Tree03" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree03" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree03" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree03" index="4"]
+visible = false
+
 [node name="Tree04" parent="Trees" instance=ExtResource("m_arbol_7")]
 transform = Transform3D(1.3499, 0, 1.6087, 0, 2.1, 0, -1.6087, 0, 1.3499, 4.8, -4.95, -13.2)
+
+[node name="Sphere_001" parent="Trees/Tree04" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree04" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree04" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree04" index="4"]
+visible = false
 
 [node name="Tree05" parent="Trees" instance=ExtResource("m_arbol_2")]
 transform = Transform3D(-1.9696, 0, 0.3473, 0, 2, 0, -0.3473, 0, -1.9696, -3.6, -4.95, -9.8)
 
+[node name="Copa" parent="Trees/Tree05" index="4"]
+visible = false
+
+[node name="Copa_001" parent="Trees/Tree05" index="5"]
+visible = false
+
+[node name="Copa_002" parent="Trees/Tree05" index="6"]
+visible = false
+
+[node name="Copa_003" parent="Trees/Tree05" index="7"]
+visible = false
+
 [node name="Tree06" parent="Trees" instance=ExtResource("m_arbol_2")]
 transform = Transform3D(-1.8711, 0, 0.32993, 0, 1.9, 0, -0.32993, 0, -1.8711, 3.6, -4.95, -9.2)
+
+[node name="Copa" parent="Trees/Tree06" index="4"]
+visible = false
+
+[node name="Copa_001" parent="Trees/Tree06" index="5"]
+visible = false
+
+[node name="Copa_002" parent="Trees/Tree06" index="6"]
+visible = false
+
+[node name="Copa_003" parent="Trees/Tree06" index="7"]
+visible = false
 
 [node name="Tree07" parent="Trees" instance=ExtResource("m_arbol_7")]
 transform = Transform3D(1.6454, 0, 0.95, 0, 1.9, 0, -0.95, 0, 1.6454, -7.2, -4.95, -8.2)
 
+[node name="Sphere_001" parent="Trees/Tree07" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree07" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree07" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree07" index="4"]
+visible = false
+
 [node name="Tree08" parent="Trees" instance=ExtResource("m_arbol_3")]
 transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, -0, 0, 1.9, 7.2, -4.95, -8.2)
+
+[node name="Sphere_001" parent="Trees/Tree08" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree08" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree08" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree08" index="4"]
+visible = false
 
 [node name="Tree09" parent="Trees" instance=ExtResource("m_arbol_3")]
 transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, -0, 0, 1.7, -7, -4.95, -4.8)
 
+[node name="Sphere_001" parent="Trees/Tree09" index="1"]
+visible = false
+
+[node name="Sphere_002" parent="Trees/Tree09" index="2"]
+visible = false
+
+[node name="Sphere_003" parent="Trees/Tree09" index="3"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree09" index="4"]
+visible = false
+
 [node name="Tree10" parent="Trees" instance=ExtResource("m_arbol_6")]
 transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, -0, 0, 1.7, 7, -4.95, -4.8)
+
+[node name="Sphere_001" parent="Trees/Tree10" index="1"]
+visible = false
+
+[node name="Sphere_004" parent="Trees/Tree10" index="2"]
+visible = false
 
 [node name="Props" type="Node3D" parent="."]
 

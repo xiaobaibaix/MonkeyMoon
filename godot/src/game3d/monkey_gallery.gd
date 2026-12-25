@@ -29,6 +29,8 @@ const TINT_WHITEN := 0.5
 ## 三列四行：I/L/T ｜ X/W/上凸 ｜ 下凸/上凹/下凹 ｜ 团 居中（给顶部树枝和调参面板留空）
 ## 地面（Ground 节点）高度：猴子堆在这上面
 const FLOOR_Y := -4.95
+## 地面摩擦：接触时每 tick 衰减掉的切向速度比例（0=无摩擦一直滑，1=立刻停）
+const FLOOR_FRICTION := 0.12
 ## 地上那一堆猴子块：与 SHAPES 一一对应，每项 = [位置, 绕 Z 的倾角(度)]。
 ## 位置 y 按各形状最低点算好，刚好落在 FLOOR_Y 上（上排的落在下排头顶），堆成一个小垛。
 const PILE_SLOTS: Array = [
@@ -429,6 +431,17 @@ func _pick(mouse_pos: Vector2) -> void:
 	_dragging = best
 	best.activated = true
 	_detach_monkey(best)
+	# 布娃娃落地后软体已经躺到别处（节点位置还是初始槽位）：先把节点挪到「当前身体中心」，
+	# 再 reset 回静止姿势 → 拖起来的瞬间不会跳回原位 / 空中
+	var cnt: int = best._sim_pos.size()
+	if cnt > 0:
+		var xf: Transform3D = best.skeleton.global_transform
+		var now_c := Vector3.ZERO
+		var rest_c := Vector3.ZERO
+		for k in range(cnt):
+			now_c += xf * best._sim_pos[k]
+			rest_c += xf * best._sim_rest[k]
+		best.position += (now_c - rest_c) / float(cnt)
 	best.begin_drag()
 	_drag_plane_point = best.position
 	_drag_offset = best.position - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
@@ -610,7 +623,7 @@ func _drop() -> void:
 	_dragging = null
 	_hide_dots()
 	if cands.is_empty():
-		m.position = _home[m]
+		# 没吸附到任何挂点：就地松手，软体自然落下（布娃娃），不再传送回空中原位
 		m.end_drag()
 		_kick_drag_velocity(m, false)
 		return
@@ -786,14 +799,12 @@ func _has_any_link(m) -> bool:
 
 func _refresh_attached(m) -> void:
 	if not _has_any_link(m):
-		# 没任何连接了：回原位、软体复位成静止姿势
+		# 没任何连接了：清掉连接状态就行 —— 猴子留在原地，自由软体自然落地（不传送回空中原位）
 		m._attached = false
 		m._branch_pins.clear()
 		for g in m._grabs:
 			g["used"] = false
 		m._apply_grab_pose()
-		m.position = _home[m]
-		m.reset_to_rest()
 		m._refresh_pins()
 		return
 	# 只有「被吊着」的才放开钉子；只被当挂点的（mb 侧）保持钉住 → 别人挂在它身上
@@ -833,6 +844,8 @@ func _physics_process(_delta: float) -> void:
 	# 跨猴子碰撞：球和球重叠 → 推开（关节先解、碰撞后解；有直接关节的两只不碰）
 	if 碰撞启用:
 		_solve_collisions()
+	# 地面碰撞：球压到 FLOOR_Y 以下就推回（没挂着的猴子是布娃娃，会自然落地堆在地上）
+	_solve_floor()
 	# 已经挂着的猴子在摆动时，空闲抓点扫到别的猴子够得着就自动抓住
 	# 30Hz 扫一次就够（60Hz tick 下每 2 个 tick 一次）；每次要扫全部表面顶点，没必要每个 tick 都做
 	_contact_tick += 1
@@ -919,6 +932,40 @@ func _solve_collisions() -> void:
 			break
 	for m in moved:
 		m._apply_soft_pose()
+
+
+## 地面碰撞（布娃娃落地）：每颗模拟球 = 半径 _sim_radius（骨架局部，×缩放）的球。
+## 球压到 FLOOR_Y 以下 → 沿 +Y 推回地面；修正同时加到 _sim_prev → 不把推开的位移当速度（不弹起）。
+func _solve_floor() -> void:
+	for m in monkeys:
+		if m == _dragging or not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
+			continue
+		var xf: Transform3D = m.skeleton.global_transform
+		var sc: float = xf.basis.get_scale().x
+		var inv_b: Basis = xf.basis.inverse()
+		var n: int = m._sim_pos.size()
+		var moved := false
+		for k in range(n):
+			if m._sim_pinned[k] == 1:
+				continue
+			var wp: Vector3 = xf * m._sim_pos[k]
+			var r: float = m._sim_radius[k] * sc
+			var pen: float = FLOOR_Y + r - wp.y
+			if pen <= 0.0:
+				continue
+			var dl: Vector3 = inv_b * Vector3(0.0, pen, 0.0)
+			m._sim_pos[k] += dl
+			m._sim_prev[k] += dl
+			# 速度处理：法向速度清 0（不反弹、也不累积向下的速度 → 不会一直「往地里掉」），
+			# 切向速度衰减一点（地面摩擦 → 落地后滑两下就停）
+			var nl: Vector3 = (inv_b * Vector3.UP).normalized()
+			var v: Vector3 = m._sim_pos[k] - m._sim_prev[k]
+			var vn: float = v.dot(nl)
+			var vt: Vector3 = v - nl * vn
+			m._sim_prev[k] += nl * vn + vt * FLOOR_FRICTION
+			moved = true
+		if moved:
+			m._apply_soft_pose()
 
 
 ## 一对猴子的球-球碰撞（world 坐标），逐个重叠对推开。返回这一对有没有动过。
@@ -1068,10 +1115,8 @@ func _solve_joint(j: Dictionary) -> void:
 		return
 	if ma.has_branch_grab(gi):
 		_shift_hang(mb, hang, -err)
-	elif not mb._attached:
-		# 挂点那只没被吊着（它自己钉住、摆着当挂点）→ 它不动，抓点那边全让
-		ma.shift_grab_world(gi, err)
 	else:
+		# 两只现在都是自由软体（布娃娃落地后不再钉住）→ 两边各让一半
 		ma.shift_grab_world(gi, err * 0.5)
 		_shift_hang(mb, hang, -err * 0.5)
 

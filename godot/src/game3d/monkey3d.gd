@@ -629,14 +629,9 @@ func _soft_step(dt: float) -> void:
 				_sim_pos[a] = pa + corr
 			elif bfree:
 				_sim_pos[b] = pb - corr
-		if _attached:
-			# 挂着的：只保持形状、不锁朝向 → 重力拉着身体绕挂点转出钟摆
-			_shape_match_spring()
-		else:
-			for k in range(n):
-				if _sim_pinned[k] == 1:
-					continue
-				_sim_pos[k] = _sim_pos[k].lerp(_sim_rest[k], 姿势刚度)
+		# 形状匹配弹簧：只保持形状、不锁朝向 → 挂着的绕挂点摆（钟摆），
+		# 没挂的落地就是布娃娃，不会被硬拉回直立的静止姿势
+		_shape_match_spring()
 	# 挂在树枝上的抓点：每个抓点所在的那根骨拉回对应树枝点（硬约束；可同时挂多个）
 	if _attached:
 		for bp in _branch_pins:
@@ -772,18 +767,10 @@ func poke(impulse: Vector3) -> void:
 
 
 ## 刷新「钉住」状态：
-## 没接任何东西 → 把最高那批质点钉在静止位置（画廊里悬空展示的姿势）；
-## 已接上 → 全部放开，只由「挂到树枝」的挂点约束 / 跨猴子焊接拉住。
+## 现在猴子都是自由软体（布娃娃）——不再把最高那批质点钉在静止位置悬空展示；
+## 挂到树枝 / 别的猴子身上时，由「挂到树枝」的挂点约束 / 跨猴子焊接拉住。
 func _refresh_pins() -> void:
-	var n: int = _sim_pos.size()
-	if _attached:
-		_sim_pinned.fill(0)
-		return
-	var top := -INF
-	for k in range(n):
-		top = maxf(top, _sim_rest[k].y)
-	for k in range(n):
-		_sim_pinned[k] = 1 if _sim_rest[k].y >= top - 0.05 else 0
+	_sim_pinned.fill(0)
 
 
 # ---------------------------------------------------------------- 抓点（grab）

@@ -423,3 +423,20 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 巨树叶球把 6 个枝点里的 4 个包住（只有 right 枝可见）→ `_make_branch` 黄球改 `through=true`（no_depth_test + unshaded，和抓点标记一致），6 个黄球全部可见。
 - `UI/FurPanel` 默认收起（tscn `visible = false`），否则顶部 0–300px 面板盖住 4 个黄球；`Hint` 加「F2 调参」并开 `autowrap_mode = 3`、font 16、offset_top -116（原来一行太长被右边缘裁掉，现在两行完整）。
 - 验证：silent_shot `/tmp/scene_v13.png`（6 个黄球像素 (400,234)(65,202)(489,354)(447,220)(175,329)(137,190)）；真实窗口 stop_project→run_project 后 `/tmp/scene_window_v3.png` 一致、debug output 无 error。游戏现在跑的是新场景。
+
+### 去树叶（只留树干）+ 猴子堆改布娃娃（2026-12-25 14:0x）
+
+- 用户 m09662：「树叶不要，可以先只留下树干；猴子堆里面的猴子最好是不发生相互抓附，不要固定在空中，而是自然落到地上 / 和其他猴子碰撞后停在地上，像布娃娃倒在地面」。
+- `monkey_gallery.tscn`（生成器 `/tmp/gen_gallery_tscn.py` 加 LEAVES 映射）：每棵树实例的叶子 mesh 加 override `visible = false`（arbol_2: Copa / Copa_001..003；arbol_3、arbol_7: Sphere_001..004；arbol_6: Sphere_001 / Sphere_004），只留 Wood 树干/枝。
+- `monkey3d.gd`：
+  - `_refresh_pins()` 改为 `_sim_pinned.fill(0)` —— 不再把最高质点钉在静止位置悬空展示。
+  - `_soft_step` 的姿势弹簧统一用 `_shape_match_spring()`（旋转无关的形状匹配）→ 没挂着的也以布娃娃姿态倒地，不再 lerp 回直立静止形状。
+- `monkey_gallery.gd`：
+  - 新 `FLOOR_FRICTION := 0.12`、`_solve_floor()`（每帧在 `_solve_collisions` 之后）：每颗模拟球 world y < FLOOR_Y + r 就沿 +Y 推回，`_sim_prev` 同步；接触时法向速度清 0（不反弹、不累积向下的速度），切向速度 ×(1-0.12) 摩擦。
+  - `_drop()` 没吸附到挂点：不再 `m.position = _home[m]`，就地松手自然落下。
+  - `_refresh_attached()` 无任何连接：不再传送回 `_home[m]` / `reset_to_rest()`，只清连接状态，留在原地落下。
+  - `_solve_joint()`：去掉 `elif not mb._attached: ma 全让`（现在 mb 不再被钉住）→ 统一 50/50（除非 ma 挂树枝）。
+  - `_pick()`：拖起前把节点挪到当前软体身体中心（`now_c - rest_c` 的平均差）→ 布娃娃躺着被拖起时不跳回原位 / 空中。
+  - `_clear_connections()`（G）保留：所有猴子回 `_home[m]` + `reset_to_rest()` + `activated=false`（重置成初始堆再落一次）。
+- 验证：headless `/tmp/ragdoll_test.gd`：t=2s 各猴速度降到 ~0.4–3，t=7s 全 0（落地稳定），`joints=0 branch_links=0`（堆里不互抓）；`/tmp/ragdoll_test2.gd`：`_pick` 命中落地猴子前后质心一致（(2.676,-4.589,0.201) 不变），拖走再丢下落回地面，挂树枝 branch_links=1。真实窗口 run_project 截图 `/tmp/ragdoll_game.png`（复制 `godot/.verify-logs/ragdoll_v1.png`）：10 只猴子躺在湖边地面；用户已实际拖过几只（W 被拖到湖对面、X/T 等移位）。debug output 无场景报错。
+- 备注：`awake_test.gd` 旧断言依赖「悬空钉住」，现在未激活的 T 会落地 → 距离变大，属预期。
