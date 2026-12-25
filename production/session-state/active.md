@@ -412,3 +412,5 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证：`--check-only` exit 0；静默截图 `/tmp/scene_v5.png`（UI hide 后）——湖面完整、环湖树、猴子堆在下方、两个挂点树上的黄球可见。真实窗口截图待重启游戏。
 - 注意：静默 harness 的 SubViewport 是 540×960，而项目 UI 布局按 1080×1920（stretch canvas_items）→ 静默截图里 UI 显得 2× 大，只是 harness 现象，真实窗口正常。
 - 临时脚本/截图在 `/tmp`，`.tmp/` 与 `.verify-logs/` 不入库。
+- 用户反馈（m09403）「树的尺度太小了吧？感觉猴子都和他差不多了」→ 全部树放大 ~1.4×：T01 arbol_6 s1.25、T02 arbol_3 s1.20、T03 arbol_3 s1.05、T04 arbol_7 s1.05、T05 挂点树 arbol_2 s1.00、T06 挂点树 arbol_2 s0.95、T07 arbol_7 s0.95、T08 arbol_3 s0.95、T09 arbol_3 s0.85、T10 arbol_6 s0.85；挂点树位不变（(-3.6,-9.8)/(-9.2) yaw170）。
+  - BRANCH_POINTS 重算：(-2.87,-2.29,-9.13)、(-3.34,-1.31,-10.49)、(-4.02,-0.85,-9.52)、(4.29,-2.42,-8.57)、(3.85,-1.49,-9.85)、(3.21,-1.06,-8.93)。截图 `/tmp/scene_v7.png`（无 UI）、`/tmp/scene_window_v2.png`（真实窗口）：树约为猴子的 2.5–3×，湖仍完整、6 个黄球可见。

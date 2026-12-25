@@ -86,34 +86,34 @@ cast_shadow = 0
 [node name="Trees" type="Node3D" parent="."]
 
 [node name="Tree01" parent="Trees" instance=ExtResource("m_arbol_6")]
-transform = Transform3D(0.425, 0, 0.73612, 0, 0.85, 0, -0.73612, 0, 0.425, -1.4, -4.95, -15)
+transform = Transform3D(0.625, 0, 1.0825, 0, 1.25, 0, -1.0825, 0, 0.625, -1.4, -4.95, -15)
 
 [node name="Tree02" parent="Trees" instance=ExtResource("m_arbol_3")]
-transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, -0, 0, 0.82, 1.8, -4.95, -15.8)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 1.8, -4.95, -15.8)
 
 [node name="Tree03" parent="Trees" instance=ExtResource("m_arbol_3")]
-transform = Transform3D(0.72444, 0, 0.19411, 0, 0.75, 0, -0.19411, 0, 0.72444, -4.4, -4.95, -13.4)
+transform = Transform3D(1.0142, 0, 0.27176, 0, 1.05, 0, -0.27176, 0, 1.0142, -4.6, -4.95, -13.6)
 
 [node name="Tree04" parent="Trees" instance=ExtResource("m_arbol_7")]
-transform = Transform3D(0.48209, 0, 0.57453, 0, 0.75, 0, -0.57453, 0, 0.48209, 4.6, -4.95, -13)
+transform = Transform3D(0.67493, 0, 0.80435, 0, 1.05, 0, -0.80435, 0, 0.67493, 4.8, -4.95, -13.2)
 
 [node name="Tree05" parent="Trees" instance=ExtResource("m_arbol_2")]
-transform = Transform3D(-0.73861, 0, 0.13024, 0, 0.75, 0, -0.13024, 0, -0.73861, -3.6, -4.95, -9.8)
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, -3.6, -4.95, -9.8)
 
 [node name="Tree06" parent="Trees" instance=ExtResource("m_arbol_2")]
-transform = Transform3D(-0.70906, 0, 0.12503, 0, 0.72, 0, -0.12503, 0, -0.70906, 3.6, -4.95, -9.2)
+transform = Transform3D(-0.93557, 0, 0.16497, 0, 0.95, 0, -0.16497, 0, -0.93557, 3.6, -4.95, -9.2)
 
 [node name="Tree07" parent="Trees" instance=ExtResource("m_arbol_7")]
-transform = Transform3D(0.60622, 0, 0.35, 0, 0.7, 0, -0.35, 0, 0.60622, -5.6, -4.95, -7.6)
+transform = Transform3D(0.82272, 0, 0.475, 0, 0.95, 0, -0.475, 0, 0.82272, -5.9, -4.95, -7.6)
 
 [node name="Tree08" parent="Trees" instance=ExtResource("m_arbol_3")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, -0, 0, 0.7, 5.6, -4.95, -7.6)
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, -0, 0, 0.95, 5.9, -4.95, -7.6)
 
 [node name="Tree09" parent="Trees" instance=ExtResource("m_arbol_3")]
-transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, -0, 0, 0.62, -4.9, -4.95, -5)
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, -0, 0, 0.85, -5.2, -4.95, -5)
 
 [node name="Tree10" parent="Trees" instance=ExtResource("m_arbol_6")]
-transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, -0, 0, 0.62, 5, -4.95, -4.8)
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, -0, 0, 0.85, 5.3, -4.95, -4.8)
 
 [node name="Props" type="Node3D" parent="."]
 
