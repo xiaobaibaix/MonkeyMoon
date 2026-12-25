@@ -479,3 +479,10 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证：`/tmp/pin_cursor_test.gd` gap_px 全程 0.0，pin_dist 4.25；`/tmp/aim_cam_test.gd` 通过（TRIGGER at=41 pin_dist 3.21 → aim_dist 0.132 cands=2 → drop branch_links=2 grab_err 0.002 → 回 45°）；`/tmp/pin_exit_test.gd`：拖远（上移 300px）→ near>4.6 退出回 45°（toggles=0 稳定），鼠标拖回 bp0 屏幕位置 → 重新切正视（pin_dist 3.2）。
 - 真实窗口：restart `run_project res://src/game3d/monkey_gallery.tscn`（15:17:39）；DragHelper 自动 pick→移向 bp0→等过渡完 → `DRAGHELPER blend_done gap_px=0.0 pin_dist=4.11 pitch=0.05`（截图 `/tmp/pin_fix_win.png`）；drop 未瞄准 → links=0 joints=0（预期）。debug output 无报错。
 - 状态：本次改动随提交入库；游戏在跑新版本（初始堆）。
+
+### 相机过渡速度放慢（2026-12-25 15:2x）
+
+- 用户 m10732：「相机的平滑过度太快了」。
+- `godot/src/game3d/monkey_gallery.gd`：`CAM_BLEND_RATE` 5.0 → 2.0（指数逼近速率，过渡时长约 2.5 倍；指数逼近的「完成」判定阈值不变）。
+- 验证：`/tmp/pin_cursor_test.gd` 过渡完成 f=424（原 f=170），gap_px 全程 0.0；`/tmp/aim_cam_test.gd` 通过（TRIGGER at=41 pin_dist 3.2 → aim_dist 0.247 → drop branch_links=4 grab_err=0.001 → 回 45°）。
+- 已重启游戏（15:26:49）加载新速率。
