@@ -75,7 +75,30 @@ mcp__godot__run_project projectPath="<仓库绝对路径>" scene="res://prototyp
   → `monkey_gallery.gd` 里设 `WINDOW_FLAG_NO_FOCUS`。实测 `window_is_focused()` 为 false；但 macOS 仍会激活
   Godot 应用（菜单栏切换），窗口被遮挡时仍不渲染。
 - 只验逻辑 → `--headless --script`：无窗口、完全静默（大部分测试都该这么跑）。
-- 要新截图 → 只能让窗口可见：先问用户，或等用户不在用电脑时再跑。
+- 要新截图 → 用下面的静默截图 harness。
+
+### 4.2 静默截图 harness（`godot/tools/silent_shot.tscn`）
+
+Godot 只在进程里「有窗口可见」时才绘制（`main/main.cpp`：`wants_present = can_any_window_draw() || has_additional_outputs()`；
+macOS 的 `window_can_draw()` 就是窗口 `is_visible`）。实测：窗口最小化或被别的窗口完全盖住 → `_process` 还在跑，
+但 `Engine.get_frames_drawn()` 冻结、SubViewport 图像字节不变；**失焦不影响渲染**。`--headless` 只有 dummy
+渲染器，出不了 3D 图（`--write-movie` 也会崩）。
+
+harness 的做法：主窗口缩成 **1×1 置顶**（屏幕右下角一个像素点，`WINDOW_FLAG_NO_FOCUS` + `WINDOW_FLAG_ALWAYS_ON_TOP`）
+保证它一直可见；整个场景挂在 **540×960 的 `SubViewport`**（`UPDATE_ALWAYS`）里离屏渲染，
+从 `SubViewport.get_texture().get_image()` 取图。
+
+```pwsh
+# 仓库根目录；参数写在 `--` 之后
+$env:MONKEY_SILENT = "1"
+& "<Godot>" --path godot res://tools/silent_shot.tscn --log-file /tmp/shot.log -- `
+    --frames 120,240 --out /tmp/shot.png     # 多帧 → shot_120.png / shot_240.png
+# 可选：--scene res://…（默认 monkey_gallery.tscn）、--size 540x960、
+#       --eval "scene.xxx()"（场景 ready 后执行）、--eval-frame 30（改到第 N 帧执行）
+```
+
+实测：窗口被另一个 2560×1440 的窗口盖住、focused=false 时照常渲染（`frames_drawn=399`），出图正常。
+窗口仍不拿键盘焦点、收不到键鼠输入 → 交互用 `--eval` 或 `Input.parse_input_event` 合成事件。
 
 ## 5. 跑测试与看画面
 

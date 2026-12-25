@@ -382,3 +382,13 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - KimiCU 没坏：`mcp__cu__list_windows` 正常返回；只是 Godot 测试我全走 `mcp__godot__*`（引擎内 bridge），没走 `mcp__cu__*`。KimiCU 的 background click 不动真实指针，但不适合游戏内精确测试。
 - 加 `MONKEY_SILENT=1` 静默启动：`monkey_gallery.gd _ready` 里设 `DisplayServer.window_set_flag(WINDOW_FLAG_NO_FOCUS, true)` → 实测 `window_is_focused()==false`、flag true；但 macOS 仍激活 Godot 应用（菜单栏切换），且窗口被遮挡时 `Engine.get_frames_drawn()` 不动（静默模式下截不了新图）。`override.cfg` 的 no_focus 也测过（设置生效但仍激活）。
 - 约定写进 `docs/ENVIRONMENT.md §4.1`：别用 simulate_mouse_*（改 `Input.parse_input_event` 合成事件/直接调函数）；别调 window_move_to_foreground；逻辑测试用 `--headless --script`。commit `2c0411b`。
+
+### 静默截图 harness（2026-12-25 11:3x）
+
+- 用户同意落成工具。新增 `godot/tools/silent_shot.gd` + `silent_shot.tscn`（+ `.gd.uid`）：
+  主窗口 1×1 置顶（右下角，NO_FOCUS + ALWAYS_ON_TOP）维持渲染；场景挂进 540×960 `SubViewport`（UPDATE_ALWAYS）；
+  到 `--frames` 帧从 `SubViewport.get_texture().get_image()` 存 PNG。参数（`--` 之后）：`--scene`、`--size`、`--frames 120,240`、`--out`、`--eval "…"`、`--eval-frame N`。
+- 实测：`--frames 90,150` 出两张图正常；被 2560×1440 覆盖窗盖住时（focused=false）帧 400 出图正常（frames_drawn=399）。
+- 渲染闸门：`main/main.cpp` `wants_present = can_any_window_draw() || has_additional_outputs()`；macOS `window_can_draw()` = 窗口 `is_visible`。
+  实测最小化/被完全盖住 → `_process` 照跑但 `get_frames_drawn()` 冻结；失焦不影响；`--headless` dummy 不能出 3D 图。
+- `docs/ENVIRONMENT.md` 加 §4.2 写用法与原理。
