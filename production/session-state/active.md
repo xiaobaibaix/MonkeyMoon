@@ -507,3 +507,12 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证 `/tmp/chain_stretch_test.gd`（m2 挂 bp0 → 拖 m3 挂 m2 preset）：修前 joints 8、stretch 5~8x 持续震荡；修后 joints 2（同一目标点）、stretch 稳定 ~1.9–2.1x。
 - 回归：drag_test / hang_shapes_test / hang_drop_shapes_test / aim_cam_test / pin_cursor_test 全通过。
 - 重启游戏 15:59:08 加载新代码（初始堆 ratio 1.03–1.27、joints=0、无报错）。
+
+### 挂上后保持正视；点屏幕下方区域才切回（2026-12-25 16:3x）
+
+- 用户 m11300：「如果玩家拖上去挂完以后，不要那么快的回到原视角，改成玩家点击底下区域才切换，不是手拿开鼠标松开就切换」。
+- `godot/src/game3d/monkey_gallery.gd`：
+  - `_drop()`：去掉开头无条件 `_leave_front_cam()`；只有 `cands.is_empty()`（没挂上）才切回原视角；挂上则保持正视（`_cam_saved` 仍保留，回得去）。
+  - 新增 `FRONT_BACK_TAP_Y := 0.60` 与 `_in_front_back_area(pos)`（`pos.y >= 视口高 * 0.60`，湖面 / 猴子堆所在的下方）。
+  - `_unhandled_input` 左键按下：`_front_cam_on and not _front_cam_manual and _in_front_back_area(event.position)` → `_leave_front_cam()`（点下方区域切回原视角；按钮 / V 仍可用）。
+- 验证 `/tmp/front_stay_test.gd`：挂上后 front=true、pitch 0.050 保持 180 帧；点上方不变；点下方（540,1700）→ front=false → 过渡回 pitch 0.785 dist 30。`/tmp/front_miss_test.gd`：没挂上松手 → front=false 回 45°。

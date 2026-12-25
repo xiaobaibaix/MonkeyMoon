@@ -84,6 +84,9 @@ const DRAG_FRONT_DIST := 28.0
 ## 抓点离任一树枝挂点的 3D 距离 < ENTER → 切正视；> EXIT → 切回（滞回，避免边界来回抖）
 const DRAG_FRONT_ENTER_DIST := 3.2
 const DRAG_FRONT_EXIT_DIST := 4.6
+## 正视下「屏幕下方区域」的起点（占视口高度的比例）：湖面 / 猴子堆所在的下方。
+## 拖拽自动切的正视挂完保持不切回；玩家点这块区域（点空处或点堆里的猴子）才切回原视角。
+const FRONT_BACK_TAP_Y := 0.60
 ## 相机平滑过渡速度（指数逼近，越大越快）
 const CAM_BLEND_RATE := 2.0
 
@@ -445,6 +448,10 @@ func _update_bone_debug() -> void:
 
 # ---------------------------------------------------------------- 输入
 
+## 鼠标点在「屏幕下方区域」吗？（正视下湖面 / 猴子堆所在的下面那块，占视口高度 FRONT_BACK_TAP_Y 以下）
+func _in_front_back_area(pos: Vector2) -> bool:
+	return pos.y >= get_viewport().get_visible_rect().size.y * FRONT_BACK_TAP_Y
+
 ## UI 控件（按钮 / 面板）会吃掉鼠标松开事件 → _unhandled_input 收不到，拖动会卡住；
 ## 在 _input 里兜底：拖动中左键一松就地放手。
 func _input(event: InputEvent) -> void:
@@ -456,6 +463,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
+				# 拖拽自动切的正视挂完会保持；点屏幕下方区域（湖面 / 猴子堆那块）才切回原视角
+				if _front_cam_on and not _front_cam_manual and _in_front_back_area(event.position):
+					_leave_front_cam()
 				_pick(event.position)
 			elif _dragging != null:
 				_drop()
@@ -792,15 +802,17 @@ func _nearest_surface_snap(m, point_world: Vector3) -> Dictionary:
 
 func _drop() -> void:
 	var m = _dragging
-	_leave_front_cam()
 	var cands: Array = _find_snaps()
 	_dragging = null
 	_hide_dots()
 	if cands.is_empty():
 		# 没吸附到任何挂点：就地松手，软体自然落下（布娃娃），不再传送回空中原位
 		# 拖动期间软体一直在跑（挂在鼠标那颗质点上）→ 松手时自带摆动 / 甩出的速度，不用再补力
+		_leave_front_cam()  # 没挂上 → 回原视角
 		m.end_drag()
 		return
+	# 挂上了 → 保持正视（不随松手切回），让玩家看清挂上的效果；
+	# 玩家点屏幕下方区域（湖面 / 猴子堆）才切回原视角，见 _unhandled_input
 	# 先用最近那一对把整只挪到位（其它候选跟着一起被带过去）
 	var first: Dictionary = cands[0]
 	var fk: String = first["kind"]
