@@ -529,3 +529,15 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证（headless）：`/tmp/blend_cam_test.gd` 追 bp0 屏幕位置 → t 0→1.0（pitch 0.095→0.062）、cands=3 → drop links=3；拖回下面 → t=0 回 45°。`/tmp/blend_straight_test.gd`：near 5.85→3.02 时 t 0.007→1.0，单帧 |Δt|≤0.0057，无振荡。`/tmp/blend_hold_test.gd`：鼠标停住时 t 慢慢升到 1.0（正反馈），相机最终正视。`/tmp/pin_cursor_test.gd` gap 全程 0。
 - 真实窗口：重启 16:53:19 后临时 helper 拖 monkey0 朝 bp0，截图 `/tmp/live_blend_045/075/100.png`（t=0.46/0.76/1.0，pitch 0.675/0.555/0.377）显示逐渐过渡到正视；helper 已删。用户在玩，最终状态未做干净实测（headless 已覆盖）。
 - 状态：改动已提交；游戏在跑新代码（16:56:17 重启，初始堆）。
+
+
+### 挂上去的猴子锁定：玩家不能再抓住拽下（2026-12-25 17:1x）
+
+- 用户 m11608 说「已经挂上去的猴子就是变成不可操作了……挂上去了就是挂上去了」；`ask_user_question`（id `hung-monkey-lock`）用户确认：**挂上就锁住**（挂到树枝 / 连着别的猴子后不能再抓，只有完全自由的猴子能拖，G 重置可恢复）。
+- `godot/src/game3d/monkey_gallery.gd`：
+  - `_pick()` 的 `for m in monkeys:` 开头加 `if _has_any_link(m): continue`（`_has_any_link` 已含 branch_links 与 joints 的 ma/mb）。
+  - `_rotate_selected()` 守卫 `m._attached` → `_has_any_link(m)`。
+  - 注释更新：挂上即锁定，要重新摆只能 G 重置。
+- `godot/src/game3d/monkey_gallery.tscn`：Hint 文案改为 3 行，加「挂上即锁定 · G 重置」。
+- 验证（headless）：`/tmp/lock_test.gd` 挂上后 `_pick` → dragging=false；自由猴子可抓；`_clear_connections()` 后恢复可抓。`/tmp/lock_joint_test.gd` 有 joint 时 `_has_any_link` true 且 `_pick` 不抓（假 joint 缺键会在物理循环报错，仅测试用）。回归 `blend_cam_test.gd`（DROP links=3）、`front_stay_test.gd` 通过。`--import` 后只有编辑器设置保存失败（无关）。
+- 状态：已 commit + push；游戏已重启加载新代码。
