@@ -345,3 +345,21 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 激活状态：`monkey3d.gd` 新增 `var activated := false`；`_pick` 里 `best.activated = true`；`_try_contact_grabs` 跳过 `not m.activated` 的 grabber 和 `not t.activated` 的目标；`_clear_connections` 里重置 `m.activated = false`。松手吸附 `_find_snaps` 不变（玩家主动拖的仍可吸附任何猴子）。
 - 验证：`.tmp/awake_test.gd`（fresh 全 false → 未激活 T 不抓 joints 0 → T 激活后再挪近 → joint ma=I gi=3 mb=T preset → G 复位全 false → `_pick` 命中 T 只 T.activated=true）。`contact_test.gd`（T 设 activated 后 preset 接触抓取 ✓；surface 接触 phase 需 `碰撞启用=false` 才触发，碰撞会把贴上去的 T 推开）。`multi_test.gd` / `collide_test.gd` / `/tmp/tear_test17.gd` / `/tmp/headwobble_test.gd` 通过（headwobble 300 帧 avg 3.34 max 24.7 jerr 0.00,0.00；现在 contact 需要 activated，测试没激活所以只有 2 joints）。
 - 运行中：10:25 重启 gallery（新脚本），初始 10 只堆叠、activated 全 false、joints 0 links 0，截图 `/tmp/awake_shot.png`。改动：monkey3d.gd / monkey_gallery.gd（+ 注释），**已 commit/push**。
+
+### 3D 抓点簇一起抓 + 相机环绕观测（2026-12-25 10:3x）
+
+- 用户 m08013：手和脚在一起、抓点挨在一起时，让它们去抓别的目标就两只手都抓上；分开就单只手抓。并让视角做环绕观测。
+- `godot/src/game3d/monkey_gallery.gd` 抓点簇：
+  - 新常量 `GRAB_CLUSTER_RADIUS := 0.5`（世界单位，抓点-抓点）。`_clustered_free_grabs(m, gi, target_world)`：同一只猴子其它空闲抓点里，离 gi ≤ 0.5 **或**离目标 ≤ `SNAP_RADIUS` 的都算同簇。
+  - `_attach_branch` / `_attach_joint` 连上后递归调用同簇抓点（传递闭包）→ 一起抓同一个目标；抓点姿势也一起卷。
+  - 挂点共用：`_drop` 与 `_try_contact_grabs` 里「挂点被占」的判断从 `used`/`_branch_taken` 改成「被**别的**猴子占」→ 新 `_branch_taken_by_other(bi, m)`、`_preset_taken_by_other(mb, hi, ma)`；同一只猴子的多个抓点可共用同一个挂点（对别的猴子仍独占）。`_branch_taken` 保留给 `_find_snaps`/`_update_dots`。
+  - 实测（headless `.tmp/cluster_cam_test.gd` / `.tmp/cluster_hands_test.gd`）：团只把左掌对准树枝点 → 左掌+尾巴（0.245）两个一起挂；I 单掌对准 → 1 个；上凸/I 双掌中点对准树枝点 → 2 个（[0,1]）；下凹 左掌-左脚中点 → 3 个（[2,3,0]）；团 双掌中点 → 3 个（[4,0,1]）；拆开/复位正常。运行实例 `monkeys[5]` 双掌挂 b0 → links=2 [0,1]，截图 `/tmp/cluster_hang_v4.png`。
+- 相机环绕观测（`monkey_gallery.gd` + `monkey_gallery.tscn` Hint）：
+  - 常量 `ORBIT_SENSITIVITY 0.006`、`ORBIT_PITCH_LIMIT 1.25`、`ORBIT_MIN_DIST 3`、`ORBIT_MAX_DIST 45`、`CAMERA_HOME_TARGET (0,0.3,0)`、`CAMERA_HOME_DIST 19`；变量 `_cam_target/_cam_yaw/_cam_pitch/_cam_dist/_orbiting`。
+  - `_sync_camera_from_scene()`（`_ready` 里从 tscn 的 Camera3D 反推参数）、`_update_camera()`（球坐标摆位 + `look_at`）、`_reset_camera()`。
+  - 输入：右键/中键按住拖动 → yaw -= relative.x*0.006、pitch += relative.y*0.006（限 ±1.25）；滚轮 → dist *= 0.9/1.1（限 3~45）；`R` 复位。
+  - 拖动平面从固定 z 改成过 `_drag_plane_point`、法线 = 相机视线的平面（新 `_mouse_on_view_plane`，删 `_mouse_on_z`）→ 相机转到任何角度都能拖。
+  - 验证：yaw=-0.72/pitch=0.24 后 look err=0.0000、滚轮 19→17.1、R 回 (0,0.3,19)；环绕后 `_pick` 命中 T 且 `_drag_to` 位移 0.546 ✓；运行实例截图 `/tmp/cam_orbit_v1.png`（转后）与 `/tmp/cam_hint_v1.png`（复位、两行 Hint 含「右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位」）。
+  - Hint：`offset_top -56→-78`，文案加第二行 `\n右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位`。
+- 注意：窗口被遮挡/失焦时渲染暂停 → 截图是旧帧；`DisplayServer.window_move_to_foreground()` 后再截才更新（`get_game_screenshot` 也一样）。
+- 状态：`monkey_gallery.gd` / `monkey_gallery.tscn` 改动；游戏已重启加载新脚本，复位到初始 10 只堆叠、joints 0 links 0、相机复位。临时测试 `.tmp/cluster_*.gd`、`.tmp/grab_dist_*.gd` 未入库（.tmp 忽略）。
