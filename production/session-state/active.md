@@ -392,3 +392,23 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 渲染闸门：`main/main.cpp` `wants_present = can_any_window_draw() || has_additional_outputs()`；macOS `window_can_draw()` = 窗口 `is_visible`。
   实测最小化/被完全盖住 → `_process` 照跑但 `get_frames_drawn()` 冻结；失焦不影响；`--headless` dummy 不能出 3D 图。
 - `docs/ENVIRONMENT.md` 加 §4.2 写用法与原理。
+
+### 场景重建：湖面 + 环湖树 + 树枝挂点 + 45° 俯视相机（2026-12-25 13:2x–13:4x）
+
+- 用户 m08895：「重新搭一下我们的游戏场景，做一个湖面，湖面周围看实际情况去种树，用树枝作为原始挂点，最好找资源而不是基础模型搭，相机 45 度往下看」。
+- 资源（都放 `godot/assets/models/nature/`，CC0）：
+  - `cartoony/`：OGA「Cartoony Trees」5 个 GLB（arbol_1/2/3/6/7，Blender 5.2 从 .blend 转，材质按名字重建：tronco/rama→Wood、copa→Leaf；源脚本 `/tmp/cartoony_trees/export_glb.py`）。
+  - `kenney/`：Kenney Nature Kit 的 rock_largeA/B/C、rock_smallA/B/C、grass、plant_bushDetailed、log（27 个 glb + LICENSE）。
+- 新 shader `godot/src/game3d/shaders/`：`grass.gdshader`（世界坐标 fbm 草地）、`shore.gdshader`（UV 圆外 discard 沙岸）、`water.gdshader`（UV 圆内，深浅蓝 + 流动 fbm 亮纹 + 边缘白沫）。
+- `monkey_gallery.tscn`（由 `/tmp/gen_gallery_tscn.py` 生成；Transform3D 的 9 个数是行主序）：
+  - Camera3D：位置 (0, 12.97, 11.47) 看向 (0,-4,-5.5)，pitch 45°（`Transform3D(1,0,0, 0,0.70711,0.70711, 0,-0.70711,0.70711, …)`），fov 40。
+  - DirectionalLight3D：light_energy 1.25、shadow_enabled、directional_shadow_max_distance 70（rotation 在 `_ready` 设为 (-50,35,0)）；Environment 背景 (0.56,0.73,0.87)、环境光 0.55。
+  - Ground 120×120 草地平面 (0,-4.95,-10)；Lake/Shore 9.8×8.2 @ (0,-4.93,-6.5)、Lake/Water 8.6×7.0 @ (0,-4.90,-6.5)。
+  - Trees 10 棵（arbol_2 ×2 挂点树 Tree05 (-3.6,-9.8) yaw170 s0.75、Tree06 (3.6,-9.2) yaw170 s0.72；其余 arbol_3/6/7 后排+两侧，s 0.62–0.85）；Props 21 个（石头/草/灌木/木头，避开树）。
+- `monkey_gallery.gd`：
+  - `BRANCH_POINTS` 换成 Tree05/Tree06 各 3 个世界坐标（arbol_2 本地枝点 left(-0.83,2.66,-0.53)/fwd(-0.135,3.64,0.72)/right(0.36,4.10,-0.35) × 缩放 + 摆位 + yaw 旋转）：(-3.06,-2.96,-9.3)、(-3.41,-2.22,-10.31)、(-3.91,-1.88,-9.59)、(4.12,-3.03,-8.72)、(3.79,-2.33,-9.69)、(3.30,-2.0,-9.0)。
+  - `_make_branch()` 去掉横杆，只留 0.13 黄球；标记球加大（0.085/0.09）。
+  - `CAMERA_HOME_TARGET (0,-4,-5.5)`、`CAMERA_HOME_DIST 24`、新增 `CAMERA_HOME_PITCH 0.7853982`，`_reset_camera()` 用 45°。
+- 验证：`--check-only` exit 0；静默截图 `/tmp/scene_v5.png`（UI hide 后）——湖面完整、环湖树、猴子堆在下方、两个挂点树上的黄球可见。真实窗口截图待重启游戏。
+- 注意：静默 harness 的 SubViewport 是 540×960，而项目 UI 布局按 1080×1920（stretch canvas_items）→ 静默截图里 UI 显得 2× 大，只是 harness 现象，真实窗口正常。
+- 临时脚本/截图在 `/tmp`，`.tmp/` 与 `.verify-logs/` 不入库。
