@@ -73,6 +73,16 @@ const ORBIT_MAX_DIST := 45.0
 const CAMERA_HOME_TARGET := Vector3(0.0, -2.0, -6.0)
 const CAMERA_HOME_DIST := 30.0
 const CAMERA_HOME_PITCH := 0.7853982  # 45°（正 = 相机在焦点上方往下看）
+## 拖动相机：拖到树枝区时平滑切正视（俯仰 45°→~3°，焦点移到枝点那一层），
+## 正对着树枝瞄准；拖回湖边 / 松手 → 平滑回到进入前的视角。
+const DRAG_FRONT_PITCH := 0.05
+const DRAG_FRONT_TARGET := Vector3(0.0, 1.5, -9.2)
+const DRAG_FRONT_DIST := 28.0
+## 抓点离任一树枝挂点的 3D 距离 < ENTER → 切正视；> EXIT → 切回（滞回，避免边界来回抖）
+const DRAG_FRONT_ENTER_DIST := 3.2
+const DRAG_FRONT_EXIT_DIST := 4.6
+## 相机平滑过渡速度（指数逼近，越大越快）
+const CAM_BLEND_RATE := 5.0
 
 ## 抓点「挨在一起」的判定半径（世界单位）：同一只猴子的两个抓点（手 / 脚 / 尾巴）离得比这近就算一簇。
 ## 一簇里只要有一个抓点抓住目标，同簇的其它空闲抓点也一起抓上同一个目标；
@@ -124,6 +134,14 @@ var _cam_yaw := 0.0
 var _cam_pitch := 0.0
 var _cam_dist := CAMERA_HOME_DIST
 var _orbiting := false
+## 拖动时自动切正视（见 _update_drag_camera）
+var _front_cam_on := false
+## 切正视前玩家自己的相机状态（退出时平滑回去）：{target, yaw, pitch, dist}
+var _cam_saved: Dictionary = {}
+## 相机平滑目标（非空 = 正在过渡）；key 同上
+var _cam_goal: Dictionary = {}
+## 最近一次拖动的鼠标位置（相机过渡时用它重锚拖动平面，让抓点世界位置保持不动）
+var _drag_mouse := Vector2.ZERO
 ## 猴子 → 原位（松手没吸附就回原位）
 var _home: Dictionary = {}
 ## 拖动时显示的空闲挂点小球 / 被拖猴子的空闲抓点小球 / 吸附目标高亮
@@ -195,11 +213,77 @@ func _update_camera() -> void:
 
 ## 复位相机（R）
 func _reset_camera() -> void:
+	_cancel_cam_anim()
 	_cam_target = CAMERA_HOME_TARGET
 	_cam_yaw = 0.0
 	_cam_pitch = CAMERA_HOME_PITCH
 	_cam_dist = CAMERA_HOME_DIST
 	_update_camera()
+
+
+## 玩家自己动相机（右键环绕 / 滚轮 / R）→ 取消自动过渡，相机归玩家管
+func _cancel_cam_anim() -> void:
+	_cam_goal = {}
+	_front_cam_on = false
+	_cam_saved = {}
+
+
+## 拖动相机：抓点靠近树枝挂点 → 平滑切到正视；拖回湖边 → 平滑回到进入前的视角（滞回）
+func _update_drag_camera() -> void:
+	if _dragging == null:
+		return
+	var pin: Vector3 = _dragging.drag_pin_world
+	var near := 1e9
+	for bp in BRANCH_POINTS:
+		near = minf(near, pin.distance_to(bp))
+	if not _front_cam_on:
+		if near < DRAG_FRONT_ENTER_DIST:
+			_front_cam_on = true
+			_cam_saved = {"target": _cam_target, "yaw": _cam_yaw, "pitch": _cam_pitch, "dist": _cam_dist}
+			_cam_goal = {"target": DRAG_FRONT_TARGET, "yaw": 0.0, "pitch": DRAG_FRONT_PITCH, "dist": DRAG_FRONT_DIST}
+	elif near > DRAG_FRONT_EXIT_DIST:
+		_leave_front_cam()
+
+
+## 退出正视：平滑回到切正视前玩家自己的相机状态
+func _leave_front_cam() -> void:
+	if not _front_cam_on:
+		return
+	_front_cam_on = false
+	_cam_goal = _cam_saved.duplicate()
+	_cam_saved = {}
+
+
+## 相机平滑过渡到 _cam_goal；过渡中若正在拖猴子 → 重锚拖动平面，让抓点世界位置保持不动
+## （相机一转，视线方向就变了 → 平面法线变了，不重锚的话抓点会被弹走）。
+func _blend_camera(delta: float) -> void:
+	if _cam_goal.is_empty():
+		return
+	var k: float = 1.0 - exp(-CAM_BLEND_RATE * delta)
+	_cam_target = _cam_target.lerp(_cam_goal["target"], k)
+	_cam_yaw = lerpf(_cam_yaw, _cam_goal["yaw"], k)
+	_cam_pitch = lerpf(_cam_pitch, _cam_goal["pitch"], k)
+	_cam_dist = lerpf(_cam_dist, _cam_goal["dist"], k)
+	var done: bool = _cam_target.distance_to(_cam_goal["target"]) < 0.02 and absf(_cam_yaw - _cam_goal["yaw"]) < 0.002 and absf(_cam_pitch - _cam_goal["pitch"]) < 0.002 and absf(_cam_dist - _cam_goal["dist"]) < 0.02
+	if done:
+		_cam_target = _cam_goal["target"]
+		_cam_yaw = _cam_goal["yaw"]
+		_cam_pitch = _cam_goal["pitch"]
+		_cam_dist = _cam_goal["dist"]
+		_cam_goal = {}
+	_update_camera()
+	if _dragging != null:
+		_reanchor_drag_plane()
+
+
+## 相机在动时保持「鼠标这只手」抓着的质点在世界上不动：
+## 拖动平面改成过当前抓点、法线 = 新视线方向，并重算偏移量，使 pin = 平面交点 + 偏移 仍等于原 pin。
+func _reanchor_drag_plane() -> void:
+	if _dragging == null:
+		return
+	var pin: Vector3 = _dragging.drag_pin_world
+	_drag_plane_point = pin
+	_drag_offset = pin - _mouse_on_view_plane(_drag_mouse, _drag_plane_point)
 
 
 func reset_fur() -> void:
@@ -319,16 +403,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			_orbiting = event.pressed
 			return
 		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_cancel_cam_anim()
 			_cam_dist = clampf(_cam_dist * 0.9, ORBIT_MIN_DIST, ORBIT_MAX_DIST)
 			_update_camera()
 			return
 		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_cancel_cam_anim()
 			_cam_dist = clampf(_cam_dist * 1.1, ORBIT_MIN_DIST, ORBIT_MAX_DIST)
 			_update_camera()
 			return
 	if event is InputEventMouseMotion:
 		if _orbiting:
 			# 按住右键（或中键）拖 → 绕着焦点转
+			_cancel_cam_anim()
 			_cam_yaw -= event.relative.x * ORBIT_SENSITIVITY
 			_cam_pitch = clampf(_cam_pitch + event.relative.y * ORBIT_SENSITIVITY, -ORBIT_PITCH_LIMIT, ORBIT_PITCH_LIMIT)
 			_update_camera()
@@ -440,12 +527,14 @@ func _pick(mouse_pos: Vector2) -> void:
 	best.begin_drag()
 	_drag_plane_point = gw
 	_drag_offset = gw - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
+	_drag_mouse = mouse_pos
 	_update_dots()
 
 
 func _drag_to(mouse_pos: Vector2) -> void:
 	if _dragging == null:
 		return
+	_drag_mouse = mouse_pos
 	# 鼠标这只「手」的位置 → 被抓质点要去的世界位置（monkey3d 每 tick 把该质点钉到这里）
 	var p: Vector3 = _mouse_on_view_plane(mouse_pos, _drag_plane_point) + _drag_offset
 	# 手不能把抓点按到地板下面（不然被钉住的质点会穿进地面）
@@ -461,6 +550,9 @@ func _drag_to(mouse_pos: Vector2) -> void:
 func _process(delta: float) -> void:
 	if _bone_debug:
 		_update_bone_debug()
+	if _dragging != null:
+		_update_drag_camera()
+	_blend_camera(delta)
 	if _dragging == null:
 		return
 	_dots_frame += 1
@@ -563,7 +655,7 @@ func _find_snaps() -> Array:
 		for bi in range(BRANCH_POINTS.size()):
 			if _branch_taken(bi):
 				continue
-			var d0: float = _snap_dist(wa, BRANCH_POINTS[bi])
+			var d0: float = _aim_dist(wa, BRANCH_POINTS[bi])
 			if d0 < SNAP_RADIUS:
 				out.append({"kind": "branch", "gi": gi, "bi": bi, "dist": d0})
 		for m in monkeys:
@@ -572,7 +664,7 @@ func _find_snaps() -> Array:
 			for hi in range(m.hang_count()):
 				if m._hang_presets[hi]["used"]:
 					continue
-				var d1: float = _snap_dist(wa, m.hang_world(hi))
+				var d1: float = _aim_dist(wa, m.hang_world(hi))
 				if d1 < SNAP_RADIUS:
 					out.append({"kind": "preset", "gi": gi, "m": m, "hi": hi, "dist": d1})
 			# 表面任意点：离抓点最近的网格顶点
@@ -590,7 +682,7 @@ func _find_snaps() -> Array:
 			for hi in range(dm.hang_count()):
 				if dm._hang_presets[hi]["used"]:
 					continue
-				var d2: float = _snap_dist(wg, dm.hang_world(hi))
+				var d2: float = _aim_dist(wg, dm.hang_world(hi))
 				if d2 < SNAP_RADIUS:
 					out.append({"kind": "grab_preset", "m": m, "gi": gi, "hi": hi, "dist": d2})
 			var hs2: Dictionary = dm.nearest_surface(wg, SNAP_RADIUS)
@@ -616,8 +708,18 @@ func _snap_dist(a: Vector3, b: Vector3) -> float:
 	return a.distance_to(b)
 
 
+## 拖动吸附判定：只算沿相机视线方向的「垂直距离」= 屏幕上离多近（忽略深度）。
+## 拖动平面把深度锁死了（45° 时深度和高度绑在一起），3D 距离会把屏幕上明明对上的点判成够不着；
+## 松手时 _drop 会把整只猴挪到目标深度 → 深度差由程序对齐。
+func _aim_dist(a: Vector3, b: Vector3) -> float:
+	var n: Vector3 = -$Camera3D.global_transform.basis.z
+	var d: Vector3 = a - b
+	return (d - n * d.dot(n)).length()
+
+
 func _drop() -> void:
 	var m = _dragging
+	_leave_front_cam()
 	var cands: Array = _find_snaps()
 	_dragging = null
 	_hide_dots()
@@ -729,7 +831,7 @@ func _clustered_free_grabs(m, gi: int, target_world: Vector3) -> Array:
 		if gj == gi or m._grabs[gj]["used"]:
 			continue
 		var q: Vector3 = m.grab_world(gj)
-		if q.distance_to(p) <= GRAB_CLUSTER_RADIUS or q.distance_to(target_world) <= SNAP_RADIUS:
+		if q.distance_to(p) <= GRAB_CLUSTER_RADIUS or _aim_dist(q, target_world) <= SNAP_RADIUS:
 			out.append(gj)
 	return out
 
