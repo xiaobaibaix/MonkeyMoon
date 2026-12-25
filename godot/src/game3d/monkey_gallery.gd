@@ -48,18 +48,21 @@ const PILE_SLOTS: Array = [
 
 ## 树枝上的固定挂点（世界坐标，直接落在场景 Trees/Tree05、Tree06 两棵 arbol_2 的树枝上）：
 ## 每项 = 树摆位 + 树缩放 × arbol_2 本地枝点（绕 Y 按 yaw 旋转）。
-##   Tree05（位置 (-3.6, -4.95, -9.8)，yaw 170°，scale 2.0）
+##   Tree05（位置 (-3.6, -4.95, -9.2)，yaw 170°，scale 2.0）
 ##     left  = 左枝本地 (-0.83, 2.66, -0.53)（朝湖心）
 ##     fwd   = 前枝本地 (-0.135, 3.64, 0.72)
 ##     right = 右枝本地 (0.36, 4.10, -0.35)
 ##   Tree06（位置 (3.6, -4.95, -9.2)，yaw 170°，scale 1.9）同样三个本地枝点
+## 三根树枝都在 tscn 里绕树干 Y 轴转过了（Circle_002/3/4 的 transform 覆盖）：
+## 枝点全部落在 z = -9.2 这个平面上 = 正视相机（DRAG_FRONT_TARGET 所在）看的那一层，
+## 正视下拖猴子横向对枝点，不用再前后凑深度。
 const BRANCH_POINTS: Array = [
-	Vector3(-2.15, 0.37, -8.47),   # Tree05 左枝（朝湖心）
-	Vector3(-3.08, 2.33, -11.17),  # Tree05 前枝
-	Vector3(-4.43, 3.25, -9.24),   # Tree05 右枝
-	Vector3(4.98, 0.10, -7.93),    # Tree06 左枝
-	Vector3(4.09, 1.97, -10.50),   # Tree06 前枝
-	Vector3(2.81, 2.84, -8.66),    # Tree06 右枝（朝湖心）
+	Vector3(-1.632, 0.370, -9.182),   # Tree05 左枝（朝湖心）
+	Vector3(-2.135, 2.330, -9.182),   # Tree05 前枝
+	Vector3(-4.601, 3.250, -9.219),   # Tree05 右枝
+	Vector3(1.731, 0.104, -9.217),    # Tree06 左枝
+	Vector3(2.208, 1.966, -9.219),    # Tree06 前枝
+	Vector3(4.551, 2.840, -9.180),    # Tree06 右枝（朝湖心）
 ]
 ## 松手吸附半径（世界单位；猴子约 2 单位高）
 const SNAP_RADIUS := 0.5
@@ -136,6 +139,8 @@ var _cam_dist := CAMERA_HOME_DIST
 var _orbiting := false
 ## 拖动时自动切正视（见 _update_drag_camera）
 var _front_cam_on := false
+## 手动切的正视（「视角」按钮 / V 键）：不随拖拽自动进出，直到再按一次或手动转相机
+var _front_cam_manual := false
 ## 切正视前玩家自己的相机状态（退出时平滑回去）：{target, yaw, pitch, dist}
 var _cam_saved: Dictionary = {}
 ## 相机平滑目标（非空 = 正在过渡）；key 同上
@@ -193,6 +198,8 @@ func _ready() -> void:
 		_home[m] = PILE_SLOTS[i][0]
 	_sync_camera_from_scene()
 	$UI/FurPanel.refresh()
+	$UI/CamButton.pressed.connect(_on_cam_button)
+	_update_cam_button()
 
 
 # ---------------------------------------------------------------- 相机环绕观测
@@ -229,6 +236,7 @@ func _reset_camera() -> void:
 func _cancel_cam_anim() -> void:
 	_cam_goal = {}
 	_front_cam_on = false
+	_front_cam_manual = false
 	_cam_saved = {}
 
 
@@ -236,6 +244,8 @@ func _cancel_cam_anim() -> void:
 func _update_drag_camera() -> void:
 	if _dragging == null:
 		return
+	if _front_cam_manual:
+		return  # 玩家手动切的正视：拖拽不自动切走
 	# 过渡中不判进入/退出：相机一动抓点就跟着鼠标走，距离会瞬变，中途判定会在两个视角间来回抖
 	if not _cam_goal.is_empty():
 		return
@@ -254,11 +264,39 @@ func _update_drag_camera() -> void:
 
 ## 退出正视：平滑回到切正视前玩家自己的相机状态
 func _leave_front_cam() -> void:
-	if not _front_cam_on:
+	if not _front_cam_on or _front_cam_manual:
 		return
 	_front_cam_on = false
 	_cam_goal = _cam_saved.duplicate()
 	_cam_saved = {}
+
+
+## 「视角」按钮 / V 键：手动在 45° 俯视 ↔ 正视之间平滑切换（不依赖拖到树枝附近才自动切）。
+func _on_cam_button() -> void:
+	if _dragging != null:
+		_drop()
+	if _front_cam_on:
+		# 回 45°：有保存的进入前视角就回去，没有就回默认视角
+		_front_cam_on = false
+		_front_cam_manual = false
+		if _cam_saved.is_empty():
+			_cam_goal = {"target": CAMERA_HOME_TARGET, "yaw": 0.0, "pitch": CAMERA_HOME_PITCH, "dist": CAMERA_HOME_DIST}
+		else:
+			_cam_goal = _cam_saved.duplicate()
+		_cam_saved = {}
+	else:
+		_front_cam_on = true
+		_front_cam_manual = true
+		_cam_saved = {"target": _cam_target, "yaw": _cam_yaw, "pitch": _cam_pitch, "dist": _cam_dist}
+		_cam_goal = {"target": DRAG_FRONT_TARGET, "yaw": 0.0, "pitch": DRAG_FRONT_PITCH, "dist": DRAG_FRONT_DIST}
+	_update_cam_button()
+
+
+func _update_cam_button() -> void:
+	var btn: Button = $UI/CamButton
+	var want := "视角：正视（点击回 45°）" if _front_cam_on else "视角：45° 俯视（点击切正视）"
+	if btn.text != want:
+		btn.text = want
 
 
 ## 相机平滑过渡到 _cam_goal；过渡中若正在拖猴子 → 重锚拖动平面，让抓点世界位置保持不动
@@ -407,6 +445,13 @@ func _update_bone_debug() -> void:
 
 # ---------------------------------------------------------------- 输入
 
+## UI 控件（按钮 / 面板）会吃掉鼠标松开事件 → _unhandled_input 收不到，拖动会卡住；
+## 在 _input 里兜底：拖动中左键一松就地放手。
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed and _dragging != null:
+		_drop()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -472,6 +517,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_rotate_selected(Vector3(1, 0, 0), -ROTATE_STEP)
 	elif event.keycode == KEY_R:
 		_reset_camera()
+	elif event.keycode == KEY_V:
+		_on_cam_button()
 
 
 ## 旋转选中的猴子（正在拖就转被拖的那只）：绕身体中心转，画面位置不动。
@@ -571,6 +618,7 @@ func _process(delta: float) -> void:
 	if _dragging != null:
 		_update_drag_camera()
 	_blend_camera(delta)
+	_update_cam_button()
 	if _dragging == null:
 		return
 	_dots_frame += 1

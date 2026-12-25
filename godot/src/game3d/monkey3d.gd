@@ -160,6 +160,9 @@ const HANG_PRESETS: Dictionary = {
 
 ## 软体固定步长（和 2D 软体一样 1/60）
 const SOFT_DT := 1.0 / 60.0
+## 拖动成型：每步把质点往方块姿势拉的力度（× 成型进度 0→1）。
+## 配合 拖动成型时间=2s：约 0.5s 拉到 1/3，1s 拉到 8 成，1.5~2s 完全成型（渐进，不是一下弹回去）。
+const DRAG_POSE_PULL := 0.12
 ## nearest_surface 的粗筛余量：顶点离最近质点的最大距离（缩放 0.4 下实测 ~1.24）+ 余量
 const SURFACE_COARSE_MARGIN := 1.5
 ## 不参与软体模拟的骨骼：b_Root 在脚底原点是假根；眼睛是头的附属
@@ -256,6 +259,9 @@ const SOFT_PRIMARY: Dictionary = {
 @export_range(0.0, 20.0, 0.1) var 软体阻尼 := 0.9
 ## 约束迭代次数
 @export_range(1, 16, 1) var 迭代次数 := 8
+## 拖动成型时间（秒）：鼠标抓着拖着走时，软体从「被手提着垂下」逐渐过渡回预设方块姿势（0→1）。
+## 0 = 永远保持物理悬垂；2 = 抓 2 秒后完全成型（挂树枝前更好对准）。
+@export_range(0.0, 5.0, 0.1) var 拖动成型时间 := 2.0
 
 var skeleton: Skeleton3D
 var body: MeshInstance3D
@@ -314,6 +320,8 @@ var _branch_pins: Array = []
 var dragging := false
 var drag_pin_sim := -1
 var drag_pin_world := Vector3.ZERO
+## 拖动成型进度 0→1（见 拖动成型时间）；松手清零
+var _drag_pose := 0.0
 
 
 func _ready() -> void:
@@ -589,6 +597,11 @@ func _physics_process(delta: float) -> void:
 	if drag_pin_sim >= 0 and drag_pin_sim < _sim_pos.size():
 		_sim_pos[drag_pin_sim] = skeleton.global_transform.affine_inverse() * drag_pin_world
 		_sim_prev[drag_pin_sim] = _sim_pos[drag_pin_sim]
+	if dragging:
+		if 拖动成型时间 > 0.0:
+			_drag_pose = minf(1.0, _drag_pose + delta / 拖动成型时间)
+		else:
+			_drag_pose = 1.0
 	_sim_accum += delta
 	var steps := 0
 	while _sim_accum >= SOFT_DT and steps < 4:
@@ -652,6 +665,14 @@ func _soft_step(dt: float) -> void:
 			# （v = pos - prev）。以前连 prev 一起挪 = 保留旧速度 → 被钉住的抓点每帧带着旧速度冲出去
 			# 再被拉回，冲量被约束吃掉不了 → 挂着几分钟身体越拉越长（头被扯开）。
 			_sim_pos[_grabs[bgi]["sim"]] += pin_err
+	# 拖动成型：抓得越久，身体越回到预设方块姿势（整只按抓点对齐，抓点仍钉在鼠标处）。
+	# 刚抓起时 = 0（纯物理悬垂、提不同位置摆法不同），逐渐过渡到方块位姿 → 好对准挂点挂树枝。
+	if dragging and _drag_pose > 0.0 and drag_pin_sim >= 0 and drag_pin_sim < n:
+		var pin_local: Vector3 = skeleton.global_transform.affine_inverse() * drag_pin_world
+		var shift: Vector3 = pin_local - _sim_rest[drag_pin_sim]
+		var w: float = _drag_pose * DRAG_POSE_PULL
+		for k in range(n):
+			_sim_pos[k] = _sim_pos[k].lerp(_sim_rest[k] + shift, w)
 
 
 ## 形状匹配姿势弹簧（Horn 四元数法）：求出把静止形状转到当前形状的最优旋转 R，
@@ -1074,6 +1095,7 @@ func nearest_surface_planar(point_world: Vector3, max_dist: float, view_dir: Vec
 func begin_drag() -> void:
 	dragging = true
 	_sim_accum = 0.0
+	_drag_pose = 0.0
 
 
 ## 软体回到静止姿势（速度清零）
@@ -1088,6 +1110,7 @@ func reset_to_rest() -> void:
 func end_drag() -> void:
 	dragging = false
 	_sim_accum = 0.0
+	_drag_pose = 0.0
 	# 松开鼠标这只「手」：解除被抓质点的硬钉（挂上之后 _refresh_pins 已经清零也无妨）
 	if drag_pin_sim >= 0 and drag_pin_sim < _sim_pinned.size():
 		_sim_pinned[drag_pin_sim] = 0
