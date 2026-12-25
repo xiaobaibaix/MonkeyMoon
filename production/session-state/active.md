@@ -467,3 +467,15 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
   - `_pick()` / `_drag_to()` 记 `_drag_mouse`。
 - 验证：headless `/tmp/aim_cam_test.gd`：pin 离 bp0 3.19 触发正视；pitch→0.05；aim_dist 0.069 时 3D 距离 2.69 也 cands=1；drop → branch_links=1、grab_err=0.001；相机回 45°（pitch 0.785 / dist 30 / target (0,-2,-6)）。`/tmp/drag_test.gd`、`/tmp/branch_reach_test.gd` 回归通过（`drag_vel_test.gd` 已过时引用 `_drag_vel`，弃用）。
 - 真实窗口：`run_project` 重启；用 `execute_game_script` 建 DragHelper 自动「移→等 1.2s→瞄准→drop→截图」。窗口失焦/被遮挡时 viewport 不刷新（process 仍跑），截图前需 `osascript -e 'tell application id "org.godotengine.godot" to activate'`。截图 `/tmp/aimcam_aim.png`（正视 + 蓝/黄/绿点）、`/tmp/aimcam_drop_front.png`、`/tmp/aimcam_drop_back.png`（回 45° 后猴子挂在树枝）。drop 后 branch_links=2（同一只猴 gi 0/1 都抓 bi 0，按设计同一只猴多抓点可共用挂点）、joints=0。
+
+### 修「切正视后抓点跟鼠标分离」（2026-12-25 15:1x）
+
+- 用户 m10604：切到正视后鼠标抓取点飘到别处（与鼠标分离）。
+- 复现 `/tmp/pin_cursor_test.gd`：TRIGGER 时 gap 16.5px → 过渡中 87→227px；根因 `_reanchor_drag_plane()` 把 pin 世界坐标钉死（相机转动 → 屏幕上漂走）。
+- 修复（`godot/src/game3d/monkey_gallery.gd`）：
+  - `_pick`：`_drag_screen_gap = cam.unproject_position(gw) - mouse_pos`；`_drag_depth = (gw - cam.global_position).dot(-cam.global_transform.basis.z)`。
+  - `_reanchor_drag_plane()`：`_drag_plane_point = cam.global_position + (-cam.basis.z) * _drag_depth`；pin = `_mouse_on_view_plane(_drag_mouse + _drag_screen_gap, _drag_plane_point)`（floor clamp）；`_drag_offset = p - _mouse_on_view_plane(_drag_mouse, _drag_plane_point)` → 抓点屏幕位置 = 鼠标 + 抓取时偏移，深度固定为抓取时深度（相机平移不会让抓点变深/变浅）。
+  - `_update_drag_camera()` 开头：`if not _cam_goal.is_empty(): return`（过渡中不判进入/退出，避免 45°↔正视来回抖）。
+- 验证：`/tmp/pin_cursor_test.gd` gap_px 全程 0.0，pin_dist 4.25；`/tmp/aim_cam_test.gd` 通过（TRIGGER at=41 pin_dist 3.21 → aim_dist 0.132 cands=2 → drop branch_links=2 grab_err 0.002 → 回 45°）；`/tmp/pin_exit_test.gd`：拖远（上移 300px）→ near>4.6 退出回 45°（toggles=0 稳定），鼠标拖回 bp0 屏幕位置 → 重新切正视（pin_dist 3.2）。
+- 真实窗口：restart `run_project res://src/game3d/monkey_gallery.tscn`（15:17:39）；DragHelper 自动 pick→移向 bp0→等过渡完 → `DRAGHELPER blend_done gap_px=0.0 pin_dist=4.11 pitch=0.05`（截图 `/tmp/pin_fix_win.png`）；drop 未瞄准 → links=0 joints=0（预期）。debug output 无报错。
+- 状态：本次改动随提交入库；游戏在跑新版本（初始堆）。
