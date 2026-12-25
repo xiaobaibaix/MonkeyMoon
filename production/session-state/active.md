@@ -374,3 +374,11 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 渲染会被遮挡暂停：`window_is_focused()` false 时 frames_drawn 可能完全不动；`osascript -e 'tell application "Godot" to activate'` 可短暂恢复（~1.8 s）。测帧率要确认窗口可见。
 - XFur Mobile：Unity 商店老资源（IrrSoft），已弃用（被 XFur Studio 2/3/4 取代），Godot 用不了；仅可参考思路（距离 LOD 等，项目已 `lod_enabled`）。
 - 结束状态：**已从 `/tmp/so_fluffy_orig_backup` 恢复原版 addon**（git status 里 addon 无改动）；project 已 stop；无代码改动入库。
+
+### 静默测试（2026-12-25 11:1x）
+
+- 用户投诉：`run_project` 抢鼠标、窗口被强制放到最上层；问 KimiCU 控制器为什么没起作用。
+- 根因三条：① `mcp__godot__run_project` 直接 spawn 普通 Godot 窗口（macOS 会激活应用）；② `mcp__godot__simulate_mouse_click/move` 走 `Input.warp_mouse`（`runtime_bridge.gd:379/391`）→ 真的移动系统指针；③ 我为截图在 `execute_game_script` 里反复调 `DisplayServer.window_move_to_foreground()`（因为窗口被遮挡时 Godot 暂停渲染、截图是旧帧）。
+- KimiCU 没坏：`mcp__cu__list_windows` 正常返回；只是 Godot 测试我全走 `mcp__godot__*`（引擎内 bridge），没走 `mcp__cu__*`。KimiCU 的 background click 不动真实指针，但不适合游戏内精确测试。
+- 加 `MONKEY_SILENT=1` 静默启动：`monkey_gallery.gd _ready` 里设 `DisplayServer.window_set_flag(WINDOW_FLAG_NO_FOCUS, true)` → 实测 `window_is_focused()==false`、flag true；但 macOS 仍激活 Godot 应用（菜单栏切换），且窗口被遮挡时 `Engine.get_frames_drawn()` 不动（静默模式下截不了新图）。`override.cfg` 的 no_focus 也测过（设置生效但仍激活）。
+- 约定写进 `docs/ENVIRONMENT.md §4.1`：别用 simulate_mouse_*（改 `Input.parse_input_event` 合成事件/直接调函数）；别调 window_move_to_foreground；逻辑测试用 `--headless --script`。commit `2c0411b`。
