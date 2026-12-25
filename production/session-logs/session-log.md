@@ -18490,3 +18490,22 @@ production/session-logs/session-log.md
 production/session-state/active.md
 ---
 
+## Session End: 20261224_180445
+### Commits
+947220a docs: 记录 2026-12-24 会话日志与状态
+1ec73d3 fix: 表面挂点整只刚体平移 + 约束修正同步 prev，修掉挂着时头乱晃/注入动能
+73d5f77 docs: 记录 2026-12-24 会话日志与状态
+4f1a706 feat: 3D 猴子连接完善 — 双向/多重吸附、接触自动抓取、跨猴子碰撞与性能优化
+---
+
+## Session End: 20261224_180529
+### Commits
+947220a docs: 记录 2026-12-24 会话日志与状态
+1ec73d3 fix: 表面挂点整只刚体平移 + 约束修正同步 prev，修掉挂着时头乱晃/注入动能
+73d5f77 docs: 记录 2026-12-24 会话日志与状态
+4f1a706 feat: 3D 猴子连接完善 — 双向/多重吸附、接触自动抓取、跨猴子碰撞与性能优化
+### Uncommitted Changes
+production/session-logs/.session-end.hash
+production/session-logs/session-log.md
+---
+

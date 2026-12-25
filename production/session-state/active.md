@@ -330,3 +330,10 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 附带修：`nearest_surface` 若主骨不在模拟表（bk<0，如眼睛顶点）返回 {}（以前返回 sim=-1 → `_sim_pos[-1]` 落尾骨）。
 - 复现 test `/tmp/headwobble_test.gd`（headless gallery：I 用 gi1 挂 b1，W 的 g0/g2 抓 I 头 surface off 1.15/0.82）：修前 240 帧头 avg 45°/帧 max 178.8、jerr 0.29~0.71；修后（含 whole-body+prev）600 帧 avg 16、末段 ~1.4°/帧、jerr ≤0.22，1200 帧末 0.5°/帧；关接触自动抓（NOCONTACT=1 测试开关，已删）600 帧末 0.2°/帧 jerr 0.012。中途试过「整只平移但不改 prev」有 NaN（shape match 后），加 pin prev 后消除；试过「跳过 pinned 质点」会 NaN → 弃。
 - 状态：改动在 `godot/src/game3d/monkey3d.gd`（未 commit）。运行中的游戏还是旧脚本，需重启场景才生效（会清空当前连接）→ 已问用户。
+
+### 3D 骨骼调试显示（2026-12-25 09:5x）
+
+- 用户 m07327「可以加一个调试显示一下骨骼吗？」。
+- `godot/src/game3d/monkey_gallery.gd`：`_bone_debug` 开关 + `_bone_debug_mesh`（MeshInstance3D + ImmediateMesh，unshaded / vertex_color_use_as_albedo / no_depth_test / render_priority 2，加在 gallery 根下）。`_make_bone_debug()` 在 `_ready` 调；`_update_bone_debug()` 每帧 `_process` 里重建：每只猴子 `xf = skeleton.global_transform`，黄线 `#ffd24a` = `_sim_edge_a/b` 骨段；质点画三轴小十字（r=0.07），绿 `#7dffb0` = 自由，红 `#ff5a5a` = `_sim_pinned != 0`（挂点/树枝 pin）。F3 在 `_unhandled_input` 切换（`_bone_debug` + mesh.visible，开时立刻 `_update_bone_debug()`）。`_process` 开头 `if _bone_debug: _update_bone_debug()`（拖动时也刷新）。
+- `monkey_gallery.tscn` Hint 文案缩短并加 `F3 骨骼`：`"从地上拖猴子块 → 挂到树枝或别的猴子挂点 → 松手吸附（Q/E 平面 · A/D 左右 · W/S 前后 · G 软体 · Space 推 · F3 骨骼）"`（原版加长会超出 540 宽，删了「挂点」「转」「一把」）。
+- 验证：`--check-only` exit 0；MCP run_project 起 gallery，`simulate_key` KEY_F3（4194334）开/关 → 截图 `/tmp/bone_on.png`（有黄线绿十字）→ 关 → `_bone_debug=false, visible=false`；注意窗口被遮挡时 `get_game_screenshot` 是旧帧，要 `DisplayServer.window_move_to_foreground()` 后再截。截图存 `godot/.verify-logs/monkey_bone_debug.png`（540x960，debug 开）。10 只猴子，每只 31 个质点 / 30 段骨。
