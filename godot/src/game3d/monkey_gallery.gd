@@ -686,7 +686,7 @@ func _find_snaps() -> Array:
 				if d1 < SNAP_RADIUS:
 					out.append({"kind": "preset", "gi": gi, "m": m, "hi": hi, "dist": d1})
 			# 表面任意点：离抓点最近的网格顶点
-			var hs: Dictionary = m.nearest_surface(wa, SNAP_RADIUS)
+			var hs: Dictionary = _nearest_surface_snap(m, wa)
 			if not hs.is_empty():
 				out.append({"kind": "surface", "gi": gi, "m": m, "hang": hs, "dist": hs["dist"]})
 	# 反向：别人的空闲抓点抓被拖猴子的挂点（只有已经挂着的猴子才伸得出手）
@@ -703,7 +703,7 @@ func _find_snaps() -> Array:
 				var d2: float = _aim_dist(wg, dm.hang_world(hi))
 				if d2 < SNAP_RADIUS:
 					out.append({"kind": "grab_preset", "m": m, "gi": gi, "hi": hi, "dist": d2})
-			var hs2: Dictionary = dm.nearest_surface(wg, SNAP_RADIUS)
+			var hs2: Dictionary = _nearest_surface_snap(dm, wg)
 			if not hs2.is_empty():
 				out.append({"kind": "grab_surface", "m": m, "gi": gi, "hang": hs2, "dist": hs2["dist"]})
 	out.sort_custom(func(a, b): return a["dist"] < b["dist"])
@@ -733,6 +733,13 @@ func _aim_dist(a: Vector3, b: Vector3) -> float:
 	var n: Vector3 = -$Camera3D.global_transform.basis.z
 	var d: Vector3 = a - b
 	return (d - n * d.dot(n)).length()
+
+
+## 吸附用的最近表面点：正视图下只按屏幕平面距离找（忽略深度），其它视角仍按 3D 距离。
+func _nearest_surface_snap(m, point_world: Vector3) -> Dictionary:
+	if _front_cam_on:
+		return m.nearest_surface_planar(point_world, SNAP_RADIUS, -$Camera3D.global_transform.basis.z)
+	return m.nearest_surface(point_world, SNAP_RADIUS)
 
 
 func _drop() -> void:

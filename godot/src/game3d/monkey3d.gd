@@ -1011,6 +1011,65 @@ func nearest_surface(point_world: Vector3, max_dist: float) -> Dictionary:
 	return {"sim": bk, "off": boff, "dist": best, "world": skeleton.global_transform * best_p}
 
 
+## 平面（屏幕）版最近表面点：只按「沿相机视线的垂直距离」找，忽略深度（正视图下的吸附用）。
+## 返回的 world 仍是那个顶点真实的世界坐标 —— 松手时 _drop 会把整只猴挪过去对齐。
+func nearest_surface_planar(point_world: Vector3, max_dist: float, view_dir: Vector3) -> Dictionary:
+	if _surf_k.is_empty():
+		return {}
+	var n: Vector3 = view_dir.normalized()
+	var gt: Transform3D = skeleton.global_transform
+	# 粗筛：骨骼质点离「过 point_world、沿视线的直线」的垂直距离
+	var near := false
+	for k in range(_sim_pos.size()):
+		var sw: Vector3 = gt * _sim_pos[k]
+		var dv0: Vector3 = sw - point_world
+		if (dv0 - n * dv0.dot(n)).length() < max_dist + SURFACE_COARSE_MARGIN:
+			near = true
+			break
+	if not near:
+		return {}
+	var best: float = max_dist
+	var best_depth: float = 1e9
+	var best_v := -1
+	var best_p := Vector3.ZERO
+	var vcount: int = _surf_k.size() / 4
+	for vi in range(vcount):
+		var p := Vector3.ZERO
+		for s in range(4):
+			var k2: int = _surf_k[vi * 4 + s]
+			if k2 < 0:
+				continue
+			p += ((_sim_globals[k2] as Transform3D) * _surf_off[vi * 4 + s]) * _surf_w[vi * 4 + s]
+		var pw: Vector3 = gt * p
+		var dvec: Vector3 = pw - point_world
+		var d: float = (dvec - n * dvec.dot(n)).length()
+		var dd: float = absf(dvec.dot(n))
+		if d < best:
+			best = d
+			best_depth = dd
+			best_v = vi
+			best_p = p
+		elif d <= best + 0.001 and dd < best_depth - 0.001:
+			# 屏幕位置几乎一样（身体前后两面）→ 取深度离抓点更近的那个，别前后乱跳
+			best_depth = dd
+			best_v = vi
+			best_p = p
+	if best_v < 0:
+		return {}
+	var bk := -1
+	var bw := -1.0
+	var boff := Vector3.ZERO
+	for s in range(4):
+		var k3: int = _surf_k[best_v * 4 + s]
+		if k3 >= 0 and _surf_w[best_v * 4 + s] > bw:
+			bw = _surf_w[best_v * 4 + s]
+			bk = k3
+			boff = _surf_off[best_v * 4 + s]
+	if bk < 0:
+		return {}
+	return {"sim": bk, "off": boff, "dist": best, "world": gt * best_p}
+
+
 ## 开始拖动：不复位软体 —— 保持它现在的姿势（躺着被提起来），由 drag_pin_sim 那颗质点被鼠标提着
 func begin_drag() -> void:
 	dragging = true
