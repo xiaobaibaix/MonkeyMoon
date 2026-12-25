@@ -82,7 +82,7 @@ const DRAG_FRONT_DIST := 28.0
 const DRAG_FRONT_ENTER_DIST := 3.2
 const DRAG_FRONT_EXIT_DIST := 4.6
 ## 相机平滑过渡速度（指数逼近，越大越快）
-const CAM_BLEND_RATE := 5.0
+const CAM_BLEND_RATE := 2.0
 
 ## 抓点「挨在一起」的判定半径（世界单位）：同一只猴子的两个抓点（手 / 脚 / 尾巴）离得比这近就算一簇。
 ## 一簇里只要有一个抓点抓住目标，同簇的其它空闲抓点也一起抓上同一个目标；
