@@ -440,3 +440,19 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
   - `_clear_connections()`（G）保留：所有猴子回 `_home[m]` + `reset_to_rest()` + `activated=false`（重置成初始堆再落一次）。
 - 验证：headless `/tmp/ragdoll_test.gd`：t=2s 各猴速度降到 ~0.4–3，t=7s 全 0（落地稳定），`joints=0 branch_links=0`（堆里不互抓）；`/tmp/ragdoll_test2.gd`：`_pick` 命中落地猴子前后质心一致（(2.676,-4.589,0.201) 不变），拖走再丢下落回地面，挂树枝 branch_links=1。真实窗口 run_project 截图 `/tmp/ragdoll_game.png`（复制 `godot/.verify-logs/ragdoll_v1.png`）：10 只猴子躺在湖边地面；用户已实际拖过几只（W 被拖到湖对面、X/T 等移位）。debug output 无场景报错。
 - 备注：`awake_test.gd` 旧断言依赖「悬空钉住」，现在未激活的 T 会落地 → 距离变大，属预期。
+
+### 鼠标当手拖动（2026-12-25 14:2x）
+
+- 用户 m09915：鼠标抓猴子时不要变成固定位姿、不要和地板穿模；要像一只手抓住猴子某个位置，保留它原本躺着的姿势，其余部分继续受重力悬垂、提不同位置摆法不同、移动时锤摆晃动。
+- `monkey3d.gd`：
+  - 新 `drag_pin_sim := -1`、`drag_pin_world := Vector3.ZERO`；`_physics_process` 不再 `if dragging ... return`：每 tick `_sim_pos[drag_pin_sim] = skeleton.global_transform.affine_inverse() * drag_pin_world; _sim_prev[drag_pin_sim] = _sim_pos[drag_pin_sim]`，然后照常 `_soft_step`（重力/骨长/形状弹簧都在跑）。
+  - `begin_drag()` 不再 `reset_to_rest()`（保持当前躺姿）；`end_drag()` 清 `_sim_pinned[drag_pin_sim]=0; drag_pin_sim=-1`。
+- `monkey_gallery.gd`：
+  - `_pick()` 记录离鼠标最近的质点 `best_k`；`best.drag_pin_sim=best_k; best._sim_pinned[best_k]=1`；`gw=skeleton.global_transform*_sim_pos[best_k]`；`drag_pin_world=gw; _drag_plane_point=gw; _drag_offset=gw-_mouse_on_view_plane(mouse_pos, _drag_plane_point)`（拖动平面过抓点、法线=视线方向）。
+  - `_drag_to()` 只设 `_dragging.drag_pin_world = _mouse_on_view_plane(mouse_pos, _drag_plane_point) + _drag_offset`，并 clamp `p.y = maxf(p.y, FLOOR_Y + _sim_radius[pin_k]*scale)`（手不能把抓点按进地板）。
+  - `_process()` 删掉 `_drag_vel/_drag_prev`，`_dots_frame += 1`，每 2 帧 `_update_dots()`；删掉 `_kick_drag_velocity`（软体自带动量，不再补随机踢力）。
+  - `_solve_collisions`/`_solve_floor` 不再跳过 `_dragging`；碰撞 anchors 里加 `if m.drag_pin_sim >= 0: anch[m.drag_pin_sim] = 1`。
+- 验证：`/tmp/drag_test.gd`：pick pin=4 pinned=1、pose preserved=true、hold 后质心随 pin 下方悬垂、提起 1.5 后质心在 pin 下约 1.0、横向移动后 swing_x_range≈0.60、pin 压地 min_bottom=-4.95000027（无穿模）、drop 后 dragging 清空 pin=-1 links=0 joints=0、落地 speed≈0.0002。`/tmp/branch_reach_test.gd`：pin 停在 bp2 上方 0.6，6 帧后 grab 离枝点 0.26 → cands 出现，drop 后 branch_links=1。
+- 真实窗口：`simulate_mouse_click(398,778, pressed=true)` → `_dragging` 命中 monkey0 pin=17 pinned=1；`simulate_mouse_move` 到 (398,560) 截图 `/tmp/drag_hand_v1.png` 悬垂；移到 (398,900) pin_world.y=-4.7419=FLOOR_Y+pin_r、min_bottom=-4.9500002；release 后 `_dragging` null、pins 清 0、joints=0 links=0。
+- 观察（未改）：拖动平面过「抓到的那个点」→ 能否够到树枝挂点取决于抓的是身体哪个部位（抓到低处/深处时平面更深；bp2/bp5 的 y+z≈-6 与典型抓点平面接近）。真实窗口里 pin 放到 bp2 正上方时 grab 距 bp2 ≈0.52–0.54（SNAP_RADIUS=0.5，差一点）；headless 里把 pin 停在枝点上方 0.6 则 6 帧内就吸附成功。拖动时右键环绕相机可改变平面法线、调整可及深度。
+- 备注：用户在我验证期间也实际拖了（monkey4 被拖到树那边后松手，之后又与 monkey0 形成 5 个 joint）。
