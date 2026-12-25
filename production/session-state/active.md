@@ -456,3 +456,14 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 真实窗口：`simulate_mouse_click(398,778, pressed=true)` → `_dragging` 命中 monkey0 pin=17 pinned=1；`simulate_mouse_move` 到 (398,560) 截图 `/tmp/drag_hand_v1.png` 悬垂；移到 (398,900) pin_world.y=-4.7419=FLOOR_Y+pin_r、min_bottom=-4.9500002；release 后 `_dragging` null、pins 清 0、joints=0 links=0。
 - 观察（未改）：拖动平面过「抓到的那个点」→ 能否够到树枝挂点取决于抓的是身体哪个部位（抓到低处/深处时平面更深；bp2/bp5 的 y+z≈-6 与典型抓点平面接近）。真实窗口里 pin 放到 bp2 正上方时 grab 距 bp2 ≈0.52–0.54（SNAP_RADIUS=0.5，差一点）；headless 里把 pin 停在枝点上方 0.6 则 6 帧内就吸附成功。拖动时右键环绕相机可改变平面法线、调整可及深度。
 - 备注：用户在我验证期间也实际拖了（monkey4 被拖到树那边后松手，之后又与 monkey0 形成 5 个 joint）。
+
+### 屏幕空间吸附 + 拖动时自动切正视（2026-12-25 14:3x–15:0x）
+
+- 用户 m10267：45° 下蓝点和黄点屏幕重合却吸不上（深度差）；希望拖动时相机切到「正视」。ask_user_question 选「A + B 都做」。
+- `godot/src/game3d/monkey_gallery.gd`（未提交→本次提交）：
+  - 常量：`DRAG_FRONT_PITCH 0.05`、`DRAG_FRONT_TARGET (0,1.5,-9.2)`、`DRAG_FRONT_DIST 28.0`、`DRAG_FRONT_ENTER_DIST 3.2`、`DRAG_FRONT_EXIT_DIST 4.6`、`CAM_BLEND_RATE 5.0`；变量 `_front_cam_on`、`_cam_saved`、`_cam_goal`、`_drag_mouse`。
+  - 函数：`_update_drag_camera()`（拖动时 pin 到最近树枝点 3D 距离 <3.2 → 存 `_cam_saved` 切正视；>4.6 → `_leave_front_cam()`）、`_leave_front_cam()`（`_drop()` 开头调用）、`_blend_camera(delta)`（`_process` 每帧；过渡中 `_reanchor_drag_plane()` 保持抓点世界位置不动）、`_reanchor_drag_plane()`、`_aim_dist(a,b)`（沿相机视线的垂直分量长度，即屏幕上的垂直距离）、`_cancel_cam_anim()`（滚轮/右键环绕/`_reset_camera` 调用）。
+  - `_find_snaps()` 的 branch / preset / surface 正向+反向候选距离全改 `_aim_dist`；`_clustered_free_grabs()` 第二条件也 `_aim_dist`；`_try_contact_grabs()` 仍 3D。
+  - `_pick()` / `_drag_to()` 记 `_drag_mouse`。
+- 验证：headless `/tmp/aim_cam_test.gd`：pin 离 bp0 3.19 触发正视；pitch→0.05；aim_dist 0.069 时 3D 距离 2.69 也 cands=1；drop → branch_links=1、grab_err=0.001；相机回 45°（pitch 0.785 / dist 30 / target (0,-2,-6)）。`/tmp/drag_test.gd`、`/tmp/branch_reach_test.gd` 回归通过（`drag_vel_test.gd` 已过时引用 `_drag_vel`，弃用）。
+- 真实窗口：`run_project` 重启；用 `execute_game_script` 建 DragHelper 自动「移→等 1.2s→瞄准→drop→截图」。窗口失焦/被遮挡时 viewport 不刷新（process 仍跑），截图前需 `osascript -e 'tell application id "org.godotengine.godot" to activate'`。截图 `/tmp/aimcam_aim.png`（正视 + 蓝/黄/绿点）、`/tmp/aimcam_drop_front.png`、`/tmp/aimcam_drop_back.png`（回 45° 后猴子挂在树枝）。drop 后 branch_links=2（同一只猴 gi 0/1 都抓 bi 0，按设计同一只猴多抓点可共用挂点）、joints=0。
