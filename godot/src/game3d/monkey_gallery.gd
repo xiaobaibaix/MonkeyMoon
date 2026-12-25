@@ -44,11 +44,20 @@ const PILE_SLOTS: Array = [
 	[Vector3(-1.2, -2.5, 0.15), 0.0],      # 团
 ]
 
-## 树枝上的一排挂点（固定挂点）：横杆在顶部中间，玩家把猴子的抓点拖到任意一个空挂点上。
+## 树枝上的固定挂点（世界坐标，直接落在场景 Trees/Tree05、Tree06 两棵 arbol_2 的树枝上）：
+## 每项 = 树摆位 + 树缩放 × arbol_2 本地枝点（绕 Y 按 yaw 旋转）。
+##   Tree05（位置 (-3.6, -4.95, -9.8)，yaw 170°，scale 0.75）
+##     left  = 左枝本地 (-0.83, 2.66, -0.53)（朝湖心）
+##     fwd   = 前枝本地 (-0.135, 3.64, 0.72)
+##     right = 右枝本地 (0.36, 4.10, -0.35)
+##   Tree06（位置 (3.6, -4.95, -9.2)，yaw 170°，scale 0.72）同样三个本地枝点
 const BRANCH_POINTS: Array = [
-	Vector3(-2.0, 3.8, 0.0),
-	Vector3(0.0, 3.8, 0.0),
-	Vector3(2.0, 3.8, 0.0),
+	Vector3(-3.06, -2.96, -9.3),   # Tree05 左枝（朝湖心）
+	Vector3(-3.41, -2.22, -10.31), # Tree05 前枝
+	Vector3(-3.91, -1.88, -9.59),  # Tree05 右枝
+	Vector3(4.12, -3.03, -8.72),   # Tree06 左枝
+	Vector3(3.79, -2.33, -9.69),   # Tree06 前枝
+	Vector3(3.30, -2.0, -9.0),     # Tree06 右枝（朝湖心）
 ]
 ## 松手吸附半径（世界单位；猴子约 2 单位高）
 const SNAP_RADIUS := 0.5
@@ -58,8 +67,10 @@ const ORBIT_SENSITIVITY := 0.006
 const ORBIT_PITCH_LIMIT := 1.25
 const ORBIT_MIN_DIST := 3.0
 const ORBIT_MAX_DIST := 45.0
-const CAMERA_HOME_TARGET := Vector3(0.0, 0.3, 0.0)
-const CAMERA_HOME_DIST := 19.0
+## 默认视角：45° 俯视湖边（相机在焦点斜上方）
+const CAMERA_HOME_TARGET := Vector3(0.0, -4.0, -5.5)
+const CAMERA_HOME_DIST := 24.0
+const CAMERA_HOME_PITCH := 0.7853982  # 45°（正 = 相机在焦点上方往下看）
 
 ## 抓点「挨在一起」的判定半径（世界单位）：同一只猴子的两个抓点（手 / 脚 / 尾巴）离得比这近就算一簇。
 ## 一簇里只要有一个抓点抓住目标，同簇的其它空闲抓点也一起抓上同一个目标；
@@ -145,7 +156,7 @@ func _ready() -> void:
 	Engine.physics_ticks_per_second = 60
 	# 数值越大越晚：要在所有猴子的 _physics_process 之后解连接约束
 	process_physics_priority = 10
-	$DirectionalLight3D.rotation_degrees = Vector3(-38.0, 28.0, 0.0)
+	$DirectionalLight3D.rotation_degrees = Vector3(-50.0, 35.0, 0.0)
 	_make_branch()
 	_make_markers()
 	_make_bone_debug()
@@ -186,7 +197,7 @@ func _update_camera() -> void:
 func _reset_camera() -> void:
 	_cam_target = CAMERA_HOME_TARGET
 	_cam_yaw = 0.0
-	_cam_pitch = 0.0
+	_cam_pitch = CAMERA_HOME_PITCH
 	_cam_dist = CAMERA_HOME_DIST
 	_update_camera()
 
@@ -229,34 +240,21 @@ func _make_sphere(radius: float, color: Color, emissive: float, through := false
 
 
 func _make_branch() -> void:
-	# 横杆（横跨三个挂点的长杆）
-	var bar := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.05
-	cyl.bottom_radius = 0.05
-	cyl.height = 4.8
-	bar.mesh = cyl
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color("#8a6a45")
-	bar.material_override = wood
-	bar.rotation_degrees = Vector3(0.0, 0.0, 90.0)
-	bar.position = Vector3(0.0, 3.8 + 0.22, 0.0)
-	add_child(bar)
-	# 树枝上的挂点小球
+	# 树枝挂点小球（树枝本身是场景 Trees/ 里的 arbol_2 模型，不再用横杆）
 	for p in BRANCH_POINTS:
-		var ball := _make_sphere(0.11, Color("#ffcf5a"), 1.2)
+		var ball := _make_sphere(0.13, Color("#ffcf5a"), 1.2)
 		ball.position = p
 		add_child(ball)
 
 
 func _make_markers() -> void:
 	for i in range(64):
-		var dot := _make_sphere(0.055, Color("#ffe08a"), 1.0, true)
+		var dot := _make_sphere(0.085, Color("#ffe08a"), 1.0, true)
 		dot.visible = false
 		add_child(dot)
 		_anchor_dots.append(dot)
 	for i in range(64):
-		var dot2 := _make_sphere(0.06, Color("#8ad8ff"), 1.2, true)
+		var dot2 := _make_sphere(0.09, Color("#8ad8ff"), 1.2, true)
 		dot2.visible = false
 		add_child(dot2)
 		_grab_dots.append(dot2)

@@ -2,45 +2,189 @@
 
 [ext_resource type="Script" path="res://src/game3d/monkey_gallery.gd" id="1_gallery"]
 [ext_resource type="PackedScene" path="res://src/game3d/fur_panel.tscn" id="2_fur"]
+[ext_resource type="Shader" path="res://src/game3d/shaders/grass.gdshader" id="3_grass"]
+[ext_resource type="Shader" path="res://src/game3d/shaders/shore.gdshader" id="4_shore"]
+[ext_resource type="Shader" path="res://src/game3d/shaders/water.gdshader" id="5_water"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/cartoony/arbol_6.glb" id="m_arbol_6"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/cartoony/arbol_3.glb" id="m_arbol_3"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/cartoony/arbol_7.glb" id="m_arbol_7"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/cartoony/arbol_2.glb" id="m_arbol_2"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_largeA.glb" id="m_rock_largeA"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_largeB.glb" id="m_rock_largeB"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_largeC.glb" id="m_rock_largeC"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_smallA.glb" id="m_rock_smallA"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_smallB.glb" id="m_rock_smallB"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/rock_smallC.glb" id="m_rock_smallC"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/grass.glb" id="m_grass"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/plant_bushDetailed.glb" id="m_plant_bushDetailed"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/kenney/log.glb" id="m_log"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0.09, 0.09, 0.13, 1)
+background_color = Color(0.56, 0.73, 0.87, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.62, 0.64, 0.78, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.74, 0.82, 0.93, 1)
+ambient_light_energy = 0.55
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
-size = Vector2(26, 16)
+size = Vector2(120, 120)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
-albedo_color = Color(0.17, 0.19, 0.21, 1)
-roughness = 0.95
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grass"]
+shader = ExtResource("3_grass")
 
-[node name="MonkeyGallery" type="Node3D" unique_id=1634661725]
+[sub_resource type="PlaneMesh" id="PlaneMesh_shore"]
+size = Vector2(9.8, 8.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shore"]
+shader = ExtResource("4_shore")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+size = Vector2(8.6, 7.0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("5_water")
+
+[node name="MonkeyGallery" type="Node3D"]
 script = ExtResource("1_gallery")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1972373261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 19)
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.70711, 0.70711, 0, -0.70711, 0.70711, 0, 12.97056, 11.47056)
 current = true
 fov = 40.0
+near = 0.5
+far = 200.0
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1597187671]
-light_energy = 1.3
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915, 0.42262, -0.38752, 0, 0.67559, 0.73728, 0.57358, -0.60302, 0.55339, 0, 10, 0)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1010696230]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")
 
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=1031337090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.95, 0)
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.95, -10)
 mesh = SubResource("PlaneMesh_ground")
-material_override = SubResource("StandardMaterial3D_ground")
+material_override = SubResource("ShaderMaterial_grass")
+cast_shadow = 0
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1447408097]
+[node name="Lake" type="Node3D" parent="."]
 
-[node name="FurPanel" parent="UI" unique_id=58747077 instance=ExtResource("2_fur")]
+[node name="Shore" type="MeshInstance3D" parent="Lake"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.93, -6.5)
+mesh = SubResource("PlaneMesh_shore")
+material_override = SubResource("ShaderMaterial_shore")
+cast_shadow = 0
 
-[node name="Hint" type="Label" parent="UI" unique_id=124458047]
+[node name="Water" type="MeshInstance3D" parent="Lake"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.9, -6.5)
+mesh = SubResource("PlaneMesh_water")
+material_override = SubResource("ShaderMaterial_water")
+cast_shadow = 0
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree01" parent="Trees" instance=ExtResource("m_arbol_6")]
+transform = Transform3D(0.425, 0, 0.73612, 0, 0.85, 0, -0.73612, 0, 0.425, -1.4, -4.95, -15)
+
+[node name="Tree02" parent="Trees" instance=ExtResource("m_arbol_3")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, -0, 0, 0.82, 1.8, -4.95, -15.8)
+
+[node name="Tree03" parent="Trees" instance=ExtResource("m_arbol_3")]
+transform = Transform3D(0.72444, 0, 0.19411, 0, 0.75, 0, -0.19411, 0, 0.72444, -4.4, -4.95, -13.4)
+
+[node name="Tree04" parent="Trees" instance=ExtResource("m_arbol_7")]
+transform = Transform3D(0.48209, 0, 0.57453, 0, 0.75, 0, -0.57453, 0, 0.48209, 4.6, -4.95, -13)
+
+[node name="Tree05" parent="Trees" instance=ExtResource("m_arbol_2")]
+transform = Transform3D(-0.73861, 0, 0.13024, 0, 0.75, 0, -0.13024, 0, -0.73861, -3.6, -4.95, -9.8)
+
+[node name="Tree06" parent="Trees" instance=ExtResource("m_arbol_2")]
+transform = Transform3D(-0.70906, 0, 0.12503, 0, 0.72, 0, -0.12503, 0, -0.70906, 3.6, -4.95, -9.2)
+
+[node name="Tree07" parent="Trees" instance=ExtResource("m_arbol_7")]
+transform = Transform3D(0.60622, 0, 0.35, 0, 0.7, 0, -0.35, 0, 0.60622, -5.6, -4.95, -7.6)
+
+[node name="Tree08" parent="Trees" instance=ExtResource("m_arbol_3")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, -0, 0, 0.7, 5.6, -4.95, -7.6)
+
+[node name="Tree09" parent="Trees" instance=ExtResource("m_arbol_3")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, -0, 0, 0.62, -4.9, -4.95, -5)
+
+[node name="Tree10" parent="Trees" instance=ExtResource("m_arbol_6")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, -0, 0, 0.62, 5, -4.95, -4.8)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Prop01_rock_largeA" parent="Props" instance=ExtResource("m_rock_largeA")]
+transform = Transform3D(1.7321, 0, 1, 0, 2, 0, -1, 0, 1.7321, -3.4, -4.95, -3.4)
+
+[node name="Prop02_rock_largeB" parent="Props" instance=ExtResource("m_rock_largeB")]
+transform = Transform3D(0.61564, 0, 1.6914, 0, 1.8, 0, -1.6914, 0, 0.61564, 5.6, -4.95, -11)
+
+[node name="Prop03_rock_largeC" parent="Props" instance=ExtResource("m_rock_largeC")]
+transform = Transform3D(1.5757, 0, 0.27784, 0, 1.6, 0, -0.27784, 0, 1.5757, -1.9, -4.95, -11.2)
+
+[node name="Prop04_rock_smallA" parent="Props" instance=ExtResource("m_rock_smallA")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, -0, 0, 1.6, -3.2, -4.95, -2.7)
+
+[node name="Prop05_rock_smallB" parent="Props" instance=ExtResource("m_rock_smallB")]
+transform = Transform3D(1.0725, 0, 0.8999, 0, 1.4, 0, -0.8999, 0, 1.0725, 3, -4.95, -1.5)
+
+[node name="Prop06_rock_smallC" parent="Props" instance=ExtResource("m_rock_smallC")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, -0, 0, 1.6, 1.6, -4.95, -10.5)
+
+[node name="Prop07_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, -0, 0, 3, -5.4, -4.95, -2.2)
+
+[node name="Prop08_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(1.592e-16, 0, 2.6, 0, 2.6, 0, -2.6, 0, 1.592e-16, -3, -4.95, -0.8)
+
+[node name="Prop09_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.2517, 0, 1.3, 0, 2.6, 0, -1.3, 0, 2.2517, 3.2, -4.95, -0.6)
+
+[node name="Prop10_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, -0, 0, 2.8, 5.2, -4.95, -6.6)
+
+[node name="Prop11_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(1.25, 0, 2.1651, 0, 2.5, 0, -2.1651, 0, 1.25, -4.1, -4.95, -6.4)
+
+[node name="Prop12_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, -0, 0, 2.5, -1.6, -4.95, -11.9)
+
+[node name="Prop13_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.3492, 0, 0.85505, 0, 2.5, 0, -0.85505, 0, 2.3492, 2.8, -4.95, -12.2)
+
+[node name="Prop14_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, -0, 0, 2.8, 0.6, -4.95, 1.8)
+
+[node name="Prop15_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(1.6712, 0, 1.9917, 0, 2.6, 0, -1.9917, 0, 1.6712, -1.6, -4.95, 2.3)
+
+[node name="Prop16_grass" parent="Props" instance=ExtResource("m_grass")]
+transform = Transform3D(2.5605, 0, 0.45149, 0, 2.6, 0, -0.45149, 0, 2.5605, 2.4, -4.95, 2.4)
+
+[node name="Prop17_plant_bushDetailed" parent="Props" instance=ExtResource("m_plant_bushDetailed")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, -0, 0, 2.2, -5.8, -4.95, -6.8)
+
+[node name="Prop18_plant_bushDetailed" parent="Props" instance=ExtResource("m_plant_bushDetailed")]
+transform = Transform3D(1.4142, 0, 1.4142, 0, 2, 0, -1.4142, 0, 1.4142, 5.9, -4.95, -6.3)
+
+[node name="Prop19_plant_bushDetailed" parent="Props" instance=ExtResource("m_plant_bushDetailed")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, -4.7, -4.95, -0.6)
+
+[node name="Prop20_plant_bushDetailed" parent="Props" instance=ExtResource("m_plant_bushDetailed")]
+transform = Transform3D(1.6914, 0, 0.61564, 0, 1.8, 0, -0.61564, 0, 1.6914, 4.4, -4.95, -0.4)
+
+[node name="Prop21_log" parent="Props" instance=ExtResource("m_log")]
+transform = Transform3D(1.2257, 0, 1.0285, 0, 1.6, 0, -1.0285, 0, 1.2257, 2.2, -4.95, 1.4)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="FurPanel" parent="UI" instance=ExtResource("2_fur")]
+
+[node name="Hint" type="Label" parent="UI"]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -49,7 +193,7 @@ offset_left = 20.0
 offset_top = -78.0
 offset_right = -20.0
 offset_bottom = -16.0
-theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
 theme_override_font_sizes/font_size = 18
 text = "从地上拖猴子块 → 挂到树枝或别的猴子挂点 → 松手吸附（Q/E 平面 · A/D 左右 · W/S 前后 · G 软体 · Space 推 · F3 骨骼）\n右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位"
 horizontal_alignment = 1

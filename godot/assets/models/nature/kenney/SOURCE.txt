@@ -1,0 +1,3 @@
+Kenney Nature Kit — CC0 (see LICENSE.txt)
+https://kenney.nl/assets/nature-kit
+Only the models used by godot/src/game3d/monkey_gallery.tscn are kept here.

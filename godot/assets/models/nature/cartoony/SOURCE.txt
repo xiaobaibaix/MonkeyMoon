@@ -1,0 +1,4 @@
+Cartoony treee set — Danimal — CC0 (public domain)
+https://opengameart.org/content/cartoony-treee-set
+Source files: Arbol 1/2/3/6/7.blend + textures (Copa de arbol.jpg, Tronco.jpg)
+Converted to glTF with Blender 5.2; materials rebuilt (Wood = Tronco.jpg, Leaf = Copa de arbol.jpg).
