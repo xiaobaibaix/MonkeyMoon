@@ -351,6 +351,7 @@ func _pick(mouse_pos: Vector2) -> void:
 		return
 	_selected = best
 	_dragging = best
+	best.activated = true
 	_detach_monkey(best)
 	best.begin_drag()
 	_drag_z = best.position.z
@@ -689,6 +690,7 @@ func _refresh_attached(m) -> void:
 func _clear_connections() -> void:
 	for m in monkeys:
 		m.clear_attachments()
+		m.activated = false
 		m.position = _home[m]
 		m.reset_to_rest()
 	_joints.clear()
@@ -894,6 +896,8 @@ func _try_contact_grabs() -> void:
 	for m in monkeys:
 		if not _is_held(m):
 			continue
+		if not m.activated:
+			continue
 		var free := false
 		for gi in range(m.grab_count()):
 			if not m._grabs[gi]["used"]:
@@ -907,7 +911,7 @@ func _try_contact_grabs() -> void:
 				continue
 			var wa: Vector3 = m.grab_world(gi)
 			for t in monkeys:
-				if t == m:
+				if t == m or not t.activated:
 					continue
 				for hi in range(t.hang_count()):
 					if t._hang_presets[hi]["used"]:

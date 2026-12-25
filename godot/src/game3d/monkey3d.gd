@@ -304,6 +304,9 @@ var _surf_off: PackedVector3Array = []
 var _surf_ready := false
 ## 已经接到树枝或别的猴子（= 不再用「最高质点钉死」的展示悬空）
 var _attached := false
+## 玩家拖过一次之后才「激活」：只有激活过的猴子才参与接触抓取（堆里没动过的静止猴子
+## 不主动抓别人，也不会被摆动的猴子抓上）。G 复位时清空。
+var activated := false
 ## 挂在树枝上的抓点：[{gi, world}]。可以同时挂多个（手、脚各抓一个挂点），每个每步拉回对应的树枝点
 var _branch_pins: Array = []
 ## 拖动中：不跑软体，整体刚性地跟鼠标走
@@ -642,8 +645,10 @@ func _soft_step(dt: float) -> void:
 				continue
 			var pin_target: Vector3 = skeleton.global_transform.affine_inverse() * (bp["world"] as Vector3)
 			var pin_err: Vector3 = pin_target - grab_local(bgi)
+			# 只改 _sim_pos、不挪 _sim_prev（同 shift_grab_world）：位置约束的修正要变成速度的一部分
+			# （v = pos - prev）。以前连 prev 一起挪 = 保留旧速度 → 被钉住的抓点每帧带着旧速度冲出去
+			# 再被拉回，冲量被约束吃掉不了 → 挂着几分钟身体越拉越长（头被扯开）。
 			_sim_pos[_grabs[bgi]["sim"]] += pin_err
-			_sim_prev[_grabs[bgi]["sim"]] += pin_err
 
 
 ## 形状匹配姿势弹簧（Horn 四元数法）：求出把静止形状转到当前形状的最优旋转 R，
@@ -806,13 +811,13 @@ func grab_world(gi: int) -> Vector3:
 
 
 ## 把抓点所在骨整体平移（世界坐标增量）
-## 修正要连 _sim_prev 一起挪：不然下一步 vel = pos - prev 会把约束修正当成速度，
-## 每 tick 往系统里注入动能 → 挂着的时候一直抖（碰撞修正早就这么做了）。
+## 只挪 _sim_pos、不挪 _sim_prev：约束修正要变成速度的一部分（PBD 的 vel = pos - prev）。
+## 以前连 prev 一起挪 = 保留旧速度 → 被钉住的抓点每帧带着旧速度飞出去再被拉回，
+## 冲量被约束吃掉不了 → 挂着时身体越拉越长（撕裂）。实测去掉后边只伸 ~1.2–1.8 倍就稳住。
 func shift_grab_world(gi: int, delta_world: Vector3) -> void:
 	var dl: Vector3 = skeleton.global_transform.basis.inverse() * delta_world
 	var k: int = _grabs[gi]["sim"]
 	_sim_pos[k] += dl
-	_sim_prev[k] += dl
 
 
 ## 用上的抓点 → 把手 / 脚 / 尾巴卷起来（抓取姿势）；没用上的回静止姿势
