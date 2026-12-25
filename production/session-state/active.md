@@ -486,3 +486,12 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - `godot/src/game3d/monkey_gallery.gd`：`CAM_BLEND_RATE` 5.0 → 2.0（指数逼近速率，过渡时长约 2.5 倍；指数逼近的「完成」判定阈值不变）。
 - 验证：`/tmp/pin_cursor_test.gd` 过渡完成 f=424（原 f=170），gap_px 全程 0.0；`/tmp/aim_cam_test.gd` 通过（TRIGGER at=41 pin_dist 3.2 → aim_dist 0.247 → drop branch_links=4 grab_err=0.001 → 回 45°）。
 - 已重启游戏（15:26:49）加载新速率。
+
+### 正视图下表面吸附改屏幕平面判定（2026-12-25 15:3x）
+
+- 用户 m10759：「还有平滑过去，以后，作用将限定在一个平面，不再是空间」→ ask_user_question（planar-mode）用户选 **「吸附判定只用屏幕平面」**（物理摆动不锁平面；接触抓取保持 3D）。
+- `godot/src/game3d/monkey3d.gd`：新增 `nearest_surface_planar(point_world, max_dist, view_dir)` —— 顶点距离取沿相机视线的垂直分量（屏幕距离），粗筛同样用垂直距离；同屏前后两个顶点取深度更近者；返回 `world` 仍是顶点真实世界坐标。
+- `godot/src/game3d/monkey_gallery.gd`：新增 `_nearest_surface_snap(m, point_world)`：`_front_cam_on` 时用 `m.nearest_surface_planar(point_world, SNAP_RADIUS, -$Camera3D.global_transform.basis.z)`，否则原 3D `nearest_surface`；`_find_snaps()` 正向 `surface` 与反向 `grab_surface` 都改用它（branch/preset 原本就是 `_aim_dist`）。
+- 验证 `/tmp/planar_snap_test.gd`：抓点与目标表面顶点屏幕重合、深度差 1.2 时 —— 45°（`_front_cam_on=false`）surface 候选 0（旧 3D `nearest_surface` 返回空）；正视（`_front_cam_on=true`）surface 候选 1、dist=0.0、world_err=0.0。
+- 回归：`aim_cam_test.gd`（cands=4 / drop links=4 err=0.001）、`pin_cursor_test.gd`（gap 0.0）、`pin_exit_test.gd`（拖远退出正视回 45°、可再进）通过。
+- 重启游戏 15:33:19 加载新代码（`has_planar=true`，无报错）。
