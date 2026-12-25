@@ -363,3 +363,14 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
   - Hint：`offset_top -56→-78`，文案加第二行 `\n右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位`。
 - 注意：窗口被遮挡/失焦时渲染暂停 → 截图是旧帧；`DisplayServer.window_move_to_foreground()` 后再截才更新（`get_game_screenshot` 也一样）。
 - 状态：`monkey_gallery.gd` / `monkey_gallery.tscn` 改动；游戏已重启加载新脚本，复位到初始 10 只堆叠、joints 0 links 0、相机复位。临时测试 `.tmp/cluster_*.gd`、`.tmp/grab_dist_*.gd` 未入库（.tmp 忽略）。
+
+### 绒毛插件评估：ShellFurSystem 分支 / XFur Mobile（2026-12-25 11:0x）
+
+- 用户 m08236 问 Jeff-Osbourn/ShellFurSystem 分支的移动端优化是否值得用，并要求「用一下试试看」；同时问 XFur Mobile。
+- 克隆 https://github.com/Jeff-Osbourn/ShellFurSystem.git 到 `/tmp/shellfur_eval`（maxvolume/sofluffy 的 fork；README 宣称 atlas / 简化内层 shader / 自适应 shell 分布 / culling / GPU instancing / compute，+40~70% FPS、instancing 3~10x、compute +280%）。原版 addon 备份 `/tmp/so_fluffy_orig_backup`。
+- 在 Godot 4.7.1 + Compatibility 下 fork **不能直接加载**：4 处 GDScript 错误 + 3 处 shader `Assignment to uniform`（inner/outer/instanced 的 `height` 被直接赋值）。本地补丁存 `/tmp/fork_local_patches.diff`（补丁版 `/tmp/shellfur_eval_patched`）：`so_fluffy.gd:1019` direction → `static_direction_local if != Vector3.ZERO else Vector3.UP`；`instanced_renderer.gd` initialize(parent: Node) / `fur_node: Node`；`gpu_physics_manager.gd:101` `var err: int = shader_file.parse_versions({})`；shader 用局部 `shell_height`。
+- 打补丁后 cascade 路径能跑，但**实测无提升**：原版 39.0 fps（20 s / 782 帧，540x960，10 只 × 3 面 × 64 shells）；fork ≈ 38~41 fps（0.5 s 采样 40/41/40）。
+- fork 主打的加速路径在我们这里走不通：GPU instancing 一开就报错（MultiMesh custom data 顺序、shader uniform 赋值、`FurInstancedRenderer.material` 不存在，`_physics_process` 每帧报错）；compute 预处理需要 RenderingDevice（Forward+），Compatibility 下每个 fur 一条 warning；shell culling 代码注释自认「只计算、未应用」。
+- 渲染会被遮挡暂停：`window_is_focused()` false 时 frames_drawn 可能完全不动；`osascript -e 'tell application "Godot" to activate'` 可短暂恢复（~1.8 s）。测帧率要确认窗口可见。
+- XFur Mobile：Unity 商店老资源（IrrSoft），已弃用（被 XFur Studio 2/3/4 取代），Godot 用不了；仅可参考思路（距离 LOD 等，项目已 `lod_enabled`）。
+- 结束状态：**已从 `/tmp/so_fluffy_orig_backup` 恢复原版 addon**（git status 里 addon 无改动）；project 已 stop；无代码改动入库。
