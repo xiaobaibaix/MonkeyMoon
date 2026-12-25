@@ -495,3 +495,15 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 验证 `/tmp/planar_snap_test.gd`：抓点与目标表面顶点屏幕重合、深度差 1.2 时 —— 45°（`_front_cam_on=false`）surface 候选 0（旧 3D `nearest_surface` 返回空）；正视（`_front_cam_on=true`）surface 候选 1、dist=0.0、world_err=0.0。
 - 回归：`aim_cam_test.gd`（cands=4 / drop links=4 err=0.001）、`pin_cursor_test.gd`（gap 0.0）、`pin_exit_test.gd`（拖远退出正视回 45°、可再进）通过。
 - 重启游戏 15:33:19 加载新代码（`has_planar=true`，无报错）。
+
+### 互抓 / 多目标关节导致拉伸成面条 —— 同一对猴子只连同一个挂点（2026-12-25 15:5x）
+
+- 用户 m10844 截图 + m10846：一只挂树枝的猴子被拉成一条竖线连到地面猴堆。
+- 现场（旧代码运行中）：links=1、joints=9（m2↔m3 互抓 + 多目标），m2 edge ratio 2443、m3 2760（爆炸）。
+- 根因：`_attach_joint` 允许同一对猴子之间造出「互抓」和「多个不同目标点」的关节；`_solve_joint` 的投影约束互相打架 → 越拉越长。
+- 修复 `godot/src/game3d/monkey_gallery.gd`：
+  - `_attach_joint()` 开头：`_pair_has_other_hang(ma, mb, hang)` → 跳过；`ma._grabs[gi]["used"]` → 跳过（修簇递归预计算列表导致同一抓点被连两次的重复关节）。
+  - 新增 `_pair_has_other_hang(ma, mb, hang)`：同一对猴子（任意方向）已有指向「同一只目标猴 + 同一挂点」的关节则放行（簇可多抓点同点），否则跳过。新增 `_same_hang(a, b)` 比较 kind / hi / sim+off。
+- 验证 `/tmp/chain_stretch_test.gd`（m2 挂 bp0 → 拖 m3 挂 m2 preset）：修前 joints 8、stretch 5~8x 持续震荡；修后 joints 2（同一目标点）、stretch 稳定 ~1.9–2.1x。
+- 回归：drag_test / hang_shapes_test / hang_drop_shapes_test / aim_cam_test / pin_cursor_test 全通过。
+- 重启游戏 15:59:08 加载新代码（初始堆 ratio 1.03–1.27、joints=0、无报错）。
