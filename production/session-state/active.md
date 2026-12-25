@@ -516,3 +516,16 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
   - 新增 `FRONT_BACK_TAP_Y := 0.60` 与 `_in_front_back_area(pos)`（`pos.y >= 视口高 * 0.60`，湖面 / 猴子堆所在的下方）。
   - `_unhandled_input` 左键按下：`_front_cam_on and not _front_cam_manual and _in_front_back_area(event.position)` → `_leave_front_cam()`（点下方区域切回原视角；按钮 / V 仍可用）。
 - 验证 `/tmp/front_stay_test.gd`：挂上后 front=true、pitch 0.050 保持 180 帧；点上方不变；点下方（540,1700）→ front=false → 过渡回 pitch 0.785 dist 30。`/tmp/front_miss_test.gd`：没挂上松手 → front=false 回 45°。
+
+
+### 拖动相机改「距离连续映射」（2026-12-25 16:5x）
+
+- 用户 m11403：「拖动猴子时鼠标会被移到树枝上方……视角平滑过去时应该提前开始，按抓点离树枝挂点的距离连续映射相机位姿，而不是一下切过去」。
+- `godot/src/game3d/monkey_gallery.gd`：
+  - 删 `DRAG_FRONT_ENTER_DIST`/`DRAG_FRONT_EXIT_DIST`；新增 `FRONT_BLEND_FAR := 6.0` / `FRONT_BLEND_NEAR := 3.0`；新增 `var _front_blend := 0.0`。
+  - 重写 `_update_drag_camera()`：每帧按 pin 到最近 `BRANCH_POINTS` 的 3D 距离 `near` 算 `t = smoothstep(clamp((FAR-near)/(FAR-NEAR),0,1))`；`t <= 0` → `_leave_front_cam()`；`t > 0` → `_cam_goal = lerp(_cam_saved, 正视位姿, t)`（target/yaw/pitch/dist 各分量 lerp）；首次进入时 `_cam_saved` 取当前相机（若 `_cam_goal` 非空即还在回 45° 的过渡中 → 用 `_cam_goal` 目标，避免记半路状态）。
+  - `_cancel_cam_anim` / `_leave_front_cam` / `_on_cam_button` 同步维护 `_front_blend`（手动正视 = 1.0）。
+  - `_nearest_surface_snap` 的平面判定阈值从 `_front_cam_on` 改为 `_front_blend > 0.5`。
+- 验证（headless）：`/tmp/blend_cam_test.gd` 追 bp0 屏幕位置 → t 0→1.0（pitch 0.095→0.062）、cands=3 → drop links=3；拖回下面 → t=0 回 45°。`/tmp/blend_straight_test.gd`：near 5.85→3.02 时 t 0.007→1.0，单帧 |Δt|≤0.0057，无振荡。`/tmp/blend_hold_test.gd`：鼠标停住时 t 慢慢升到 1.0（正反馈），相机最终正视。`/tmp/pin_cursor_test.gd` gap 全程 0。
+- 真实窗口：重启 16:53:19 后临时 helper 拖 monkey0 朝 bp0，截图 `/tmp/live_blend_045/075/100.png`（t=0.46/0.76/1.0，pitch 0.675/0.555/0.377）显示逐渐过渡到正视；helper 已删。用户在玩，最终状态未做干净实测（headless 已覆盖）。
+- 状态：改动已提交；游戏在跑新代码（16:56:17 重启，初始堆）。

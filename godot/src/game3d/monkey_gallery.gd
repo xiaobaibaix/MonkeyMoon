@@ -81,9 +81,12 @@ const CAMERA_HOME_PITCH := 0.7853982  # 45°（正 = 相机在焦点上方往下
 const DRAG_FRONT_PITCH := 0.05
 const DRAG_FRONT_TARGET := Vector3(0.0, 1.5, -9.2)
 const DRAG_FRONT_DIST := 28.0
-## 抓点离任一树枝挂点的 3D 距离 < ENTER → 切正视；> EXIT → 切回（滞回，避免边界来回抖）
-const DRAG_FRONT_ENTER_DIST := 3.2
-const DRAG_FRONT_EXIT_DIST := 4.6
+## 正视混合（连续映射）：抓点离最近树枝挂点的 3D 距离
+##   ≥ FAR  → 完全俯视（t = 0）
+##   ≤ NEAR → 完全正视（t = 1）
+##   中间按距离连续过渡（smoothstep）——不再「到点才一下切过去」，越靠近越正视
+const FRONT_BLEND_FAR := 6.0
+const FRONT_BLEND_NEAR := 3.0
 ## 正视下「屏幕下方区域」的起点（占视口高度的比例）：湖面 / 猴子堆所在的下方。
 ## 拖拽自动切的正视挂完保持不切回；玩家点这块区域（点空处或点堆里的猴子）才切回原视角。
 const FRONT_BACK_TAP_Y := 0.60
@@ -142,6 +145,8 @@ var _cam_dist := CAMERA_HOME_DIST
 var _orbiting := false
 ## 拖动时自动切正视（见 _update_drag_camera）
 var _front_cam_on := false
+## 正视混合系数（0 = 完全俯视，1 = 完全正视）：由抓点离树枝挂点的距离连续映射而来
+var _front_blend := 0.0
 ## 手动切的正视（「视角」按钮 / V 键）：不随拖拽自动进出，直到再按一次或手动转相机
 var _front_cam_manual := false
 ## 切正视前玩家自己的相机状态（退出时平滑回去）：{target, yaw, pitch, dist}
@@ -240,29 +245,41 @@ func _cancel_cam_anim() -> void:
 	_cam_goal = {}
 	_front_cam_on = false
 	_front_cam_manual = false
+	_front_blend = 0.0
 	_cam_saved = {}
 
 
-## 拖动相机：抓点靠近树枝挂点 → 平滑切到正视；拖回湖边 → 平滑回到进入前的视角（滞回）
+## 拖动相机：按「抓点离最近树枝挂点的距离」连续映射正视混合系数 t（越近越正视），
+## 相机位姿 = 进入前视角 ↔ 正视 按 t 插值；t 回到 0 就平滑回进入前的视角。
 func _update_drag_camera() -> void:
 	if _dragging == null:
 		return
 	if _front_cam_manual:
 		return  # 玩家手动切的正视：拖拽不自动切走
-	# 过渡中不判进入/退出：相机一动抓点就跟着鼠标走，距离会瞬变，中途判定会在两个视角间来回抖
-	if not _cam_goal.is_empty():
-		return
 	var pin: Vector3 = _dragging.drag_pin_world
 	var near := 1e9
 	for bp in BRANCH_POINTS:
 		near = minf(near, pin.distance_to(bp))
+	var t := clampf((FRONT_BLEND_FAR - near) / (FRONT_BLEND_FAR - FRONT_BLEND_NEAR), 0.0, 1.0)
+	t = t * t * (3.0 - 2.0 * t)  # smoothstep：两端慢、中间快，过渡不生硬
+	if t <= 0.0:
+		if _front_cam_on:
+			_leave_front_cam()
+		return
 	if not _front_cam_on:
-		if near < DRAG_FRONT_ENTER_DIST:
-			_front_cam_on = true
+		_front_cam_on = true
+		if not _cam_goal.is_empty():
+			# 还在「回 45°」的过渡中又靠回树枝了：进入前视角 = 那次过渡的目标，别把半路状态记下来
+			_cam_saved = _cam_goal.duplicate()
+		else:
 			_cam_saved = {"target": _cam_target, "yaw": _cam_yaw, "pitch": _cam_pitch, "dist": _cam_dist}
-			_cam_goal = {"target": DRAG_FRONT_TARGET, "yaw": 0.0, "pitch": DRAG_FRONT_PITCH, "dist": DRAG_FRONT_DIST}
-	elif near > DRAG_FRONT_EXIT_DIST:
-		_leave_front_cam()
+	_front_blend = t
+	_cam_goal = {
+		"target": (_cam_saved["target"] as Vector3).lerp(DRAG_FRONT_TARGET, t),
+		"yaw": lerpf(_cam_saved["yaw"], 0.0, t),
+		"pitch": lerpf(_cam_saved["pitch"], DRAG_FRONT_PITCH, t),
+		"dist": lerpf(_cam_saved["dist"], DRAG_FRONT_DIST, t),
+	}
 
 
 ## 退出正视：平滑回到切正视前玩家自己的相机状态
@@ -270,6 +287,7 @@ func _leave_front_cam() -> void:
 	if not _front_cam_on or _front_cam_manual:
 		return
 	_front_cam_on = false
+	_front_blend = 0.0
 	_cam_goal = _cam_saved.duplicate()
 	_cam_saved = {}
 
@@ -282,6 +300,7 @@ func _on_cam_button() -> void:
 		# 回 45°：有保存的进入前视角就回去，没有就回默认视角
 		_front_cam_on = false
 		_front_cam_manual = false
+		_front_blend = 0.0
 		if _cam_saved.is_empty():
 			_cam_goal = {"target": CAMERA_HOME_TARGET, "yaw": 0.0, "pitch": CAMERA_HOME_PITCH, "dist": CAMERA_HOME_DIST}
 		else:
@@ -290,6 +309,7 @@ func _on_cam_button() -> void:
 	else:
 		_front_cam_on = true
 		_front_cam_manual = true
+		_front_blend = 1.0
 		_cam_saved = {"target": _cam_target, "yaw": _cam_yaw, "pitch": _cam_pitch, "dist": _cam_dist}
 		_cam_goal = {"target": DRAG_FRONT_TARGET, "yaw": 0.0, "pitch": DRAG_FRONT_PITCH, "dist": DRAG_FRONT_DIST}
 	_update_cam_button()
@@ -795,7 +815,7 @@ func _aim_dist(a: Vector3, b: Vector3) -> float:
 
 ## 吸附用的最近表面点：正视图下只按屏幕平面距离找（忽略深度），其它视角仍按 3D 距离。
 func _nearest_surface_snap(m, point_world: Vector3) -> Dictionary:
-	if _front_cam_on:
+	if _front_blend > 0.5:
 		return m.nearest_surface_planar(point_world, SNAP_RADIUS, -$Camera3D.global_transform.basis.z)
 	return m.nearest_surface(point_world, SNAP_RADIUS)
 
