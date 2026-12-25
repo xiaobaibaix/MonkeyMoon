@@ -138,6 +138,9 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	# 静默测试：MONKEY_SILENT=1 启动时窗口不抢焦点（自动化测试 / 截图用，正常玩不受影响）
+	if OS.get_environment("MONKEY_SILENT") == "1":
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)
 	_old_ticks = Engine.physics_ticks_per_second
 	Engine.physics_ticks_per_second = 60
 	# 数值越大越晚：要在所有猴子的 _physics_process 之后解连接约束

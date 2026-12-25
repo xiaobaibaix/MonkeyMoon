@@ -62,6 +62,21 @@ mcp__godot__run_project projectPath="<仓库绝对路径>" scene="res://prototyp
 桥监听 `127.0.0.1:7777`；截图/输入/场景树都走它。项目里已带
 `addons/godot_mcp/runtime_bridge.gd` 与 autoload 配置。
 
+### 4.1 静默测试（别抢焦点、别动真实鼠标）
+
+- `run_project` 就是直接 spawn 一个普通 Godot 窗口：macOS 会激活应用、窗口到最前。
+- **别用 `mcp__godot__simulate_mouse_click` / `simulate_mouse_move`**：它们走 `Input.warp_mouse`
+  （`runtime_bridge.gd:379/391`），会真的移动系统鼠标指针。改用 `execute_game_script` 里
+  `Input.parse_input_event(InputEventMouseButton / InputEventMouseMotion)`（引擎内合成事件），
+  或直接调游戏函数。`simulate_key` 是引擎内的，不影响系统键盘。
+- **别用 `DisplayServer.window_move_to_foreground()` 拉窗口**：窗口被其他窗口遮挡时 Godot 会暂停渲染
+  （`Engine.get_frames_drawn()` 不动、截图是旧帧）——拉前台会打断用户。被遮挡时先告诉用户。
+- 静默启动（窗口不拿键盘焦点）：`MONKEY_SILENT=1 <Godot> --path godot res://src/game3d/monkey_gallery.tscn --log-file /tmp/xxx.log &`
+  → `monkey_gallery.gd` 里设 `WINDOW_FLAG_NO_FOCUS`。实测 `window_is_focused()` 为 false；但 macOS 仍会激活
+  Godot 应用（菜单栏切换），窗口被遮挡时仍不渲染。
+- 只验逻辑 → `--headless --script`：无窗口、完全静默（大部分测试都该这么跑）。
+- 要新截图 → 只能让窗口可见：先问用户，或等用户不在用电脑时再跑。
+
 ## 5. 跑测试与看画面
 
 ```pwsh
