@@ -335,6 +335,6 @@ offset_right = -20.0
 offset_bottom = -12.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.98, 1)
 theme_override_font_sizes/font_size = 16
-text = "从地上拖猴子块 → 挂到树枝或别的猴子挂点 → 松手吸附（Q/E 平面 · A/D 左右 · W/S 前后 · G 软体 · Space 推 · V 切视角 · F2 调参 · F3 骨骼）\n右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位"
+text = "从地上拖猴子块 → 挂到树枝或别的猴子挂点 → 松手吸附（挂上即锁定 · G 重置）\nQ/E 平面转 · A/D 左右转 · W/S 前后转 · Space 推 · V 切视角 · F2 调参 · F3 骨骼\n右键/中键拖动 → 环绕视角 · 滚轮缩放 · R 复位"
 horizontal_alignment = 1
 autowrap_mode = 3

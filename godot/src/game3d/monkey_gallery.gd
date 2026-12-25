@@ -556,8 +556,8 @@ func _rotate_selected(axis: Vector3, deg: float) -> void:
 	var m = _dragging if _dragging != null else _selected
 	if m == null:
 		return
-	if _dragging == null and m._attached:
-		return  # 已挂着的猴子先拖起来再转（否则连接约束会把它拽回去）
+	if _dragging == null and _has_any_link(m):
+		return  # 挂上去的猴子锁定（连约束也会把它拽回去）—— 只能 G 重置后再摆
 	var c0: Vector3 = _body_center_world(m)
 	m.rotate(axis, deg_to_rad(deg))
 	var c1: Vector3 = _body_center_world(m)
@@ -587,7 +587,9 @@ func _mouse_on_view_plane(mouse_pos: Vector2, point: Vector3) -> Vector3:
 	return o + d * ((point - o).dot(n) / denom)
 
 
-## 鼠标射线最近（离骨骼质点最近）的猴子 → 开始拖
+## 鼠标射线最近（离骨骼质点最近）的猴子 → 开始拖。
+## 已经挂上去的猴子（挂在树枝上 / 连着别的猴子）锁定：玩家不能再抓住它拽下来 —— 挂上去了就是挂上去了。
+## 只有完全自由的猴子能拖；要重新摆只能 G 重置。
 func _pick(mouse_pos: Vector2) -> void:
 	var cam: Camera3D = $Camera3D
 	var o: Vector3 = cam.project_ray_origin(mouse_pos)
@@ -596,6 +598,8 @@ func _pick(mouse_pos: Vector2) -> void:
 	var best_k := -1
 	var best_d: float = PICK_RADIUS
 	for m in monkeys:
+		if _has_any_link(m):
+			continue
 		var xf: Transform3D = m.skeleton.global_transform
 		for k in range(m._sim_pos.size()):
 			var wp: Vector3 = xf * m._sim_pos[k]
