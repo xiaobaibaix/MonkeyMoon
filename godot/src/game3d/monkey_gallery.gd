@@ -833,6 +833,10 @@ func _attach_branch(m, gi: int, bi: int) -> void:
 ## rev = false：ma 的抓点抓住 mb 的挂点（ma 被吊着）；
 ## rev = true：ma 的空闲抓点抓住 mb（被拖那只）的挂点 → 被吊着的是 mb。
 func _attach_joint(ma, gi: int, mb, hang: Dictionary, rev := false) -> void:
+	if _pair_has_other_hang(ma, mb, hang):
+		return
+	if ma._grabs[gi]["used"]:
+		return
 	ma._grabs[gi]["used"] = true
 	if hang["kind"] == "preset":
 		mb._hang_presets[hang["hi"]]["used"] = true
@@ -843,6 +847,25 @@ func _attach_joint(ma, gi: int, mb, hang: Dictionary, rev := false) -> void:
 	var target_world: Vector3 = mb.hang_world(hang["hi"]) if hang["kind"] == "preset" else mb.surface_hang_world(hang)
 	for gj in _clustered_free_grabs(ma, gi, target_world):
 		_attach_joint(ma, gj, mb, hang, rev)
+
+
+## 同一对猴子之间只允许「抓住同一个目标点」的关节：同一只猴子的多个抓点可以一起抓住同一点（簇），
+## 但 A 抓 B 的 preset#0、A 的另一只手又抓 B 的 preset#2 这种「多个不同目标点」的约束互相打架
+## → 身体会被越拉越长（实测 5~8 倍，甚至爆炸），所以换目标点的一律跳过。
+func _pair_has_other_hang(ma, mb, hang: Dictionary) -> bool:
+	for j in _joints:
+		var same_pair: bool = (j["ma"] == ma and j["mb"] == mb) or (j["ma"] == mb and j["mb"] == ma)
+		if same_pair and (j["mb"] != mb or not _same_hang(j["hang"], hang)):
+			return true
+	return false
+
+
+func _same_hang(a: Dictionary, b: Dictionary) -> bool:
+	if a["kind"] != b["kind"]:
+		return false
+	if a["kind"] == "preset":
+		return a["hi"] == b["hi"]
+	return a["sim"] == b["sim"] and a["off"].distance_to(b["off"]) < 0.0001
 
 
 ## 同一只猴子身上能跟着抓点 gi 一起抓住同一个目标的其它空闲抓点：
