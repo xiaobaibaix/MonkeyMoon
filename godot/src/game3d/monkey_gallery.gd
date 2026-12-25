@@ -142,6 +142,10 @@ var _cam_saved: Dictionary = {}
 var _cam_goal: Dictionary = {}
 ## 最近一次拖动的鼠标位置（相机过渡时用它重锚拖动平面，让抓点世界位置保持不动）
 var _drag_mouse := Vector2.ZERO
+## 抓取瞬间「抓点屏幕位置 - 鼠标位置」（像素）：相机过渡时保持这个偏移，抓点一直跟着鼠标
+var _drag_screen_gap := Vector2.ZERO
+## 抓取时的「深度」（抓点沿相机视线离相机多远）：拖动平面一直放在这个深度上，相机怎么转都不变
+var _drag_depth := 0.0
 ## 猴子 → 原位（松手没吸附就回原位）
 var _home: Dictionary = {}
 ## 拖动时显示的空闲挂点小球 / 被拖猴子的空闲抓点小球 / 吸附目标高亮
@@ -232,6 +236,9 @@ func _cancel_cam_anim() -> void:
 func _update_drag_camera() -> void:
 	if _dragging == null:
 		return
+	# 过渡中不判进入/退出：相机一动抓点就跟着鼠标走，距离会瞬变，中途判定会在两个视角间来回抖
+	if not _cam_goal.is_empty():
+		return
 	var pin: Vector3 = _dragging.drag_pin_world
 	var near := 1e9
 	for bp in BRANCH_POINTS:
@@ -276,14 +283,23 @@ func _blend_camera(delta: float) -> void:
 		_reanchor_drag_plane()
 
 
-## 相机在动时保持「鼠标这只手」抓着的质点在世界上不动：
-## 拖动平面改成过当前抓点、法线 = 新视线方向，并重算偏移量，使 pin = 平面交点 + 偏移 仍等于原 pin。
+## 相机在动时：把抓点重新放回鼠标正下方（保留抓取时鼠标与抓点的屏幕偏移），深度固定为抓取时的深度。
+## 相机一转，抓点跟着鼠标走，不会跟鼠标分离；也不会因为相机位置变了而「变深/变浅」。
 func _reanchor_drag_plane() -> void:
 	if _dragging == null:
 		return
-	var pin: Vector3 = _dragging.drag_pin_world
-	_drag_plane_point = pin
-	_drag_offset = pin - _mouse_on_view_plane(_drag_mouse, _drag_plane_point)
+	var cam: Camera3D = $Camera3D
+	var dir: Vector3 = -cam.global_transform.basis.z
+	_drag_plane_point = cam.global_position + dir * _drag_depth
+	# 鼠标射线（带抓取时的屏幕偏移）与固定深度平面的交点 → 屏幕位置 = 鼠标 + 偏移
+	var p: Vector3 = _mouse_on_view_plane(_drag_mouse + _drag_screen_gap, _drag_plane_point)
+	var pin_k: int = _dragging.drag_pin_sim
+	if pin_k >= 0 and pin_k < _dragging._sim_radius.size():
+		var sc: float = _dragging.skeleton.global_transform.basis.get_scale().x
+		p.y = maxf(p.y, FLOOR_Y + _dragging._sim_radius[pin_k] * sc)
+	_dragging.drag_pin_world = p
+	# 重算世界偏移，使 _drag_to(同一个鼠标位置) 仍得到 p
+	_drag_offset = p - _mouse_on_view_plane(_drag_mouse, _drag_plane_point)
 
 
 func reset_fur() -> void:
@@ -528,6 +544,8 @@ func _pick(mouse_pos: Vector2) -> void:
 	_drag_plane_point = gw
 	_drag_offset = gw - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
 	_drag_mouse = mouse_pos
+	_drag_screen_gap = cam.unproject_position(gw) - mouse_pos
+	_drag_depth = (gw - cam.global_position).dot(-cam.global_transform.basis.z)
 	_update_dots()
 
 
