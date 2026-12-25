@@ -51,5 +51,5 @@ offset_right = -20.0
 offset_bottom = -16.0
 theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
 theme_override_font_sizes/font_size = 18
-text = "从地上拖猴子块 → 挂到树枝挂点或别的猴子挂点 → 松手吸附（Q/E 平面转 · A/D 左右转 · W/S 前后转 · G 软体 · Space 推一把）"
+text = "从地上拖猴子块 → 挂到树枝或别的猴子挂点 → 松手吸附（Q/E 平面 · A/D 左右 · W/S 前后 · G 软体 · Space 推 · F3 骨骼）"
 horizontal_alignment = 1

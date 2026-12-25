@@ -100,6 +100,10 @@ var _anchor_dots: Array = []
 var _grab_dots: Array = []
 ## 吸附目标高亮（每帧所有够得着的候选各一个；池子大小 = 最多同时画几个）
 var _snap_markers: Array = []
+## 骨骼调试显示（F3 开关）：黄线 = 软体骨段，绿点 = 自由质点，红点 = 被钉住（挂点/树枝）
+var _bone_debug := false
+var _bone_debug_mesh: MeshInstance3D
+var _bone_debug_im: ImmediateMesh
 ## 跨猴子碰撞开关（测试用；关掉 = 旧行为）
 var 碰撞启用 := true
 ## 性能：本场景把物理 tick 降到 60（项目默认 120）。软体步长本来就是 1/60，
@@ -121,6 +125,7 @@ func _ready() -> void:
 	$DirectionalLight3D.rotation_degrees = Vector3(-38.0, 28.0, 0.0)
 	_make_branch()
 	_make_markers()
+	_make_bone_debug()
 	for i in range(SHAPES.size()):
 		var m = MonkeyBody3D.new()
 		m.shape_id = SHAPES[i][0]
@@ -209,6 +214,45 @@ func _make_markers() -> void:
 		_snap_markers.append(mk)
 
 
+## 骨骼调试用的 ImmediateMesh：每帧重画（F3 开关）。画在绒毛之上（no_depth_test），
+## 黄线 = 软体质点之间的骨段，绿十字 = 自由质点，红十字 = 被钉住的质点（挂点/树枝 pin）。
+func _make_bone_debug() -> void:
+	_bone_debug_im = ImmediateMesh.new()
+	_bone_debug_mesh = MeshInstance3D.new()
+	_bone_debug_mesh.mesh = _bone_debug_im
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.no_depth_test = true
+	mat.render_priority = 2
+	_bone_debug_mesh.material_override = mat
+	_bone_debug_mesh.visible = false
+	add_child(_bone_debug_mesh)
+
+
+func _update_bone_debug() -> void:
+	var im := _bone_debug_im
+	im.clear_surfaces()
+	im.surface_begin(Mesh.PRIMITIVE_LINES)
+	for m in monkeys:
+		var xf: Transform3D = m.skeleton.global_transform
+		im.surface_set_color(Color("#ffd24a"))
+		for e in range(m._sim_edge_a.size()):
+			im.surface_add_vertex(xf * m._sim_pos[m._sim_edge_a[e]])
+			im.surface_add_vertex(xf * m._sim_pos[m._sim_edge_b[e]])
+		for k in range(m._sim_pos.size()):
+			var p: Vector3 = xf * m._sim_pos[k]
+			im.surface_set_color(Color("#ff5a5a") if m._sim_pinned[k] != 0 else Color("#7dffb0"))
+			var r := 0.07
+			im.surface_add_vertex(p - Vector3(r, 0.0, 0.0))
+			im.surface_add_vertex(p + Vector3(r, 0.0, 0.0))
+			im.surface_add_vertex(p - Vector3(0.0, r, 0.0))
+			im.surface_add_vertex(p + Vector3(0.0, r, 0.0))
+			im.surface_add_vertex(p - Vector3(0.0, 0.0, r))
+			im.surface_add_vertex(p + Vector3(0.0, 0.0, r))
+	im.surface_end()
+
+
 # ---------------------------------------------------------------- 输入
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -225,6 +269,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.keycode == KEY_F2:
 		$UI/FurPanel.visible = not $UI/FurPanel.visible
+	elif event.keycode == KEY_F3:
+		_bone_debug = not _bone_debug
+		_bone_debug_mesh.visible = _bone_debug
+		if _bone_debug:
+			_update_bone_debug()
 	elif event.keycode == KEY_G:
 		# 重力软体 开/关：对比硬姿势和垂下来的软体（重新摆姿势会清掉连接）
 		_clear_connections()
@@ -320,6 +369,8 @@ func _drag_to(mouse_pos: Vector2) -> void:
 
 ## 每帧估一次拖动速度（平滑一下，手抖不算）
 func _process(delta: float) -> void:
+	if _bone_debug:
+		_update_bone_debug()
 	if _dragging == null:
 		return
 	if delta > 0.0:
