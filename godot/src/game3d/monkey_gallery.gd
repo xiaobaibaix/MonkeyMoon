@@ -46,18 +46,18 @@ const PILE_SLOTS: Array = [
 
 ## 树枝上的固定挂点（世界坐标，直接落在场景 Trees/Tree05、Tree06 两棵 arbol_2 的树枝上）：
 ## 每项 = 树摆位 + 树缩放 × arbol_2 本地枝点（绕 Y 按 yaw 旋转）。
-##   Tree05（位置 (-3.6, -4.95, -9.8)，yaw 170°，scale 1.0）
+##   Tree05（位置 (-3.6, -4.95, -9.8)，yaw 170°，scale 2.0）
 ##     left  = 左枝本地 (-0.83, 2.66, -0.53)（朝湖心）
 ##     fwd   = 前枝本地 (-0.135, 3.64, 0.72)
 ##     right = 右枝本地 (0.36, 4.10, -0.35)
-##   Tree06（位置 (3.6, -4.95, -9.2)，yaw 170°，scale 0.95）同样三个本地枝点
+##   Tree06（位置 (3.6, -4.95, -9.2)，yaw 170°，scale 1.9）同样三个本地枝点
 const BRANCH_POINTS: Array = [
-	Vector3(-2.87, -2.29, -9.13),  # Tree05 左枝（朝湖心）
-	Vector3(-3.34, -1.31, -10.49), # Tree05 前枝
-	Vector3(-4.02, -0.85, -9.52),  # Tree05 右枝
-	Vector3(4.29, -2.42, -8.57),   # Tree06 左枝
-	Vector3(3.85, -1.49, -9.85),   # Tree06 前枝
-	Vector3(3.21, -1.06, -8.93),   # Tree06 右枝（朝湖心）
+	Vector3(-2.15, 0.37, -8.47),   # Tree05 左枝（朝湖心）
+	Vector3(-3.08, 2.33, -11.17),  # Tree05 前枝
+	Vector3(-4.43, 3.25, -9.24),   # Tree05 右枝
+	Vector3(4.98, 0.10, -7.93),    # Tree06 左枝
+	Vector3(4.09, 1.97, -10.50),   # Tree06 前枝
+	Vector3(2.81, 2.84, -8.66),    # Tree06 右枝（朝湖心）
 ]
 ## 松手吸附半径（世界单位；猴子约 2 单位高）
 const SNAP_RADIUS := 0.5
@@ -68,8 +68,8 @@ const ORBIT_PITCH_LIMIT := 1.25
 const ORBIT_MIN_DIST := 3.0
 const ORBIT_MAX_DIST := 45.0
 ## 默认视角：45° 俯视湖边（相机在焦点斜上方）
-const CAMERA_HOME_TARGET := Vector3(0.0, -4.0, -5.5)
-const CAMERA_HOME_DIST := 24.0
+const CAMERA_HOME_TARGET := Vector3(0.0, -2.0, -6.0)
+const CAMERA_HOME_DIST := 30.0
 const CAMERA_HOME_PITCH := 0.7853982  # 45°（正 = 相机在焦点上方往下看）
 
 ## 抓点「挨在一起」的判定半径（世界单位）：同一只猴子的两个抓点（手 / 脚 / 尾巴）离得比这近就算一簇。
@@ -241,8 +241,9 @@ func _make_sphere(radius: float, color: Color, emissive: float, through := false
 
 func _make_branch() -> void:
 	# 树枝挂点小球（树枝本身是场景 Trees/ 里的 arbol_2 模型，不再用横杆）
+	# through=true：巨树的叶球会把枝点包在里面，不穿透深度测试就看不见黄球
 	for p in BRANCH_POINTS:
-		var ball := _make_sphere(0.13, Color("#ffcf5a"), 1.2)
+		var ball := _make_sphere(0.13, Color("#ffcf5a"), 1.2, true)
 		ball.position = p
 		add_child(ball)
 

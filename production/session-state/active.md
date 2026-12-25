@@ -414,3 +414,12 @@ Feature: Foundation epics 26/26 Complete; Core epics 3/3 Ready — mounting-stat
 - 临时脚本/截图在 `/tmp`，`.tmp/` 与 `.verify-logs/` 不入库。
 - 用户反馈（m09403）「树的尺度太小了吧？感觉猴子都和他差不多了」→ 全部树放大 ~1.4×：T01 arbol_6 s1.25、T02 arbol_3 s1.20、T03 arbol_3 s1.05、T04 arbol_7 s1.05、T05 挂点树 arbol_2 s1.00、T06 挂点树 arbol_2 s0.95、T07 arbol_7 s0.95、T08 arbol_3 s0.95、T09 arbol_3 s0.85、T10 arbol_6 s0.85；挂点树位不变（(-3.6,-9.8)/(-9.2) yaw170）。
   - BRANCH_POINTS 重算：(-2.87,-2.29,-9.13)、(-3.34,-1.31,-10.49)、(-4.02,-0.85,-9.52)、(4.29,-2.42,-8.57)、(3.85,-1.49,-9.85)、(3.21,-1.06,-8.93)。截图 `/tmp/scene_v7.png`（无 UI）、`/tmp/scene_window_v2.png`（真实窗口）：树约为猴子的 2.5–3×，湖仍完整、6 个黄球可见。
+
+### 巨树版（2026-12-25 13:4x–13:5x）
+
+- 用户 m09466「树还是偏小，下雨那种百年老树的感觉，猴子在他面前就像是小不点」→ 10 棵树全部 ×2（T01 arbol_6 s2.50、T02 arbol_3 s2.40、T03 arbol_3 s2.10、T04 arbol_7 s2.10、T05 arbol_2 s2.00、T06 arbol_2 s1.90、T07 arbol_7 s1.90、T08 arbol_3 s1.90、T09 arbol_3 s1.70、T10 arbol_6 s1.70）；侧树让开湖面：T07/T08 → (±7.2,-8.2)、T09/T10 → (±7.0,-4.8)。
+- 相机：`CAMERA_HOME_TARGET (0,-2,-6)`、`CAMERA_HOME_DIST 30`、pitch 45°（tscn Camera3D origin (0,19.2129,15.2129)）。
+- `BRANCH_POINTS` 重算（s2.0/1.9）：(-2.15,0.37,-8.47)、(-3.08,2.33,-11.17)、(-4.43,3.25,-9.24)、(4.98,0.10,-7.93)、(4.09,1.97,-10.50)、(2.81,2.84,-8.66)。
+- 巨树叶球把 6 个枝点里的 4 个包住（只有 right 枝可见）→ `_make_branch` 黄球改 `through=true`（no_depth_test + unshaded，和抓点标记一致），6 个黄球全部可见。
+- `UI/FurPanel` 默认收起（tscn `visible = false`），否则顶部 0–300px 面板盖住 4 个黄球；`Hint` 加「F2 调参」并开 `autowrap_mode = 3`、font 16、offset_top -116（原来一行太长被右边缘裁掉，现在两行完整）。
+- 验证：silent_shot `/tmp/scene_v13.png`（6 个黄球像素 (400,234)(65,202)(489,354)(447,220)(175,329)(137,190)）；真实窗口 stop_project→run_project 后 `/tmp/scene_window_v3.png` 一致、debug output 无 error。游戏现在跑的是新场景。
