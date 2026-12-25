@@ -115,6 +115,7 @@ var _selected = null
 ## 每次按键旋转的角度（度）
 const ROTATE_STEP := 15.0
 var _drag_offset := Vector3.ZERO
+var _dots_frame := 0
 ## 拖动平面：过这个点、法线 = 相机视线方向（相机转过后拖动依然顺手）
 var _drag_plane_point := Vector3.ZERO
 ## 相机环绕：焦点、偏航、俯仰、距离
@@ -123,9 +124,6 @@ var _cam_yaw := 0.0
 var _cam_pitch := 0.0
 var _cam_dist := CAMERA_HOME_DIST
 var _orbiting := false
-## 拖动速度（世界单位/秒）：松手吸附时交给软体，挂上去会顺着惯性摆
-var _drag_vel := Vector3.ZERO
-var _drag_prev := Vector3.ZERO
 ## 猴子 → 原位（松手没吸附就回原位）
 var _home: Dictionary = {}
 ## 拖动时显示的空闲挂点小球 / 被拖猴子的空闲抓点小球 / 吸附目标高亮
@@ -415,6 +413,7 @@ func _pick(mouse_pos: Vector2) -> void:
 	var o: Vector3 = cam.project_ray_origin(mouse_pos)
 	var d: Vector3 = cam.project_ray_normal(mouse_pos)
 	var best = null
+	var best_k := -1
 	var best_d: float = PICK_RADIUS
 	for m in monkeys:
 		var xf: Transform3D = m.skeleton.global_transform
@@ -425,48 +424,48 @@ func _pick(mouse_pos: Vector2) -> void:
 			if dist < best_d:
 				best_d = dist
 				best = m
+				best_k = k
 	if best == null:
 		return
 	_selected = best
 	_dragging = best
 	best.activated = true
 	_detach_monkey(best)
-	# 布娃娃落地后软体已经躺到别处（节点位置还是初始槽位）：先把节点挪到「当前身体中心」，
-	# 再 reset 回静止姿势 → 拖起来的瞬间不会跳回原位 / 空中
-	var cnt: int = best._sim_pos.size()
-	if cnt > 0:
-		var xf: Transform3D = best.skeleton.global_transform
-		var now_c := Vector3.ZERO
-		var rest_c := Vector3.ZERO
-		for k in range(cnt):
-			now_c += xf * best._sim_pos[k]
-			rest_c += xf * best._sim_rest[k]
-		best.position += (now_c - rest_c) / float(cnt)
+	# 鼠标像一只手：抓住离鼠标最近的那颗质点，把它钉到鼠标位置。
+	# 不复位软体、不给固定姿势 —— 身体保持现在躺着的姿势被提起来，其余质点照常受重力 → 悬垂、摆荡
+	best.drag_pin_sim = best_k
+	best._sim_pinned[best_k] = 1
+	var gw: Vector3 = best.skeleton.global_transform * best._sim_pos[best_k]
+	best.drag_pin_world = gw
 	best.begin_drag()
-	_drag_plane_point = best.position
-	_drag_offset = best.position - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
-	_drag_vel = Vector3.ZERO
-	_drag_prev = best.position
+	_drag_plane_point = gw
+	_drag_offset = gw - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
 	_update_dots()
 
 
 func _drag_to(mouse_pos: Vector2) -> void:
 	if _dragging == null:
 		return
-	_dragging.position = _mouse_on_view_plane(mouse_pos, _drag_plane_point) + _drag_offset
+	# 鼠标这只「手」的位置 → 被抓质点要去的世界位置（monkey3d 每 tick 把该质点钉到这里）
+	var p: Vector3 = _mouse_on_view_plane(mouse_pos, _drag_plane_point) + _drag_offset
+	# 手不能把抓点按到地板下面（不然被钉住的质点会穿进地面）
+	var pin_k: int = _dragging.drag_pin_sim
+	if pin_k >= 0 and pin_k < _dragging._sim_radius.size():
+		var sc: float = _dragging.skeleton.global_transform.basis.get_scale().x
+		p.y = maxf(p.y, FLOOR_Y + _dragging._sim_radius[pin_k] * sc)
+	_dragging.drag_pin_world = p
 	_update_dots()
 
 
-## 每帧估一次拖动速度（平滑一下，手抖不算）
+## 悬垂的身体在晃 → 圆点位置跟着每帧重算（每 2 帧一次，够跟手也不至于每帧扫全部表面顶点）
 func _process(delta: float) -> void:
 	if _bone_debug:
 		_update_bone_debug()
 	if _dragging == null:
 		return
-	if delta > 0.0:
-		var v: Vector3 = (_dragging.position - _drag_prev) / delta
-		_drag_vel = _drag_vel.lerp(v, 0.4)
-	_drag_prev = _dragging.position
+	_dots_frame += 1
+	if _dots_frame % 2 == 0:
+		_update_dots()
 
 
 ## 拖动时显示可用连接点（蓝 = 空闲抓点，黄 = 空闲预设挂点）+ 每个够得着的吸附目标高亮（绿点）。
@@ -624,8 +623,8 @@ func _drop() -> void:
 	_hide_dots()
 	if cands.is_empty():
 		# 没吸附到任何挂点：就地松手，软体自然落下（布娃娃），不再传送回空中原位
+		# 拖动期间软体一直在跑（挂在鼠标那颗质点上）→ 松手时自带摆动 / 甩出的速度，不用再补力
 		m.end_drag()
-		_kick_drag_velocity(m, false)
 		return
 	# 先用最近那一对把整只挪到位（其它候选跟着一起被带过去）
 	var first: Dictionary = cands[0]
@@ -666,17 +665,6 @@ func _drop() -> void:
 					continue
 				_attach_joint(m, c["gi"], c["m"], {"kind": "surface", "sim": c["hang"]["sim"], "off": c["hang"]["off"]})
 	m.end_drag()
-	_kick_drag_velocity(m, true)
-
-
-## 松手时把手上真实的拖动速度交给软体（甩出去的惯性）；不额外补任何力，
-## 挂上后的摆动来自重力（monkey3d 里挂着的用形状匹配弹簧，不锁朝向 → 钟摆）。
-func _kick_drag_velocity(m, _attached: bool) -> void:
-	var v: Vector3 = _drag_vel
-	if v.length() < 0.2:
-		return
-	var v_local: Vector3 = m.skeleton.global_transform.basis.orthonormalized().inverse() * v
-	m.poke(v_local.limit_length(20.0))
 
 
 ## 这个树枝挂点（下标 bi）是否已经被占用
@@ -861,7 +849,7 @@ func _physics_process(_delta: float) -> void:
 func _solve_collisions() -> void:
 	var bodies: Array = []
 	for m in monkeys:
-		if m == _dragging or not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
+		if not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
 			continue
 		bodies.append(m)
 	if bodies.size() < 2:
@@ -878,6 +866,9 @@ func _solve_collisions() -> void:
 			var bgi: int = bp["gi"]
 			if bgi >= 0 and bgi < m._grabs.size():
 				anch[m._grabs[bgi]["sim"]] = 1
+		# 拖动中：被鼠标钉住的那颗质点也是锚点（推不动）
+		if m.drag_pin_sim >= 0 and m.drag_pin_sim < anch.size():
+			anch[m.drag_pin_sim] = 1
 		anchors.append(anch)
 	var moved: Array = []
 	for _it in range(COLLIDE_ITERATIONS):
@@ -937,8 +928,9 @@ func _solve_collisions() -> void:
 ## 地面碰撞（布娃娃落地）：每颗模拟球 = 半径 _sim_radius（骨架局部，×缩放）的球。
 ## 球压到 FLOOR_Y 以下 → 沿 +Y 推回地面；修正同时加到 _sim_prev → 不把推开的位移当速度（不弹起）。
 func _solve_floor() -> void:
+	# 拖动中的猴子也参与地面碰撞：被提着晃的时候不会再和地板穿模
 	for m in monkeys:
-		if m == _dragging or not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
+		if not m.软体启用 or not m._sim_ready or m._sim_radius.is_empty():
 			continue
 		var xf: Transform3D = m.skeleton.global_transform
 		var sc: float = xf.basis.get_scale().x

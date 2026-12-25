@@ -309,8 +309,11 @@ var _attached := false
 var activated := false
 ## 挂在树枝上的抓点：[{gi, world}]。可以同时挂多个（手、脚各抓一个挂点），每个每步拉回对应的树枝点
 var _branch_pins: Array = []
-## 拖动中：不跑软体，整体刚性地跟鼠标走
+## 拖动中：鼠标像一只手抓住身上一颗质点（drag_pin_sim），把它钉到鼠标的世界位置（drag_pin_world）。
+## 其余质点照常受重力 / 骨长 / 形状弹簧 → 身体悬垂，提不同位置摆法不同，移动时会晃。
 var dragging := false
+var drag_pin_sim := -1
+var drag_pin_world := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -579,8 +582,13 @@ func _build_sim_radii() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if dragging or not _sim_ready or _sim_ids.is_empty() or not 软体启用:
+	if not _sim_ready or _sim_ids.is_empty() or not 软体启用:
 		return
+	# 拖动 = 鼠标抓住一颗质点（不是把整只摆成固定姿势）：每 tick 把抓点钉到鼠标世界位置，
+	# 其余质点照常跑重力 + 骨长 + 形状弹簧 → 身体悬垂，提不同位置摆法不同，移动时会晃
+	if drag_pin_sim >= 0 and drag_pin_sim < _sim_pos.size():
+		_sim_pos[drag_pin_sim] = skeleton.global_transform.affine_inverse() * drag_pin_world
+		_sim_prev[drag_pin_sim] = _sim_pos[drag_pin_sim]
 	_sim_accum += delta
 	var steps := 0
 	while _sim_accum >= SOFT_DT and steps < 4:
@@ -1003,11 +1011,10 @@ func nearest_surface(point_world: Vector3, max_dist: float) -> Dictionary:
 	return {"sim": bk, "off": boff, "dist": best, "world": skeleton.global_transform * best_p}
 
 
-## 开始拖动：软体复位成静止姿势，之后整体刚性地跟鼠标走
+## 开始拖动：不复位软体 —— 保持它现在的姿势（躺着被提起来），由 drag_pin_sim 那颗质点被鼠标提着
 func begin_drag() -> void:
 	dragging = true
 	_sim_accum = 0.0
-	reset_to_rest()
 
 
 ## 软体回到静止姿势（速度清零）
@@ -1022,6 +1029,10 @@ func reset_to_rest() -> void:
 func end_drag() -> void:
 	dragging = false
 	_sim_accum = 0.0
+	# 松开鼠标这只「手」：解除被抓质点的硬钉（挂上之后 _refresh_pins 已经清零也无妨）
+	if drag_pin_sim >= 0 and drag_pin_sim < _sim_pinned.size():
+		_sim_pinned[drag_pin_sim] = 0
+	drag_pin_sim = -1
 
 
 ## 清掉自己的连接状态（画廊里同时要把 _joints / _branch_links 删掉）
