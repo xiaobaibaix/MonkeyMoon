@@ -52,6 +52,19 @@ const BRANCH_POINTS: Array = [
 ]
 ## 松手吸附半径（世界单位；猴子约 2 单位高）
 const SNAP_RADIUS := 0.5
+## 相机环绕观测：按住右键（或中键）拖动 → 绕焦点转；滚轮 → 拉近/推远；R → 复位。
+const ORBIT_SENSITIVITY := 0.006
+## 俯仰限制（弧度，约 ±72°）
+const ORBIT_PITCH_LIMIT := 1.25
+const ORBIT_MIN_DIST := 3.0
+const ORBIT_MAX_DIST := 45.0
+const CAMERA_HOME_TARGET := Vector3(0.0, 0.3, 0.0)
+const CAMERA_HOME_DIST := 19.0
+
+## 抓点「挨在一起」的判定半径（世界单位）：同一只猴子的两个抓点（手 / 脚 / 尾巴）离得比这近就算一簇。
+## 一簇里只要有一个抓点抓住目标，同簇的其它空闲抓点也一起抓上同一个目标；
+## 分开的抓点则各自单独抓（抓不同的挂点 / 只抓一个）。
+const GRAB_CLUSTER_RADIUS := 0.5
 ## 鼠标拾取半径：射线离骨骼质点多近算点到（世界单位）
 const PICK_RADIUS := 0.45
 ## 连接约束每帧迭代次数
@@ -89,7 +102,14 @@ var _selected = null
 ## 每次按键旋转的角度（度）
 const ROTATE_STEP := 15.0
 var _drag_offset := Vector3.ZERO
-var _drag_z := 0.0
+## 拖动平面：过这个点、法线 = 相机视线方向（相机转过后拖动依然顺手）
+var _drag_plane_point := Vector3.ZERO
+## 相机环绕：焦点、偏航、俯仰、距离
+var _cam_target := CAMERA_HOME_TARGET
+var _cam_yaw := 0.0
+var _cam_pitch := 0.0
+var _cam_dist := CAMERA_HOME_DIST
+var _orbiting := false
 ## 拖动速度（世界单位/秒）：松手吸附时交给软体，挂上去会顺着惯性摆
 var _drag_vel := Vector3.ZERO
 var _drag_prev := Vector3.ZERO
@@ -135,7 +155,37 @@ func _ready() -> void:
 		add_child(m)
 		monkeys.append(m)
 		_home[m] = PILE_SLOTS[i][0]
+	_sync_camera_from_scene()
 	$UI/FurPanel.refresh()
+
+
+# ---------------------------------------------------------------- 相机环绕观测
+
+## 从场景里的 Camera3D 当前摆位反推环绕参数（保持 tscn 里的相机位置为准）
+func _sync_camera_from_scene() -> void:
+	var cam: Camera3D = $Camera3D
+	var off: Vector3 = cam.position - _cam_target
+	_cam_dist = maxf(off.length(), 0.001)
+	_cam_yaw = atan2(off.x, off.z)
+	_cam_pitch = asin(clampf(off.y / _cam_dist, -1.0, 1.0))
+
+
+## 按环绕参数摆相机：始终看向焦点
+func _update_camera() -> void:
+	var cam: Camera3D = $Camera3D
+	var cp: float = cos(_cam_pitch)
+	var dir := Vector3(sin(_cam_yaw) * cp, sin(_cam_pitch), cos(_cam_yaw) * cp)
+	cam.position = _cam_target + dir * _cam_dist
+	cam.look_at(_cam_target, Vector3.UP)
+
+
+## 复位相机（R）
+func _reset_camera() -> void:
+	_cam_target = CAMERA_HOME_TARGET
+	_cam_yaw = 0.0
+	_cam_pitch = 0.0
+	_cam_dist = CAMERA_HOME_DIST
+	_update_camera()
 
 
 func reset_fur() -> void:
@@ -256,15 +306,34 @@ func _update_bone_debug() -> void:
 # ---------------------------------------------------------------- 输入
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_pick(event.position)
-		elif _dragging != null:
-			_drop()
-		return
-	if event is InputEventMouseMotion and _dragging != null:
-		_drag_to(event.position)
-		return
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				_pick(event.position)
+			elif _dragging != null:
+				_drop()
+			return
+		if event.button_index == MOUSE_BUTTON_RIGHT or event.button_index == MOUSE_BUTTON_MIDDLE:
+			_orbiting = event.pressed
+			return
+		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_cam_dist = clampf(_cam_dist * 0.9, ORBIT_MIN_DIST, ORBIT_MAX_DIST)
+			_update_camera()
+			return
+		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_cam_dist = clampf(_cam_dist * 1.1, ORBIT_MIN_DIST, ORBIT_MAX_DIST)
+			_update_camera()
+			return
+	if event is InputEventMouseMotion:
+		if _orbiting:
+			# 按住右键（或中键）拖 → 绕着焦点转
+			_cam_yaw -= event.relative.x * ORBIT_SENSITIVITY
+			_cam_pitch = clampf(_cam_pitch + event.relative.y * ORBIT_SENSITIVITY, -ORBIT_PITCH_LIMIT, ORBIT_PITCH_LIMIT)
+			_update_camera()
+			return
+		if _dragging != null:
+			_drag_to(event.position)
+			return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	if event.keycode == KEY_F2:
@@ -296,6 +365,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_rotate_selected(Vector3(1, 0, 0), ROTATE_STEP)
 	elif event.keycode == KEY_S:
 		_rotate_selected(Vector3(1, 0, 0), -ROTATE_STEP)
+	elif event.keycode == KEY_R:
+		_reset_camera()
 
 
 ## 旋转选中的猴子（正在拖就转被拖的那只）：绕身体中心转，画面位置不动。
@@ -322,13 +393,16 @@ func _body_center_world(m) -> Vector3:
 	return xf * (sum / float(maxi(1, n)))
 
 
-func _mouse_on_z(mouse_pos: Vector2, z: float) -> Vector3:
+## 鼠标射线与「过 point、法线 = 相机视线方向」的平面的交点（相机转到哪边拖动都在屏幕平面上走）
+func _mouse_on_view_plane(mouse_pos: Vector2, point: Vector3) -> Vector3:
 	var cam: Camera3D = $Camera3D
 	var o: Vector3 = cam.project_ray_origin(mouse_pos)
 	var d: Vector3 = cam.project_ray_normal(mouse_pos)
-	if absf(d.z) < 1e-5:
+	var n: Vector3 = -cam.global_transform.basis.z
+	var denom: float = d.dot(n)
+	if absf(denom) < 1e-5:
 		return o
-	return o + d * ((z - o.z) / d.z)
+	return o + d * ((point - o).dot(n) / denom)
 
 
 ## 鼠标射线最近（离骨骼质点最近）的猴子 → 开始拖
@@ -354,8 +428,8 @@ func _pick(mouse_pos: Vector2) -> void:
 	best.activated = true
 	_detach_monkey(best)
 	best.begin_drag()
-	_drag_z = best.position.z
-	_drag_offset = best.position - _mouse_on_z(mouse_pos, _drag_z)
+	_drag_plane_point = best.position
+	_drag_offset = best.position - _mouse_on_view_plane(mouse_pos, _drag_plane_point)
 	_drag_vel = Vector3.ZERO
 	_drag_prev = best.position
 	_update_dots()
@@ -364,7 +438,7 @@ func _pick(mouse_pos: Vector2) -> void:
 func _drag_to(mouse_pos: Vector2) -> void:
 	if _dragging == null:
 		return
-	_dragging.position = _mouse_on_z(mouse_pos, _drag_z) + _drag_offset
+	_dragging.position = _mouse_on_view_plane(mouse_pos, _drag_plane_point) + _drag_offset
 	_update_dots()
 
 
@@ -554,17 +628,17 @@ func _drop() -> void:
 	for c in cands:
 		match c["kind"]:
 			"branch":
-				if _branch_taken(c["bi"]) or m._grabs[c["gi"]]["used"]:
+				if m._grabs[c["gi"]]["used"] or _branch_taken_by_other(c["bi"], m):
 					continue
 				_attach_branch(m, c["gi"], c["bi"])
 			"preset":
 				var mb0 = c["m"]
-				if m._grabs[c["gi"]]["used"] or mb0._hang_presets[c["hi"]]["used"]:
+				if m._grabs[c["gi"]]["used"] or _preset_taken_by_other(mb0, c["hi"], m):
 					continue
 				_attach_joint(m, c["gi"], mb0, {"kind": "preset", "hi": c["hi"]})
 			"grab_preset":
 				var mg0 = c["m"]
-				if mg0._grabs[c["gi"]]["used"] or m._hang_presets[c["hi"]]["used"]:
+				if mg0._grabs[c["gi"]]["used"] or _preset_taken_by_other(m, c["hi"], mg0):
 					continue
 				_attach_joint(mg0, c["gi"], m, {"kind": "preset", "hi": c["hi"]}, true)
 			"grab_surface":
@@ -598,6 +672,23 @@ func _branch_taken(bi: int) -> bool:
 	return false
 
 
+## 这个树枝挂点是否被「别的猴子」占了。同一只猴子的多个抓点可以一起抓同一个挂点
+## （手和脚凑在一个点上时两只手都抓上；挂点对别人才是独占的）。
+func _branch_taken_by_other(bi: int, m) -> bool:
+	for l in _branch_links:
+		if l["bi"] == bi and l["m"] != m:
+			return true
+	return false
+
+
+## 这只猴子的预设挂点 hi 是否被「别的猴子」的抓点占了（同一只猴子的多个抓点可共用）。
+func _preset_taken_by_other(mb, hi: int, ma) -> bool:
+	for j in _joints:
+		if j["mb"] == mb and j["ma"] != ma and j["hang"]["kind"] == "preset" and j["hang"]["hi"] == hi:
+			return true
+	return false
+
+
 func _attach_branch(m, gi: int, bi: int) -> void:
 	m._grabs[gi]["used"] = true
 	m._attached = true
@@ -605,6 +696,8 @@ func _attach_branch(m, gi: int, bi: int) -> void:
 	m._apply_grab_pose()
 	m._refresh_pins()
 	_branch_links.append({"m": m, "gi": gi, "bi": bi})
+	for gj in _clustered_free_grabs(m, gi, BRANCH_POINTS[bi]):
+		_attach_branch(m, gj, bi)
 
 
 ## rev = false：ma 的抓点抓住 mb 的挂点（ma 被吊着）；
@@ -617,6 +710,25 @@ func _attach_joint(ma, gi: int, mb, hang: Dictionary, rev := false) -> void:
 	ma._apply_grab_pose()
 	_refresh_attached(ma)
 	_refresh_attached(mb)
+	var target_world: Vector3 = mb.hang_world(hang["hi"]) if hang["kind"] == "preset" else mb.surface_hang_world(hang)
+	for gj in _clustered_free_grabs(ma, gi, target_world):
+		_attach_joint(ma, gj, mb, hang, rev)
+
+
+## 同一只猴子身上能跟着抓点 gi 一起抓住同一个目标的其它空闲抓点：
+##   - 离 gi 不到 GRAB_CLUSTER_RADIUS（挨在一起的手 / 脚 / 尾巴），或
+##   - 自己也够得着这个目标（离目标不到 SNAP_RADIUS）——两只手一起凑到挂点上时两只都抓。
+## 挂点被占的规则对它俩不互斥：同一个目标可以被同一只猴子的多个抓点一起抓住。
+func _clustered_free_grabs(m, gi: int, target_world: Vector3) -> Array:
+	var out: Array = []
+	var p: Vector3 = m.grab_world(gi)
+	for gj in range(m.grab_count()):
+		if gj == gi or m._grabs[gj]["used"]:
+			continue
+		var q: Vector3 = m.grab_world(gj)
+		if q.distance_to(p) <= GRAB_CLUSTER_RADIUS or q.distance_to(target_world) <= SNAP_RADIUS:
+			out.append(gj)
+	return out
 
 
 ## 拖动前：把这个猴子身上的连接全部拆掉（对方的挂点也一起放开）
@@ -930,7 +1042,7 @@ func _try_contact_grabs() -> void:
 				continue
 			if c["kind"] == "preset":
 				var tb = c["m"]
-				if tb._hang_presets[c["hi"]]["used"]:
+				if _preset_taken_by_other(tb, c["hi"], m):
 					continue
 				_attach_joint(m, c["gi"], tb, {"kind": "preset", "hi": c["hi"]})
 			else:
